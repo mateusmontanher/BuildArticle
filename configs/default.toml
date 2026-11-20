@@ -1,0 +1,219 @@
+# BuildArticle central configuration (schema_version 1).
+#
+# This file is the SINGLE source of every number used by the project. The Python
+# package (buildarticle.config) only defines the schema and the validators.
+#
+# Values are grouped by epistemic status. Do not move a value between groups
+# without recording the reason (docs/development.md, CHANGELOG.md):
+#   locked                      ONLY decisions the spec CLOSES (change = new ADR). "Locked"
+#                               means decided, never validated or optimal.
+#   engineering_defaults        values the spec calls defaults/initial settings, plus
+#                               practical choices (directories, clock epoch, model ids)
+#   tunable_hyperparameters     provisional defaults + validation grids; to be frozen on
+#                               the validation split BEFORE the final test
+#   needs_empirical_validation  proposals/hypotheses that have NOT been measured yet (never
+#                               treat them as results or as validated constraints)
+#
+# "spec §x" refers to the canonical Build Article specification (Notion export).
+# The evaluation horizon H (engineering_defaults.evaluation_horizon) and the lesson size M
+# (locked.lesson_structure.m_review; demo-only slots in
+# engineering_defaults.demo_lesson_structure) are DIFFERENT concepts and live in different
+# tables with disjoint field names (spec §4.1 "H não é M"). Never reuse one for the other.
+
+schema_version = 1
+
+# ---------------------------------------------------------------------------
+# LOCKED
+# ---------------------------------------------------------------------------
+
+[locked.reproducibility]
+seed = 20261119                      # spec §11.2
+
+[locked.split]                       # spec §6, §11.2
+unit = "student"                     # each student belongs to exactly one set
+train = 0.70
+validation = 0.20
+test = 0.10
+stratify_by = "language_track"
+language_tracks = ["en_es", "es_en", "fr_en"]
+
+[locked.labels]                      # spec §4, §11.2
+error_label = 1                      # y = 1 means error
+correct_label = 0                    # y = 0 means correct
+target_granularity = "subject"
+
+# Lesson size M of the scientific protocol (NOT the evaluation horizon). The demo-only
+# slots live in engineering_defaults.demo_lesson_structure (spec §8, §14.2).
+[locked.lesson_structure]
+m_review = 5                         # review slots per lesson, selected by Q
+
+[locked.online_update]               # classical P personalisation, spec §11.3
+sgd_steps_per_lesson = 1
+regularise_intercept = false
+
+# ---------------------------------------------------------------------------
+# ENGINEERING DEFAULTS (the spec calls these defaults / initial settings)
+# ---------------------------------------------------------------------------
+
+# DEMO platform lesson shape only (spec §14.2 "default inicial"); demo lesson = m_review + m_intro.
+# NOT the evaluation horizon and not the scientific protocol.
+[engineering_defaults.demo_lesson_structure]
+m_intro = 3                          # introduction slots per lesson (demo only)
+lessons_per_virtual_day = 1          # 1 lesson = 1 virtual day
+sessions = 10                        # example path, not derived from the taxonomy
+lessons_per_session = 5
+
+# Evaluation horizon H (NOT the lesson size). spec §4.1, §6, §11.1 "default operacional".
+[engineering_defaults.evaluation_horizon]
+primary = 1                          # H = 1, main next-question metric
+control = 5                          # H0 = 5, control window
+secondary = [1, 3, 5, 10]
+
+[engineering_defaults.evaluation_metrics]    # spec §11.3
+clip_eps = 1e-6                      # probabilities clipped to [eps, 1 - eps]
+primary_metric = "log_loss_micro"
+co_reported_metric = "brier"
+reliability_quantiles = 10
+bootstrap_replicates = 2000
+ci_level = 0.95
+min_students_per_band = 30
+n_band_lower_bounds = [0, 1, 5, 10, 20, 50]       # n_{u,c,t}: 0, 1-4, 5-9, 10-19, 20-49, >=50
+total_history_band_lower_bounds = [0, 10, 50]     # 0-9, 10-49, >=50 (initial proposals)
+
+# Cold-start conventions (spec §11.2 defaults): documented conventions, NOT computations.
+[engineering_defaults.cold_start_conventions]
+e_star_first_exposure = 0            # E* = 0 on the first exposure; n = 0 flagged separately
+v_min_observations = 2               # V needs at least this many observations ...
+v_default = 0                        # ... otherwise V = 0 (n stays visible)
+r_before_comparable_pair = 0         # R = 0 until a comparable pair of lessons exists
+t_imputation_fit_on = "train"        # T imputation determined on the training set only
+alpha_prior = "global_train_prior"   # pi_train; also used by default for en_pt (spec §11.2)
+
+[engineering_defaults.directories]   # relative to the repository root
+data = "data"
+raw = "data/raw"                     # git-ignored
+processed = "data/processed"         # git-ignored
+external = "data/external"           # git-ignored
+reports = "reports"
+runs = "runs"                        # git-ignored experiment outputs
+
+[engineering_defaults.virtual_time]
+# Deterministic start of the virtual clock (arbitrary; must be timezone-aware).
+epoch = 2026-01-01T00:00:00+00:00
+
+# Model identifiers are stable labels; versions stay "unversioned" until a run pins them.
+[engineering_defaults.models.classical_p_q]
+model_id = "classical_p_q"
+family = "classical"
+version = "0.0.0-unversioned"
+
+[engineering_defaults.models.transformer_kt]
+model_id = "transformer_kt"
+family = "transformer"
+version = "0.0.0-unversioned"
+
+[engineering_defaults.models.llm_qwen3_4b]
+model_id = "llm_qwen3_4b"
+family = "llm"
+version = "0.0.0-unversioned"
+
+# ---------------------------------------------------------------------------
+# TUNABLE HYPERPARAMETERS (provisional; not validated on SLAM)
+# ---------------------------------------------------------------------------
+
+[tunable_hyperparameters.classical.prior_strength_m]     # spec §11.2
+value = 5
+grid = [2, 5, 10]
+spec_ref = "§11.2"
+
+[tunable_hyperparameters.classical.half_life_days]       # spec §11.2
+value = 7
+grid = [1, 7, 30]
+spec_ref = "§11.2"
+
+[tunable_hyperparameters.classical.inverse_regularisation_c]   # spec §11.3; no default given
+grid = [0.1, 1.0, 10.0]
+spec_ref = "§11.3"
+
+[tunable_hyperparameters.classical.sgd_learning_rate]    # eta
+value = 0.01
+grid = [0.001, 0.01, 0.05]
+spec_ref = "§11.3"
+
+[tunable_hyperparameters.classical.l2_strength]          # lambda
+value = 0.1
+grid = [0.01, 0.1, 1.0]
+spec_ref = "§11.3"
+
+[tunable_hyperparameters.selection_policy.repetition_penalty_beta]   # Q = P / (1 + beta k)
+value = 0.5
+grid = [0.25, 0.5, 1.0]
+spec_ref = "§4.1"
+
+# Hypotheses to be tuned on validation; the spec defines no grid, so none is invented.
+[tunable_hyperparameters.transformer]
+max_events = 64                      # L, recent events window (spec §12.3)
+d_model = 64
+layers = 2
+heads = 4
+ff_dim = 128
+dropout = 0.1
+optimizer = "adamw"
+loss = "bce"
+
+# ---------------------------------------------------------------------------
+# NEEDS EMPIRICAL VALIDATION (proposed, NOT measured)
+# ---------------------------------------------------------------------------
+
+# Y_exercise = max(token_error_labels) is the spec's "alvo inicial" (§2, §11.2); length bias is
+# untested and the alternative may only be tried on validation. Bands: 1-3, 4-7, >=8 tokens.
+[needs_empirical_validation.exercise_target]
+status = "proposed_not_measured"
+rule = "max_token_error_label"
+token_length_band_lower_bounds = [1, 4, 8]
+
+[needs_empirical_validation.llm]     # spec §13.2, §13.3
+status = "proposed_not_measured"
+model_family = "Qwen3-4B"
+checkpoint = "unpinned-placeholder"          # record the exact installed checkpoint
+quantisation = "GGUF Q4_K_M"                 # proposal, not known to be tested
+runtime = "llama.cpp"
+runtime_version = "unpinned-placeholder"
+context_tokens = 8192                        # initial ceiling to test
+fallback_context_tokens = 4096
+thinking = false
+temperature = 0.0
+weights_frozen = true
+output_format = "json_score_per_subject"     # each score in [0, 1]
+history_events_variant_a = 32
+history_events_variant_b = 64
+history_events_variant_c = 64                # plus a deterministic summary of the older past
+reference_hardware = "GTX 1660 Super 6 GB, i5-10400F, 16 GB RAM (researcher-reported, not verified)"
+
+# H(P) is an auxiliary measurement-protocol HYPOTHESIS (spec §11.1), kept apart from the
+# lesson size M. H(P) = base + round(amplitude * (2P - 1)^2), clamped to [minimum, maximum].
+[needs_empirical_validation.h_of_p]
+status = "proposed_not_measured"
+base = 5
+amplitude = 5
+minimum = 5
+maximum = 10
+# The spec writes round(...). Python's round() is banker's rounding (round-half-to-even);
+# the exact tie rule is an OPEN ITEM for M2 (docs/development.md). Only recorded here.
+rounding = "round_as_in_spec"
+
+[needs_empirical_validation.horizon_budget]  # spec §11.1: control for H(P) sensitivity
+status = "proposed_not_measured"
+rule = "round_mean_h_of_p_on_validation"     # H_budget = round(mean H(P) on validation);
+                                             # a rule, not a number: derived without the test set
+
+[needs_empirical_validation.tag_audit]       # spec §11.2: proposed gates, not measured
+status = "proposed_not_measured"
+primary_pipeline = "local_orchestration"
+# "Jev" is the fallback labelling classifier. It is undefined in the spec
+# (see docs/spec-conflicts.md SC-12); do not infer anything about it.
+fallback_classifier = "Jev"
+micro_f1_min = 0.90
+exact_match_min = 0.80
+pilot_exercises_per_track = 100
+independent_review_fraction = 0.20
