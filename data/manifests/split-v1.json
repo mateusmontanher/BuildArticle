@@ -1,0 +1,153 @@
+{
+  "algorithm": {
+    "group_key_length": 32,
+    "group_key_salt": "buildarticle.split.group.v1",
+    "hash_salt": "buildarticle.split.v1",
+    "id": "hash-largest-remainder",
+    "ordering": "groups of a stratum sorted by sha256('{seed}|{hash_salt}|{group_key}') ascending",
+    "primary_stratum": "first track of the group in configuration order",
+    "quotas": "largest remainder (Hamilton), exact rational arithmetic, ties: train, validation, test; first q_train groups to train, next q_validation, then test",
+    "version": 1
+  },
+  "assignment_table_sha256": "c22f75dc82414032e8a4b5fce8bc5a465e43bac0f20df1d081a5e6e2261eecd5",
+  "config_hash": "4af1afe3b4c36d371f5dd880ce875c7fe5dacda54509c400a988f9a0004fc668",
+  "counts": {
+    "groups": 6446,
+    "groups_by_split": {
+      "test": 644,
+      "train": 4513,
+      "validation": 1289
+    },
+    "spanning_groups": 2,
+    "students": 6448,
+    "students_by_split": {
+      "test": 644,
+      "train": 4515,
+      "validation": 1289
+    }
+  },
+  "csv_columns": [
+    "student_ref",
+    "track",
+    "group_key",
+    "split",
+    "history_complete",
+    "n_exercises"
+  ],
+  "csv_file": "split-v1.csv",
+  "csv_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+  "fractions": {
+    "test": 0.1,
+    "train": 0.7,
+    "validation": 0.2
+  },
+  "frozen_policy": "The split is frozen once generated. Any change (new inputs such as the missing es_en train file, a different seed or fractions) requires a new split version and an ADR; never re-draw after looking at results.",
+  "group_policy": "Grouping key = group_key = sha256(GROUP_KEY_SALT | user_key)[:32]; user_key is the sha256 of the raw user id alone, so an id shared by several tracks has one group_key and lands in one split. This is the conservative policy: whether two tracks' identical raw ids are the same person is unknown. The per-track student rows are kept. A group is allocated once, in its primary stratum (first track in configuration order); its rows in the other tracks follow it.",
+  "history": {
+    "en_es": {
+      "students_history_complete": 2593,
+      "students_history_incomplete": 0
+    },
+    "es_en": {
+      "students_history_complete": 0,
+      "students_history_incomplete": 2642
+    },
+    "fr_en": {
+      "students_history_complete": 1213,
+      "students_history_incomplete": 0
+    }
+  },
+  "history_incomplete_tracks": [
+    "es_en"
+  ],
+  "history_note": "Students of a history-incomplete track are assigned (so later milestones can see them) but their observed histories start mid-course (the track's train file is missing from the source folder): alpha, E* and n-band statistics estimated on them are biased. history_complete=false marks every such student in the CSV.",
+  "inputs": {
+    "index_path": "data/interim/slam/students.jsonl.gz",
+    "index_rows": 6448,
+    "input_keys_sha256": "373a715f639d55e68c7a45f8ebd61a50dcdfe7549a1a1127358270a04d771cfa"
+  },
+  "official_slam_split": "The official SLAM 2018 train/dev/test files are TEMPORAL slices of the SAME users (the earliest days in train, later days in dev, the latest in test). This project's split is by student (spec 6, 11.2) and is NOT equivalent to the official one: the official test partition is not a held-out test for students of this project's train split, and the official partition stays only as per-event metadata.",
+  "parameters_sha256": "a23b66a4de2d929879765eeb1181dbc27a205989491f165e83ede2330763f15b",
+  "per_track": {
+    "en_es": {
+      "assigned_primary_groups": {
+        "test": 259,
+        "train": 1815,
+        "validation": 519
+      },
+      "expected_quotas": {
+        "test": 259,
+        "train": 1815,
+        "validation": 519
+      },
+      "follower_students": 0,
+      "primary_groups": 2593,
+      "proportion_tolerance": 1,
+      "students": 2593,
+      "students_by_split": {
+        "test": 259,
+        "train": 1815,
+        "validation": 519
+      }
+    },
+    "es_en": {
+      "assigned_primary_groups": {
+        "test": 264,
+        "train": 1850,
+        "validation": 528
+      },
+      "expected_quotas": {
+        "test": 264,
+        "train": 1850,
+        "validation": 528
+      },
+      "follower_students": 0,
+      "primary_groups": 2642,
+      "proportion_tolerance": 1,
+      "students": 2642,
+      "students_by_split": {
+        "test": 264,
+        "train": 1850,
+        "validation": 528
+      }
+    },
+    "fr_en": {
+      "assigned_primary_groups": {
+        "test": 121,
+        "train": 848,
+        "validation": 242
+      },
+      "expected_quotas": {
+        "test": 121,
+        "train": 848,
+        "validation": 242
+      },
+      "follower_students": 2,
+      "primary_groups": 1211,
+      "proportion_tolerance": 3,
+      "students": 1213,
+      "students_by_split": {
+        "test": 121,
+        "train": 850,
+        "validation": 242
+      }
+    }
+  },
+  "privacy": "No raw user id, no user_key and no student_id is written to any tracked file (the project student_id is a REVERSIBLE re-encoding of the raw pseudonymous user id, ADR-0011). The CSV identifies a student by student_ref = sha256(STUDENT_REF_SALT | student_id)[:32] and a person by group_key; both are salted hashes. split_of(student_id) hashes the id, so no private table is needed to join the split to events.",
+  "schema_version": 1,
+  "seed": 20261119,
+  "source": {
+    "inventory_config_hash": "6c6279685911c4464021e15593f89dd01d08faf42bcc62e9bbf95f983cc4270c",
+    "inventory_path": "data/manifests/source-inventory.json",
+    "source_tree_sha256": "e5eb42cca4189733c9120c5dd0f46d929e2eab19a024bf5ef288be33ea091225"
+  },
+  "split_version": "v1",
+  "stratify_by": "language_track",
+  "tool": "buildarticle.data.splits",
+  "tracks": [
+    "en_es",
+    "es_en",
+    "fr_en"
+  ],
+  "unit": "student"
+}

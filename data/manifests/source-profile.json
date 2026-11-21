@@ -1,0 +1,3836 @@
+{
+  "config_hash": "6c6279685911c4464021e15593f89dd01d08faf42bcc62e9bbf95f983cc4270c",
+  "length_band_lower_bounds": [
+    1,
+    4,
+    8
+  ],
+  "package_version": "0.1.0",
+  "schema_version": 1,
+  "slam": {
+    "cross_track": [
+      {
+        "exercise_ids_shared": 0,
+        "pair": "en_es&es_en",
+        "token_sequences_shared": 0,
+        "users_shared": 0
+      },
+      {
+        "exercise_ids_shared": 0,
+        "pair": "en_es&fr_en",
+        "token_sequences_shared": 0,
+        "users_shared": 0
+      },
+      {
+        "exercise_ids_shared": 0,
+        "pair": "es_en&fr_en",
+        "token_sequences_shared": 0,
+        "users_shared": 2
+      }
+    ],
+    "files": [
+      {
+        "client_counts": {
+          "android": 576911,
+          "ios": 147881,
+          "web": 99220
+        },
+        "countries_top": {
+          "AR": 25662,
+          "CL": 23564,
+          "CO": 85736,
+          "DO": 22548,
+          "ES": 109665,
+          "GT": 12834,
+          "MX": 276694,
+          "PE": 15316,
+          "US": 133738,
+          "VE": 34164
+        },
+        "days": {
+          "max": 28.042,
+          "mean": 6.156088,
+          "min": 0.0,
+          "n": 824012,
+          "p05": 0.068,
+          "p25": 1.412,
+          "p50": 4.558,
+          "p75": 9.446,
+          "p95": 17.678
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 64,
+        "exercise_error_rate": 0.277706,
+        "exercises": 824012,
+        "exercises_per_user": {
+          "max": 2253.0,
+          "mean": 317.783263,
+          "min": 40.0,
+          "n": 2593,
+          "p05": 129.0,
+          "p25": 195.0,
+          "p50": 271.0,
+          "p75": 387.0,
+          "p95": 668.0
+        },
+        "exercises_y1": 228833,
+        "format_counts": {
+          "listen": 228912,
+          "reverse_tap": 267550,
+          "reverse_translate": 327550
+        },
+        "header_fields": {
+          "client": 824012,
+          "countries": 824012,
+          "days": 824012,
+          "format": 824012,
+          "session": 824012,
+          "time": 824012,
+          "user": 824012
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 824012,
+          "distinct_session_ids": 246229,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 4,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.346527,
+            "min": 1.0,
+            "n": 246229,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "p95": 7.0
+          },
+          "id_length_counts": {
+            "12": 2622957
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 246229,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": null,
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 105895,
+            "exercises": 496986
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 121420,
+            "exercises": 324754
+          },
+          {
+            "band": "8+",
+            "error_exercises": 1518,
+            "exercises": 2272
+          }
+        ],
+        "multi_country_exercises": 18855,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 583025,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 5242,
+          "user_runs": 2593,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 2593,
+          "users_with_days_decrease": 0
+        },
+        "partition": "train",
+        "path": "en_es.slam.20190204.train",
+        "prompt_lines": 595100,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 228912
+          },
+          "reverse_tap": {
+            "exercises": 267550,
+            "with_prompt": 267550
+          },
+          "reverse_translate": {
+            "exercises": 327550,
+            "with_prompt": 327550
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 0,
+          "cross_partition_hits_same_days": 0,
+          "distinct_user_sequence_pairs": 668657,
+          "identical_record_signature_and_label_repeats": 50,
+          "identical_record_signature_repeats": 58,
+          "repeats_different_days": 62271,
+          "repeats_same_days": 93084
+        },
+        "sequences": {
+          "distinct_prompt_texts": 4832,
+          "distinct_token_sequences": 7841,
+          "exercises_in_multi_user_sequences": 822183,
+          "sequences_multi_user": 6060,
+          "sequences_single_user": 1781
+        },
+        "session_type_counts": {
+          "lesson": 677756,
+          "practice": 135237,
+          "test": 11019
+        },
+        "sha256": "5580c5a15e878e58dd80f855087ddb35a1b8e0a38184b752a6643394643c8bee",
+        "time": {
+          "max": 330554.0,
+          "mean": 32.423742,
+          "min": -3203.0,
+          "n": 802449,
+          "p05": 3.0,
+          "p25": 6.0,
+          "p50": 11.0,
+          "p75": 19.0,
+          "p95": 44.0
+        },
+        "time_negative": 17,
+        "time_non_integer": 0,
+        "time_null": 21563,
+        "time_null_by_format": {
+          "listen": 5995,
+          "reverse_tap": 8565,
+          "reverse_translate": 7003
+        },
+        "time_zero": 86,
+        "token_error_rate": 0.126113,
+        "tokens": 2622957,
+        "tokens_label_0": 2292169,
+        "tokens_label_1": 330788,
+        "tokens_per_exercise": {
+          "max": 14.0,
+          "mean": 3.183154,
+          "min": 1.0,
+          "n": 824012,
+          "p05": 1.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 5.0
+        },
+        "track": "en_es",
+        "user_first_days": {
+          "max": 17.566,
+          "mean": 0.380069,
+          "min": 0.0,
+          "n": 2593,
+          "p05": 0.004,
+          "p25": 0.009,
+          "p50": 0.015,
+          "p75": 0.103,
+          "p95": 1.991
+        },
+        "user_last_days": {
+          "max": 28.042,
+          "mean": 11.41869,
+          "min": 0.112,
+          "n": 2593,
+          "p05": 1.872,
+          "p25": 5.999,
+          "p50": 10.997,
+          "p75": 16.472,
+          "p95": 22.485
+        },
+        "users": 2593
+      },
+      {
+        "client_counts": {
+          "android": 79485,
+          "ios": 21674,
+          "web": 14611
+        },
+        "countries_top": {
+          "AR": 3654,
+          "CL": 3227,
+          "CO": 11977,
+          "DO": 3091,
+          "ES": 15101,
+          "GT": 1867,
+          "MX": 39596,
+          "PE": 2269,
+          "US": 18331,
+          "VE": 4797
+        },
+        "days": {
+          "max": 29.647,
+          "mean": 13.341957,
+          "min": 0.121,
+          "n": 115770,
+          "p05": 2.518,
+          "p25": 7.863,
+          "p50": 13.387,
+          "p75": 18.954,
+          "p95": 24.105
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 64,
+        "exercise_error_rate": 0.321785,
+        "exercises": 115770,
+        "exercises_per_user": {
+          "max": 245.0,
+          "mean": 44.664352,
+          "min": 1.0,
+          "n": 2592,
+          "p05": 19.0,
+          "p25": 29.0,
+          "p50": 39.0,
+          "p75": 54.0,
+          "p95": 92.0
+        },
+        "exercises_y1": 37253,
+        "format_counts": {
+          "listen": 33947,
+          "reverse_tap": 33614,
+          "reverse_translate": 48209
+        },
+        "header_fields": {
+          "client": 115770,
+          "countries": 115770,
+          "days": 115770,
+          "format": 115770,
+          "session": 115770,
+          "time": 115770,
+          "user": 115770
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 115770,
+          "distinct_session_ids": 31874,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 1,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.632114,
+            "min": 1.0,
+            "n": 31874,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 3.0,
+            "p75": 5.0,
+            "p95": 7.0
+          },
+          "id_length_counts": {
+            "12": 387374
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 31874,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": {
+          "extra_key_lines": 0,
+          "id_mismatches": 0,
+          "key_lines": 387374,
+          "key_path": "en_es.slam.20190204.dev.key",
+          "key_sha256": "b8873e1eafe619b5b7d19a955df5bfd3977ff5e5799f68024ff7ab8f98d48b37",
+          "label_0": 332016,
+          "label_1": 55358,
+          "matched_ids": 387374,
+          "tokens_without_key_line": 0
+        },
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 15932,
+            "exercises": 63182
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 20990,
+            "exercises": 52140
+          },
+          {
+            "band": "8+",
+            "error_exercises": 331,
+            "exercises": 448
+          }
+        ],
+        "multi_country_exercises": 2663,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 84580,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 684,
+          "user_runs": 2592,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 2578,
+          "users_with_days_decrease": 0
+        },
+        "partition": "dev",
+        "path": "en_es.slam.20190204.dev",
+        "prompt_lines": 81823,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 33947
+          },
+          "reverse_tap": {
+            "exercises": 33614,
+            "with_prompt": 33614
+          },
+          "reverse_translate": {
+            "exercises": 48209,
+            "with_prompt": 48209
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 13917,
+          "cross_partition_hits_same_days": 0,
+          "distinct_user_sequence_pairs": 89854,
+          "identical_record_signature_and_label_repeats": 10,
+          "identical_record_signature_repeats": 13,
+          "repeats_different_days": 1583,
+          "repeats_same_days": 10416
+        },
+        "sequences": {
+          "distinct_prompt_texts": 3503,
+          "distinct_token_sequences": 5541,
+          "exercises_in_multi_user_sequences": 114069,
+          "sequences_multi_user": 3879,
+          "sequences_single_user": 1662
+        },
+        "session_type_counts": {
+          "lesson": 82969,
+          "practice": 30569,
+          "test": 2232
+        },
+        "sha256": "43a8e76ed42f75e1abd693a324c84f4161887e2846ccb497ecb0ba97f07ef1f4",
+        "time": {
+          "max": 108221.0,
+          "mean": 39.163297,
+          "min": -100.0,
+          "n": 114791,
+          "p05": 2.0,
+          "p25": 6.0,
+          "p50": 11.0,
+          "p75": 19.0,
+          "p95": 44.0
+        },
+        "time_negative": 2,
+        "time_non_integer": 0,
+        "time_null": 979,
+        "time_null_by_format": {
+          "listen": 307,
+          "reverse_tap": 145,
+          "reverse_translate": 527
+        },
+        "time_zero": 17,
+        "token_error_rate": 0.142906,
+        "tokens": 387374,
+        "tokens_label_0": 332016,
+        "tokens_label_1": 55358,
+        "tokens_per_exercise": {
+          "max": 14.0,
+          "mean": 3.346065,
+          "min": 1.0,
+          "n": 115770,
+          "p05": 2.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 5.0
+        },
+        "track": "en_es",
+        "user_first_days": {
+          "max": 28.044,
+          "mean": 11.600593,
+          "min": 0.121,
+          "n": 2592,
+          "p05": 1.956,
+          "p25": 6.056,
+          "p50": 11.134,
+          "p75": 16.777,
+          "p95": 22.745
+        },
+        "user_last_days": {
+          "max": 29.647,
+          "mean": 13.362303,
+          "min": 0.135,
+          "n": 2592,
+          "p05": 2.463,
+          "p25": 7.67,
+          "p50": 13.079,
+          "p75": 19.09,
+          "p95": 24.886
+        },
+        "users": 2592
+      },
+      {
+        "client_counts": {
+          "android": 77781,
+          "ios": 21794,
+          "web": 15011
+        },
+        "countries_top": {
+          "AR": 3557,
+          "CL": 3290,
+          "CO": 11472,
+          "DO": 3121,
+          "ES": 15150,
+          "GT": 1806,
+          "MX": 39548,
+          "PE": 2297,
+          "US": 18251,
+          "VE": 4647
+        },
+        "days": {
+          "max": 29.85,
+          "mean": 15.772543,
+          "min": 0.137,
+          "n": 114586,
+          "p05": 3.376,
+          "p25": 10.004,
+          "p50": 16.05,
+          "p75": 22.018,
+          "p95": 26.957
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 64,
+        "exercise_error_rate": 0.333889,
+        "exercises": 114586,
+        "exercises_per_user": {
+          "max": 247.0,
+          "mean": 44.190513,
+          "min": 2.0,
+          "n": 2593,
+          "p05": 18.0,
+          "p25": 29.0,
+          "p50": 38.0,
+          "p75": 52.0,
+          "p95": 93.0
+        },
+        "exercises_y1": 38259,
+        "format_counts": {
+          "listen": 34146,
+          "reverse_tap": 33187,
+          "reverse_translate": 47253
+        },
+        "header_fields": {
+          "client": 114586,
+          "countries": 114586,
+          "days": 114586,
+          "format": 114586,
+          "session": 114586,
+          "time": 114586,
+          "user": 114586
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 114586,
+          "distinct_session_ids": 30972,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 0,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.699664,
+            "min": 1.0,
+            "n": 30972,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 3.0,
+            "p75": 5.0,
+            "p95": 7.0
+          },
+          "id_length_counts": {
+            "12": 386604
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 30972,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": {
+          "extra_key_lines": 0,
+          "id_mismatches": 0,
+          "key_lines": 386604,
+          "key_path": "en_es.slam.20190204.test.key",
+          "key_sha256": "cc7c2555c7bf678a8d4bdd07f551b2ca40bd4685224177170bba92d5a6b6c4f6",
+          "label_0": 328302,
+          "label_1": 58302,
+          "matched_ids": 386604,
+          "tokens_without_key_line": 0
+        },
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 15989,
+            "exercises": 61951
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 21846,
+            "exercises": 52072
+          },
+          {
+            "band": "8+",
+            "error_exercises": 424,
+            "exercises": 563
+          }
+        ],
+        "multi_country_exercises": 2602,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 84204,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 590,
+          "user_runs": 2593,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 2591,
+          "users_with_days_decrease": 0
+        },
+        "partition": "test",
+        "path": "en_es.slam.20190204.test",
+        "prompt_lines": 80440,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 34146
+          },
+          "reverse_tap": {
+            "exercises": 33187,
+            "with_prompt": 33187
+          },
+          "reverse_translate": {
+            "exercises": 47253,
+            "with_prompt": 47253
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 15810,
+          "cross_partition_hits_same_days": 0,
+          "distinct_user_sequence_pairs": 87120,
+          "identical_record_signature_and_label_repeats": 10,
+          "identical_record_signature_repeats": 15,
+          "repeats_different_days": 1494,
+          "repeats_same_days": 10162
+        },
+        "sequences": {
+          "distinct_prompt_texts": 3747,
+          "distinct_token_sequences": 5859,
+          "exercises_in_multi_user_sequences": 112870,
+          "sequences_multi_user": 4175,
+          "sequences_single_user": 1684
+        },
+        "session_type_counts": {
+          "lesson": 76631,
+          "practice": 35341,
+          "test": 2614
+        },
+        "sha256": "803c465cad0a85fda9b7a70a642cf6469a8c39d0d44fa26a8a824078d169931e",
+        "time": {
+          "max": 184573.0,
+          "mean": 43.134258,
+          "min": 0.0,
+          "n": 113729,
+          "p05": 2.0,
+          "p25": 6.0,
+          "p50": 11.0,
+          "p75": 19.0,
+          "p95": 46.0
+        },
+        "time_negative": 0,
+        "time_non_integer": 0,
+        "time_null": 857,
+        "time_null_by_format": {
+          "listen": 282,
+          "reverse_tap": 91,
+          "reverse_translate": 484
+        },
+        "time_zero": 42,
+        "token_error_rate": 0.150805,
+        "tokens": 386604,
+        "tokens_label_0": 328302,
+        "tokens_label_1": 58302,
+        "tokens_per_exercise": {
+          "max": 14.0,
+          "mean": 3.37392,
+          "min": 1.0,
+          "n": 114586,
+          "p05": 2.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 6.0
+        },
+        "track": "en_es",
+        "user_first_days": {
+          "max": 29.654,
+          "mean": 13.57893,
+          "min": 0.137,
+          "n": 2593,
+          "p05": 2.564,
+          "p25": 7.851,
+          "p50": 13.315,
+          "p75": 19.386,
+          "p95": 25.023
+        },
+        "user_last_days": {
+          "max": 29.85,
+          "mean": 16.06498,
+          "min": 0.601,
+          "n": 2593,
+          "p05": 3.849,
+          "p25": 10.015,
+          "p50": 16.075,
+          "p75": 22.41,
+          "p95": 27.812
+        },
+        "users": 2593
+      },
+      {
+        "client_counts": {
+          "android": 35860,
+          "ios": 46201,
+          "web": 13942
+        },
+        "countries_top": {
+          "AU": 2311,
+          "CA": 5396,
+          "ES": 1383,
+          "GB": 7680,
+          "IT": 1128,
+          "NL": 2266,
+          "PH": 814,
+          "PL": 889,
+          "SE": 819,
+          "US": 50837
+        },
+        "days": {
+          "max": 28.274,
+          "mean": 12.680471,
+          "min": 0.061,
+          "n": 96003,
+          "p05": 1.991,
+          "p25": 6.983,
+          "p50": 12.727,
+          "p75": 18.153,
+          "p95": 23.255
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 198,
+        "exercise_error_rate": 0.331365,
+        "exercises": 96003,
+        "exercises_per_user": {
+          "max": 320.0,
+          "mean": 36.364773,
+          "min": 2.0,
+          "n": 2640,
+          "p05": 11.0,
+          "p25": 20.0,
+          "p50": 28.0,
+          "p75": 44.0,
+          "p95": 88.0
+        },
+        "exercises_y1": 31812,
+        "format_counts": {
+          "listen": 43520,
+          "reverse_tap": 23376,
+          "reverse_translate": 29107
+        },
+        "header_fields": {
+          "client": 96003,
+          "countries": 96003,
+          "days": 96003,
+          "format": 96003,
+          "session": 96003,
+          "time": 96003,
+          "user": 96003
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 96003,
+          "distinct_session_ids": 24616,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 1,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.900024,
+            "min": 1.0,
+            "n": 24616,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 4.0,
+            "p75": 5.0,
+            "p95": 8.0
+          },
+          "id_length_counts": {
+            "12": 288864
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 24616,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": {
+          "extra_key_lines": 0,
+          "id_mismatches": 0,
+          "key_lines": 288864,
+          "key_path": "es_en.slam.20190204.dev.key",
+          "key_sha256": "839cfcc0f14b5162aa9bac68e40b7d04c36f398cdab929a00af258a8d7ce7c92",
+          "label_0": 243491,
+          "label_1": 45373,
+          "matched_ids": 288864,
+          "tokens_without_key_line": 0
+        },
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 17263,
+            "exercises": 63928
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 14413,
+            "exercises": 31893
+          },
+          {
+            "band": "8+",
+            "error_exercises": 136,
+            "exercises": 182
+          }
+        ],
+        "multi_country_exercises": 6237,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 71553,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 166,
+          "user_runs": 2640,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 2631,
+          "users_with_days_decrease": 0
+        },
+        "partition": "dev",
+        "path": "es_en.slam.20190204.dev",
+        "prompt_lines": 52483,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 43520
+          },
+          "reverse_tap": {
+            "exercises": 23376,
+            "with_prompt": 23376
+          },
+          "reverse_translate": {
+            "exercises": 29107,
+            "with_prompt": 29107
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 0,
+          "cross_partition_hits_same_days": 0,
+          "distinct_user_sequence_pairs": 88944,
+          "identical_record_signature_and_label_repeats": 52,
+          "identical_record_signature_repeats": 55,
+          "repeats_different_days": 1520,
+          "repeats_same_days": 5539
+        },
+        "sequences": {
+          "distinct_prompt_texts": 3689,
+          "distinct_token_sequences": 6293,
+          "exercises_in_multi_user_sequences": 94011,
+          "sequences_multi_user": 4353,
+          "sequences_single_user": 1940
+        },
+        "session_type_counts": {
+          "lesson": 52954,
+          "practice": 42297,
+          "test": 752
+        },
+        "sha256": "44adec8e16f358ddaf7799b3d7eab8896ec0a5c33d8771960f4c7b5a62a8ca23",
+        "time": {
+          "max": 312370.0,
+          "mean": 37.113624,
+          "min": -16.0,
+          "n": 94927,
+          "p05": 2.0,
+          "p25": 5.0,
+          "p50": 9.0,
+          "p75": 16.0,
+          "p95": 35.0
+        },
+        "time_negative": 1,
+        "time_non_integer": 0,
+        "time_null": 1076,
+        "time_null_by_format": {
+          "listen": 442,
+          "reverse_tap": 272,
+          "reverse_translate": 362
+        },
+        "time_zero": 19,
+        "token_error_rate": 0.157074,
+        "tokens": 288864,
+        "tokens_label_0": 243491,
+        "tokens_label_1": 45373,
+        "tokens_per_exercise": {
+          "max": 12.0,
+          "mean": 3.008906,
+          "min": 1.0,
+          "n": 96003,
+          "p05": 2.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 5.0
+        },
+        "track": "es_en",
+        "user_first_days": {
+          "max": 27.874,
+          "mean": 10.216574,
+          "min": 0.061,
+          "n": 2640,
+          "p05": 1.212,
+          "p25": 4.68,
+          "p50": 9.419,
+          "p75": 15.211,
+          "p95": 21.216
+        },
+        "user_last_days": {
+          "max": 28.274,
+          "mean": 12.048398,
+          "min": 0.064,
+          "n": 2640,
+          "p05": 1.883,
+          "p25": 6.089,
+          "p50": 11.214,
+          "p75": 17.86,
+          "p95": 24.025
+        },
+        "users": 2640
+      },
+      {
+        "client_counts": {
+          "android": 34350,
+          "ios": 44785,
+          "web": 14010
+        },
+        "countries_top": {
+          "AU": 2262,
+          "CA": 5551,
+          "ES": 1386,
+          "GB": 7257,
+          "IT": 1154,
+          "NL": 2191,
+          "PH": 780,
+          "PL": 902,
+          "SE": 772,
+          "US": 49203
+        },
+        "days": {
+          "max": 29.661,
+          "mean": 15.327523,
+          "min": 0.111,
+          "n": 93145,
+          "p05": 3.192,
+          "p25": 9.139,
+          "p50": 15.578,
+          "p75": 21.545,
+          "p95": 26.592
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 198,
+        "exercise_error_rate": 0.340147,
+        "exercises": 93145,
+        "exercises_per_user": {
+          "max": 380.0,
+          "mean": 35.268838,
+          "min": 1.0,
+          "n": 2641,
+          "p05": 9.0,
+          "p25": 18.0,
+          "p50": 28.0,
+          "p75": 42.0,
+          "p95": 86.0
+        },
+        "exercises_y1": 31683,
+        "format_counts": {
+          "listen": 42516,
+          "reverse_tap": 21733,
+          "reverse_translate": 28896
+        },
+        "header_fields": {
+          "client": 93145,
+          "countries": 93145,
+          "days": 93145,
+          "format": 93145,
+          "session": 93145,
+          "time": 93145,
+          "user": 93145
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 93145,
+          "distinct_session_ids": 23431,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 1,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.975289,
+            "min": 1.0,
+            "n": 23431,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 4.0,
+            "p75": 5.0,
+            "p95": 8.0
+          },
+          "id_length_counts": {
+            "12": 282181
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 23431,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": {
+          "extra_key_lines": 0,
+          "id_mismatches": 0,
+          "key_lines": 282181,
+          "key_path": "es_en.slam.20190204.test.key",
+          "key_sha256": "4fd90fe9812b91f7cc2927d16b3706d4e238d885c7e064f331d11ae4bdf648c3",
+          "label_0": 236802,
+          "label_1": 45379,
+          "matched_ids": 282181,
+          "tokens_without_key_line": 0
+        },
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 16881,
+            "exercises": 61273
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 14668,
+            "exercises": 31703
+          },
+          {
+            "band": "8+",
+            "error_exercises": 134,
+            "exercises": 169
+          }
+        ],
+        "multi_country_exercises": 6269,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 69896,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 182,
+          "user_runs": 2641,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 2633,
+          "users_with_days_decrease": 0
+        },
+        "partition": "test",
+        "path": "es_en.slam.20190204.test",
+        "prompt_lines": 50629,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 42516
+          },
+          "reverse_tap": {
+            "exercises": 21733,
+            "with_prompt": 21733
+          },
+          "reverse_translate": {
+            "exercises": 28896,
+            "with_prompt": 28896
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 2579,
+          "cross_partition_hits_same_days": 1,
+          "distinct_user_sequence_pairs": 84332,
+          "identical_record_signature_and_label_repeats": 43,
+          "identical_record_signature_repeats": 50,
+          "repeats_different_days": 1355,
+          "repeats_same_days": 4878
+        },
+        "sequences": {
+          "distinct_prompt_texts": 3799,
+          "distinct_token_sequences": 6461,
+          "exercises_in_multi_user_sequences": 91127,
+          "sequences_multi_user": 4519,
+          "sequences_single_user": 1942
+        },
+        "session_type_counts": {
+          "lesson": 45641,
+          "practice": 46795,
+          "test": 709
+        },
+        "sha256": "bf2472f5b07ce859d100cac14369be59a82cc7b72e394971c1f47aeef87f1536",
+        "time": {
+          "max": 122742.0,
+          "mean": 33.76136,
+          "min": 0.0,
+          "n": 92541,
+          "p05": 2.0,
+          "p25": 5.0,
+          "p50": 10.0,
+          "p75": 16.0,
+          "p95": 35.0
+        },
+        "time_negative": 0,
+        "time_non_integer": 0,
+        "time_null": 604,
+        "time_null_by_format": {
+          "listen": 259,
+          "reverse_tap": 116,
+          "reverse_translate": 229
+        },
+        "time_zero": 13,
+        "token_error_rate": 0.160815,
+        "tokens": 282181,
+        "tokens_label_0": 236802,
+        "tokens_label_1": 45379,
+        "tokens_per_exercise": {
+          "max": 12.0,
+          "mean": 3.029481,
+          "min": 1.0,
+          "n": 93145,
+          "p05": 2.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 5.0
+        },
+        "track": "es_en",
+        "user_first_days": {
+          "max": 28.276,
+          "mean": 12.372156,
+          "min": 0.111,
+          "n": 2641,
+          "p05": 1.989,
+          "p25": 6.337,
+          "p50": 11.826,
+          "p75": 18.103,
+          "p95": 24.246
+        },
+        "user_last_days": {
+          "max": 29.661,
+          "mean": 14.589845,
+          "min": 0.18,
+          "n": 2641,
+          "p05": 2.92,
+          "p25": 8.073,
+          "p50": 14.135,
+          "p75": 20.95,
+          "p95": 27.07
+        },
+        "users": 2641
+      },
+      {
+        "client_counts": {
+          "android": 113870,
+          "ios": 161442,
+          "web": 51480
+        },
+        "countries_top": {
+          "AU": 17229,
+          "CA": 44958,
+          "FR": 4456,
+          "GB": 36743,
+          "ID": 3556,
+          "IN": 4117,
+          "NO": 4494,
+          "PH": 3803,
+          "US": 119873,
+          "ZA": 3613
+        },
+        "days": {
+          "max": 28.348,
+          "mean": 5.102742,
+          "min": 0.001,
+          "n": 326792,
+          "p05": 0.037,
+          "p25": 0.986,
+          "p50": 3.332,
+          "p75": 7.95,
+          "p95": 15.871
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 133,
+        "exercise_error_rate": 0.301118,
+        "exercises": 326792,
+        "exercises_per_user": {
+          "max": 2038.0,
+          "mean": 269.408079,
+          "min": 23.0,
+          "n": 1213,
+          "p05": 96.0,
+          "p25": 165.0,
+          "p50": 222.0,
+          "p75": 314.0,
+          "p95": 590.0
+        },
+        "exercises_y1": 98403,
+        "format_counts": {
+          "listen": 68200,
+          "reverse_tap": 140847,
+          "reverse_translate": 117745
+        },
+        "header_fields": {
+          "client": 326792,
+          "countries": 326792,
+          "days": 326792,
+          "format": 326792,
+          "session": 326792,
+          "time": 326792,
+          "user": 326792
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 326792,
+          "distinct_session_ids": 88056,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 3,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.711184,
+            "min": 1.0,
+            "n": 88056,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 3.0,
+            "p75": 5.0,
+            "p95": 8.0
+          },
+          "id_length_counts": {
+            "12": 926646
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 88056,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": null,
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 53935,
+            "exercises": 226912
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 43561,
+            "exercises": 98680
+          },
+          {
+            "band": "8+",
+            "error_exercises": 907,
+            "exercises": 1200
+          }
+        ],
+        "multi_country_exercises": 18660,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 239765,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 1029,
+          "user_runs": 1213,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 1213,
+          "users_with_days_decrease": 0
+        },
+        "partition": "train",
+        "path": "fr_en.slam.20190204.train",
+        "prompt_lines": 258592,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 68200
+          },
+          "reverse_tap": {
+            "exercises": 140847,
+            "with_prompt": 140847
+          },
+          "reverse_translate": {
+            "exercises": 117745,
+            "with_prompt": 117745
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 0,
+          "cross_partition_hits_same_days": 0,
+          "distinct_user_sequence_pairs": 246454,
+          "identical_record_signature_and_label_repeats": 1714,
+          "identical_record_signature_repeats": 1832,
+          "repeats_different_days": 43951,
+          "repeats_same_days": 36387
+        },
+        "sequences": {
+          "distinct_prompt_texts": 3995,
+          "distinct_token_sequences": 5198,
+          "exercises_in_multi_user_sequences": 325354,
+          "sequences_multi_user": 3822,
+          "sequences_single_user": 1376
+        },
+        "session_type_counts": {
+          "lesson": 242453,
+          "practice": 81343,
+          "test": 2996
+        },
+        "sha256": "674847d821ec3e2a92bb5986e31e6b4ad1d20f6fd975ca2c3e966916da712d2f",
+        "time": {
+          "max": 94821.0,
+          "mean": 24.654194,
+          "min": 0.0,
+          "n": 304014,
+          "p05": 2.0,
+          "p25": 4.0,
+          "p50": 8.0,
+          "p75": 14.0,
+          "p95": 32.0
+        },
+        "time_negative": 0,
+        "time_non_integer": 0,
+        "time_null": 22778,
+        "time_null_by_format": {
+          "listen": 4132,
+          "reverse_tap": 12737,
+          "reverse_translate": 5909
+        },
+        "time_zero": 277,
+        "token_error_rate": 0.162266,
+        "tokens": 926646,
+        "tokens_label_0": 776283,
+        "tokens_label_1": 150363,
+        "tokens_per_exercise": {
+          "max": 14.0,
+          "mean": 2.835583,
+          "min": 1.0,
+          "n": 326792,
+          "p05": 1.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 5.0
+        },
+        "track": "fr_en",
+        "user_first_days": {
+          "max": 18.527,
+          "mean": 0.318688,
+          "min": 0.001,
+          "n": 1213,
+          "p05": 0.002,
+          "p25": 0.003,
+          "p50": 0.005,
+          "p75": 0.017,
+          "p95": 1.458
+        },
+        "user_last_days": {
+          "max": 28.348,
+          "mean": 9.965875,
+          "min": 0.047,
+          "n": 1213,
+          "p05": 1.338,
+          "p25": 4.455,
+          "p50": 9.245,
+          "p75": 14.708,
+          "p95": 21.002
+        },
+        "users": 1213
+      },
+      {
+        "client_counts": {
+          "android": 14458,
+          "ios": 21895,
+          "web": 7257
+        },
+        "countries_top": {
+          "AU": 2231,
+          "CA": 6092,
+          "FR": 558,
+          "GB": 4783,
+          "ID": 465,
+          "IN": 601,
+          "NO": 521,
+          "PH": 524,
+          "US": 16238,
+          "ZA": 498
+        },
+        "days": {
+          "max": 28.372,
+          "mean": 12.205869,
+          "min": 0.049,
+          "n": 43610,
+          "p05": 2.007,
+          "p25": 6.664,
+          "p50": 12.1,
+          "p75": 17.737,
+          "p95": 23.004
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 133,
+        "exercise_error_rate": 0.354093,
+        "exercises": 43610,
+        "exercises_per_user": {
+          "max": 310.0,
+          "mean": 36.160862,
+          "min": 1.0,
+          "n": 1206,
+          "p05": 13.0,
+          "p25": 23.0,
+          "p50": 29.0,
+          "p75": 41.0,
+          "p95": 83.0
+        },
+        "exercises_y1": 15442,
+        "format_counts": {
+          "listen": 10408,
+          "reverse_tap": 15473,
+          "reverse_translate": 17729
+        },
+        "header_fields": {
+          "client": 43610,
+          "countries": 43610,
+          "days": 43610,
+          "format": 43610,
+          "session": 43610,
+          "time": 43610,
+          "user": 43610
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 43610,
+          "distinct_session_ids": 11410,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 1,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.822086,
+            "min": 1.0,
+            "n": 11410,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 3.0,
+            "p75": 5.0,
+            "p95": 8.0
+          },
+          "id_length_counts": {
+            "12": 137564
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 11410,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": {
+          "extra_key_lines": 0,
+          "id_mismatches": 0,
+          "key_lines": 137564,
+          "key_path": "fr_en.slam.20190204.dev.key",
+          "key_sha256": "88c21c4c35a6414e2aa26d0ba46bca189232cb86c1c6ac28e8ea8ef95f419692",
+          "label_0": 113327,
+          "label_1": 24237,
+          "matched_ids": 137564,
+          "tokens_without_key_line": 0
+        },
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 7003,
+            "exercises": 25432
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 8238,
+            "exercises": 17900
+          },
+          {
+            "band": "8+",
+            "error_exercises": 201,
+            "exercises": 278
+          }
+        ],
+        "multi_country_exercises": 2462,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 32321,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 121,
+          "user_runs": 1206,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 1203,
+          "users_with_days_decrease": 0
+        },
+        "partition": "dev",
+        "path": "fr_en.slam.20190204.dev",
+        "prompt_lines": 33202,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 10408
+          },
+          "reverse_tap": {
+            "exercises": 15473,
+            "with_prompt": 15473
+          },
+          "reverse_translate": {
+            "exercises": 17729,
+            "with_prompt": 17729
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 8770,
+          "cross_partition_hits_same_days": 0,
+          "distinct_user_sequence_pairs": 29669,
+          "identical_record_signature_and_label_repeats": 37,
+          "identical_record_signature_repeats": 44,
+          "repeats_different_days": 843,
+          "repeats_same_days": 4328
+        },
+        "sequences": {
+          "distinct_prompt_texts": 2983,
+          "distinct_token_sequences": 3905,
+          "exercises_in_multi_user_sequences": 42249,
+          "sequences_multi_user": 2596,
+          "sequences_single_user": 1309
+        },
+        "session_type_counts": {
+          "lesson": 25102,
+          "practice": 18219,
+          "test": 289
+        },
+        "sha256": "c4a052964b3f5465a61cde0625628841fd5d18d60cff78f2d1a871d4a12a83ca",
+        "time": {
+          "max": 72120.0,
+          "mean": 25.118492,
+          "min": 0.0,
+          "n": 42830,
+          "p05": 2.0,
+          "p25": 5.0,
+          "p50": 9.0,
+          "p75": 16.0,
+          "p95": 34.0
+        },
+        "time_negative": 0,
+        "time_non_integer": 0,
+        "time_null": 780,
+        "time_null_by_format": {
+          "listen": 188,
+          "reverse_tap": 300,
+          "reverse_translate": 292
+        },
+        "time_zero": 39,
+        "token_error_rate": 0.176187,
+        "tokens": 137564,
+        "tokens_label_0": 113327,
+        "tokens_label_1": 24237,
+        "tokens_per_exercise": {
+          "max": 14.0,
+          "mean": 3.154414,
+          "min": 1.0,
+          "n": 43610,
+          "p05": 1.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 5.0
+        },
+        "track": "fr_en",
+        "user_first_days": {
+          "max": 28.358,
+          "mean": 10.209585,
+          "min": 0.049,
+          "n": 1206,
+          "p05": 1.305,
+          "p25": 4.786,
+          "p50": 9.44,
+          "p75": 15.015,
+          "p95": 21.077
+        },
+        "user_last_days": {
+          "max": 28.372,
+          "mean": 11.99784,
+          "min": 0.051,
+          "n": 1206,
+          "p05": 2.056,
+          "p25": 5.927,
+          "p50": 11.636,
+          "p75": 17.593,
+          "p95": 23.855
+        },
+        "users": 1206
+      },
+      {
+        "client_counts": {
+          "android": 13655,
+          "ios": 20371,
+          "web": 7727
+        },
+        "countries_top": {
+          "AU": 2093,
+          "CA": 5852,
+          "FR": 516,
+          "GB": 4510,
+          "ID": 384,
+          "IN": 471,
+          "NO": 461,
+          "PH": 437,
+          "US": 15460,
+          "ZA": 480
+        },
+        "days": {
+          "max": 29.311,
+          "mean": 14.927937,
+          "min": 0.156,
+          "n": 41753,
+          "p05": 3.042,
+          "p25": 9.004,
+          "p50": 15.264,
+          "p75": 20.955,
+          "p95": 26.01
+        },
+        "days_max_decimals": 3,
+        "days_negative": 0,
+        "distinct_country_values": 133,
+        "exercise_error_rate": 0.36292,
+        "exercises": 41753,
+        "exercises_per_user": {
+          "max": 267.0,
+          "mean": 34.621061,
+          "min": 1.0,
+          "n": 1206,
+          "p05": 11.0,
+          "p25": 19.0,
+          "p50": 27.0,
+          "p75": 39.0,
+          "p95": 91.0
+        },
+        "exercises_y1": 15153,
+        "format_counts": {
+          "listen": 9823,
+          "reverse_tap": 13989,
+          "reverse_translate": 17941
+        },
+        "header_fields": {
+          "client": 41753,
+          "countries": 41753,
+          "days": 41753,
+          "format": 41753,
+          "session": 41753,
+          "time": 41753,
+          "user": 41753
+        },
+        "headers_missing_expected_field": 0,
+        "id_structure": {
+          "distinct_exercise_ids": 41753,
+          "distinct_session_ids": 10895,
+          "exercise_ids_repeated_in_file": 0,
+          "exercise_index_gaps_within_session": 1,
+          "exercise_index_not_increasing_within_session": 0,
+          "exercises_per_session_id": {
+            "max": 10.0,
+            "mean": 3.832308,
+            "min": 1.0,
+            "n": 10895,
+            "p05": 1.0,
+            "p25": 2.0,
+            "p50": 3.0,
+            "p75": 5.0,
+            "p95": 8.0
+          },
+          "id_length_counts": {
+            "12": 135521
+          },
+          "session_ids_reappearing_noncontiguously": 0,
+          "session_run_user_changes": 0,
+          "session_span_days": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 10895,
+            "p05": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p95": 0.0
+          },
+          "token_position_not_consecutive_from_01": 0,
+          "token_position_not_numeric": 0,
+          "token_prefix_mismatch": 0
+        },
+        "key_alignment": {
+          "extra_key_lines": 0,
+          "id_mismatches": 0,
+          "key_lines": 135521,
+          "key_path": "fr_en.slam.20190204.test.key",
+          "key_sha256": "707aaeca7ee8a850df687c0b36b75836f45255ce7703d02761bf56a65aae692f",
+          "label_0": 111441,
+          "label_1": 24080,
+          "matched_ids": 135521,
+          "tokens_without_key_line": 0
+        },
+        "length_bands": [
+          {
+            "band": "1-3",
+            "error_exercises": 6645,
+            "exercises": 23432
+          },
+          {
+            "band": "4-7",
+            "error_exercises": 8306,
+            "exercises": 18064
+          },
+          {
+            "band": "8+",
+            "error_exercises": 202,
+            "exercises": 257
+          }
+        ],
+        "multi_country_exercises": 2481,
+        "ordering": {
+          "days_decreases": 0,
+          "exercises_with_same_days_as_previous_of_same_user": 30975,
+          "max_days_decrease": 0.0,
+          "same_days_ties_across_different_session_ids": 117,
+          "user_runs": 1206,
+          "users_returning_after_other_users": 0,
+          "users_with_any_same_days_tie": 1200,
+          "users_with_days_decrease": 0
+        },
+        "partition": "test",
+        "path": "fr_en.slam.20190204.test",
+        "prompt_lines": 31930,
+        "prompt_presence_by_format": {
+          "listen": {
+            "exercises": 9823
+          },
+          "reverse_tap": {
+            "exercises": 13989,
+            "with_prompt": 13989
+          },
+          "reverse_translate": {
+            "exercises": 17941,
+            "with_prompt": 17941
+          }
+        },
+        "repeats": {
+          "cross_partition_hits_different_days": 9160,
+          "cross_partition_hits_same_days": 0,
+          "distinct_user_sequence_pairs": 28203,
+          "identical_record_signature_and_label_repeats": 30,
+          "identical_record_signature_repeats": 30,
+          "repeats_different_days": 758,
+          "repeats_same_days": 3632
+        },
+        "sequences": {
+          "distinct_prompt_texts": 3151,
+          "distinct_token_sequences": 4084,
+          "exercises_in_multi_user_sequences": 40446,
+          "sequences_multi_user": 2830,
+          "sequences_single_user": 1254
+        },
+        "session_type_counts": {
+          "lesson": 22043,
+          "practice": 19489,
+          "test": 221
+        },
+        "sha256": "01f6b8c14235f7ec46219e9e54fe9a4d93e78a687a890d6882d434b1b69b1c42",
+        "time": {
+          "max": 312043.0,
+          "mean": 39.993427,
+          "min": 0.0,
+          "n": 41230,
+          "p05": 2.0,
+          "p25": 5.0,
+          "p50": 9.0,
+          "p75": 16.0,
+          "p95": 35.0
+        },
+        "time_negative": 0,
+        "time_non_integer": 0,
+        "time_null": 523,
+        "time_null_by_format": {
+          "listen": 127,
+          "reverse_tap": 174,
+          "reverse_translate": 222
+        },
+        "time_zero": 40,
+        "token_error_rate": 0.177685,
+        "tokens": 135521,
+        "tokens_label_0": 111441,
+        "tokens_label_1": 24080,
+        "tokens_per_exercise": {
+          "max": 14.0,
+          "mean": 3.245779,
+          "min": 1.0,
+          "n": 41753,
+          "p05": 1.0,
+          "p25": 2.0,
+          "p50": 3.0,
+          "p75": 4.0,
+          "p95": 5.0
+        },
+        "track": "fr_en",
+        "user_first_days": {
+          "max": 28.375,
+          "mean": 12.292299,
+          "min": 0.156,
+          "n": 1206,
+          "p05": 2.163,
+          "p25": 6.392,
+          "p50": 11.959,
+          "p75": 17.985,
+          "p95": 24.036
+        },
+        "user_last_days": {
+          "max": 29.311,
+          "mean": 14.657356,
+          "min": 0.486,
+          "n": 1206,
+          "p05": 3.173,
+          "p25": 8.161,
+          "p50": 14.559,
+          "p75": 20.464,
+          "p95": 26.996
+        },
+        "users": 1206
+      }
+    ],
+    "missing_required": [
+      "es_en/train/slam_instances"
+    ],
+    "tracks": [
+      {
+        "days_range_by_partition": {
+          "dev": [
+            0.121,
+            29.647
+          ],
+          "test": [
+            0.137,
+            29.85
+          ],
+          "train": [
+            0.0,
+            28.042
+          ]
+        },
+        "eval_exercises": 230356,
+        "eval_exercises_by_users_without_train": 0,
+        "pairs": [
+          {
+            "exercise_ids_shared": 0,
+            "pair": "train&dev",
+            "token_sequences_shared": 4922,
+            "users_a": 2593,
+            "users_b": 2592,
+            "users_only_a": 1,
+            "users_only_b": 0,
+            "users_shared": 2592,
+            "users_with_all_a_days_before_all_b_days": 2526,
+            "users_with_boundary_day_tie": 66,
+            "users_with_strictly_overlapping_days": 0
+          },
+          {
+            "exercise_ids_shared": 0,
+            "pair": "train&test",
+            "token_sequences_shared": 5075,
+            "users_a": 2593,
+            "users_b": 2593,
+            "users_only_a": 0,
+            "users_only_b": 0,
+            "users_shared": 2593,
+            "users_with_all_a_days_before_all_b_days": 2593,
+            "users_with_boundary_day_tie": 0,
+            "users_with_strictly_overlapping_days": 0
+          },
+          {
+            "exercise_ids_shared": 0,
+            "pair": "dev&test",
+            "token_sequences_shared": 4438,
+            "users_a": 2592,
+            "users_b": 2593,
+            "users_only_a": 0,
+            "users_only_b": 1,
+            "users_shared": 2592,
+            "users_with_all_a_days_before_all_b_days": 2532,
+            "users_with_boundary_day_tie": 60,
+            "users_with_strictly_overlapping_days": 0
+          }
+        ],
+        "partitions_present": [
+          "train",
+          "dev",
+          "test"
+        ],
+        "track": "en_es",
+        "user_first_days_by_partition": {
+          "dev": {
+            "max": 28.044,
+            "mean": 11.600593,
+            "min": 0.121,
+            "n": 2592,
+            "p05": 1.956,
+            "p25": 6.056,
+            "p50": 11.134,
+            "p75": 16.777,
+            "p95": 22.745
+          },
+          "test": {
+            "max": 29.654,
+            "mean": 13.57893,
+            "min": 0.137,
+            "n": 2593,
+            "p05": 2.564,
+            "p25": 7.851,
+            "p50": 13.315,
+            "p75": 19.386,
+            "p95": 25.023
+          },
+          "train": {
+            "max": 17.566,
+            "mean": 0.380069,
+            "min": 0.0,
+            "n": 2593,
+            "p05": 0.004,
+            "p25": 0.009,
+            "p50": 0.015,
+            "p75": 0.103,
+            "p95": 1.991
+          }
+        },
+        "users_by_partition": {
+          "dev": 2592,
+          "test": 2593,
+          "train": 2593
+        },
+        "users_in_any_partition": 2593,
+        "users_in_dev_or_test_but_not_train": 0
+      },
+      {
+        "days_range_by_partition": {
+          "dev": [
+            0.061,
+            28.274
+          ],
+          "test": [
+            0.111,
+            29.661
+          ]
+        },
+        "eval_exercises": 189148,
+        "eval_exercises_by_users_without_train": 189148,
+        "pairs": [
+          {
+            "exercise_ids_shared": 0,
+            "pair": "dev&test",
+            "token_sequences_shared": 4954,
+            "users_a": 2640,
+            "users_b": 2641,
+            "users_only_a": 1,
+            "users_only_b": 2,
+            "users_shared": 2639,
+            "users_with_all_a_days_before_all_b_days": 2609,
+            "users_with_boundary_day_tie": 30,
+            "users_with_strictly_overlapping_days": 0
+          }
+        ],
+        "partitions_present": [
+          "dev",
+          "test"
+        ],
+        "track": "es_en",
+        "user_first_days_by_partition": {
+          "dev": {
+            "max": 27.874,
+            "mean": 10.216574,
+            "min": 0.061,
+            "n": 2640,
+            "p05": 1.212,
+            "p25": 4.68,
+            "p50": 9.419,
+            "p75": 15.211,
+            "p95": 21.216
+          },
+          "test": {
+            "max": 28.276,
+            "mean": 12.372156,
+            "min": 0.111,
+            "n": 2641,
+            "p05": 1.989,
+            "p25": 6.337,
+            "p50": 11.826,
+            "p75": 18.103,
+            "p95": 24.246
+          }
+        },
+        "users_by_partition": {
+          "dev": 2640,
+          "test": 2641
+        },
+        "users_in_any_partition": 2642,
+        "users_in_dev_or_test_but_not_train": 2642
+      },
+      {
+        "days_range_by_partition": {
+          "dev": [
+            0.049,
+            28.372
+          ],
+          "test": [
+            0.156,
+            29.311
+          ],
+          "train": [
+            0.001,
+            28.348
+          ]
+        },
+        "eval_exercises": 85363,
+        "eval_exercises_by_users_without_train": 0,
+        "pairs": [
+          {
+            "exercise_ids_shared": 0,
+            "pair": "train&dev",
+            "token_sequences_shared": 3417,
+            "users_a": 1213,
+            "users_b": 1206,
+            "users_only_a": 7,
+            "users_only_b": 0,
+            "users_shared": 1206,
+            "users_with_all_a_days_before_all_b_days": 1192,
+            "users_with_boundary_day_tie": 14,
+            "users_with_strictly_overlapping_days": 0
+          },
+          {
+            "exercise_ids_shared": 0,
+            "pair": "train&test",
+            "token_sequences_shared": 3506,
+            "users_a": 1213,
+            "users_b": 1206,
+            "users_only_a": 7,
+            "users_only_b": 0,
+            "users_shared": 1206,
+            "users_with_all_a_days_before_all_b_days": 1205,
+            "users_with_boundary_day_tie": 1,
+            "users_with_strictly_overlapping_days": 0
+          },
+          {
+            "exercise_ids_shared": 0,
+            "pair": "dev&test",
+            "token_sequences_shared": 3069,
+            "users_a": 1206,
+            "users_b": 1206,
+            "users_only_a": 5,
+            "users_only_b": 5,
+            "users_shared": 1201,
+            "users_with_all_a_days_before_all_b_days": 1184,
+            "users_with_boundary_day_tie": 17,
+            "users_with_strictly_overlapping_days": 0
+          }
+        ],
+        "partitions_present": [
+          "train",
+          "dev",
+          "test"
+        ],
+        "track": "fr_en",
+        "user_first_days_by_partition": {
+          "dev": {
+            "max": 28.358,
+            "mean": 10.209585,
+            "min": 0.049,
+            "n": 1206,
+            "p05": 1.305,
+            "p25": 4.786,
+            "p50": 9.44,
+            "p75": 15.015,
+            "p95": 21.077
+          },
+          "test": {
+            "max": 28.375,
+            "mean": 12.292299,
+            "min": 0.156,
+            "n": 1206,
+            "p05": 2.163,
+            "p25": 6.392,
+            "p50": 11.959,
+            "p75": 17.985,
+            "p95": 24.036
+          },
+          "train": {
+            "max": 18.527,
+            "mean": 0.318688,
+            "min": 0.001,
+            "n": 1213,
+            "p05": 0.002,
+            "p25": 0.003,
+            "p50": 0.005,
+            "p75": 0.017,
+            "p95": 1.458
+          }
+        },
+        "users_by_partition": {
+          "dev": 1206,
+          "test": 1206,
+          "train": 1213
+        },
+        "users_in_any_partition": 1213,
+        "users_in_dev_or_test_but_not_train": 0
+      }
+    ]
+  },
+  "source_tree_sha256": "e5eb42cca4189733c9120c5dd0f46d929e2eab19a024bf5ef288be33ea091225",
+  "staple": {
+    "blind_vs_gold": [
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_hu/dev.en_hu.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_ja/dev.en_ja.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_ko/dev.en_ko.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_pt/dev.en_pt.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_vi/dev.en_vi.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_vi"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_hu/test.en_hu.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_ja/test.en_ja.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_ko/test.en_ko.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_pt/test.en_pt.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_vi/test.en_vi.2020-02-20.prompts.txt",
+        "prompts": 500,
+        "same_order_as_gold": true,
+        "texts_equal_to_gold": 500,
+        "track": "en_vi"
+      }
+    ],
+    "cross_track": [
+      {
+        "pair": "en_hu&en_ja",
+        "partition": "train",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 2500,
+        "prompt_ids_shared": 553
+      },
+      {
+        "pair": "en_hu&en_ko",
+        "partition": "train",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 2500,
+        "prompt_ids_shared": 521
+      },
+      {
+        "pair": "en_hu&en_pt",
+        "partition": "train",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 4000,
+        "prompt_ids_shared": 161
+      },
+      {
+        "pair": "en_hu&en_vi",
+        "partition": "train",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 3500,
+        "prompt_ids_shared": 644
+      },
+      {
+        "pair": "en_ja&en_ko",
+        "partition": "train",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 2500,
+        "prompt_ids_shared": 529
+      },
+      {
+        "pair": "en_ja&en_pt",
+        "partition": "train",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 4000,
+        "prompt_ids_shared": 132
+      },
+      {
+        "pair": "en_ja&en_vi",
+        "partition": "train",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 3500,
+        "prompt_ids_shared": 548
+      },
+      {
+        "pair": "en_ko&en_pt",
+        "partition": "train",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 4000,
+        "prompt_ids_shared": 102
+      },
+      {
+        "pair": "en_ko&en_vi",
+        "partition": "train",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 3500,
+        "prompt_ids_shared": 526
+      },
+      {
+        "pair": "en_pt&en_vi",
+        "partition": "train",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 3500,
+        "prompt_ids_shared": 178
+      },
+      {
+        "pair": "en_hu&en_ja",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 14
+      },
+      {
+        "pair": "en_hu&en_ko",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 11
+      },
+      {
+        "pair": "en_hu&en_pt",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 1
+      },
+      {
+        "pair": "en_hu&en_vi",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 9
+      },
+      {
+        "pair": "en_ja&en_ko",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 15
+      },
+      {
+        "pair": "en_ja&en_pt",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 4
+      },
+      {
+        "pair": "en_ja&en_vi",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 12
+      },
+      {
+        "pair": "en_ko&en_pt",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 2
+      },
+      {
+        "pair": "en_ko&en_vi",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 11
+      },
+      {
+        "pair": "en_pt&en_vi",
+        "partition": "dev",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 2
+      },
+      {
+        "pair": "en_hu&en_ja",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 16
+      },
+      {
+        "pair": "en_hu&en_ko",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 15
+      },
+      {
+        "pair": "en_hu&en_pt",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 1
+      },
+      {
+        "pair": "en_hu&en_vi",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 12
+      },
+      {
+        "pair": "en_ja&en_ko",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 29
+      },
+      {
+        "pair": "en_ja&en_pt",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 2
+      },
+      {
+        "pair": "en_ja&en_vi",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 20
+      },
+      {
+        "pair": "en_ko&en_pt",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 8
+      },
+      {
+        "pair": "en_ko&en_vi",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 10
+      },
+      {
+        "pair": "en_pt&en_vi",
+        "partition": "test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 4
+      }
+    ],
+    "files": [
+      {
+        "alternatives": 251442,
+        "alternatives_per_prompt": {
+          "max": 342.0,
+          "mean": 62.8605,
+          "min": 6.0,
+          "n": 4000,
+          "p05": 9.0,
+          "p25": 18.0,
+          "p50": 36.0,
+          "p75": 82.0,
+          "p95": 216.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 774,
+          "21-100": 1970,
+          "6-20": 1256
+        },
+        "distinct_prompt_ids": 4000,
+        "partition": "train",
+        "path": "staple-2020/en_hu/train.en_hu.2020-01-13.gold.txt",
+        "prompt_chars": {
+          "max": 63.0,
+          "mean": 23.33475,
+          "min": 2.0,
+          "n": 4000,
+          "p05": 13.0,
+          "p25": 18.0,
+          "p50": 22.0,
+          "p75": 28.0,
+          "p95": 37.0
+        },
+        "prompt_id_equals_md5_of_text": 3999,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 4000,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 4000,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "c2a6889150526ec29d1ca47184788355723ba3c672eab520655415fe3cf93a83",
+        "track": "en_hu",
+        "weight_max": 0.9119916118669292,
+        "weight_min": 0.000938090823770993,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999993,
+          "n": 4000,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 27647,
+        "alternatives_per_prompt": {
+          "max": 320.0,
+          "mean": 55.294,
+          "min": 7.0,
+          "n": 500,
+          "p05": 9.0,
+          "p25": 16.0,
+          "p50": 32.0,
+          "p75": 71.0,
+          "p95": 192.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 73,
+          "21-100": 261,
+          "6-20": 166
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_hu/dev.en_hu.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 48.0,
+          "mean": 22.722,
+          "min": 6.0,
+          "n": 500,
+          "p05": 12.0,
+          "p25": 18.0,
+          "p50": 22.0,
+          "p75": 27.0,
+          "p95": 36.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "97881258fd6a8d3dd1638ecc382363f545fde7c8c06d24a9be1feb642502e343",
+        "track": "en_hu",
+        "weight_max": 0.7675070883980686,
+        "weight_min": 0.0016895790337419713,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000002,
+          "mean": 1.0,
+          "min": 0.9999999999999996,
+          "n": 500,
+          "p05": 0.9999999999999999,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 33578,
+        "alternatives_per_prompt": {
+          "max": 344.0,
+          "mean": 67.156,
+          "min": 6.0,
+          "n": 500,
+          "p05": 9.0,
+          "p25": 18.0,
+          "p50": 39.0,
+          "p75": 86.0,
+          "p95": 240.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 107,
+          "21-100": 250,
+          "6-20": 143
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "test",
+        "path": "staple-2020/en_hu/test.en_hu.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 52.0,
+          "mean": 23.53,
+          "min": 6.0,
+          "n": 500,
+          "p05": 13.0,
+          "p25": 18.0,
+          "p50": 23.0,
+          "p75": 28.0,
+          "p95": 37.0
+        },
+        "prompt_id_equals_md5_of_text": 499,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "bb8e9cd1173c492141e600b41aa528caf14a39e59c7489a0d477c92ca5c7f7f0",
+        "track": "en_hu",
+        "weight_max": 0.8001901787031612,
+        "weight_min": 0.0017435959320624302,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000002,
+          "mean": 1.0,
+          "min": 0.9999999999999997,
+          "n": 500,
+          "p05": 0.9999999999999999,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 855941,
+        "alternatives_per_prompt": {
+          "max": 1700.0,
+          "mean": 342.3764,
+          "min": 24.0,
+          "n": 2500,
+          "p05": 44.0,
+          "p25": 90.0,
+          "p50": 192.0,
+          "p75": 456.0,
+          "p95": 1170.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 1754,
+          "21-100": 746
+        },
+        "distinct_prompt_ids": 2500,
+        "partition": "train",
+        "path": "staple-2020/en_ja/train.en_ja.2020-01-13.gold.txt",
+        "prompt_chars": {
+          "max": 56.0,
+          "mean": 22.64,
+          "min": 4.0,
+          "n": 2500,
+          "p05": 13.0,
+          "p25": 18.0,
+          "p50": 22.0,
+          "p75": 27.0,
+          "p95": 36.0
+        },
+        "prompt_id_equals_md5_of_text": 2500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 2500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 2500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "2343919706ca91f9ab8778486c529a9ef5cd7fccbd1b7e8c5d82c29e52adb2ac",
+        "track": "en_ja",
+        "weight_max": 0.4297733249340843,
+        "weight_min": 0.0005819539621554683,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999994,
+          "n": 2500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 172817,
+        "alternatives_per_prompt": {
+          "max": 1680.0,
+          "mean": 345.634,
+          "min": 29.0,
+          "n": 500,
+          "p05": 45.0,
+          "p25": 89.0,
+          "p50": 172.0,
+          "p75": 432.0,
+          "p95": 1182.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 351,
+          "21-100": 149
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_ja/dev.en_ja.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 43.0,
+          "mean": 22.44,
+          "min": 6.0,
+          "n": 500,
+          "p05": 12.0,
+          "p25": 18.0,
+          "p50": 22.0,
+          "p75": 27.0,
+          "p95": 35.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "ba83aeb72e9680ea35abb3a02268c86716651c1e1c187103f994eb611078bb48",
+        "track": "en_ja",
+        "weight_max": 0.25613315006459775,
+        "weight_min": 0.0005832212790693529,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999994,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 165095,
+        "alternatives_per_prompt": {
+          "max": 1620.0,
+          "mean": 330.19,
+          "min": 30.0,
+          "n": 500,
+          "p05": 40.0,
+          "p25": 80.0,
+          "p50": 192.0,
+          "p75": 456.0,
+          "p95": 1152.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 337,
+          "21-100": 163
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "test",
+        "path": "staple-2020/en_ja/test.en_ja.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 51.0,
+          "mean": 22.89,
+          "min": 2.0,
+          "n": 500,
+          "p05": 13.0,
+          "p25": 18.0,
+          "p50": 22.0,
+          "p75": 27.0,
+          "p95": 36.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "0fe148776c03bd39fe4d6f22fcf727ea4287f177e40c3b9dc17ba24b64297638",
+        "track": "en_ja",
+        "weight_max": 0.32443930115887204,
+        "weight_min": 0.0006026337933480078,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000002,
+          "mean": 1.0,
+          "min": 0.9999999999999994,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 700410,
+        "alternatives_per_prompt": {
+          "max": 1445.0,
+          "mean": 280.164,
+          "min": 17.0,
+          "n": 2500,
+          "p05": 25.0,
+          "p25": 64.0,
+          "p50": 154.0,
+          "p75": 380.0,
+          "p95": 1001.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 1536,
+          "21-100": 915,
+          "6-20": 49
+        },
+        "distinct_prompt_ids": 2500,
+        "partition": "train",
+        "path": "staple-2020/en_ko/train.en_ko.2020-01-13.gold.txt",
+        "prompt_chars": {
+          "max": 56.0,
+          "mean": 22.1624,
+          "min": 4.0,
+          "n": 2500,
+          "p05": 11.0,
+          "p25": 17.0,
+          "p50": 21.0,
+          "p75": 26.0,
+          "p95": 37.0
+        },
+        "prompt_id_equals_md5_of_text": 2499,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 2500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 2500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "1a9aaa030be2876e3570186da4fa9090588b5916236b7353ca3a419ff0819da9",
+        "track": "en_ko",
+        "weight_max": 0.5586753870504949,
+        "weight_min": 0.0006602777429510022,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999994,
+          "n": 2500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 140353,
+        "alternatives_per_prompt": {
+          "max": 1441.0,
+          "mean": 280.706,
+          "min": 20.0,
+          "n": 500,
+          "p05": 26.0,
+          "p25": 64.0,
+          "p50": 160.0,
+          "p75": 360.0,
+          "p95": 1024.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 318,
+          "21-100": 178,
+          "6-20": 4
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_ko/dev.en_ko.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 48.0,
+          "mean": 21.802,
+          "min": 5.0,
+          "n": 500,
+          "p05": 11.0,
+          "p25": 17.0,
+          "p50": 21.0,
+          "p75": 26.0,
+          "p95": 35.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "92f3ed38ac3e5c33cb2ac8a07df27d13e810536a551ae0f11c95c61f725a0856",
+        "track": "en_ko",
+        "weight_max": 0.4287998796615204,
+        "weight_min": 0.0006704652487901121,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000002,
+          "mean": 1.0,
+          "min": 0.9999999999999997,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 150477,
+        "alternatives_per_prompt": {
+          "max": 1444.0,
+          "mean": 300.954,
+          "min": 17.0,
+          "n": 500,
+          "p05": 28.0,
+          "p25": 64.0,
+          "p50": 150.0,
+          "p75": 409.0,
+          "p95": 1069.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 303,
+          "21-100": 192,
+          "6-20": 5
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "test",
+        "path": "staple-2020/en_ko/test.en_ko.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 59.0,
+          "mean": 22.576,
+          "min": 6.0,
+          "n": 500,
+          "p05": 12.0,
+          "p25": 17.0,
+          "p50": 22.0,
+          "p75": 27.0,
+          "p95": 37.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "5cdd8575a9cf1b1b1d575153d37ef8d6ef00fecf503ca00862c425e173245418",
+        "track": "en_ko",
+        "weight_max": 0.4480307132044957,
+        "weight_min": 0.0006738681763120281,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000002,
+          "mean": 1.0,
+          "min": 0.9999999999999997,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 526466,
+        "alternatives_per_prompt": {
+          "max": 748.0,
+          "mean": 131.6165,
+          "min": 10.0,
+          "n": 4000,
+          "p05": 16.0,
+          "p25": 32.0,
+          "p50": 68.0,
+          "p75": 180.0,
+          "p95": 480.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 1503,
+          "21-100": 1970,
+          "6-20": 527
+        },
+        "distinct_prompt_ids": 4000,
+        "partition": "train",
+        "path": "staple-2020/en_pt/train.en_pt.2020-01-13.gold.txt",
+        "prompt_chars": {
+          "max": 61.0,
+          "mean": 30.3385,
+          "min": 10.0,
+          "n": 4000,
+          "p05": 17.0,
+          "p25": 24.0,
+          "p50": 30.0,
+          "p75": 36.0,
+          "p95": 46.0
+        },
+        "prompt_id_equals_md5_of_text": 4000,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 4000,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 4000,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "f35b6c179f81c325be0d51f897b58ec37407792a6ec8ad71cde5fb72cd350d7d",
+        "track": "en_pt",
+        "weight_max": 0.9320857141564386,
+        "weight_min": 0.0004983249745638652,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999992,
+          "n": 4000,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 60294,
+        "alternatives_per_prompt": {
+          "max": 720.0,
+          "mean": 120.588,
+          "min": 12.0,
+          "n": 500,
+          "p05": 16.0,
+          "p25": 30.0,
+          "p50": 64.0,
+          "p75": 151.0,
+          "p95": 432.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 174,
+          "21-100": 258,
+          "6-20": 68
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_pt/dev.en_pt.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 66.0,
+          "mean": 29.714,
+          "min": 10.0,
+          "n": 500,
+          "p05": 17.0,
+          "p25": 23.0,
+          "p50": 28.0,
+          "p75": 36.0,
+          "p95": 46.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "87e6b6bd83aeba37d08723a61b56cba0b833d19a842a94e897e4a57e4aee51f1",
+        "track": "en_pt",
+        "weight_max": 0.812855715833692,
+        "weight_min": 0.00031070377518017695,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000002,
+          "mean": 1.0,
+          "min": 0.9999999999999996,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 67865,
+        "alternatives_per_prompt": {
+          "max": 729.0,
+          "mean": 135.73,
+          "min": 12.0,
+          "n": 500,
+          "p05": 16.0,
+          "p25": 33.0,
+          "p50": 72.0,
+          "p75": 192.0,
+          "p95": 480.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 196,
+          "21-100": 253,
+          "6-20": 51
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "test",
+        "path": "staple-2020/en_pt/test.en_pt.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 63.0,
+          "mean": 30.654,
+          "min": 11.0,
+          "n": 500,
+          "p05": 18.0,
+          "p25": 24.0,
+          "p50": 30.0,
+          "p75": 36.0,
+          "p95": 46.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "4bc0057e4e8367a0f8e895891ecd1842b13c1d0fbbae0f30d5c289884e74dfa7",
+        "track": "en_pt",
+        "weight_max": 0.8787419287138912,
+        "weight_min": 0.0008541170849448055,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000002,
+          "mean": 1.0,
+          "min": 0.9999999999999996,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 194720,
+        "alternatives_per_prompt": {
+          "max": 289.0,
+          "mean": 55.634286,
+          "min": 4.0,
+          "n": 3500,
+          "p05": 6.0,
+          "p25": 12.0,
+          "p50": 30.0,
+          "p75": 72.0,
+          "p95": 193.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 596,
+          "2-5": 124,
+          "21-100": 1523,
+          "6-20": 1257
+        },
+        "distinct_prompt_ids": 3500,
+        "partition": "train",
+        "path": "staple-2020/en_vi/train.en_vi.2020-01-13.gold.txt",
+        "prompt_chars": {
+          "max": 64.0,
+          "mean": 25.360571,
+          "min": 3.0,
+          "n": 3500,
+          "p05": 12.0,
+          "p25": 19.0,
+          "p50": 24.0,
+          "p75": 31.0,
+          "p95": 41.0
+        },
+        "prompt_id_equals_md5_of_text": 3499,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 3500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 3500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "1f4cf2db7c2ee041e98b54a72b4af0f27e29ed56c9fb904ced83f33faa79aac0",
+        "track": "en_vi",
+        "weight_max": 0.956899929333058,
+        "weight_min": 0.0009869645044788546,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999994,
+          "n": 3500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 29637,
+        "alternatives_per_prompt": {
+          "max": 289.0,
+          "mean": 59.274,
+          "min": 4.0,
+          "n": 500,
+          "p05": 6.0,
+          "p25": 14.0,
+          "p50": 30.0,
+          "p75": 72.0,
+          "p95": 216.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 98,
+          "2-5": 20,
+          "21-100": 216,
+          "6-20": 166
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_vi/dev.en_vi.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 56.0,
+          "mean": 24.806,
+          "min": 4.0,
+          "n": 500,
+          "p05": 11.0,
+          "p25": 19.0,
+          "p50": 23.0,
+          "p75": 30.0,
+          "p95": 43.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "64c2108cee782df2f9af81a16d9cb367bd2ce32a0307e21c1b07c18e1c3dac77",
+        "track": "en_vi",
+        "weight_max": 0.9290333828944531,
+        "weight_min": 0.0009428057252247278,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999996,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      },
+      {
+        "alternatives": 28242,
+        "alternatives_per_prompt": {
+          "max": 288.0,
+          "mean": 56.484,
+          "min": 4.0,
+          "n": 500,
+          "p05": 6.0,
+          "p25": 12.0,
+          "p50": 32.0,
+          "p75": 72.0,
+          "p95": 196.0
+        },
+        "alternatives_per_prompt_bands": {
+          "101+": 82,
+          "2-5": 19,
+          "21-100": 222,
+          "6-20": 177
+        },
+        "distinct_prompt_ids": 500,
+        "partition": "test",
+        "path": "staple-2020/en_vi/test.en_vi.2020-02-20.gold.txt",
+        "prompt_chars": {
+          "max": 58.0,
+          "mean": 25.522,
+          "min": 3.0,
+          "n": 500,
+          "p05": 12.0,
+          "p25": 19.0,
+          "p50": 25.0,
+          "p75": 31.0,
+          "p95": 42.0
+        },
+        "prompt_id_equals_md5_of_text": 500,
+        "prompt_ids_repeated_in_file": 0,
+        "prompts": 500,
+        "prompts_with_duplicate_alternative_text": 0,
+        "prompts_with_single_alternative": 0,
+        "prompts_with_weights_sorted_descending": 500,
+        "release_dir": "staple-2020",
+        "role": "staple_gold",
+        "sha256": "49d35ea79e0d62349c47e99a2aa696bb3d2645593c82f9b71452f8d423845f22",
+        "track": "en_vi",
+        "weight_max": 0.8860072828833034,
+        "weight_min": 0.0013913213888491587,
+        "weight_sum_per_prompt": {
+          "max": 1.0000000000000004,
+          "mean": 1.0,
+          "min": 0.9999999999999994,
+          "n": 500,
+          "p05": 0.9999999999999998,
+          "p25": 0.9999999999999999,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p95": 1.0000000000000002
+        },
+        "weight_zero_or_negative": 0
+      }
+    ],
+    "partition_overlap": [
+      {
+        "pair": "train&dev",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_hu"
+      },
+      {
+        "pair": "train&test",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_hu"
+      },
+      {
+        "pair": "dev&test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_hu"
+      },
+      {
+        "pair": "train&dev",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_ja"
+      },
+      {
+        "pair": "train&test",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_ja"
+      },
+      {
+        "pair": "dev&test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_ja"
+      },
+      {
+        "pair": "train&dev",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_ko"
+      },
+      {
+        "pair": "train&test",
+        "prompt_ids_a": 2500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_ko"
+      },
+      {
+        "pair": "dev&test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_ko"
+      },
+      {
+        "pair": "train&dev",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_pt"
+      },
+      {
+        "pair": "train&test",
+        "prompt_ids_a": 4000,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_pt"
+      },
+      {
+        "pair": "dev&test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_pt"
+      },
+      {
+        "pair": "train&dev",
+        "prompt_ids_a": 3500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_vi"
+      },
+      {
+        "pair": "train&test",
+        "prompt_ids_a": 3500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_vi"
+      },
+      {
+        "pair": "dev&test",
+        "prompt_ids_a": 500,
+        "prompt_ids_b": 500,
+        "prompt_ids_shared": 0,
+        "prompt_texts_shared": 0,
+        "track": "en_vi"
+      }
+    ],
+    "pred_vs_gold": [
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_hu/dev.en_hu.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-dev-blind",
+        "same_order_as_gold": true,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_ja/dev.en_ja.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-dev-blind",
+        "same_order_as_gold": true,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_ko/dev.en_ko.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-dev-blind",
+        "same_order_as_gold": true,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_pt/dev.en_pt.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": 430,
+        "prediction_is_gold_alternative_exact": 69,
+        "predictions": 500,
+        "release_dir": "staple-2020-dev-blind",
+        "same_order_as_gold": true,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020-dev-blind/en_vi/dev.en_vi.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-dev-blind",
+        "same_order_as_gold": true,
+        "track": "en_vi"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_hu/test.en_hu.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-test-blind",
+        "same_order_as_gold": true,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_ja/test.en_ja.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-test-blind",
+        "same_order_as_gold": true,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_ko/test.en_ko.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-test-blind",
+        "same_order_as_gold": true,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_pt/test.en_pt.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": 436,
+        "prediction_is_gold_alternative_exact": 90,
+        "predictions": 500,
+        "release_dir": "staple-2020-test-blind",
+        "same_order_as_gold": true,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020-test-blind/en_vi/test.en_vi.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020-test-blind",
+        "same_order_as_gold": true,
+        "track": "en_vi"
+      },
+      {
+        "gold_prompts": 4000,
+        "ids_in_gold": 4000,
+        "partition": "train",
+        "path": "staple-2020-train/en_hu/train.en_hu.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 4000,
+        "release_dir": "staple-2020-train",
+        "same_order_as_gold": true,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 2500,
+        "ids_in_gold": 2500,
+        "partition": "train",
+        "path": "staple-2020-train/en_ja/train.en_ja.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 2500,
+        "release_dir": "staple-2020-train",
+        "same_order_as_gold": true,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 2500,
+        "ids_in_gold": 2500,
+        "partition": "train",
+        "path": "staple-2020-train/en_ko/train.en_ko.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 2500,
+        "release_dir": "staple-2020-train",
+        "same_order_as_gold": true,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 4000,
+        "ids_in_gold": 4000,
+        "partition": "train",
+        "path": "staple-2020-train/en_pt/train.en_pt.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": 3467,
+        "prediction_is_gold_alternative_exact": 684,
+        "predictions": 4000,
+        "release_dir": "staple-2020-train",
+        "same_order_as_gold": true,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 3500,
+        "ids_in_gold": 3500,
+        "partition": "train",
+        "path": "staple-2020-train/en_vi/train.en_vi.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 3500,
+        "release_dir": "staple-2020-train",
+        "same_order_as_gold": true,
+        "track": "en_vi"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_hu/dev.en_hu.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020/en_hu/test.en_hu.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 4000,
+        "ids_in_gold": 4000,
+        "partition": "train",
+        "path": "staple-2020/en_hu/train.en_hu.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 4000,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_hu"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_ja/dev.en_ja.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020/en_ja/test.en_ja.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 2500,
+        "ids_in_gold": 2500,
+        "partition": "train",
+        "path": "staple-2020/en_ja/train.en_ja.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 2500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_ja"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_ko/dev.en_ko.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020/en_ko/test.en_ko.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 2500,
+        "ids_in_gold": 2500,
+        "partition": "train",
+        "path": "staple-2020/en_ko/train.en_ko.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 2500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_ko"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_pt/dev.en_pt.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": 430,
+        "prediction_is_gold_alternative_exact": 69,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020/en_pt/test.en_pt.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": 436,
+        "prediction_is_gold_alternative_exact": 90,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 4000,
+        "ids_in_gold": 4000,
+        "partition": "train",
+        "path": "staple-2020/en_pt/train.en_pt.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": 3467,
+        "prediction_is_gold_alternative_exact": 684,
+        "predictions": 4000,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_pt"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "dev",
+        "path": "staple-2020/en_vi/dev.en_vi.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_vi"
+      },
+      {
+        "gold_prompts": 500,
+        "ids_in_gold": 500,
+        "partition": "test",
+        "path": "staple-2020/en_vi/test.en_vi.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_vi"
+      },
+      {
+        "gold_prompts": 3500,
+        "ids_in_gold": 3500,
+        "partition": "train",
+        "path": "staple-2020/en_vi/train.en_vi.aws_baseline.pred.txt",
+        "prediction_is_gold_alternative_casefold": null,
+        "prediction_is_gold_alternative_exact": null,
+        "predictions": 3500,
+        "release_dir": "staple-2020",
+        "same_order_as_gold": true,
+        "track": "en_vi"
+      }
+    ]
+  },
+  "tool": "buildarticle.data.sources"
+}

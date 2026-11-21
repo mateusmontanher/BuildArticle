@@ -580,3 +580,34 @@ def test_schema_version_mismatch_rejected() -> None:
 def test_cold_start_v_min_observations_must_be_at_least_one(value: int) -> None:
     with pytest.raises(ValidationError):
         parse_config(mutated(f"{COLD_START}.v_min_observations", value))
+
+
+def test_sources_defaults() -> None:
+    sources = load_config().engineering_defaults.sources
+    assert sources.slam_release == "20190204"
+    assert sources.slam_tracks == ("en_es", "es_en", "fr_en")
+    assert sources.staple_tracks == ("en_pt",)
+    anchor = sources.slam_synthetic_time_anchor
+    assert anchor.tzinfo is not None
+    assert anchor.year == 1970  # deliberately synthetic, never a plausible collection date
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("slam_tracks", []),
+        ("slam_tracks", ["en_es", "en_es"]),
+        ("staple_tracks", [" "]),
+        ("slam_release", ""),
+    ],
+)
+def test_sources_invalid_values_rejected(key: str, value: object) -> None:
+    with pytest.raises(ValidationError):
+        parse_config(mutated(f"engineering_defaults.sources.{key}", value))
+
+
+def test_sources_anchor_must_be_timezone_aware() -> None:
+    with pytest.raises(ValidationError):
+        parse_config(
+            mutated("engineering_defaults.sources.slam_synthetic_time_anchor", datetime(1970, 1, 1))
+        )

@@ -206,9 +206,13 @@ class DirectoriesConfig(_Frozen):
     """Project directories as repository-relative POSIX-style paths."""
 
     data: str
+    source_datasets: str
     raw: str
+    interim: str
     processed: str
     external: str
+    manifests: str
+    data_reports: str
     reports: str
     runs: str
 
@@ -221,6 +225,29 @@ class DirectoriesConfig(_Frozen):
                 raise ValueError(f"directories.{name} must be a relative path, got {value!r}")
             if ".." in win.parts or ".." in posix.parts:
                 raise ValueError(f"directories.{name} must not contain '..', got {value!r}")
+        return self
+
+
+class SourcesConfig(_Frozen):
+    """Source dataset scope (M1). Tracks are data-set identifiers, never inputs of P."""
+
+    slam_release: str
+    slam_tracks: tuple[str, ...]
+    staple_tracks: tuple[str, ...]
+    slam_synthetic_time_anchor: datetime
+    """Technical anchor for SLAM's RELATIVE ``days`` field. NOT an observed date."""
+
+    @model_validator(mode="after")
+    def _check(self) -> SourcesConfig:
+        _require_non_blank(self.slam_release, "sources.slam_release")
+        for name in ("slam_tracks", "staple_tracks"):
+            tracks: tuple[str, ...] = getattr(self, name)
+            if not tracks or len(set(tracks)) != len(tracks):
+                raise ValueError(f"sources.{name} must be non-empty and unique")
+            for track in tracks:
+                _require_non_blank(track, f"sources.{name}")
+        if self.slam_synthetic_time_anchor.tzinfo is None:
+            raise ValueError("sources.slam_synthetic_time_anchor must be timezone-aware")
         return self
 
 
@@ -277,6 +304,7 @@ class EngineeringDefaultsConfig(_Frozen):
     """Defaults and initial settings; none of them is a validated or closed decision."""
 
     directories: DirectoriesConfig
+    sources: SourcesConfig
     virtual_time: VirtualTimeConfig
     models: ModelsConfig
     demo_lesson_structure: DemoLessonStructureConfig

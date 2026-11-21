@@ -5,13 +5,33 @@ Longitudinal Evaluation of Classical ML, Transformers, and LLMs.* It compares th
 independent architectures that predict, per subject, a student's probability of error on
 future questions, and evaluates them with the same longitudinal (prequential) protocol.
 
-**Status: M0 foundation only - no models, no data.** M0 delivers the reproducible
-environment, the central configuration, the event/data contracts (schemas) with tests,
-and the documentation that links code, config and specification. No dataset is
-downloaded, no model is trained, no evaluation is implemented, and there is no GPU or UI
-code yet.
+**Status: M1 data engineering is PARTIAL - no models yet.** M0 delivered the reproducible
+environment, the central configuration and the event/data contracts. M1 added the source
+inventory (Gate A), the SLAM 2018 parser and chronological student histories, taxonomy v1 with a
+rule-based annotator, the tag audit (Gate B), a frozen student-disjoint 70/20/10 split, and a
+separate STAPLE en_pt question bank. Two limits matter:
 
-## The three architectures (planned, not implemented in M0)
+- **Gate B was NOT MET** (micro-F1 0.870 against a target of 0.90). The reviews were done by AI
+  agents, not humans, so every tag is **provisional**.
+- **The `es_en` train file is missing** from the downloaded SLAM folder, so `es_en` histories are
+  incomplete.
+
+No model is trained, no evaluation is implemented, and there is no GPU or UI code yet. The raw
+datasets are never committed. See [data/manifest.md](data/manifest.md) and
+[docs/data-sources.md](docs/data-sources.md).
+
+## Data tooling (M1)
+
+```powershell
+uv run python -m buildarticle.data --help      # inventory, slam-*, taxonomy-*, splits-*, staple-prepare
+```
+
+Source files are read from `datasets/` (read-only, git-ignored); outputs go to `data/interim/`
+and `data/processed/` (git-ignored), with small evidence under `data/manifests/` and
+`data/reports/`. Pipeline notes: [docs/slam-processing.md](docs/slam-processing.md),
+[docs/taxonomy.md](docs/taxonomy.md), [docs/splits.md](docs/splits.md).
+
+## The three architectures (planned, not implemented yet)
 
 **Classical ML (`classical_p_q`).** A global logistic regression over five per-subject features
 `[alpha, E*, T, V, R]` gives the error risk P; one SGD step per lesson personalises it.
@@ -89,5 +109,8 @@ cfg.config_hash()  # stable sha256 of the validated content
 - [docs/traceability.md](docs/traceability.md) - specification to code, config and tests
 - [docs/assumptions.md](docs/assumptions.md) and [docs/spec-conflicts.md](docs/spec-conflicts.md)
 - [docs/adr/](docs/adr/README.md) - architecture decision records
-- [data/README.md](data/README.md) and [data/manifest.md](data/manifest.md) - data policy (no data in M0)
+- [data/README.md](data/README.md) and [data/manifest.md](data/manifest.md) - data policy and the M1 source manifest
+- [docs/data-sources.md](docs/data-sources.md), [docs/slam-processing.md](docs/slam-processing.md),
+  [docs/taxonomy.md](docs/taxonomy.md), [docs/splits.md](docs/splits.md) - M1 data documentation
+- [docs/qa-report-m1.md](docs/qa-report-m1.md) - independent M1 QA
 - [CHANGELOG.md](CHANGELOG.md)

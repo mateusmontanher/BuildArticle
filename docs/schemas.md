@@ -86,7 +86,8 @@ runtime events, optional for offline records), `exercise_id`, `all_tags`, one of
 `offline_training_subject` (+ `offline_low_confidence`), `timestamp`, `response`
 (`ErrorLabel | None`), `duration_seconds` (`>= 0`, optional), `source_actor`
 (`human | synthetic | dataset`), `provenance` (`dataset`, `record_ref`),
-`taxonomy_version`, `clock_kind` (`virtual | real`, §14.2), and the optional log
+`taxonomy_version`, `clock_kind` (`virtual | real | relative_synthetic_anchor`, §14.2, ADR-0010),
+`relative_days`, `sequence_index` (ADR-0011), and the optional log
 metadata `day_index`, `session_index`, `slot_type`, `model_id`, `model_version`,
 `curriculum_version`, `selection_policy_version`, `prediction_snapshot_id`,
 `score_when_selected`, `rng_seed`.
@@ -102,6 +103,11 @@ Invariants:
   `score_when_selected`, `slot_type`, `day_index` (historical SLAM records were not chosen
   by P and have no demo lesson structure; §2, §11.2). `lesson_id`, `session_index` and
   `curriculum_version` stay optional on offline records;
+* `relative_days` is set iff `clock_kind == "relative_synthetic_anchor"`: a dataset that gives only
+  relative time (SLAM `days`) keeps the raw value in `relative_days` and a timestamp of
+  *configured synthetic anchor + relative_days*, which is never an observed date (ADR-0010);
+* `sequence_index` (>= 0, optional) is the position in the source order of the history and breaks
+  ties in `timestamp` by SOURCE ORDER; it is unique inside one history (ADR-0011);
 * `response is None` (pre-response) cannot carry `duration_seconds` (§4 step 5);
 * `model_version` requires `model_id`.
 
@@ -118,20 +124,27 @@ key, exactly one pending record followed by one observed record (same stream, sa
 attributed subject, distinct `event_id`); observed-then-pending, two observed, two pending
 and any third record are `DuplicateEventError`.
 
-**Offline timestamps (open point).** SLAM times may be relative rather than absolute
-(to be confirmed in M1). The contract keeps requiring timezone-aware timestamps, so
-offline records will need a documented synthetic anchor instant; that anchor belongs to
-the M1 data pipeline, not to the schema.
+**Offline timestamps (resolved in M1, ADR-0010).** SLAM gives only RELATIVE time (`days` since the
+learner's start; verified on the real files). The contract keeps requiring timezone-aware
+timestamps, so offline SLAM records carry `clock_kind = "relative_synthetic_anchor"`, the raw
+`relative_days`, and `timestamp = engineering_defaults.sources.slam_synthetic_time_anchor +
+relative_days` (the anchor is the Unix epoch on purpose, so it cannot be mistaken for an observed
+date). The anchor is configuration and lives in the M1 pipeline, not in the schema; the schema
+only enforces that `relative_days` accompanies that clock kind.
 
 ### History validation (§11.2, §14.4, §14.6)
 
 Pure functions; nothing is persisted.
 
-* Canonical order of one history: `(timestamp, session_index, exercise_id, event_id)`;
-  a missing `session_index` sorts first; `event_id` makes the order total.
+* Canonical order of one history: `(timestamp, sequence_index, session_index, exercise_id, event_id)`;
+  a missing `sequence_index` or `session_index` sorts first; `event_id` makes the order total.
+  `sequence_index` (source order, ADR-0011) comes before the ids so that ties in `timestamp`
+  (70.8 percent of SLAM exercises repeat the previous `days`) are resolved by source order and not
+  by random ids. Histories without `sequence_index` order exactly as before M1.
 * `validate_event_chronology(events, require_observed=False)`: one stream only, no
-  repeated `event_id`, no repeated idempotency key apart from the pending-then-observed
-  pair above (checked when `lesson_id` is set), and the sequence must already be in canonical order. Raises `MixedHistoryError`,
+  repeated `event_id`, no repeated `sequence_index` (when present), no repeated idempotency key
+  apart from the pending-then-observed pair above (checked when `lesson_id` is set), and the
+  sequence must already be in canonical order. Raises `MixedHistoryError`,
   `DuplicateEventError`, `ChronologyError`, `IncompleteEventError` (all
   `HistoryIntegrityError`).
 * `group_by_history(events)`: splits interleaved events into one validated stream per

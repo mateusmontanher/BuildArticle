@@ -92,8 +92,20 @@ class StudentEvent(ContractModel):
     source_actor: SourceActor
     provenance: EventProvenance | None = None
     taxonomy_version: VersionTag | None = None
-    clock_kind: Literal["virtual", "real"] | None = None
-    """Whether ``timestamp`` is simulated or observed time (spec 14.2); None = unrecorded."""
+    clock_kind: Literal["virtual", "real", "relative_synthetic_anchor"] | None = None
+    """What ``timestamp`` means (spec 14.2); None = unrecorded.
+
+    ``virtual``: simulated time. ``real``: observed wall-clock time.
+    ``relative_synthetic_anchor``: a dataset gave only RELATIVE time (SLAM ``days``); the
+    timestamp is a configured synthetic anchor plus ``relative_days`` and is NOT an observed
+    date. Requires ``relative_days`` (ADR-0010).
+    """
+    relative_days: NonNegativeFloat | None = None
+    """Raw relative time in days since the learner's start; present iff
+    ``clock_kind == "relative_synthetic_anchor"`` (the observed quantity behind the timestamp)."""
+    sequence_index: NonNegativeInt | None = None
+    """0-based position of the record in the source order of its history. Resolves ties in
+    ``timestamp`` by SOURCE ORDER (ADR-0011); unique inside one history when present."""
 
     # Optional log metadata (spec section 14.4).
     day_index: PositiveInt | None = None
@@ -149,6 +161,15 @@ class StudentEvent(ContractModel):
             raise ValueError("runtime events require lesson_id (spec 14.4)")
         if self.model_version is not None and self.model_id is None:
             raise ValueError("model_version requires model_id")
+        return self
+
+    @model_validator(mode="after")
+    def _check_relative_clock(self) -> Self:
+        relative = self.clock_kind == "relative_synthetic_anchor"
+        if relative != (self.relative_days is not None):
+            raise ValueError(
+                "relative_days must be set iff clock_kind is 'relative_synthetic_anchor'"
+            )
         return self
 
     @model_validator(mode="after")

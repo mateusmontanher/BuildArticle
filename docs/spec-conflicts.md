@@ -234,3 +234,35 @@ These are unchecked or explicitly pending in the spec. M0 must not treat them as
   5+round(3.2)=8; P=0 gives 10). The rounding convention at exact .5 is unspecified, but
   `5(2P-1)^2` can never land on an exact half for rational P, so it only matters for
   floating-point noise (A-18).
+
+
+## 5. Methodological conflicts and tensions found in M1 (real data)
+
+Recorded, not resolved by editing the spec. The spec was NOT modified. Evidence: `data/reports/source-audit.md`, `data/reports/slam-processing.md`, `data/reports/slam-label-bias.md`.
+
+### SC-14 Strict temporal cutoff against massive ties in SLAM `days`
+
+- Where: §10 item 4 ("historico estritamente anterior a predicao"); `PredictionSnapshot.history_cutoff < issued_at` (A-12, M0). Real data: `days` has 3 decimals and about 70% of SLAM exercises share `days` with the previous exercise of the same student (all exercises of one session id share the same `days`).
+- Tension: a strictly-earlier-in-time cutoff would hide a session's earlier exercises from its later ones, which is information loss, not leakage; source order is a valid causal order.
+- M1 handling: no schema change to `PredictionSnapshot`. Events carry `sequence_index` (source order) and the chronology key uses it (ADR-0011). Preserved the raw `days`. No time offsets were invented.
+- Open for M2 (snapshot construction): decide whether the cutoff is defined on `(timestamp, sequence_index)` and amend `PredictionSnapshot` through an ADR before any snapshot is built.
+
+### SC-15 Official SLAM partitions against the project's student-disjoint split
+
+- Where: §6 and §11.2 (split 70/20/10 by student; the spec already says the official split is temporal and not equivalent). Real data: official train/dev/test are temporal slices of the SAME students (en_es: 2,592 of 2,593 users appear in all three).
+- Consequence: the official dev/test files are NOT held-out students. The project assembles each student from the available partitions, keeps the official partition as metadata, and the split is by student (ADR-0014). The official test partition is not a final test for students assigned to the project's train split.
+
+### SC-16 `es_en` has no train file locally
+
+- Where: §2 and §11.2 list en_es, es_en and fr_en; the researcher's folder has no `es_en.slam.20190204.train` (only an AppleDouble companion). The official source (Harvard Dataverse DOI 10.7910/DVN/8SWHNO) requires a guestbook response (a terms-of-use form) for download; the pipeline did not bypass it.
+- Consequence: es_en histories start mid-course (first observed `days` median 9.4) and are flagged `history_complete = false` everywhere. alpha, E* and n-band statistics estimated on es_en would be biased. If the file is obtained later, a new split version (v2) and ADR are required; v1 is never silently re-drawn.
+
+### SC-17 Training prior `pi_train` against label drift over a student's timeline
+
+- Where: §11.2 (alpha prior from train data only). Real data: `Y_exercise` rate rises from the official train to dev to test slices (en_es 27.8%, 32.2%, 33.4%).
+- Consequence: a prior fitted on early data underestimates later error rates. This is a calibration risk for M2/M3, to be analysed, not a reason to alter the split or the target.
+
+### SC-18 SLAM has no item-level exercise id
+
+- Where: §2 (question-bank contract: stable ID per exercise). Real data: a SLAM `token_id` prefix identifies one practice instance of a student, not the sentence.
+- M1 handling: `item_key` (sha256 over track, format and annotated token sequence) identifies the item; `StudentEvent.exercise_id` carries the item id and `event_id` the attempt id (ADR-0011). Same words with different annotations are different items; the effect on counts is reported in `data/reports/slam-processing.md`.

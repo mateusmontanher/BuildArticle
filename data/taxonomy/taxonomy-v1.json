@@ -1,0 +1,877 @@
+{
+  "cannot_claim": [
+    "A tag means the construct is present in the exercise sentence; it does not say what the student got wrong or why (spec 2: automatic classification does not prove a cognitive cause of an error).",
+    "Multi-tag means several constructs are present, not that several were failed.",
+    "Confidence is a rule-derived support score, not a calibrated probability.",
+    "Subjects are language-specific in scope: a subject shared across languages does not imply equivalent difficulty or equivalent evidence quality across languages.",
+    "The taxonomy is derived from SLAM sentence exercises; it has not been validated for STAPLE en-pt translation prompts (domain shift).",
+    "No validation is claimed before the Gate B pilot review has been completed (AI-assisted independent review, not human ground truth)."
+  ],
+  "created_by": "Agent T (taxonomy and annotation engineer), milestone M1",
+  "excluded_candidates": [
+    {
+      "design_item_counts": {
+        "en_es": 7,
+        "es_en": 97,
+        "fr_en": 1
+      },
+      "id": "pron.reflexive",
+      "name": "Reflexive pronouns",
+      "reason": "pooled support 97 < 100 items"
+    },
+    {
+      "design_item_counts": {
+        "en_es": 28,
+        "es_en": 32,
+        "fr_en": 7
+      },
+      "id": "verb.conditional",
+      "name": "Conditional mood",
+      "reason": "pooled support 60 < 100 items"
+    },
+    {
+      "design_item_counts": {
+        "en_es": 62,
+        "es_en": 30
+      },
+      "id": "verb.gerund",
+      "name": "Gerund / -ing form (non-progressive)",
+      "reason": "pooled support 92 < 100 items"
+    },
+    {
+      "design_item_counts": {
+        "en_es": 0,
+        "es_en": 36,
+        "fr_en": 12
+      },
+      "id": "verb.subjunctive",
+      "name": "Subjunctive mood",
+      "reason": "pooled support 36 < 100 items"
+    }
+  ],
+  "method": "Candidates (docs/taxonomy.md, catalog.py) were run over the distinct items of the SLAM en_es, es_en and fr_en tracks (content only: tokens and UD annotation). Selection used the support protocol recorded in support_protocol; rank is frozen from the pooled confident support. No outcome label, user, time or partition was read.",
+  "status": "design-v1; not validated until Gate B (AI-assisted independent review)",
+  "subjects": [
+    {
+      "definition": "The sentence has an existential construction (there is, hay, il y a).",
+      "design_item_counts": {
+        "en_es": 86,
+        "fr_en": 27
+      },
+      "expected_coverage": {
+        "en_es": 0.0095,
+        "fr_en": 0.0044
+      },
+      "family": "syntax",
+      "id": "exist.existential",
+      "known_limitations": "Spanish coverage is lexical only.",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "name": "Existential constructions",
+      "rank": 1,
+      "requires_dependencies": true,
+      "reviewer_criterion": "'There is/are', 'hay', 'il y a' introducing the existence of something.",
+      "ud_evidence_rule": "dep=expl with there (en) or y (fr); Spanish 'hay' as a lexical fallback."
+    },
+    {
+      "definition": "The sentence has a passive construction.",
+      "design_item_counts": {
+        "en_es": 85,
+        "fr_en": 40
+      },
+      "expected_coverage": {
+        "en_es": 0.0094,
+        "fr_en": 0.0065
+      },
+      "family": "verb.voice",
+      "id": "verb.passive",
+      "known_limitations": "The parser marks few passives, mainly in English; Spanish se-passives are not covered.",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "name": "Passive voice",
+      "rank": 2,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A passive (was written, fue escrito, a ete pris): subject undergoes the action.",
+      "ud_evidence_rule": "Voice=Pass on a verb, or a dep=auxpass / dep=nsubjpass dependent of a predicate."
+    },
+    {
+      "definition": "The sentence contains a finite verb in the imperfect (habitual or ongoing past).",
+      "design_item_counts": {
+        "es_en": 79,
+        "fr_en": 47
+      },
+      "expected_coverage": {
+        "es_en": 0.0101,
+        "fr_en": 0.0077
+      },
+      "family": "verb.tense",
+      "id": "verb.past_imperfect",
+      "known_limitations": "Only the regular endings are checked; the feature is often wrong on non-verbs.",
+      "languages": [
+        "es",
+        "fr"
+      ],
+      "name": "Imperfect past (Spanish/French)",
+      "rank": 3,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A verb in the imperfect (hablaba, comia, era, iba, faisais, etait).",
+      "ud_evidence_rule": "Finite VERB/AUX with Tense=Imp that is not the auxiliary of a compound form; the regular imperfect endings (Spanish -aba/-ia, French -ais/-ait/-ions/-aient, plus era/iba) corroborate; a mismatch is recorded as a conflict (support score 0.5)."
+    },
+    {
+      "definition": "The sentence contains an imperative (command or request form).",
+      "design_item_counts": {
+        "en_es": 141
+      },
+      "expected_coverage": {
+        "en_es": 0.0156
+      },
+      "family": "verb.mood",
+      "id": "verb.imperative",
+      "known_limitations": "Spanish imperatives are not marked with Mood=Imp by the parser: not covered for es.",
+      "languages": [
+        "en"
+      ],
+      "name": "Imperative mood",
+      "rank": 4,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A command or instruction (Turn left, Come here, Venez ici).",
+      "ud_evidence_rule": "VERB/AUX with Mood=Imp; corroboration PTB VB and clause-head dependency."
+    },
+    {
+      "definition": "The sentence contains a comparative or superlative.",
+      "design_item_counts": {
+        "en_es": 103,
+        "es_en": 138
+      },
+      "expected_coverage": {
+        "en_es": 0.0114,
+        "es_en": 0.0176
+      },
+      "family": "modifier",
+      "id": "comparison.degree",
+      "known_limitations": "French has almost no Degree features: only the lexical fallback applies.",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "name": "Comparison and degree",
+      "rank": 5,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A comparative or superlative (bigger, more than, el mejor, mayor, plus grand que).",
+      "ud_evidence_rule": "Degree in {Cmp, Sup, Abs} (PTB JJR/JJS/RBR/RBS corroborate); lexical fallback for English 'than' and French plus/moins/aussi ... que."
+    },
+    {
+      "definition": "The sentence contains an interjection, greeting or discourse particle.",
+      "design_item_counts": {
+        "en_es": 225,
+        "fr_en": 124
+      },
+      "expected_coverage": {
+        "en_es": 0.0249,
+        "fr_en": 0.0202
+      },
+      "family": "discourse",
+      "id": "discourse.interjection",
+      "known_limitations": "The Spanish parse has no INTJ/discourse labels in this data: not covered for es.",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "name": "Interjections and discourse markers",
+      "rank": 6,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A greeting, filler or discourse word (hello, thanks, oui, well).",
+      "ud_evidence_rule": "INTJ or dep=discourse."
+    },
+    {
+      "definition": "The sentence has a be/estar + gerund construction (English be + -ing, Spanish estar + -ando/-iendo).",
+      "design_item_counts": {
+        "en_es": 408,
+        "es_en": 85
+      },
+      "expected_coverage": {
+        "en_es": 0.0451,
+        "es_en": 0.0109
+      },
+      "family": "verb.aspect",
+      "id": "verb.progressive",
+      "known_limitations": "French has no regular progressive in this data; 'going to' is excluded to avoid overlap.",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "name": "Progressive / continuous",
+      "rank": 7,
+      "requires_dependencies": true,
+      "reviewer_criterion": "An -ing/-ando/-iendo verb preceded by be/estar expressing an action in progress (am reading, estoy leyendo). 'going to' + verb is verb.future.",
+      "ud_evidence_rule": "A token with VerbForm=Ger (or PTB VBG) that has a dep=aux child whose form is a form of be (English) or estar (Spanish)."
+    },
+    {
+      "definition": "The sentence contains a modal verb of ability, permission, possibility or obligation (can, must, should; poder, deber; pouvoir, devoir, falloir).",
+      "design_item_counts": {
+        "en_es": 182,
+        "es_en": 223,
+        "fr_en": 127
+      },
+      "expected_coverage": {
+        "en_es": 0.0201,
+        "es_en": 0.0285,
+        "fr_en": 0.0207
+      },
+      "family": "verb.auxiliary",
+      "id": "verb.modal",
+      "known_limitations": "Closed form lists cover frequent forms only; tener que and avoir besoin are not covered.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Modal verbs",
+      "rank": 8,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A modal (can, could, may, might, must, should; puedo, debo; peux, dois, il faut) + verb. Not will/would (future/conditional); tener que and avoir besoin de are out of scope.",
+      "ud_evidence_rule": "English: PTB MD or dep=aux word in the modal list (excluding will/would). Spanish/French: form from a closed list of poder/deber and pouvoir/devoir/falloir forms, corroborated by an infinitive complement. Volition verbs (want, querer, vouloir) are excluded."
+    },
+    {
+      "definition": "The sentence has a perfect construction: an auxiliary (have, haber, avoir, etre) with a past participle.",
+      "design_item_counts": {
+        "en_es": 239,
+        "es_en": 169,
+        "fr_en": 188
+      },
+      "expected_coverage": {
+        "en_es": 0.0264,
+        "es_en": 0.0216,
+        "fr_en": 0.0307
+      },
+      "family": "verb.aspect",
+      "id": "verb.perfect",
+      "known_limitations": "Present perfect, pluperfect and future perfect are not distinguished.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Perfect (compound) tenses",
+      "rank": 9,
+      "requires_dependencies": true,
+      "reviewer_criterion": "Auxiliary + past participle forming a compound tense (has eaten, ha comido, a mange, est alle, avait accepte). Passives (be + participle) are verb.passive.",
+      "ud_evidence_rule": "A token with dep=aux whose head has VerbForm=Part (or PTB VBN); English additionally requires a form of have."
+    },
+    {
+      "definition": "The sentence contains a subordinate clause (complement, adverbial or relative).",
+      "design_item_counts": {
+        "en_es": 255,
+        "es_en": 196,
+        "fr_en": 164
+      },
+      "expected_coverage": {
+        "en_es": 0.0282,
+        "es_en": 0.025,
+        "fr_en": 0.0268
+      },
+      "family": "syntax",
+      "id": "clause.subordinate",
+      "known_limitations": "Infinitival marks (to, a, de) are excluded; relative and complement clauses are merged.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Subordinate and relative clauses",
+      "rank": 10,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A clause introduced by a subordinator or relative word (because, that, if, que, quand, which).",
+      "ud_evidence_rule": "dep=mark on a conjunction/adverb/pronoun, or dep in {acl:relcl, ccomp, advcl, csubj} on a verb; subordinator word list corroborates."
+    },
+    {
+      "definition": "The sentence expresses future time through a future tense, will/shall, going to + verb, or the periphrastic ir a/aller + infinitive.",
+      "design_item_counts": {
+        "en_es": 302,
+        "es_en": 217,
+        "fr_en": 105
+      },
+      "expected_coverage": {
+        "en_es": 0.0334,
+        "es_en": 0.0277,
+        "fr_en": 0.0171
+      },
+      "family": "verb.tense",
+      "id": "verb.future",
+      "known_limitations": "The present tense used with future meaning is not detected.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Future reference",
+      "rank": 11,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A future form: will/shall/'ll, going to + verb, futuro simple (comere, mangerai), voy a + infinitive, vais + infinitive.",
+      "ud_evidence_rule": "Tense=Fut on a finite verb (Spanish/French; suffix corroboration or conflict), English will/'ll/shall (PTB MD), going to + verb, es/fr ir/aller as auxiliary of an infinitive."
+    },
+    {
+      "definition": "The English sentence uses do/does/did as an auxiliary before a bare verb (questions, negation, emphasis).",
+      "design_item_counts": {
+        "en_es": 629
+      },
+      "expected_coverage": {
+        "en_es": 0.0696
+      },
+      "family": "verb.auxiliary",
+      "id": "verb.do_support",
+      "known_limitations": "English only.",
+      "languages": [
+        "en"
+      ],
+      "name": "English do-support",
+      "rank": 12,
+      "requires_dependencies": true,
+      "reviewer_criterion": "do/does/did + bare verb (Do you like it, She does not eat, I did not go).",
+      "ud_evidence_rule": "dep=aux token whose form is do/does/did and whose head is a bare infinitive (VB)."
+    },
+    {
+      "definition": "The sentence has an adjective placed after the noun it modifies (typical order in Spanish and French, reversed in English).",
+      "design_item_counts": {
+        "es_en": 388,
+        "fr_en": 271
+      },
+      "expected_coverage": {
+        "es_en": 0.0496,
+        "fr_en": 0.0442
+      },
+      "family": "syntax.order",
+      "id": "order.postnominal_adjective",
+      "known_limitations": "Not applicable to English; position is read from the parse.",
+      "languages": [
+        "es",
+        "fr"
+      ],
+      "name": "Adjective after the noun",
+      "rank": 13,
+      "requires_dependencies": true,
+      "reviewer_criterion": "An attributive adjective placed after its noun (casa roja, voiture rouge).",
+      "ud_evidence_rule": "ADJ with dep=amod whose head is a NOUN and that follows it."
+    },
+    {
+      "definition": "The sentence contains a cardinal or ordinal number word.",
+      "design_item_counts": {
+        "en_es": 340,
+        "es_en": 234,
+        "fr_en": 216
+      },
+      "expected_coverage": {
+        "en_es": 0.0376,
+        "es_en": 0.0299,
+        "fr_en": 0.0352
+      },
+      "family": "modifier",
+      "id": "num.numeral",
+      "known_limitations": "Digits are not present in the data.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Numerals",
+      "rank": 14,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A number word (two, twelve, dos, quince, douze, first).",
+      "ud_evidence_rule": "NUM or dep=nummod; NumType corroborates."
+    },
+    {
+      "definition": "The sentence has an infinitive verb as the complement or adjunct of another predicate.",
+      "design_item_counts": {
+        "en_es": 507,
+        "es_en": 169,
+        "fr_en": 181
+      },
+      "expected_coverage": {
+        "en_es": 0.0561,
+        "es_en": 0.0216,
+        "fr_en": 0.0295
+      },
+      "family": "verb.nonfinite",
+      "id": "verb.infinitive_clause",
+      "known_limitations": "Infinitives after an auxiliary are labelled ROOT by the parser and are not counted.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Infinitive complement or clause",
+      "rank": 15,
+      "requires_dependencies": true,
+      "reviewer_criterion": "An infinitive that depends on another verb or noun (want to eat, quiero dar, j'aime dire). Bare infinitives after modals count only if they are complements.",
+      "ud_evidence_rule": "A VERB/AUX with VerbForm=Inf and dep in {xcomp, ccomp, advcl, acl, csubj}."
+    },
+    {
+      "definition": "The sentence contains a proper noun (names of people, places, months, days).",
+      "design_item_counts": {
+        "en_es": 456,
+        "es_en": 361,
+        "fr_en": 148
+      },
+      "expected_coverage": {
+        "en_es": 0.0505,
+        "es_en": 0.0461,
+        "fr_en": 0.0241
+      },
+      "family": "noun",
+      "id": "noun.proper",
+      "known_limitations": "The parser labels some pronouns and sentence-initial words PROPN.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Proper nouns and names",
+      "rank": 16,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A name of a person, place, month or day (Maria, Monday, Europe).",
+      "ud_evidence_rule": "PROPN (corroborated by PTB NNP/NNPS)."
+    },
+    {
+      "definition": "The sentence coordinates words or phrases with a conjunction.",
+      "design_item_counts": {
+        "en_es": 358,
+        "es_en": 215,
+        "fr_en": 422
+      },
+      "expected_coverage": {
+        "en_es": 0.0396,
+        "es_en": 0.0275,
+        "fr_en": 0.0688
+      },
+      "family": "syntax",
+      "id": "conj.coordination",
+      "known_limitations": "Lists without conjunctions are not detected.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Coordination",
+      "rank": 17,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A coordinating conjunction (and, or, but, y, o, et, mais) linking items.",
+      "ud_evidence_rule": "dep=cc (CONJ) or dep=conj."
+    },
+    {
+      "definition": "The sentence contains a demonstrative determiner or pronoun.",
+      "design_item_counts": {
+        "en_es": 442,
+        "es_en": 357,
+        "fr_en": 226
+      },
+      "expected_coverage": {
+        "en_es": 0.0489,
+        "es_en": 0.0456,
+        "fr_en": 0.0369
+      },
+      "family": "determiner",
+      "id": "det.demonstrative",
+      "known_limitations": "French c' (c'est) is treated as a demonstrative only via PronType=Dem + list.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Demonstratives",
+      "rank": 18,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A demonstrative (this, those, este, esa, ce, cette, ca).",
+      "ud_evidence_rule": "PronType=Dem on DET/PRON whose form is in the closed demonstrative list; PronType=Dem on any other form is recorded as a conflict (the French parser labels un/une/des Dem)."
+    },
+    {
+      "definition": "The sentence contains a finite verb in a simple past tense (English simple past, Spanish preterite, French passe simple).",
+      "design_item_counts": {
+        "en_es": 678,
+        "es_en": 442
+      },
+      "expected_coverage": {
+        "en_es": 0.075,
+        "es_en": 0.0565
+      },
+      "family": "verb.tense",
+      "id": "verb.past_simple",
+      "known_limitations": "Spanish and French preterite/perfect distinctions depend on the parser's Tense feature; no suffix check exists for irregular preterites.",
+      "languages": [
+        "en",
+        "es"
+      ],
+      "name": "Simple past / preterite",
+      "rank": 19,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A verb in a simple past tense (walked, was, comio, fue, hablo). Compound pasts (have + participle, haber/avoir + participle) belong to verb.perfect; the Spanish/French imperfect belongs to verb.past_imperfect.",
+      "ud_evidence_rule": "Finite VERB/AUX with Tense=Past (VerbForm Fin), not an auxiliary of a compound form (English did-support counts). Corroboration: PTB tag VBD, clause-head dependency."
+    },
+    {
+      "definition": "The sentence is or contains a question: an interrogative word or subject-auxiliary inversion.",
+      "design_item_counts": {
+        "en_es": 864,
+        "es_en": 350,
+        "fr_en": 357
+      },
+      "expected_coverage": {
+        "en_es": 0.0956,
+        "es_en": 0.0447,
+        "fr_en": 0.0582
+      },
+      "family": "syntax",
+      "id": "question.interrogative",
+      "known_limitations": "No punctuation is available in the tokens, so rising-intonation yes/no questions without inversion are missed; the prompt text is deliberately not used.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Questions",
+      "rank": 20,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A direct question (Where are you, Do you like tea, Que veux-tu, Que quieres). Embedded questions inside a statement do not count.",
+      "ud_evidence_rule": "A wh-word (PronType=Int, PTB WP/WRB/WDT, or a closed word list) near the sentence start before any verb; or (English) an auxiliary/copula/modal before its subject at the left edge; or (French) a hyphen inversion verb-pronoun."
+    },
+    {
+      "definition": "The sentence contains a personal pronoun used as a direct, indirect or prepositional object (including clitics).",
+      "design_item_counts": {
+        "en_es": 723,
+        "es_en": 732,
+        "fr_en": 344
+      },
+      "expected_coverage": {
+        "en_es": 0.08,
+        "es_en": 0.0935,
+        "fr_en": 0.0561
+      },
+      "family": "pronoun",
+      "id": "pron.object",
+      "known_limitations": "Clitic pronouns are parsed inconsistently.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Object pronouns",
+      "rank": 21,
+      "requires_dependencies": true,
+      "reviewer_criterion": "An object pronoun (me, him, them, me, lo, le, les, te).",
+      "ud_evidence_rule": "PRON with PronType=Prs or Case in Acc/Dat and dep in {dobj, iobj} or governed by a case marker."
+    },
+    {
+      "definition": "The sentence contains a negation (not, n't, never, no, nunca, ne ... pas).",
+      "design_item_counts": {
+        "en_es": 924,
+        "es_en": 927,
+        "fr_en": 174
+      },
+      "expected_coverage": {
+        "en_es": 0.1022,
+        "es_en": 0.1184,
+        "fr_en": 0.0284
+      },
+      "family": "syntax",
+      "id": "neg.negation",
+      "known_limitations": "Spanish 'no' as an answer and 'ni' are not tagged without a dep=neg label.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Negation",
+      "rank": 22,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A negative word or particle (not, n't, never, nobody, no, nunca, nada, ne ... pas, jamais). A bare 'No' answer counts only if it negates a clause.",
+      "ud_evidence_rule": "A token with dep=neg (corroborated by the negation word list) or PronType=Neg; unambiguous negation words are accepted as lexical fallback."
+    },
+    {
+      "definition": "The sentence contains an adverb modifying a verb, adjective or clause.",
+      "design_item_counts": {
+        "en_es": 680,
+        "es_en": 928,
+        "fr_en": 636
+      },
+      "expected_coverage": {
+        "en_es": 0.0752,
+        "es_en": 0.1186,
+        "fr_en": 0.1038
+      },
+      "family": "modifier",
+      "id": "adv.modifier",
+      "known_limitations": "Negation adverbs are covered by neg.negation and are not excluded here.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Adverbs",
+      "rank": 23,
+      "requires_dependencies": true,
+      "reviewer_criterion": "An adverb (quickly, always, muy, bien, tres).",
+      "ud_evidence_rule": "ADV with dep=advmod (not a wh-adverb); PTB RB corroborates."
+    },
+    {
+      "definition": "The English sentence has a present-tense verb in the third person singular (-s form).",
+      "design_item_counts": {
+        "en_es": 3229
+      },
+      "expected_coverage": {
+        "en_es": 0.3573
+      },
+      "family": "agreement",
+      "id": "agreement.third_person_s",
+      "known_limitations": "English only; subject-verb agreement in Spanish and French is carried by the tense subjects and is not a separate subject.",
+      "languages": [
+        "en"
+      ],
+      "name": "Third-person singular -s (English)",
+      "rank": 24,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A verb with the third-person -s ending (eats, goes, has, is).",
+      "ud_evidence_rule": "PTB tag VBZ (corroborated by Tense=Pres)."
+    },
+    {
+      "definition": "The sentence contains a possessive determiner, pronoun or 's/'.",
+      "design_item_counts": {
+        "en_es": 1676,
+        "es_en": 978,
+        "fr_en": 926
+      },
+      "expected_coverage": {
+        "en_es": 0.1854,
+        "es_en": 0.125,
+        "fr_en": 0.1511
+      },
+      "family": "determiner",
+      "id": "det.possessive",
+      "known_limitations": "Possessive pronouns used independently (mine, el mio) are not specifically covered.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Possessives",
+      "rank": 25,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A possessive (my, your, his, 's; mi, su; ma, leur).",
+      "ud_evidence_rule": "dep=nmod:poss, Poss=Yes on DET/PRON, or PTB PRP$/POS."
+    },
+    {
+      "definition": "The sentence contains a plural common noun.",
+      "design_item_counts": {
+        "en_es": 1530,
+        "es_en": 1437,
+        "fr_en": 1063
+      },
+      "expected_coverage": {
+        "en_es": 0.1693,
+        "es_en": 0.1836,
+        "fr_en": 0.1734
+      },
+      "family": "noun",
+      "id": "noun.plural",
+      "known_limitations": "Invariable plurals and uncountable nouns may be missed.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Plural nouns",
+      "rank": 26,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A plural common noun (books, libros, chaussures).",
+      "ud_evidence_rule": "NOUN with Number=Plur; PTB NNS and a plural ending corroborate."
+    },
+    {
+      "definition": "The sentence contains a preposition introducing a noun phrase.",
+      "design_item_counts": {
+        "en_es": 1858,
+        "es_en": 1524,
+        "fr_en": 710
+      },
+      "expected_coverage": {
+        "en_es": 0.2056,
+        "es_en": 0.1947,
+        "fr_en": 0.1158
+      },
+      "family": "function_words",
+      "id": "prep.use",
+      "known_limitations": "ADP tokens labelled mark/mwe (for example Spanish 'a' before an infinitive) are not counted.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Prepositions",
+      "rank": 27,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A preposition before a noun phrase (in, on, with, en, de, a, avec).",
+      "ud_evidence_rule": "ADP with dep=case; PTB IN corroborates."
+    },
+    {
+      "definition": "The sentence contains an adjective used attributively or predicatively.",
+      "design_item_counts": {
+        "en_es": 2138,
+        "es_en": 1683,
+        "fr_en": 1698
+      },
+      "expected_coverage": {
+        "en_es": 0.2366,
+        "es_en": 0.215,
+        "fr_en": 0.277
+      },
+      "family": "modifier",
+      "id": "adj.use",
+      "known_limitations": "Participial adjectives are excluded; about a quarter of items carry this tag.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Adjectives",
+      "rank": 28,
+      "requires_dependencies": true,
+      "reviewer_criterion": "An adjective describing a noun or a subject (big house, the house is big).",
+      "ud_evidence_rule": "ADJ (not a participle) with dep in {amod, ROOT, xcomp, conj, ccomp}; PTB JJ corroborates."
+    },
+    {
+      "definition": "The sentence links a subject to a predicate with a copula (be, ser/estar, etre).",
+      "design_item_counts": {
+        "en_es": 2984,
+        "es_en": 1919,
+        "fr_en": 2054
+      },
+      "expected_coverage": {
+        "en_es": 0.3302,
+        "es_en": 0.2452,
+        "fr_en": 0.3351
+      },
+      "family": "verb.auxiliary",
+      "id": "verb.copula",
+      "known_limitations": "Auxiliary be in progressive/passive is not the copula.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Copula (linking verb)",
+      "rank": 29,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A form of be/ser/estar/etre linking subject and a noun/adjective/adverb predicate (She is tall, Es mi amigo, Il est grand).",
+      "ud_evidence_rule": "A token with dep=cop; a form of be/ser/estar/etre corroborates."
+    },
+    {
+      "definition": "The sentence has a determiner or adjective that agrees in grammatical gender with a noun (Spanish/French).",
+      "design_item_counts": {
+        "es_en": 3678,
+        "fr_en": 4070
+      },
+      "expected_coverage": {
+        "es_en": 0.4699,
+        "fr_en": 0.6639
+      },
+      "family": "agreement",
+      "id": "agreement.gender_noun_phrase",
+      "known_limitations": "Presence of the construct, not correctness of agreement. English has no such construct, so it is not applicable to en.",
+      "languages": [
+        "es",
+        "fr"
+      ],
+      "name": "Gender agreement in the noun phrase",
+      "rank": 30,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A noun together with a determiner or adjective that must agree with its gender (el libro rojo, la casa roja, une voiture).",
+      "ud_evidence_rule": "A NOUN with a Gender feature that has a det/amod/nmod:poss child with a Gender feature, or a predicate ADJ with Gender whose subject has Gender."
+    },
+    {
+      "definition": "The sentence contains a definite or indefinite article (or French partitive).",
+      "design_item_counts": {
+        "en_es": 4009,
+        "es_en": 3553,
+        "fr_en": 3040
+      },
+      "expected_coverage": {
+        "en_es": 0.4436,
+        "es_en": 0.4539,
+        "fr_en": 0.4959
+      },
+      "family": "determiner",
+      "id": "det.article",
+      "known_limitations": "Definite and indefinite articles are not distinguished; the tag covers about half of all items.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Articles",
+      "rank": 31,
+      "requires_dependencies": false,
+      "reviewer_criterion": "A definite or indefinite article (the, a, an, el, una, le, des).",
+      "ud_evidence_rule": "DET with PronType=Art or Definite=Def/Ind (corroborated by dep=det)."
+    },
+    {
+      "definition": "The sentence contains a personal pronoun used as a subject.",
+      "design_item_counts": {
+        "en_es": 5243,
+        "es_en": 2430,
+        "fr_en": 3002
+      },
+      "expected_coverage": {
+        "en_es": 0.5801,
+        "es_en": 0.3105,
+        "fr_en": 0.4897
+      },
+      "family": "pronoun",
+      "id": "pron.subject",
+      "known_limitations": "Dropped subjects (Spanish) have no token and are not tagged.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Subject pronouns",
+      "rank": 32,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A subject pronoun (I, he, they, yo, ella, je, ils).",
+      "ud_evidence_rule": "PRON with dep in {nsubj, nsubjpass} and PronType=Prs or Case=Nom (or a form from the closed subject-pronoun list)."
+    },
+    {
+      "definition": "The sentence contains a finite verb (including the copula and English do-support) in the simple present tense.",
+      "design_item_counts": {
+        "en_es": 5801,
+        "es_en": 4814,
+        "fr_en": 4280
+      },
+      "expected_coverage": {
+        "en_es": 0.6418,
+        "es_en": 0.6151,
+        "fr_en": 0.6982
+      },
+      "family": "verb.tense",
+      "id": "verb.present_simple",
+      "known_limitations": "Tense features of the SLAM parse are noisy for short sentences and for es/fr verbs; the very high frequency makes this tag a weak discriminator.",
+      "languages": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "name": "Present simple (finite present-tense verb)",
+      "rank": 33,
+      "requires_dependencies": true,
+      "reviewer_criterion": "A verb in the simple present (He eats, Ellos comen, Je mange, I am, Do you like). Not the present auxiliary inside a perfect, progressive or modal+infinitive.",
+      "ud_evidence_rule": "Finite VERB/AUX with Tense=Pres (not Mood=Imp), not the auxiliary of a compound, progressive or modal construction (English do/does is a tense carrier). Corroboration: PTB tag VBZ/VBP, clause-head dependency label."
+    }
+  ],
+  "support_protocol": {
+    "confident_threshold": 0.7,
+    "max_jaccard": 0.9,
+    "min_pooled_items": 100,
+    "min_track_items": 20,
+    "rank_rule": "ascending pooled confident support (rarest first), ties by id"
+  },
+  "taxonomy_version": "v1.0.0"
+}

@@ -1,0 +1,2752 @@
+{
+  "annotator_id": "rule-based-ud",
+  "dense_min_tags": {
+    "en_es": 5,
+    "es_en": 5,
+    "fr_en": 5
+  },
+  "items": [
+    {
+      "format": "reverse_tap",
+      "item_key": "02a86ff6ddb169e05c9a6d7bacf9e0597a8c52358afa6765a6fde244fd79fd2b",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 177.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "046fb09100d055785dce236b278f531c5f143785004862535692489ecf7cb585",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 110.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "04f01b8563935d76d53395277b30bc89ef4920064c909f19798d3b84a81f245b",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 326.5
+    },
+    {
+      "format": "listen",
+      "item_key": "055a72985cc74a16cb84fadf2d261ac569cc81eea5397a83610bc965894450c5",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "08b4e7fb54a32c0a5215687f18f25dd0642fd24384fb3ebddec07dc141ee9384",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "listen",
+      "item_key": "09bbf533cec3611824d81fbe00c1a248813d9089067fce1457b912bc9df2e4ca",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 552.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "0a335843b3810289f11add7d7a24a1997b8d98d41a96255ff9810d0e20b1c2af",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "0a5b3818909bd81865732cc76cf83b9c3afb45dcc4219e73947e424707d2fd73",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "0cc6dfa4a583c220e26aed1c1b1ba3e743bcf8e693e3a7047f168bdbf3dabe8d",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 10.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "0df6e4507cc00550201a9750c336b1bb38b79951a867ac166ef010c15e80f284",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "0dff570ea61d8df3b1ab3b3ace9b3e6a6d1c7dde5b001c43fe9a341042e65a45",
+      "length_band": "4-7",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "0e0d237b7a1da07379b32fb75c17dd8170527e397542791dde987fe963acc12e",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "0fd101bbe29c6584aa2f686fc6f6b38177532e882f909be5566da7d0bed67781",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 86.2
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "1104b2103513a715ce2bab548aeebec2aef3271b68929efa09a7baf8fe30aaf2",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 86.2
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "129a77694dfa3c6c426f7823056cd44132ef8c13c52a3007e49499b8e0b338ec",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 326.5
+    },
+    {
+      "format": "listen",
+      "item_key": "1334ecd2e8f619b116dddd30a0bdf9fbf29621e70ca5b4e047350090f0a98570",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 1.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "14c8ff3f12c2601d8f68d9d6ec512a832016bddff97736d35ce1e998223c71b7",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.75
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "16dc47c6565b7ca5e338cccb79fee164db751b8d7a69ab374425e51500a7fa25",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 177.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "190d52dbfaa248e6b154a545eaf2a109744684668037d5e924e61bc0393035ad",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "1a79591de0ced5d5e1b23c960aa1d79cfe9407ebb4c73e515ee670e24c7e03ac",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 5.25
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "1d1146f26350aad01427c597748bafbe8d58988a72e04b48d95afaddf6f0c793",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "1da5a209a87544b1122002e5f681588f6bcca62fc6dc3243f87aa484fc80a215",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 10.0
+    },
+    {
+      "format": "listen",
+      "item_key": "20c706afa35b3d29fe171e08eb5102cf20c9b7b33a8753da0184ed4ba71d8abf",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 5.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "21e27ccd8c3fdd9cbb34c675b93e6640c9c9ad4827a1161e2562df5cbe392ff0",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 650.0
+    },
+    {
+      "format": "listen",
+      "item_key": "221fdbdbdab20230777c399390f427f8ff78a42a00ca30e9bdfcfa38367cd576",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 113.2
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "2261e464372403fde43b135cac523ca4da96de0bb8932a7c86e07ffcba114556",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 11.0
+    },
+    {
+      "format": "listen",
+      "item_key": "25bc2e9bc860b12ee4ed81ed5f8ef8a63e32b10c2b7d0b5b0f774963bb6b9a3e",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.4
+    },
+    {
+      "format": "listen",
+      "item_key": "272a0931a3838db2af356fc25af9776a8df29b60b2bd0ad7ce4ae63ee9ca2e84",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 1.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "283a3b042f8ce93bdb6f18368b3a60f387bb861691a2fdbccf3b0d12816883dc",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 116.0
+    },
+    {
+      "format": "listen",
+      "item_key": "28773b833f39cc893a5b95c0953068a8d140fdbef24009a53d9dd494ecf73bce",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 113.2
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "29acd65bdb7a15c9213fe0fed8ddc46d373e511446dcdf4be296139d8f6f040a",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 10.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "2ba3208999a77fb4250b06fd08cea7cdf446c823aa7488bf04eb1c3f12aa9f14",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 3.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "2d59e303fe8a9cffa18848fb5c12bbfaf531251443e872827f9871b289dfa3fa",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 113.2
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "2e2d1f69ac1d1b96afb8d73fc1d9c64efd6339636549e70bb15a8f2c0dfc0eb2",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 110.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "31c3a63267ae8badab69554b3673936fe334d078dcaac6edbc2808db66ed8132",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "33c9302bd2c96105b6c0256bd4e85bc1c8531a90c410d0ff425855876c9f210b",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "listen",
+      "item_key": "35f7333d73a93e125d1a9d9e8219558c37334be602e0933db6cdb9dc92791546",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 297.4
+    },
+    {
+      "format": "listen",
+      "item_key": "37298a2466229b8a0bb2b265fc53afa5a7f3ac9ddc37aade0567a518f3c72286",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.4
+    },
+    {
+      "format": "listen",
+      "item_key": "3b1e74180325a420d9ec3683ab6c0d043d82061d0c54c54fb12c0d64bdc53a63",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 113.2
+    },
+    {
+      "format": "listen",
+      "item_key": "3f0d9536d8cb12dfd5486c653ad6fb4d23dede23811aef2880cf65bc2091eb5b",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4079643d85e53d12a044c12699c887cab1772f1b2611399d0d04802c1db6e1a4",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 11.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "42a4688dd10fae8b10f8ea8b45a8c43a32acb091133651e7ead24cc9e77cec39",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 86.2
+    },
+    {
+      "format": "listen",
+      "item_key": "4634beabb04a4fa37ba0067a3fec37e7696183a3cb2266e76563c56ea27a291e",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "46d1b184cb1d785c42e254705bcbc251dee7fd33cec9169d4d3abd42fa26e352",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "487a9a2b15fe53ce134351a4d28db6332eac8dc9c7a0fac50ac464d6a275d141",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.75
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "4945e6e58fa3545216bc353b21c5ca909f084db1d8b43369c8d8e641883e4e64",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 67.5
+    },
+    {
+      "format": "listen",
+      "item_key": "4a37286115fe6743c9a71ed4046c3237277252f913182f0ed1f8ed2a9c83719e",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.4
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4d10b8b064ef402e51beff9fbb436251573d7551ccf4a1d7e69b9f3ac1264d0f",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 110.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4eb162224262b3fce5e8871471561fefd466c1e03ceacd6f47a30d2f35fc5876",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "5254ae725587216a8193712463ba571e260d3bc2b1d11b017550bf9ab17cd1d7",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 326.5
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "56844490e9fde81d57fd7f31a29c2de7fc259a61a13525e73fd096ae2c4523eb",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "58ba0ed569b599cc8b51cf6077b8605d0745ac1dbe5ace1cc06c3100856cfa62",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 110.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "5929c4330852887da50f813f5fc467b1866702a7cdc847f4c67d151cfdfdbe9a",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 5.25
+    },
+    {
+      "format": "listen",
+      "item_key": "5d8035e5f2e476f3dd07dbfbd6b660d85432b64f91519e3e4b6866859ee97e5c",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 58.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "62f1e7d707ad82406eaa9ea19d75c774c0b349f066bf9092b8a59f9ad3259a56",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "636cde1116e86b3fbabb5f89045cec9cca322082dfe02ffa85a509524b0dc03c",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 110.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "67b47ce82fc3dfe91ad6a31ba8acb4a73e1a3e895e9ede832869ce503fced0dc",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 86.2
+    },
+    {
+      "format": "listen",
+      "item_key": "67d229c6617b26bcee63a0d0d72a8db2429d8305fd4729509d5faccf9d3570d9",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 297.4
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "6c2612b23d6c52b1d1dc198e64587f038124e4bc491a18025b9f28272b7cf079",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 6.5
+    },
+    {
+      "format": "listen",
+      "item_key": "6c38a91152add886b8f973174d26ebcf4876d071f2763025044c2ae8c360a4bc",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 58.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "6c3a0d6b0769e97ae6cf9b8be592544169715c0d859bf46b7a7e223098821fc1",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 11.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "6f40348c4215173aa46cf1fabea5ee96bd199daa68955616b36e57276ba70f61",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 67.5
+    },
+    {
+      "format": "listen",
+      "item_key": "7078479910ae9b4299e027d36c0b4b4cc38e0136a7d0d65ce4cadace4f152cce",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 3.2
+    },
+    {
+      "format": "listen",
+      "item_key": "76a3b0d31ed5dde3962a4cc741cb0b998d0747c7fee0e20b314712978d6fe7f5",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 552.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "784a55be1b54ad9577bbb5d60bfe78ec41529fbb2094890f7141a0d3a67630ce",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 116.0
+    },
+    {
+      "format": "listen",
+      "item_key": "7dd54f537f6dd5abde94abc3d743b923fff3ab6956bc90d0ee5ed2d1e7bc98ca",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.4
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "7deee1c31f4e0109968517aa19351829e54bd077503ad72a5415757f05c4664e",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 116.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "86ea297bad4e6c6e4bcf295e4453cf1acbc1ab758d9468626d3561776be4a018",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 116.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "8b18a6293658297321bbc7bf40507a159fd9beebd0d332d80db8d623a397ed72",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 6.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "8f59cdc9bd656259e29e41e75f56f1e8845d669c5f81550fcc2423dd605b723b",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.75
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "922733135eb214111d48a2f0afe4866250cda4a82161558584d7fe586879e027",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 116.0
+    },
+    {
+      "format": "listen",
+      "item_key": "930fdb0a7a0947070b80cc480f55a75a395e27d5bfca11586e7a9d47cec63320",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 297.4
+    },
+    {
+      "format": "listen",
+      "item_key": "931e1eabb12cf1728aebe91708216ce00299bdc69d9fc442fe8b37cf3903880a",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 5.0
+    },
+    {
+      "format": "listen",
+      "item_key": "963623f7db210d23b910015014ba20d4cc5f9647b3c89e5d2040f65d98a96ea7",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 297.4
+    },
+    {
+      "format": "listen",
+      "item_key": "97bf4d9ab6388d33062a8aa1cffcf4ba2095ff23b81f732ff540b29d074a3a0e",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 20.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "98492ba3988f9ba8d913c6a114981af6ebde5221a59062ff7273127cc3b03cf1",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 113.2
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "9abf82f03c5734fa3f33695d41312b77679b839ebd0eebd9b93b10e1e7b30f4c",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 5.25
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "9ae0369b05d701f0575104a96f65389587fefaa56c2a40324204c4c2a803d4f5",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 650.0
+    },
+    {
+      "format": "listen",
+      "item_key": "9c5c839ad78a91f65db79e38c12d7f5f00a36106492ba52cdb50c3f42d2dd349",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 20.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "9faea07d8d5dd7d1bf13b3d74d71e35fcc860ca566d8cd46d0167a3664b5b8e7",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 3.2
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "b14de64d01bc6ec7444c584f62de8d2014657d58a9eba7dbb94f037973706a62",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 5.25
+    },
+    {
+      "format": "listen",
+      "item_key": "b9924daeab25f28b1679864e1ce6f3172172c97b02ceedee37124e798ea20073",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 552.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "ba16ac4e2f10e0533e0b22b60c62718077652f0348f328a2f6e199cf7c4ce3cd",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 3.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "baa396d1284221fdde983ac5beefcc0f1ac49bcaed299db876d11118dc90f362",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "listen",
+      "item_key": "bcd5fb0f59c2bf5198022f8f4aa164d5ca88617530d3d2ea6b6574c0d77654ae",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 58.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "bd76bb460263e02ef0df6ddf4a4f686cfe20b8157a3ed8e31a6e94289ff0ad18",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 86.2
+    },
+    {
+      "format": "listen",
+      "item_key": "cf04da3fa47ea8c8c09cfe3c38585bb661ecc3b6aa4d64f40685231448846114",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 1.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "d2fd5851867dd8a89a7b6e85535fc4d640c4de1e480a4e32a99058e69a223733",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 326.5
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "d4b7544bfb4bf4a138b81226b57ae3c5c5842f795c82760b16470a0a1bbe1ef6",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 177.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "d98905909b9ff5c6b10bf9f06e152305f08a6566576f3ea1f8a41af5367c5719",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 5.0
+    },
+    {
+      "format": "listen",
+      "item_key": "dcc70d98a830fbda14c0304e320dd32cca699cc5993d13b489e6b80b00ae676c",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 297.4
+    },
+    {
+      "format": "listen",
+      "item_key": "e2be65b59205b3913f47a79893063d7fee912a61027be35f8bc1ee629c040e5a",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.4
+    },
+    {
+      "format": "listen",
+      "item_key": "e3cc1ab5227f1ca2860a091ce4e1b38b42771920fce8208023e30e0d45efe84e",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 3.2
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "e526f8a379415adb85ee8dbb8ecf949f60ba2b38e4f15ddadd7c380f9f74aaaf",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 2.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "e5c999c75d3f23864b91ca0f285a3d94681adb3326465f535d55460c2b3afd46",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 3.2
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "e80979b132fc2657dddbf206979f1399fda4364dab1dc9fa1714dd715cbb651b",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 3.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "e9bdad745dc2bfb5085dd597cd3ddf20d3b90ccafff840c14d76691904e34890",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.75
+    },
+    {
+      "format": "listen",
+      "item_key": "ec700541bd2946f3f40b32259985188396f1230d1ef2abca548fd24ecc268286",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 3.2
+    },
+    {
+      "format": "listen",
+      "item_key": "ec9d4d37601d6ef9e807e627f7a1e4b92e1531592c5bb9abd055ee0eb62afba5",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "en_es",
+      "weight": 20.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "ecc0de695253a698bb96d5b68453f63f6c1870c38f342dde7126a12eb3447531",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "en_es",
+      "weight": 2.0
+    },
+    {
+      "format": "listen",
+      "item_key": "00120ed32a88af448501857a94cc864b08f9b681236beb117c10b4c8547e8b50",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 169.5
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "00b136d49b10a5ea97e67f230b63bc1c3bce64a79c67140e5769ddbc2259229d",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 6.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "01e87fd783d2547c061ddbb035b7efc76d2a1209fb187890461ebcd4c631debb",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 2.0
+    },
+    {
+      "format": "listen",
+      "item_key": "0329e42cee8490f80f984f32ede7b74427cbc0c1baba9adc4061656f28e2bec2",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "05fb81562fc4fc0f9d159c47e0cc9aad7809c1acd427bb8dd13af2c22ea5820c",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 137.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "070bfac2245cd39b1a1ef0d6bfa5c391d91416aac4153f9f5d3268d03af2df47",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 5.5
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "084694629394bb681ac5f1575adb7ec95d1a4e03f41333522fe43ea7c2c1677c",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 137.8
+    },
+    {
+      "format": "listen",
+      "item_key": "11013d34a8a7a797658ae82e14d9e7bca1576a03309275496e4f76b2598fcfab",
+      "length_band": "4-7",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 1.25
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "11a9b77a7b8c5a40e69d3989f102b3cc8b3b450a43dd4554f28e97d3b829caf1",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 106.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "129863ade1e28bf891d5bfe0abd82bc59370ce98e92a5b8e1d40ceb99a27ff80",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 193.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "1480ecba244ddeb30c9283ea21d8ce3076679e46abb51f0272f8a162144e2974",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 137.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "150ebeaa757abb5af659dcab7c504abdfe6c3cb4c80ec100bef84665a5c80751",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 6.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "154fa33dc09d5a335634ae33fe516a0932b95317d932edea349dd65050f58470",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 11.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "16b1ec49c9c380aa4632814489a73efe10ede2dd417f51f44499d8f8b8388ea4",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 100.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "17e2786a4ceb3c3fd702c6ff995a8bc84c0254955505887618f7fec6884b37e5",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 5.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "186d251023767a73b67452f5380d320090bb64f9415c12c239e4d8a19184ae3d",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 19.0
+    },
+    {
+      "format": "listen",
+      "item_key": "1b1e83abdfbf537745f0d9d2d76403d3a6d07070b329576e17410e61f977463b",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 240.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "205cb309c6a1820e6687d4d12ad995e8fe479e3de20fc3439da0f8ebe01be6b1",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 169.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "2456c1802dc9ec2b88bb095792c8163621679bd1f12ea47815173ff07072fe2c",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 7.0
+    },
+    {
+      "format": "listen",
+      "item_key": "252c67491dd9d9f6cb97b04ca70de574a2753668c282eccef481c0cbcf9875ae",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "26eb0b79fc2abba39d4ff77bdb11f6931e8674b4c9c188525de29a274b6ed551",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 5.0
+    },
+    {
+      "format": "listen",
+      "item_key": "27edb4deefa3b08bddaf483f3946574749f8f56a59e899e3651432b3ec048da3",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 5.25
+    },
+    {
+      "format": "listen",
+      "item_key": "29d407bd7db5c9894aa178009b3adbc262d92d3158ec7d03be304a106ac39e62",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 10.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "2fb1891cac96a469d9fee1aea7eb3936eb0ee98520b5f6d195f2e787e7c8ce91",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 311.0
+    },
+    {
+      "format": "listen",
+      "item_key": "2fedb71f59c32b9d7d2165d0d7fab6321ae5bdaea757a8223770667264fd13d9",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 240.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "30766466fbadf92718748c293e8b6dca8def4c6bc09eb05ba3662a1b2c2fa631",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 5.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "3183eb730785cbd1d5b9303abe901fea6f60213f748947e0a8bfb7b4abe95fcf",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "31e3cae75170d8f87d96f23d838248dc8894ec38542ec535e5ef57cfb12c8e86",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 5.25
+    },
+    {
+      "format": "listen",
+      "item_key": "34478a4df9ff7d4f4eb395f4d38cc9a5b50fcf8f023aa82600d72fc9386f268b",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 10.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "355b09705e80094a9cb41b5e6f93fef1b519416691851fe041b275c35a189777",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 7.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "3858620051514e42fd60bc4d999b2065f9d378ada5e4c51b9adc13a0fc9fbf0b",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 165.4
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "3928fdf14bc4d599ae6c8fef4d8486f9cf3185b390a584411dd51bbd7e88bcb8",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 19.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "3b2e01eac4bf27be644c0c0aec9961ac2b92c58c1ab0db1b42815eb69545defb",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 4.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "3c0045b657422c10851f9da3c2b3b81b2fb4cacfc6643496d8aebd246a35da71",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 9.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "3ce44aa2d262fc281baceafbbeac37448119544a27b8535d18c667d764b89cd3",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 2.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "446105acf2841b1d1cd58870b51c5b37dccc5ac8e9cabe9d4d4d03a2fdbfa1c1",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 5.25
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "44ea567201eacca849c237afb300660b883b712c246a496fb08ddcd12018c019",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "4564c3e6bda6444c24c2a2a33a3821e2d844a4ed9da20c374f6e305f759e080c",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 165.4
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4b9cfda7d0c98b199d04e5bd2883bc4539fceaddb80cc3a8f95329f43152956a",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 106.8
+    },
+    {
+      "format": "listen",
+      "item_key": "4e31d52841a235d81a8470bd60c9638b6168033953a9502ddb26ebda19e258ac",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4f31ce124e60ca4441e010fbdc5e7d166048bbb368844ad16ef329c6d72ef1c6",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 5.5
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4fcdd7f0500e9d609c756285d83e8ae80862a63e812ec0f187f81e1cadbf77b7",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 137.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "51629b8783ed76bc22f4112fea2f97c7b7b9abbb588e4aab7f7374ceda35ca3e",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 19.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "51dd82a78e6dee6f3fac8d2188dde34b38d71d145d7e5c355bb3b156d9c3eb36",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 193.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "529f1b9de121e3783a2a037229202249c08c6c45008f48018da9844f69ba35cd",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 137.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "52a4436a2d941c4a635664bd9c4ee63b0a721607080f616745b724a6c23f81e7",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 311.0
+    },
+    {
+      "format": "listen",
+      "item_key": "5f4e8b87364c7fe49980220d9bebaa92b6f525140aa2286608df3289fe4e2910",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "618fa139ebfaf8b1748ef96cdb96e0d6647e71aee1e34ba5a2387b90273755fc",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 4.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "623d79d6ea37738a3490d7bb864ef477028c748779d33a76144a7382d4b39479",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 7.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "65425ed72de4a45c964488dd417c04369f0e77486792afcf109f72a2f9f3091d",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "67c7e2fbca68fbd6297851e6d9b5d74bdaeed3b25024ad5939f97e299d7bdcfc",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 2.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "6804a626c1ceb9f1865af23792eaebe7436aaefbbbeecebb28cdd726043a2a48",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 4.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "6a996e8a1f5e1203e4ca2849a445f96af04b570cd27f973d6e2d40ee88a1690f",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "6c2380234ad95316e4a5010fff5c17434a4f29a54feb32fa3961c93654390d2d",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 2.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "6cd618b806b631fdd4dc73ab0b860b84c611237b09e0f3e9f6638e55c9224245",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 340.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "6f09db5941bd7b5b8f0dc64f427a27ac9ab57cf7d6ce6d5ebff7bbace54a1162",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 193.8
+    },
+    {
+      "format": "listen",
+      "item_key": "7035ed0bdd31ea1027597c7be4867e7ecc619f8c251265bd1f5872ef816113ab",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 15.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "773f1cd0b4a6c2700dfecc1e699d6b4f005b85177d7c8d7d7349544de6215682",
+      "length_band": "4-7",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 1.25
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "795dd24b29c9b32b43a9e9f644a9b4663886281a4dfda5741f565eec28d8aff6",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 6.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "79ad1272a06cc279d3ef4ef2f71708ec13a5d22eade94a5800be2586793953f7",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 7.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "7a0ae41cbd56b9698f5aa7014c1d2afacb79f636411624def1f96a116026762d",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "7a28b7d20ad1844fe79e0b1b19d8aa50e9d27d75e5a3f11fc5747c53d1c7001f",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "8063e44d91c65e2ffe2c18cc0819a5416b85c561d3afa1e773ebf51bf4fa9bdc",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 100.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "828a6327806e53402f54ac10a48de3a6e01ebe650e053f1c5898ae17b5df21f5",
+      "length_band": "4-7",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 1.25
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "854bffc84553d6a0fe0ffef0c4aa09b49399c3eb170fd8ca865bd9c7e90cd1f0",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 2.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "87dae4dc768838c5121ab72f645b0df76fd051bf85e2650227d6566eb411c7c2",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 100.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "8dd125e9ddb621a0418bc9f8c9182333bfd503a73e13701b0375516a5050e310",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 5.0
+    },
+    {
+      "format": "listen",
+      "item_key": "8e5169812f89dbe5699ebd8a9668554d50892d03a2fb19d23bee994a592a7928",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 240.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "8e5af078f1363027d1367dbcdfaebf2a18bc9ee32cd3d2666e9db8b97f30252b",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 106.8
+    },
+    {
+      "format": "listen",
+      "item_key": "93786556c4e8201ded2ca54c7dcc6bfc5e2c112bb12bdeb8298394d165ff371e",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 169.5
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "981e7f049c2f1b2399b07d4b7863c9e7b952dbb8d50a7aee12cd1659bd9b3734",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 106.8
+    },
+    {
+      "format": "listen",
+      "item_key": "a1913ae7f46cc8203bf419e3cb366dc552f815836a73a787f00dbe42539e160f",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "a374a0af38c4a1f201ad92eaaa0b8e2e63f38304f0af5b022d10b4ff0865b87a",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 19.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "a4cdb2989a8a9c80206c66bec3663408da6d41fee60a4e3cafd8b38a744e92fb",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 193.8
+    },
+    {
+      "format": "listen",
+      "item_key": "a58b16256b4027572bfd2cdd28edd8c9d55e155e03cbc5ebefd6daad34b09794",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 10.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "a66d7514829a64b6a91eac152179c36c3b86ef0fe738dda28326b0cf331ff6e1",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "a8236fa4ea8de5c40ba171482755f5368820452c0a2861047db20429f964bab9",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 169.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "acbc60a48fa8dcde3365bd23ad5e5cfa51fd28f925bb7b6a40fcdb4c13b08e3c",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 165.4
+    },
+    {
+      "format": "listen",
+      "item_key": "b37d227e689a64f103e0d06e892ef0de462df68bfc5e86c908dd7573e40e163c",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 169.5
+    },
+    {
+      "format": "listen",
+      "item_key": "b3b0f10044274fbe833366213de1591eae4a87d66d96666cefbe32f6a24ebdf6",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 240.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "bd193270143f8c99abe34c66911f2fb1850b2beea2c3274cf45f94bf142fc083",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 240.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "c8fb121044a574c026ad4d5b23acc4aa04ac20f49533d8005d911193868aca28",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 9.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "cd8c63b5a410d395b8f1a3291ee2e59812ba8ea533a2499eaa52c55e7eb8c773",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 7.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "cfa07be57a50630d3892aa2309fc462d55d7d477727adbe919862c1e9df6deee",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 106.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "cfc62d02ce105e59b13cdd9409c57788f02152d7d5698b999dfc47127a4f4e18",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 165.4
+    },
+    {
+      "format": "listen",
+      "item_key": "d105e9fd96cf14e9045f12293a2f3f5fef88b3b1c2a8a2a7027e9ec1bf27e059",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 340.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "d2968268503c11c9ade750901d8664e3edd22c51435e6a3ef344de5be1ba3460",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 15.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "da744aa325cd6af3a3a0937e68fa209e04551fe42b6bebb0d748bafbd0452cd5",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 240.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "dc6bcbefa002554ccdef9e298d44d0735338bd33410af0e131b903ca72c79ff8",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 11.0
+    },
+    {
+      "format": "listen",
+      "item_key": "def262ed6fcbbe1e894b02544cdd6670144a6dd689fa84b70e48be04c829c4cd",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 340.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "e2744ee1da7cb317d990739b21663a0ea319c4c98e4d4640968b31e2251ccb00",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 11.0
+    },
+    {
+      "format": "listen",
+      "item_key": "e2eb613771a1c2f313f78a935b76700fcfaff1d5be4341ed7b7c2a99f7539d77",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 169.5
+    },
+    {
+      "format": "listen",
+      "item_key": "e35be86ddff70e5b4f019c67dd4412c4e8833559c3bc2d977c8c94a5976efcd2",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 9.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "e9cc9df9e445c741d7edc245031a9026fbe0e518e1172ba73b59446b22be4fc4",
+      "length_band": "4-7",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 1.25
+    },
+    {
+      "format": "listen",
+      "item_key": "eab88cd3352c65cbd60dcb2699bafba1cd6b9ca857949598590fe66220957dc3",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 5.25
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "f0f60d32a1d28f880125b4ca2d0abf408b2cf090fd612e95adb0eb1d3e19c277",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 165.4
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "f4903cceb36ef44b31132f23bdab9a87f1662c9e4806a012a8c93a5d42dcbf08",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "f67176469810637e7a7d9785d61cf54cb7e8cad96b101d575f30f382d6fdada2",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "es_en",
+      "weight": 15.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "f94755fcb37d2883e739198c458a58538943290c87c0b9b7ca5474cdb34c2b21",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 2.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "fd9da37fcef7cb18e7dfd3388323b800f4b1413f6a12f5ce2a3853a998f44f5c",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "es_en",
+      "weight": 193.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "00bed0ab8a270781dc6fb8ae308d31593ed0d4ccd7a01744d657a9a8289b7059",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 3.8
+    },
+    {
+      "format": "listen",
+      "item_key": "01085f6b3ae546b58aa75c6abc0901075da16f2ef76ea7d5850a96b84211467f",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 2.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "0144bf07837dc2138e43b644c3b71bb2fb72408cc50720c82f6bd83fbd53f11b",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 9.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "02dda94b051fbbe4b33d7810d12b36a7360e8e8caf8fb496e1c7abd55ad1428b",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 103.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "039672678728082e7160c0541fb1a331a5f5a0e545c9d1e7bba2c0608172d622",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 94.2
+    },
+    {
+      "format": "listen",
+      "item_key": "045eead0c095dfa7080e1bf7012af8632e363459339151fdc9b94dcb51849e84",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 15.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "05132f5bfd160097f29333becb5d88920c5ad620c7050a709a2c94fa2bee2618",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 94.2
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "05de3b133b715283e12a3ac2575adf2b63882dc262c63146a9cc9453de480741",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 4.4
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "0747000e029ee9ded9f1ba9ace26f80c46c825f921a4cff77fe3ea927e45b3d6",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 4.4
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "076d9ade41a23954b343f49591281ed6549873d58cac7ef035f5ebee6192d5a1",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 239.25
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "0a5dec5126896bb678a4398c2e36df11447bc678a65050310668be96659a15b8",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "0dbbd9f95bfec0ec46ff854b19916b966940daa158188713819252d4f8e20124",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 103.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "10b9e3cbbe984fefe977a86cf6f16de2798bb14991a2cff476e9ed1d603a4e31",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 188.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "12f832c71f6ff537af6423a04fbdee45651b1bfcbf989e4b3841b32ed4fd61b7",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 11.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "138ca5a786571492948dc02056d75ff6f1ea3e5a392c920c9ca1eeeeba06ebcd",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 3.8
+    },
+    {
+      "format": "listen",
+      "item_key": "1cfbfb0132436d2c56b487915c09c202fc15319b653ddcc5f1ac798f32e3a919",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 3.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "1ddce3d89efa8e217acd5a634b081e37b1b3c4622af66f13c214cc2be67e80e4",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 447.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "227da65b73d3952591128d83ebac002be20c5c4896aa1ed87cc3357266971e98",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 11.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "23c42ad7d6d234d3a15c7ee6e3509d798af5c562b0d7ec690b7dcff14766b1e0",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 9.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "269bcd1744b12000a232131189fbaf46e39fcb7d58a59f7c71355f6b161b5cac",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 125.2
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "28ee042283fe4512bcbd5c15f87c060173ca2071f49a3da7fda19990a5594317",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 146.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "2b8375386630ba8fc0dd2a0fd2f7e43ab252f93b76f739e3caef4244ea4d171a",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 4.4
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "2d0dde63267aaf962004494e477b5fda3c72865d7b7446f725ebe8fd4a417656",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "2ec951f0e838725584427bcc8ce337c1889984f8b92d02f7d9f7d0c850e2bef8",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 8.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "2f3f74ab81acb554f74441f76f99f86d9df185564076bdec92ee1732b2bcc712",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 146.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "305ffe0071940459f041c4172b5a0a9b67e52ec5e4341510c268565310bc2d73",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 188.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "34e60d8a09051d791a854e8b379e000ec8da24287458a5d10a95d9c093eea204",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 10.0
+    },
+    {
+      "format": "listen",
+      "item_key": "35b408279f487bc53c3b72f6e03952de19614aa7ff8ad79827ad2557159a4be6",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 1.4
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "38f6588adb5d505ad14015aa27f09949f4a20831354b57332052ada58a64d947",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 20.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "3d73725ef5981271e7f5b2b5a25fd25de2026a498fd002da0b22e9f79b11e2f5",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 38.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "3e4a7f806793f205f33db717602ddf2c68a105ef950222294b2235f4816193d4",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 11.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "3fa2cf0a6bddc6218f1411b1182e9fbdeb24c1d1293087551d420916fac634cc",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 146.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "40b01ebea2e5640445f9ac3b1998aacd818919afe1d51264c428fc743f136134",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 14.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "41348c04c7863f3019703a7d236720caa2a2796619f0909bfb70e78ce79b32db",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 66.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "4190eda80317aed86ae81c8a76307acc0f60f66f55a2872ffd2e619e0f46bdb2",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 103.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "41e5a6a6fd81a95d789a7ecbeb0728b4f21282dbd9380cf99c6b56db9c957a86",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 146.0
+    },
+    {
+      "format": "listen",
+      "item_key": "41f7a04e8c43877f821e9fa6ce1ac1ec8d4a3342341fbea91b4258c9e4c7573b",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "43cc5d4af2bc8029739ecfd5da883e655bdf8f29fa96572b4b6eef7cbdf10aa9",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 3.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4414c4f051ca37b887b6657473b684a949017e03f8328c6045846bed8e1b2626",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 10.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "45776bfb231cb42effecf3d6a423de925d94b1add56a3fa3c1b9bea9a9ee4849",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 239.25
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "45a08778525bb9af8352b10a285cf3a9550bdb95fa9bd5d47fb6b36d2224adc5",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "46a0b3cf3f84f8d5a46fa4af359a1f91cfc0c3ecff3436d4fa1393b66ee52467",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 3.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "475f4e9bc48a63b8a59928dd7c8cb9b9584ff24915005cd142e59efd1694aaae",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 4.4
+    },
+    {
+      "format": "listen",
+      "item_key": "4a2161400f9b229b3bcc285a73560c19891be7d0000f48be58911c0c05cb7c89",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 2.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "4b8534c5338bd859fe3cc59bc2ab3dd739a0443eb29e52877ed95275ea049e47",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 146.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "4bac1dcdb28433263c5b6bb0304f258644fbebd1cc29b8184fbb6d8351269f3f",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 1.5
+    },
+    {
+      "format": "listen",
+      "item_key": "4bfbb41efc2b8cbe2e68da0e6efe18eccf6ccf3f8b39ae43caa901396843216f",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 66.0
+    },
+    {
+      "format": "listen",
+      "item_key": "4d0cca6acf7c845302de5d29bdf623cb5eb466d395af9c052d6ce95258d0dd7d",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 5.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "4d793763ab61fdc80d84e0e5670e53849f9a36cd6f87da3690d0d02d3851ab38",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 20.5
+    },
+    {
+      "format": "listen",
+      "item_key": "4dc8799d72e2a416aad3508bb734f2a1d3633f413a14a4ab7206a778a2bbdf1a",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "4f1d1c2cc9e305810579c58c6373061668cd495eefb8c3173045b53996456179",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 66.0
+    },
+    {
+      "format": "listen",
+      "item_key": "502383a034edbd03b025b72978e5df54ae012ecde9705bf1d25af2162c3f6561",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 15.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "51391f096cb7f82654a684716862d10f10eb9d58789c3ae1fd6c6f2bda21b52d",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 196.333333
+    },
+    {
+      "format": "listen",
+      "item_key": "57baab74b02f446dec1fb1a36dd2b218daaf4e700051aed48cbca9c19a512935",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 5.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "583797a8d041f0cf5a4430316a597e4f72396627f2552d7d13b4c5e0b060105a",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 2.8
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "5b45c84fd2ebdd25147a1e229e4b161424ea299be5f128a85befb5a5f72a53ff",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 94.2
+    },
+    {
+      "format": "listen",
+      "item_key": "62ed9547b8b954bee456cb9b07e38d3e11a50d64c0d7f1ce2b5b220d5904f531",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 125.2
+    },
+    {
+      "format": "listen",
+      "item_key": "632df6eddb83e3e5297f7fd4bc138ec5313572574540f6b88d80957dd2be2ef1",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 8.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "69c75fa563eff044a744bdd8d6f828bc64635ac2962ed8ad0b445ec6e81cdb75",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 66.0
+    },
+    {
+      "format": "listen",
+      "item_key": "6d0e0c86e3f4e55b9bdca97ebcaca799cfb5644694f207884905abf1f59a0457",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.4
+    },
+    {
+      "format": "listen",
+      "item_key": "6ee8b580c754e86e928faeb45ec11c3da4ab49606a8d1af9600185f0c3983ba3",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 125.2
+    },
+    {
+      "format": "listen",
+      "item_key": "6f258e003a3e88c99d682458cdaa7c167280093e0c61e0a55f9565088597b9b3",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 125.2
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "6ff03f17d8384ad1d8be127d651a13f97402a53d698a8d20a12688a612d3a068",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 94.2
+    },
+    {
+      "format": "listen",
+      "item_key": "75d1842b86fa942c51bcfdd29fbdb28de0e1538498dc23ee313085083d89e7fc",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 2.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "75ee7c29e11e512540be18876d142ce6c433e9065790bf03dbaecea4d0660e1c",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 3.8
+    },
+    {
+      "format": "listen",
+      "item_key": "761c569a0a0f2214f2ee39e63cd8ed2582835353df2fb8dfd9d0d87d66e7d578",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 196.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "76f50982ee455510bd783951fda84e1fc23c1f16c720d2e2d19bf3be84b2d5bb",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 103.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "77b49ca241c457a3fb8ff00105fb7d7d8a4133d12238c30a5a1a3e5dc45430d7",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 5.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "7942a3579a7515f2f86d1c579da4354f44cd86d7c9b8cf07993e6a85c0131519",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 447.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "7b93655107d7843d19e86977bb645ac56881dec95d3721b504c945be6a34a78a",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "listen",
+      "item_key": "7cdc6f2d52f7ff51df90491180144dfe14fd047bece9cb1de0846ee2ba34b7da",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 66.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "7e7d9e71ec9e76e05d46ec136e87dae0eedf0e0e2cf10c953dad2fd4bce243fd",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 239.25
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "7f960f35749b8f66da24f1159cd18d1eb1df7eda01cc7b2dc70adccf3d70b20c",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 4.4
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "827b9be632b295f43b60e3d2c3b0465a45c7c2d7c9f233039a8f01bb203cb7a0",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 3.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "848b76fec115e5e1ed84c2925e94d03f28aad015b4ade41ebc18c22d4f051af0",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 3.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "86d09a5e8c3f079c8e21d5fe3e002fa4180851fce0dfcc65a5bba80c65f194bc",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 14.666667
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "8b45e1aae1da840df7aac7b16aa960c10fa393283fa4e4e2f6cee6effb23f995",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "8d33135a751c9fdd964e0dd989e481dd0df6662804766cca4aecfd5256e5655c",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 1.5
+    },
+    {
+      "format": "listen",
+      "item_key": "8ec27c2694a50b990da722f2810b814a06ad5d093f0ecd3572308bb35b4c49ea",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 125.2
+    },
+    {
+      "format": "listen",
+      "item_key": "93dba6f629fee99eb54dbb4c1c1ec1ce52d506cbf9c3c7ce44c3dfa25533920a",
+      "length_band": "1-3",
+      "pool": "flagged",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 2.8
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "9695449ec9181e56f9dfabb97de1c509e2762c17a639381c7eae9291f5d0a14d",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.5
+    },
+    {
+      "format": "listen",
+      "item_key": "9a8eef3e25e0fe1767dc91d1ae7a34d4eb2dc138c2d5c17182db4d02a52e2f35",
+      "length_band": "4-7",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 5.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "9e0ed674af7c9c44b11dc3dbf60c5bd8dfbfa2b67599a05569aa05634dece7f8",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 2.0
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "a62f8a301beea20ac3c284aca0c75897236f057588df3e465c82e1c06a1b27df",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 94.2
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "b0138c2546df35ef50d798dbaf1036fa572daa701f093254975a3618b5cf9987",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 5.5
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "b0684041a87cc901a6dc4b3a3a7b699e860264ffb9c7b8acaa5ce9da11b667b9",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 1.5
+    },
+    {
+      "format": "listen",
+      "item_key": "b21142a08e7f45579139a585e865e1833fcb7f189538d457f6eabc886f69bf61",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 15.666667
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "b2a75f5c5152cf750b8477a1b5e155b6e428060f59f100eafe7440ea610ef766",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 38.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "baa44d70aa7b99545f33ebcc451abcd026202b88f2bef1ee5c6b0fa71c60633a",
+      "length_band": "8+",
+      "pool": "contested",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 2.0
+    },
+    {
+      "format": "listen",
+      "item_key": "bb4e5fe488b883175d5c56a9bce32ad536a64ec940c7f06a664f9364cd266a32",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.4
+    },
+    {
+      "format": "listen",
+      "item_key": "bd600db1c23191e5a3b3670723121f20ca46442f9c1f1f75342a6d8b32c2e01d",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 1.4
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "cfdd30c8f0b38a4a54e28f7b79592f58b35b3532398f6f4c3de39e08b6be86db",
+      "length_band": "8+",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 9.333333
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "d9344d60e6c6d438a8e898c5c65e208f96b963e64f3f83e85f3df1edcb37c9cc",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 188.333333
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "e009da9bf3b56ad109a47aebc1779553bb0c43e7014e996358b1f1d2109b92d0",
+      "length_band": "1-3",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 103.8
+    },
+    {
+      "format": "listen",
+      "item_key": "e90ba86338a0831763d035faf21b0256e0217195a80baa10ca74486e7f2649a0",
+      "length_band": "8+",
+      "pool": "plain",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 1.4
+    },
+    {
+      "format": "reverse_tap",
+      "item_key": "ebc8dbb866e3b2f990e0275ab716cd797d53c559b06989e3960b638254252ebc",
+      "length_band": "1-3",
+      "pool": "contested",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 1.0
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "ec9929a31be81b023ff46c8d068298b52a8f6ce58bcbf7e58b85075b145a5f72",
+      "length_band": "4-7",
+      "pool": "plain",
+      "reviewer_b": true,
+      "track": "fr_en",
+      "weight": 239.25
+    },
+    {
+      "format": "reverse_translate",
+      "item_key": "f4693f9c9f895ab706cd9e600fa2a30743ba76ad69eeb235fe593f2f53b08eaf",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 14.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "f55c1b686d41cd01908d01aa08b6c4ea25178a1f21204196fb958a03ff09632e",
+      "length_band": "1-3",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 8.666667
+    },
+    {
+      "format": "listen",
+      "item_key": "fbf1a5ce4433b591bc64cd3f52a4772fee76c7cb9436ea1d48c7d7f269062415",
+      "length_band": "4-7",
+      "pool": "dense",
+      "reviewer_b": false,
+      "track": "fr_en",
+      "weight": 196.333333
+    }
+  ],
+  "length_band_bounds": [
+    1,
+    4,
+    8
+  ],
+  "pool_quotas": {
+    "contested": 20,
+    "dense": 25,
+    "flagged": 15,
+    "plain": 40
+  },
+  "population": {
+    "en_es": {
+      "contested": 78,
+      "dense": 3949,
+      "flagged": 34,
+      "plain": 4963
+    },
+    "es_en": {
+      "contested": 159,
+      "dense": 2092,
+      "flagged": 61,
+      "plain": 5488
+    },
+    "fr_en": {
+      "contested": 109,
+      "dense": 2303,
+      "flagged": 55,
+      "plain": 3648
+    }
+  },
+  "reviewer_b_quotas": {
+    "contested": 8,
+    "dense": 8,
+    "flagged": 8,
+    "plain": 16
+  },
+  "salt": "taxonomy-pilot-v1",
+  "sample_version": 1,
+  "seed": 20261119,
+  "taxonomy_version": "v1.0.0",
+  "unit": "distinct sentence (one item per token-word sequence)"
+}

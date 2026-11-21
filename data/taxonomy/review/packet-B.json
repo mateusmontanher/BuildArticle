@@ -1,0 +1,5766 @@
+{
+ "packet": "B",
+ "kind": "AI-assisted independent review packet (not human ground truth)",
+ "taxonomy_version": "v1.0.0",
+ "instructions_file": "reviewer-instructions.md",
+ "subjects": [
+  {
+   "id": "adj.use",
+   "name": "Adjectives",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains an adjective used attributively or predicatively.",
+   "criterion": "An adjective describing a noun or a subject (big house, the house is big)."
+  },
+  {
+   "id": "adv.modifier",
+   "name": "Adverbs",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains an adverb modifying a verb, adjective or clause.",
+   "criterion": "An adverb (quickly, always, muy, bien, tres)."
+  },
+  {
+   "id": "agreement.gender_noun_phrase",
+   "name": "Gender agreement in the noun phrase",
+   "languages": [
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence has a determiner or adjective that agrees in grammatical gender with a noun (Spanish/French).",
+   "criterion": "A noun together with a determiner or adjective that must agree with its gender (el libro rojo, la casa roja, une voiture)."
+  },
+  {
+   "id": "agreement.third_person_s",
+   "name": "Third-person singular -s (English)",
+   "languages": [
+    "en"
+   ],
+   "definition": "The English sentence has a present-tense verb in the third person singular (-s form).",
+   "criterion": "A verb with the third-person -s ending (eats, goes, has, is)."
+  },
+  {
+   "id": "clause.subordinate",
+   "name": "Subordinate and relative clauses",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a subordinate clause (complement, adverbial or relative).",
+   "criterion": "A clause introduced by a subordinator or relative word (because, that, if, que, quand, which)."
+  },
+  {
+   "id": "comparison.degree",
+   "name": "Comparison and degree",
+   "languages": [
+    "en",
+    "es"
+   ],
+   "definition": "The sentence contains a comparative or superlative.",
+   "criterion": "A comparative or superlative (bigger, more than, el mejor, mayor, plus grand que)."
+  },
+  {
+   "id": "conj.coordination",
+   "name": "Coordination",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence coordinates words or phrases with a conjunction.",
+   "criterion": "A coordinating conjunction (and, or, but, y, o, et, mais) linking items."
+  },
+  {
+   "id": "det.article",
+   "name": "Articles",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a definite or indefinite article (or French partitive).",
+   "criterion": "A definite or indefinite article (the, a, an, el, una, le, des)."
+  },
+  {
+   "id": "det.demonstrative",
+   "name": "Demonstratives",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a demonstrative determiner or pronoun.",
+   "criterion": "A demonstrative (this, those, este, esa, ce, cette, ca)."
+  },
+  {
+   "id": "det.possessive",
+   "name": "Possessives",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a possessive determiner, pronoun or 's/'.",
+   "criterion": "A possessive (my, your, his, 's; mi, su; ma, leur)."
+  },
+  {
+   "id": "discourse.interjection",
+   "name": "Interjections and discourse markers",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "definition": "The sentence contains an interjection, greeting or discourse particle.",
+   "criterion": "A greeting, filler or discourse word (hello, thanks, oui, well)."
+  },
+  {
+   "id": "exist.existential",
+   "name": "Existential constructions",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "definition": "The sentence has an existential construction (there is, hay, il y a).",
+   "criterion": "'There is/are', 'hay', 'il y a' introducing the existence of something."
+  },
+  {
+   "id": "neg.negation",
+   "name": "Negation",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a negation (not, n't, never, no, nunca, ne ... pas).",
+   "criterion": "A negative word or particle (not, n't, never, nobody, no, nunca, nada, ne ... pas, jamais). A bare 'No' answer counts only if it negates a clause."
+  },
+  {
+   "id": "noun.plural",
+   "name": "Plural nouns",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a plural common noun.",
+   "criterion": "A plural common noun (books, libros, chaussures)."
+  },
+  {
+   "id": "noun.proper",
+   "name": "Proper nouns and names",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a proper noun (names of people, places, months, days).",
+   "criterion": "A name of a person, place, month or day (Maria, Monday, Europe)."
+  },
+  {
+   "id": "num.numeral",
+   "name": "Numerals",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a cardinal or ordinal number word.",
+   "criterion": "A number word (two, twelve, dos, quince, douze, first)."
+  },
+  {
+   "id": "order.postnominal_adjective",
+   "name": "Adjective after the noun",
+   "languages": [
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence has an adjective placed after the noun it modifies (typical order in Spanish and French, reversed in English).",
+   "criterion": "An attributive adjective placed after its noun (casa roja, voiture rouge)."
+  },
+  {
+   "id": "prep.use",
+   "name": "Prepositions",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a preposition introducing a noun phrase.",
+   "criterion": "A preposition before a noun phrase (in, on, with, en, de, a, avec)."
+  },
+  {
+   "id": "pron.object",
+   "name": "Object pronouns",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a personal pronoun used as a direct, indirect or prepositional object (including clitics).",
+   "criterion": "An object pronoun (me, him, them, me, lo, le, les, te)."
+  },
+  {
+   "id": "pron.subject",
+   "name": "Subject pronouns",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a personal pronoun used as a subject.",
+   "criterion": "A subject pronoun (I, he, they, yo, ella, je, ils)."
+  },
+  {
+   "id": "question.interrogative",
+   "name": "Questions",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence is or contains a question: an interrogative word or subject-auxiliary inversion.",
+   "criterion": "A direct question (Where are you, Do you like tea, Que veux-tu, Que quieres). Embedded questions inside a statement do not count."
+  },
+  {
+   "id": "verb.copula",
+   "name": "Copula (linking verb)",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence links a subject to a predicate with a copula (be, ser/estar, etre).",
+   "criterion": "A form of be/ser/estar/etre linking subject and a noun/adjective/adverb predicate (She is tall, Es mi amigo, Il est grand)."
+  },
+  {
+   "id": "verb.do_support",
+   "name": "English do-support",
+   "languages": [
+    "en"
+   ],
+   "definition": "The English sentence uses do/does/did as an auxiliary before a bare verb (questions, negation, emphasis).",
+   "criterion": "do/does/did + bare verb (Do you like it, She does not eat, I did not go)."
+  },
+  {
+   "id": "verb.future",
+   "name": "Future reference",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence expresses future time through a future tense, will/shall, going to + verb, or the periphrastic ir a/aller + infinitive.",
+   "criterion": "A future form: will/shall/'ll, going to + verb, futuro simple (comere, mangerai), voy a + infinitive, vais + infinitive."
+  },
+  {
+   "id": "verb.imperative",
+   "name": "Imperative mood",
+   "languages": [
+    "en"
+   ],
+   "definition": "The sentence contains an imperative (command or request form).",
+   "criterion": "A command or instruction (Turn left, Come here, Venez ici)."
+  },
+  {
+   "id": "verb.infinitive_clause",
+   "name": "Infinitive complement or clause",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence has an infinitive verb as the complement or adjunct of another predicate.",
+   "criterion": "An infinitive that depends on another verb or noun (want to eat, quiero dar, j'aime dire). Bare infinitives after modals count only if they are complements."
+  },
+  {
+   "id": "verb.modal",
+   "name": "Modal verbs",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a modal verb of ability, permission, possibility or obligation (can, must, should; poder, deber; pouvoir, devoir, falloir).",
+   "criterion": "A modal (can, could, may, might, must, should; puedo, debo; peux, dois, il faut) + verb. Not will/would (future/conditional); tener que and avoir besoin de are out of scope."
+  },
+  {
+   "id": "verb.passive",
+   "name": "Passive voice",
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "definition": "The sentence has a passive construction.",
+   "criterion": "A passive (was written, fue escrito, a ete pris): subject undergoes the action."
+  },
+  {
+   "id": "verb.past_imperfect",
+   "name": "Imperfect past (Spanish/French)",
+   "languages": [
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a finite verb in the imperfect (habitual or ongoing past).",
+   "criterion": "A verb in the imperfect (hablaba, comia, era, iba, faisais, etait)."
+  },
+  {
+   "id": "verb.past_simple",
+   "name": "Simple past / preterite",
+   "languages": [
+    "en",
+    "es"
+   ],
+   "definition": "The sentence contains a finite verb in a simple past tense (English simple past, Spanish preterite, French passe simple).",
+   "criterion": "A verb in a simple past tense (walked, was, comio, fue, hablo). Compound pasts (have + participle, haber/avoir + participle) belong to verb.perfect; the Spanish/French imperfect belongs to verb.past_imperfect."
+  },
+  {
+   "id": "verb.perfect",
+   "name": "Perfect (compound) tenses",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence has a perfect construction: an auxiliary (have, haber, avoir, etre) with a past participle.",
+   "criterion": "Auxiliary + past participle forming a compound tense (has eaten, ha comido, a mange, est alle, avait accepte). Passives (be + participle) are verb.passive."
+  },
+  {
+   "id": "verb.present_simple",
+   "name": "Present simple (finite present-tense verb)",
+   "languages": [
+    "en",
+    "es",
+    "fr"
+   ],
+   "definition": "The sentence contains a finite verb (including the copula and English do-support) in the simple present tense.",
+   "criterion": "A verb in the simple present (He eats, Ellos comen, Je mange, I am, Do you like). Not the present auxiliary inside a perfect, progressive or modal+infinitive."
+  },
+  {
+   "id": "verb.progressive",
+   "name": "Progressive / continuous",
+   "languages": [
+    "en",
+    "es"
+   ],
+   "definition": "The sentence has a be/estar + gerund construction (English be + -ing, Spanish estar + -ando/-iendo).",
+   "criterion": "An -ing/-ando/-iendo verb preceded by be/estar expressing an action in progress (am reading, estoy leyendo). 'going to' + verb is verb.future."
+  }
+ ],
+ "items": [
+  {
+   "item_key": "52a4436a2d941c4a635664bd9c4ee63b0a721607080f616745b724a6c23f81e7",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "It is an independent company.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Es",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "una",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "compañía",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "independiente",
+     "pos": "ADJ",
+     "morph": "Number=Sing|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "51629b8783ed76bc22f4112fea2f97c7b7b9abbb588e4aab7f7374ceda35ca3e",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "I saw you once at my uncle's house.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Te",
+     "pos": "PRON",
+     "morph": "Case=Acc,Dat|Number=Sing|Person=2|PrepCase=Npr|PronType=Prs|fPOS=PRON++",
+     "dep_label": "iobj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "vi",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "una",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "vez",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "en",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 7
+    },
+    {
+     "i": 6,
+     "word": "la",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 7
+    },
+    {
+     "i": 7,
+     "word": "casa",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 2
+    },
+    {
+     "i": 8,
+     "word": "de",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 10
+    },
+    {
+     "i": 9,
+     "word": "mi",
+     "pos": "DET",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 10
+    },
+    {
+     "i": 10,
+     "word": "tío",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 7
+    }
+   ]
+  },
+  {
+   "item_key": "6804a626c1ceb9f1865af23792eaebe7436aaefbbbeecebb28cdd726043a2a48",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "I read while I eat.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Leo",
+     "pos": "NOUN",
+     "morph": "fPOS=PROPN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "mientras",
+     "pos": "SCONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "parataxis",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "como",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "mwe",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "272a0931a3838db2af356fc25af9776a8df29b60b2bd0ad7ce4ae63ee9ca2e84",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "She",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "less",
+     "pos": "ADV",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "advmod",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "beautiful",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "than",
+     "pos": "SCONJ",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "mark",
+     "dep_head": 8
+    },
+    {
+     "i": 6,
+     "word": "her",
+     "pos": "PRON",
+     "morph": "Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 7
+    },
+    {
+     "i": 7,
+     "word": "mother",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nsubj",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "advcl",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "76a3b0d31ed5dde3962a4cc741cb0b998d0747c7fee0e20b314712978d6fe7f5",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Those",
+     "pos": "DET",
+     "morph": "Number=Plur|PronType=Dem|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "stories",
+     "pos": "NOUN",
+     "morph": "Number=Plur|fPOS=NOUN++NNS",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "are",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "real",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "02dda94b051fbbe4b33d7810d12b36a7360e8e8caf8fb496e1c7abd55ad1428b",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "No comment!",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Sans",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "commentaire",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "31c3a63267ae8badab69554b3673936fe334d078dcaac6edbc2808db66ed8132",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Ni yo",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Neither",
+     "pos": "ADJ",
+     "morph": "fPOS=ADV++RB",
+     "dep_label": "amod",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "am",
+     "pos": "NOUN",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "I",
+     "pos": "PRON",
+     "morph": "Number=Sing|fPOS=PROPN++NNP",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "acbc60a48fa8dcde3365bd23ad5e5cfa51fd28f925bb7b6a40fcdb4c13b08e3c",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "We are men.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "somos",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "hombres",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "6f09db5941bd7b5b8f0dc64f427a27ac9ab57cf7d6ce6d5ebff7bbace54a1162",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "I cannot read your mind.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "no",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "neg",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "puedo",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "leer",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "tu",
+     "pos": "DET",
+     "morph": "Number=Sing|Person=2|Poss=Yes|PronType=Prs|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "mente",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "38f6588adb5d505ad14015aa27f09949f4a20831354b57332052ada58a64d947",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "It is necessary to eat.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "faut",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "qu'",
+     "pos": "SCONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mark",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "on",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "mange",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ccomp",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "0144bf07837dc2138e43b644c3b71bb2fb72408cc50720c82f6bd83fbd53f11b",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "There is nothing in this bag.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "n'",
+     "pos": "PART",
+     "morph": "fPOS=PART++",
+     "dep_label": "neg",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "y",
+     "pos": "PRON",
+     "morph": "fPOS=PRON++",
+     "dep_label": "expl",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "a",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "rien",
+     "pos": "PRON",
+     "morph": "Number=Sing|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 4
+    },
+    {
+     "i": 6,
+     "word": "dans",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "ce",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "sac",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "8d33135a751c9fdd964e0dd989e481dd0df6662804766cca4aecfd5256e5655c",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "I was able to have lunch before you arrived.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "J'",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "ai",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "pu",
+     "pos": "AUX",
+     "morph": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "déjeuner",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "avant",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "mark",
+     "dep_head": 8
+    },
+    {
+     "i": 6,
+     "word": "que",
+     "pos": "SCONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mwe",
+     "dep_head": 5
+    },
+    {
+     "i": 7,
+     "word": "tu",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=2|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "arrives",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "advcl",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "05fb81562fc4fc0f9d159c47e0cc9aad7809c1acd427bb8dd13af2c22ea5820c",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "I have a spoon.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tengo",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "una",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "cuchara",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "129a77694dfa3c6c426f7823056cd44132ef8c13c52a3007e49499b8e0b338ec",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Yo no estoy triste.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "I",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Sing|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubjpass",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "'m",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "auxpass",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "not",
+     "pos": "PART",
+     "morph": "fPOS=PART++RB",
+     "dep_label": "neg",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "sad",
+     "pos": "VERB",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "b37d227e689a64f103e0d06e892ef0de462df68bfc5e86c908dd7573e40e163c",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Cuál",
+     "pos": "DET",
+     "morph": "fPOS=ADV++",
+     "dep_label": "det",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "caballo",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "1334ecd2e8f619b116dddd30a0bdf9fbf29621e70ca5b4e047350090f0a98570",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "She",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 2,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 5
+    },
+    {
+     "i": 3,
+     "word": "not",
+     "pos": "PART",
+     "morph": "fPOS=PART++RB",
+     "dep_label": "neg",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "less",
+     "pos": "ADV",
+     "morph": "VerbForm=Inf|fPOS=VERB++VB",
+     "dep_label": "advmod",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "beautiful",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 6,
+     "word": "than",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "her",
+     "pos": "PRON",
+     "morph": "Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "sister",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 5
+    }
+   ]
+  },
+  {
+   "item_key": "828a6327806e53402f54ac10a48de3a6e01ebe650e053f1c5898ae17b5df21f5",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tienes",
+     "pos": "AUX",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "aux",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "que",
+     "pos": "CONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mwe",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "comer",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "algo",
+     "pos": "PRON",
+     "morph": "Number=Sing|PronType=Ind|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "070bfac2245cd39b1a1ef0d6bfa5c391d91416aac4153f9f5d3268d03af2df47",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "Generally",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Generalmente",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "ebc8dbb866e3b2f990e0275ab716cd797d53c559b06989e3960b638254252ebc",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "Like this?",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Comme",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "ceci",
+     "pos": "PRON",
+     "morph": "Number=Sing|fPOS=PRON++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "848b76fec115e5e1ed84c2925e94d03f28aad015b4ade41ebc18c22d4f051af0",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "No keyboard!",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Pas",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "det",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "de",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "mwe",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "clavier",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "8f59cdc9bd656259e29e41e75f56f1e8845d669c5f81550fcc2423dd605b723b",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Definitivamente",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Definitely",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++RB",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "355b09705e80094a9cb41b5e6f93fef1b519416691851fe041b275c35a189777",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "Eat faster!",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Coman",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "más",
+     "pos": "ADV",
+     "morph": "Degree=Cmp|fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "rápido",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "75ee7c29e11e512540be18876d142ce6c433e9065790bf03dbaecea4d0660e1c",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "You have everything.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tu",
+     "pos": "ADP",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "as",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "tout",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|fPOS=PRON++",
+     "dep_label": "appos",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "d2968268503c11c9ade750901d8664e3edd22c51435e6a3ef344de5be1ba3460",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Eso",
+     "pos": "PRON",
+     "morph": "Number=Sing|PronType=Dem|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 2,
+     "word": "no",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "neg",
+     "dep_head": 5
+    },
+    {
+     "i": 3,
+     "word": "puede",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "ser",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "verdad",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "35b408279f487bc53c3b72f6e03952de19614aa7ff8ad79827ad2557159a4be6",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "n'",
+     "pos": "PART",
+     "morph": "fPOS=PART++",
+     "dep_label": "neg",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "ai",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "pas",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "neg",
+     "dep_head": 3
+    },
+    {
+     "i": 5,
+     "word": "de",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "sèche",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 3
+    },
+    {
+     "i": 7,
+     "word": "-",
+     "pos": "PUNCT",
+     "morph": "fPOS=PUNCT++",
+     "dep_label": "punct",
+     "dep_head": 6
+    },
+    {
+     "i": 8,
+     "word": "linge",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 6
+    }
+   ]
+  },
+  {
+   "item_key": "6c3a0d6b0769e97ae6cf9b8be592544169715c0d859bf46b7a7e223098821fc1",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "Ella es profesional.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "She",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "professional",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "0e0d237b7a1da07379b32fb75c17dd8170527e397542791dde987fe963acc12e",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "No tengo pimienta, pero tengo sal.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "I",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Sing|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "do",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=AUX++VBP",
+     "dep_label": "aux",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "not",
+     "pos": "PART",
+     "morph": "fPOS=PART++RB",
+     "dep_label": "neg",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "have",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++VB",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "pepper",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "dobj",
+     "dep_head": 4
+    },
+    {
+     "i": 6,
+     "word": "but",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++CC",
+     "dep_label": "cc",
+     "dep_head": 4
+    },
+    {
+     "i": 7,
+     "word": "I",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Sing|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 10
+    },
+    {
+     "i": 8,
+     "word": "have",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "aux",
+     "dep_head": 10
+    },
+    {
+     "i": 9,
+     "word": "salt",
+     "pos": "VERB",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "conj",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "039672678728082e7160c0541fb1a331a5f5a0e545c9d1e7bba2c0608172d622",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "The zoo",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Le",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "zoo",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "9e0ed674af7c9c44b11dc3dbf60c5bd8dfbfa2b67599a05569aa05634dece7f8",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "I feel bad, as you can tell.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "me",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "sens",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "mal",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 3
+    },
+    {
+     "i": 5,
+     "word": "comme",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "mark",
+     "dep_head": 10
+    },
+    {
+     "i": 6,
+     "word": "vous",
+     "pos": "PRON",
+     "morph": "Number=Plur|Person=2|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 10
+    },
+    {
+     "i": 7,
+     "word": "pouvez",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 10
+    },
+    {
+     "i": 8,
+     "word": "le",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 10
+    },
+    {
+     "i": 9,
+     "word": "constater",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "advcl",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "e526f8a379415adb85ee8dbb8ecf949f60ba2b38e4f15ddadd7c380f9f74aaaf",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "De nada.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "It",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "nothing",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "0df6e4507cc00550201a9750c336b1bb38b79951a867ac166ef010c15e80f284",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "No vino nadie.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Nobody",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "came",
+     "pos": "VERB",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "e2eb613771a1c2f313f78a935b76700fcfaff1d5be4341ed7b7c2a99f7539d77",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tienes",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "enemigos",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Plur|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "f67176469810637e7a7d9785d61cf54cb7e8cad96b101d575f30f382d6fdada2",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tú",
+     "pos": "PROPN",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "habrás",
+     "pos": "AUX",
+     "morph": "fPOS=ADV++",
+     "dep_label": "aux",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "utilizado",
+     "pos": "VERB",
+     "morph": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "ese",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Sing|PronType=Dem|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "teléfono",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "57baab74b02f446dec1fb1a36dd2b218daaf4e700051aed48cbca9c19a512935",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Elle",
+     "pos": "PRON",
+     "morph": "Gender=Fem|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "mange",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "pendant",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "mark",
+     "dep_head": 6
+    },
+    {
+     "i": 4,
+     "word": "que",
+     "pos": "SCONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mwe",
+     "dep_head": 3
+    },
+    {
+     "i": 5,
+     "word": "je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "bois",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Imp|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "advcl",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "17e2786a4ceb3c3fd702c6ff995a8bc84c0254955505887618f7fec6884b37e5",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "No, excuse me",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "No",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "disculpe",
+     "pos": "VERB",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "parataxis",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "5b45c84fd2ebdd25147a1e229e4b161424ea299be5f128a85befb5a5f72a53ff",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "Good evening!",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Bonne",
+     "pos": "ADJ",
+     "morph": "Gender=Fem|Number=Sing|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "soirée",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "eab88cd3352c65cbd60dcb2699bafba1cd6b9ca857949598590fe66220957dc3",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tus",
+     "pos": "VERB",
+     "morph": "fPOS=PROPN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "vestidos",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Plur|VerbForm=Part|fPOS=ADJ++",
+     "dep_label": "xcomp",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "e2be65b59205b3913f47a79893063d7fee912a61027be35f8bc1ee629c040e5a",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Since",
+     "pos": "NOUN",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "today",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod:tmod",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "252c67491dd9d9f6cb97b04ca70de574a2753668c282eccef481c0cbcf9875ae",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Crees",
+     "pos": "PROPN",
+     "morph": "fPOS=PROPN++",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 2,
+     "word": "en",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 5
+    },
+    {
+     "i": 3,
+     "word": "el",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "amor",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "a",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 8
+    },
+    {
+     "i": 6,
+     "word": "primera",
+     "pos": "ADJ",
+     "morph": "Gender=Fem|Number=Sing|NumType=Ord|fPOS=ADJ++",
+     "dep_label": "nummod",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "vista",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 5
+    },
+    {
+     "i": 8,
+     "word": "o",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 5
+    },
+    {
+     "i": 9,
+     "word": "debo",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 12
+    },
+    {
+     "i": 10,
+     "word": "pasar",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "conj",
+     "dep_head": 5
+    },
+    {
+     "i": 11,
+     "word": "de",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 14
+    },
+    {
+     "i": 12,
+     "word": "nuevo",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Sing|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 12
+    }
+   ]
+  },
+  {
+   "item_key": "8e5169812f89dbe5699ebd8a9668554d50892d03a2fb19d23bee994a592a7928",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Yo",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "presento",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "a",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "mi",
+     "pos": "DET",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "capitán",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "2b8375386630ba8fc0dd2a0fd2f7e43ab252f93b76f739e3caef4244ea4d171a",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "Sunday",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Dimanche",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "283a3b042f8ce93bdb6f18368b3a60f387bb861691a2fdbccf3b0d12816883dc",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Por quince minutos",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "For",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "fifteen",
+     "pos": "ADJ",
+     "morph": "NumType=Card|fPOS=NUM++CD",
+     "dep_label": "nummod",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "minutes",
+     "pos": "NOUN",
+     "morph": "Number=Plur|fPOS=NOUN++NNS",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "31e3cae75170d8f87d96f23d838248dc8894ec38542ec535e5ef57cfb12c8e86",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Muy",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "lejos",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "parataxis",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "93dba6f629fee99eb54dbb4c1c1ec1ce52d506cbf9c3c7ce44c3dfa25533920a",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Bonsoir",
+     "pos": "VERB",
+     "morph": "fPOS=PROPN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "4bac1dcdb28433263c5b6bb0304f258644fbebd1cc29b8184fbb6d8351269f3f",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "I know that you know that I know.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "sais",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "que",
+     "pos": "SCONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mark",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "tu",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=2|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "sais",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ccomp",
+     "dep_head": 2
+    },
+    {
+     "i": 6,
+     "word": "que",
+     "pos": "SCONJ",
+     "morph": "PronType=Rel|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "sais",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "acl:relcl",
+     "dep_head": 5
+    }
+   ]
+  },
+  {
+   "item_key": "a58b16256b4027572bfd2cdd28edd8c9d55e155e03cbc5ebefd6daad34b09794",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Él",
+     "pos": "PRON",
+     "morph": "Case=Acc,Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "tiene",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "aux",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "que",
+     "pos": "CONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mark",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "poner",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "el",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "dinero",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 4
+    },
+    {
+     "i": 7,
+     "word": "sobre",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 9
+    },
+    {
+     "i": 8,
+     "word": "la",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 9
+    },
+    {
+     "i": 9,
+     "word": "mesa",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 6
+    }
+   ]
+  },
+  {
+   "item_key": "3f0d9536d8cb12dfd5486c653ad6fb4d23dede23811aef2880cf65bc2091eb5b",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "I",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Sing|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "am",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "older",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "than",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 6
+    },
+    {
+     "i": 5,
+     "word": "my",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "sister",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "ec9929a31be81b023ff46c8d068298b52a8f6ce58bcbf7e58b85075b145a5f72",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "I have thirteen cats.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "J'",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "ai",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "treize",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "nummod",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "chattes",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Plur|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "11013d34a8a7a797658ae82e14d9e7bca1576a03309275496e4f76b2598fcfab",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tengo",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "que",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "mwe",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "abrir",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "todo",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|PronType=Tot|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "4b8534c5338bd859fe3cc59bc2ab3dd739a0443eb29e52877ed95275ea049e47",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "Saturdays and Sundays",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Les",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Plur|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "samedis",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "et",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 2
+    },
+    {
+     "i": 4,
+     "word": "les",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Plur|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "dimanches",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "conj",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "e5c999c75d3f23864b91ca0f285a3d94681adb3326465f535d55460c2b3afd46",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "They",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Plur|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "do",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "not",
+     "pos": "PART",
+     "morph": "fPOS=PART++RB",
+     "dep_label": "neg",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "exercise",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "dobj",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "but",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++CC",
+     "dep_label": "cc",
+     "dep_head": 2
+    },
+    {
+     "i": 6,
+     "word": "they",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Plur|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "walk",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "conj",
+     "dep_head": 2
+    },
+    {
+     "i": 8,
+     "word": "every",
+     "pos": "DET",
+     "morph": "fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 10
+    },
+    {
+     "i": 9,
+     "word": "day",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod:tmod",
+     "dep_head": 8
+    }
+   ]
+  },
+  {
+   "item_key": "9faea07d8d5dd7d1bf13b3d74d71e35fcc860ca566d8cd46d0167a3664b5b8e7",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Your",
+     "pos": "PRON",
+     "morph": "Person=2|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "sisters",
+     "pos": "NOUN",
+     "morph": "Number=Plur|fPOS=NOUN++NNS",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "are",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=AUX++VBP",
+     "dep_label": "aux",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "going",
+     "pos": "VERB",
+     "morph": "Tense=Pres|VerbForm=Part|fPOS=VERB++VBG",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "to",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 9
+    },
+    {
+     "i": 6,
+     "word": "my",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 7
+    },
+    {
+     "i": 7,
+     "word": "father",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod:poss",
+     "dep_head": 9
+    },
+    {
+     "i": 8,
+     "word": "'s",
+     "pos": "PART",
+     "morph": "fPOS=PART++POS",
+     "dep_label": "case",
+     "dep_head": 7
+    },
+    {
+     "i": 9,
+     "word": "restaurant",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "a4cdb2989a8a9c80206c66bec3663408da6d41fee60a4e3cafd8b38a744e92fb",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "My clothes, my hats, my dresses",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Mis",
+     "pos": "DET",
+     "morph": "Number=Plur|Person=3|Poss=Yes|PronType=Prs|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "ropas",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "mis",
+     "pos": "DET",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "sombreros",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "conj",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "mis",
+     "pos": "DET",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 8
+    },
+    {
+     "i": 6,
+     "word": "vestidos",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "conj",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "761c569a0a0f2214f2ee39e63cd8ed2582835353df2fb8dfd9d0d87d66e7d578",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Nous",
+     "pos": "PRON",
+     "morph": "Number=Plur|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "sommes",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "cinq",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "nummod",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "frères",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "154fa33dc09d5a335634ae33fe516a0932b95317d932edea349dd65050f58470",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Los",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Plur|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "diarios",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "nacionales",
+     "pos": "ADJ",
+     "morph": "Number=Plur|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "def262ed6fcbbe1e894b02544cdd6670144a6dd689fa84b70e48be04c829c4cd",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Los",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Plur|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "zapatos",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 3,
+     "word": "ya",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "están",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "viejos",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Plur|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "6ee8b580c754e86e928faeb45ec11c3da4ab49606a8d1af9600185f0c3983ba3",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubjpass",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "est",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "auxpass",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "arrivé",
+     "pos": "VERB",
+     "morph": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "au",
+     "pos": "ADP",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 3
+    },
+    {
+     "i": 5,
+     "word": "même",
+     "pos": "ADV",
+     "morph": "Gender=Masc|Number=Sing|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "moment",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "ec9d4d37601d6ef9e807e627f7a1e4b92e1531592c5bb9abd055ee0eb62afba5",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "He",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "fast",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "43cc5d4af2bc8029739ecfd5da883e655bdf8f29fa96572b4b6eef7cbdf10aa9",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Parce",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "que",
+     "pos": "SCONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mwe",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "quoi",
+     "pos": "PRON",
+     "morph": "fPOS=PRON++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "bd600db1c23191e5a3b3670723121f20ca46442f9c1f1f75342a6d8b32c2e01d",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Un",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Sing|fPOS=PRON++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "deux",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "appos",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "trois",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "nmod",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "quatre",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "conj",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "cinq",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "conj",
+     "dep_head": 5
+    },
+    {
+     "i": 6,
+     "word": "six",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "conj",
+     "dep_head": 5
+    },
+    {
+     "i": 7,
+     "word": "sept",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "conj",
+     "dep_head": 5
+    },
+    {
+     "i": 8,
+     "word": "huit",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "conj",
+     "dep_head": 5
+    },
+    {
+     "i": 9,
+     "word": "neuf",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "conj",
+     "dep_head": 5
+    },
+    {
+     "i": 10,
+     "word": "dix",
+     "pos": "NUM",
+     "morph": "fPOS=NUM++",
+     "dep_label": "conj",
+     "dep_head": 5
+    }
+   ]
+  },
+  {
+   "item_key": "5f4e8b87364c7fe49980220d9bebaa92b6f525140aa2286608df3289fe4e2910",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "El",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "hijo",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "culpa",
+     "pos": "VERB",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "a",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 6
+    },
+    {
+     "i": 5,
+     "word": "la",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "madre",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    },
+    {
+     "i": 7,
+     "word": "y",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 6
+    },
+    {
+     "i": 8,
+     "word": "al",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 9
+    },
+    {
+     "i": 9,
+     "word": "padre",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "conj",
+     "dep_head": 6
+    }
+   ]
+  },
+  {
+   "item_key": "4b9cfda7d0c98b199d04e5bd2883bc4539fceaddb80cc3a8f95329f43152956a",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "He looked at the sea.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Él",
+     "pos": "PRON",
+     "morph": "Case=Acc,Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "miraba",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "el",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "mar",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "583797a8d041f0cf5a4430316a597e4f72396627f2552d7d13b4c5e0b060105a",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Exactement",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "2d59e303fe8a9cffa18848fb5c12bbfaf531251443e872827f9871b289dfa3fa",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "The",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "leaders",
+     "pos": "NOUN",
+     "morph": "Number=Plur|fPOS=NOUN++NNS",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "7dd54f537f6dd5abde94abc3d743b923fff3ab6956bc90d0ee5ed2d1e7bc98ca",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Science",
+     "pos": "X",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "190d52dbfaa248e6b154a545eaf2a109744684668037d5e924e61bc0393035ad",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "¿De nuevo?",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Again",
+     "pos": "ADV",
+     "morph": "Number=Sing|fPOS=PROPN++NNP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "62f1e7d707ad82406eaa9ea19d75c774c0b349f066bf9092b8a59f9ad3259a56",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "Un hombre come una naranja y un emparedado.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "A",
+     "pos": "DET",
+     "morph": "Definite=Ind|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "man",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "eats",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "an",
+     "pos": "DET",
+     "morph": "Definite=Ind|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "orange",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "dobj",
+     "dep_head": 3
+    },
+    {
+     "i": 6,
+     "word": "and",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++CC",
+     "dep_label": "cc",
+     "dep_head": 5
+    },
+    {
+     "i": 7,
+     "word": "a",
+     "pos": "DET",
+     "morph": "Definite=Ind|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "sandwich",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "conj",
+     "dep_head": 5
+    }
+   ]
+  },
+  {
+   "item_key": "4d793763ab61fdc80d84e0e5670e53849f9a36cd6f87da3690d0d02d3851ab38",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "He must be here soon.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "doit",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "être",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "ici",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "bientôt",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "2ec951f0e838725584427bcc8ce337c1889984f8b92d02f7d9f7d0c850e2bef8",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "est",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "positif",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "8dd125e9ddb621a0418bc9f8c9182333bfd503a73e13701b0375516a5050e310",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "Hello, how are you?",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Hola",
+     "pos": "PROPN",
+     "morph": "fPOS=PROPN++",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 2,
+     "word": "cómo",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 5
+    },
+    {
+     "i": 3,
+     "word": "estás",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "7078479910ae9b4299e027d36c0b4b4cc38e0136a7d0d65ce4cadace4f152cce",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "My",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "sister",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "lives",
+     "pos": "VERB",
+     "morph": "Number=Plur|fPOS=NOUN++NNS",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "in",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 6
+    },
+    {
+     "i": 5,
+     "word": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "south",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 3
+    },
+    {
+     "i": 7,
+     "word": "of",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "Mexico",
+     "pos": "PROPN",
+     "morph": "Number=Sing|fPOS=PROPN++NNP",
+     "dep_label": "nmod",
+     "dep_head": 6
+    }
+   ]
+  },
+  {
+   "item_key": "e009da9bf3b56ad109a47aebc1779553bb0c43e7014e996358b1f1d2109b92d0",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "They are playing inside.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Ils",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Plur|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "jouent",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "dedans",
+     "pos": "ADV",
+     "morph": "Gender=Masc|Number=Plur|fPOS=ADJ++",
+     "dep_label": "xcomp",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "205cb309c6a1820e6687d4d12ad995e8fe479e3de20fc3439da0f8ebe01be6b1",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Soy",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "muy",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "alto",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "dcc70d98a830fbda14c0304e320dd32cca699cc5993d13b489e6b80b00ae676c",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "The",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "girl",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "reads",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "newspaper",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "dobj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "51dd82a78e6dee6f3fac8d2188dde34b38d71d145d7e5c355bb3b156d9c3eb36",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "She has allowed it.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Ella",
+     "pos": "PRON",
+     "morph": "Case=Acc,Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "lo",
+     "pos": "PRON",
+     "morph": "Case=Acc|Gender=Masc|Number=Sing|Person=3|PrepCase=Npr|PronType=Prs|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "ha",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "permitido",
+     "pos": "VERB",
+     "morph": "Gender=Masc|Number=Sing|Tense=Past|VerbForm=Part|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "c8fb121044a574c026ad4d5b23acc4aa04ac20f49533d8005d911193868aca28",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Puede",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "auxpass",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "decirme",
+     "pos": "VERB",
+     "morph": "Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "04f01b8563935d76d53395277b30bc89ef4920064c909f19798d3b84a81f245b",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Tú eres mi tío.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "You",
+     "pos": "PRON",
+     "morph": "Case=Nom|Person=2|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "are",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "my",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "uncle",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "23c42ad7d6d234d3a15c7ee6e3509d798af5c562b0d7ec690b7dcff14766b1e0",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "Is it hot in here, or is that just you?",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "fait",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "chaud",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 2
+    },
+    {
+     "i": 4,
+     "word": "ici",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "ou",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 2
+    },
+    {
+     "i": 6,
+     "word": "est",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 9
+    },
+    {
+     "i": 7,
+     "word": "-",
+     "pos": "PUNCT",
+     "morph": "fPOS=PUNCT++",
+     "dep_label": "punct",
+     "dep_head": 9
+    },
+    {
+     "i": 8,
+     "word": "ce",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=3|PronType=Dem|fPOS=PRON++",
+     "dep_label": "conj",
+     "dep_head": 2
+    },
+    {
+     "i": 9,
+     "word": "juste",
+     "pos": "ADV",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "case",
+     "dep_head": 11
+    },
+    {
+     "i": 10,
+     "word": "toi",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|Reflex=Yes|fPOS=PRON++",
+     "dep_label": "nmod",
+     "dep_head": 9
+    }
+   ]
+  },
+  {
+   "item_key": "773f1cd0b4a6c2700dfecc1e699d6b4f005b85177d7c8d7d7349544de6215682",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Ven",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin|fPOS=AUX++",
+     "dep_label": "aux",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "a",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "mwe",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "nadar",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "conmigo",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "7b93655107d7843d19e86977bb645ac56881dec95d3721b504c945be6a34a78a",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "I drink tea and I eat bread.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "bois",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Imp|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "du",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "thé",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "et",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 2
+    },
+    {
+     "i": 6,
+     "word": "je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 7
+    },
+    {
+     "i": 7,
+     "word": "mange",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "conj",
+     "dep_head": 2
+    },
+    {
+     "i": 8,
+     "word": "du",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 9
+    },
+    {
+     "i": 9,
+     "word": "pain",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 7
+    }
+   ]
+  },
+  {
+   "item_key": "2261e464372403fde43b135cac523ca4da96de0bb8932a7c86e07ffcba114556",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "Es necesario.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "It",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "necessary",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "67c7e2fbca68fbd6297851e6d9b5d74bdaeed3b25024ad5939f97e299d7bdcfc",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "Health is more important than wealth.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "La",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "salud",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 3,
+     "word": "es",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "más",
+     "pos": "ADV",
+     "morph": "Degree=Cmp|fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "importante",
+     "pos": "ADJ",
+     "morph": "Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 6,
+     "word": "que",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "case",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "la",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "riqueza",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 5
+    }
+   ]
+  },
+  {
+   "item_key": "f4903cceb36ef44b31132f23bdab9a87f1662c9e4806a012a8c93a5d42dcbf08",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "I would like that house if it had a pool.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Me",
+     "pos": "PRON",
+     "morph": "Case=Acc,Dat|Number=Sing|Person=1|PrepCase=Npr|PronType=Prs|fPOS=PRON++",
+     "dep_label": "iobj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "gustaría",
+     "pos": "VERB",
+     "morph": "Mood=Cnd|Number=Sing|Person=3|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "esa",
+     "pos": "DET",
+     "morph": "Gender=Fem|Number=Sing|PronType=Dem|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "casa",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "si",
+     "pos": "SCONJ",
+     "morph": "fPOS=SCONJ++",
+     "dep_label": "mark",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "tuviera",
+     "pos": "VERB",
+     "morph": "Mood=Sub|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "advcl",
+     "dep_head": 2
+    },
+    {
+     "i": 7,
+     "word": "una",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Fem|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "piscina",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 6
+    }
+   ]
+  },
+  {
+   "item_key": "4a37286115fe6743c9a71ed4046c3237277252f913182f0ed1f8ed2a9c83719e",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Practice",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=PROPN++NNP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "79ad1272a06cc279d3ef4ef2f71708ec13a5d22eade94a5800be2586793953f7",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "At what time do you close?",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "A",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "qué",
+     "pos": "PRON",
+     "morph": "PronType=Int,Rel|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "hora",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nmod",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "cierran",
+     "pos": "VERB",
+     "morph": "Mood=Sub|Number=Plur|Person=3|Tense=Imp|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "00bed0ab8a270781dc6fb8ae308d31593ed0d4ccd7a01744d657a9a8289b7059",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "Brilliant!",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Brillant",
+     "pos": "VERB",
+     "morph": "Tense=Pres|VerbForm=Part|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "8b18a6293658297321bbc7bf40507a159fd9beebd0d332d80db8d623a397ed72",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Ninguno de esos tres.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "None",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "of",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "those",
+     "pos": "DET",
+     "morph": "Number=Plur|PronType=Dem|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "three",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "ec700541bd2946f3f40b32259985188396f1230d1ef2abca548fd24ecc268286",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "We",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Plur|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "eat",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "dinner",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "dobj",
+     "dep_head": 2
+    },
+    {
+     "i": 4,
+     "word": "along",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 6
+    },
+    {
+     "i": 5,
+     "word": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 6
+    },
+    {
+     "i": 6,
+     "word": "edge",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 2
+    },
+    {
+     "i": 7,
+     "word": "of",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 9
+    },
+    {
+     "i": 8,
+     "word": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 9
+    },
+    {
+     "i": 9,
+     "word": "water",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 6
+    }
+   ]
+  },
+  {
+   "item_key": "35f7333d73a93e125d1a9d9e8219558c37334be602e0933db6cdb9dc92791546",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Do",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=AUX++VBP",
+     "dep_label": "aux",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "not",
+     "pos": "PART",
+     "morph": "fPOS=PART++RB",
+     "dep_label": "neg",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "run",
+     "pos": "VERB",
+     "morph": "VerbForm=Inf|fPOS=VERB++VB",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "please",
+     "pos": "INTJ",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "discourse",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "6f40348c4215173aa46cf1fabea5ee96bd199daa68955616b36e57276ba70f61",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Él es el cuarto de nuestros cinco hijos.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "He",
+     "pos": "PRON",
+     "morph": "Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "fourth",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "of",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 8
+    },
+    {
+     "i": 6,
+     "word": "our",
+     "pos": "PRON",
+     "morph": "Number=Plur|Person=1|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "five",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "amod",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "children",
+     "pos": "NOUN",
+     "morph": "Number=Plur|fPOS=NOUN++NNS",
+     "dep_label": "nmod",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "5254ae725587216a8193712463ba571e260d3bc2b1d11b017550bf9ab17cd1d7",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Mi novio nunca ha bebido cerveza.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "My",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "boyfriend",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 3,
+     "word": "has",
+     "pos": "AUX",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "aux",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "never",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++RB",
+     "dep_label": "neg",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "drunk",
+     "pos": "VERB",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 6,
+     "word": "beer",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "dobj",
+     "dep_head": 5
+    }
+   ]
+  },
+  {
+   "item_key": "d4b7544bfb4bf4a138b81226b57ae3c5c5842f795c82760b16470a0a1bbe1ef6",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "Sus labios están azules.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "His",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs|fPOS=PRON++PRP$",
+     "dep_label": "nmod:poss",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "lips",
+     "pos": "NOUN",
+     "morph": "Number=Plur|fPOS=NOUN++NNS",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "are",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "blue",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "9c5c839ad78a91f65db79e38c12d7f5f00a36106492ba52cdb50c3f42d2dd349",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "it",
+     "pos": "PRON",
+     "morph": "Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "breakfast",
+     "pos": "VERB",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "305ffe0071940459f041c4172b5a0a9b67e52ec5e4341510c268565310bc2d73",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "I am a child.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Je",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "suis",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "un",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Masc|Number=Sing|PronType=Dem|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "enfant",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "69c75fa563eff044a744bdd8d6f828bc64635ac2962ed8ad0b445ec6e81cdb75",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Nous",
+     "pos": "PRON",
+     "morph": "Number=Plur|Person=1|PronType=Prs|fPOS=PRON++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "non",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "plus",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "9abf82f03c5734fa3f33695d41312b77679b839ebd0eebd9b93b10e1e7b30f4c",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Vamos de la cocina a la biblioteca.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "We",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Plur|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "go",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "from",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "kitchen",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 2
+    },
+    {
+     "i": 6,
+     "word": "to",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 8
+    },
+    {
+     "i": 7,
+     "word": "the",
+     "pos": "DET",
+     "morph": "Definite=Def|PronType=Art|fPOS=DET++DT",
+     "dep_label": "det",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "library",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nmod",
+     "dep_head": 5
+    }
+   ]
+  },
+  {
+   "item_key": "37298a2466229b8a0bb2b265fc53afa5a7f3ac9ddc37aade0567a518f3c72286",
+   "track": "en_es",
+   "language": "en",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Freedom",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "7f960f35749b8f66da24f1159cd18d1eb1df7eda01cc7b2dc70adccf3d70b20c",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_tap",
+   "prompt_text": "Yes.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Oui",
+     "pos": "PROPN",
+     "morph": "fPOS=INTJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "58ba0ed569b599cc8b51cf6077b8605d0745ac1dbe5ace1cc06c3100856cfa62",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "Tú y yo vamos juntos.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "You",
+     "pos": "PRON",
+     "morph": "Case=Nom|Person=2|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "and",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++CC",
+     "dep_label": "cc",
+     "dep_head": 1
+    },
+    {
+     "i": 3,
+     "word": "I",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Sing|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "conj",
+     "dep_head": 1
+    },
+    {
+     "i": 4,
+     "word": "go",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "together",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++RB",
+     "dep_label": "advmod",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "632df6eddb83e3e5297f7fd4bc138ec5313572574540f6b88d80957dd2be2ef1",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "est",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "minuit",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "e80979b132fc2657dddbf206979f1399fda4364dab1dc9fa1714dd715cbb651b",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "¡No, ellos no pueden!",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "No",
+     "pos": "INTJ",
+     "morph": "fPOS=INTJ++UH",
+     "dep_label": "discourse",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "they",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Plur|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "cannot",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "7e7d9e71ec9e76e05d46ec136e87dae0eedf0e0e2cf10c953dad2fd4bce243fd",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "You are drinking a hot chocolate.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Tu",
+     "pos": "ADP",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "bois",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "un",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Masc|Number=Sing|PronType=Dem|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "chocolat",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "chaud",
+     "pos": "ADJ",
+     "morph": "Gender=Masc|Number=Sing|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "6c2380234ad95316e4a5010fff5c17434a4f29a54feb32fa3961c93654390d2d",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "Those are cups.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Esas",
+     "pos": "PRON",
+     "morph": "VerbForm=Inf|fPOS=VERB++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "son",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "tazas",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "62ed9547b8b954bee456cb9b07e38d3e11a50d64c0d7f1ce2b5b220d5904f531",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Mon",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "nmod:poss",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "fils",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "est",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "journaliste",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "bd193270143f8c99abe34c66911f2fb1850b2beea2c3274cf45f94bf142fc083",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Te",
+     "pos": "PRON",
+     "morph": "Case=Acc,Dat|Number=Sing|Person=2|PrepCase=Npr|PronType=Prs|fPOS=PRON++",
+     "dep_label": "iobj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "gustan",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "los",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Plur|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 4,
+     "word": "caballos",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "4d0cca6acf7c845302de5d29bdf623cb5eb466d395af9c052d6ce95258d0dd7d",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Celles",
+     "pos": "PRON",
+     "morph": "Gender=Fem|Number=Plur|PronType=Rel|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 7
+    },
+    {
+     "i": 2,
+     "word": "-",
+     "pos": "PUNCT",
+     "morph": "fPOS=PUNCT++",
+     "dep_label": "punct",
+     "dep_head": 7
+    },
+    {
+     "i": 3,
+     "word": "là",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 7
+    },
+    {
+     "i": 4,
+     "word": "sont",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 7
+    },
+    {
+     "i": 5,
+     "word": "à",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 7
+    },
+    {
+     "i": 6,
+     "word": "mes",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Plur|fPOS=DET++",
+     "dep_label": "nmod:poss",
+     "dep_head": 7
+    },
+    {
+     "i": 7,
+     "word": "parents",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "cfa07be57a50630d3892aa2309fc462d55d7d477727adbe919862c1e9df6deee",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "They did not even drink juice.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Ellos",
+     "pos": "PRON",
+     "morph": "Case=Acc,Nom|Gender=Masc|Number=Plur|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 2,
+     "word": "ni",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "neg",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "siquiera",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "mwe",
+     "dep_head": 2
+    },
+    {
+     "i": 4,
+     "word": "bebieron",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "jugo",
+     "pos": "VERB",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "795dd24b29c9b32b43a9e9f644a9b4663886281a4dfda5741f565eec28d8aff6",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_tap",
+   "prompt_text": "These special moments.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Estos",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Plur|PronType=Dem|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "momentos",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "especiales",
+     "pos": "ADJ",
+     "morph": "Number=Plur|fPOS=ADJ++",
+     "dep_label": "amod",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "b0684041a87cc901a6dc4b3a3a7b699e860264ffb9c7b8acaa5ce9da11b667b9",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "The man and the woman write a letter.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "L'",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "homme",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 6
+    },
+    {
+     "i": 3,
+     "word": "et",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 2
+    },
+    {
+     "i": 4,
+     "word": "la",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "femme",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "conj",
+     "dep_head": 2
+    },
+    {
+     "i": 6,
+     "word": "écrivent",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 7,
+     "word": "une",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Fem|Number=Sing|PronType=Dem|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 8
+    },
+    {
+     "i": 8,
+     "word": "lettre",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 6
+    }
+   ]
+  },
+  {
+   "item_key": "75d1842b86fa942c51bcfdd29fbdb28de0e1538498dc23ee313085083d89e7fc",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Alors",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "8ec27c2694a50b990da722f2810b814a06ad5d093f0ecd3572308bb35b4c49ea",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Les",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Masc|Number=Plur|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "garçons",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Plur|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "boivent",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 4,
+     "word": "du",
+     "pos": "DET",
+     "morph": "Gender=Masc|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "lait",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 3
+    }
+   ]
+  },
+  {
+   "item_key": "922733135eb214111d48a2f0afe4866250cda4a82161558584d7fe586879e027",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Come despacio.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "You",
+     "pos": "PRON",
+     "morph": "Case=Nom|Person=2|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "eat",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "slowly",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++RB",
+     "dep_label": "advmod",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "cfc62d02ce105e59b13cdd9409c57788f02152d7d5698b999dfc47127a4f4e18",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "I was a baby.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Era",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Imp|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 2,
+     "word": "un",
+     "pos": "DET",
+     "morph": "Definite=Ind|Gender=Masc|Number=Sing|PronType=Art|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "bebé",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 1
+    }
+   ]
+  },
+  {
+   "item_key": "487a9a2b15fe53ce134351a4d28db6332eac8dc9c7a0fac50ac464d6a275d141",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_translate",
+   "prompt_text": "Gracias",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Thanks",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "b3b0f10044274fbe833366213de1591eae4a87d66d96666cefbe32f6a24ebdf6",
+   "track": "es_en",
+   "language": "es",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "A",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++",
+     "dep_label": "case",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "ellas",
+     "pos": "PRON",
+     "morph": "Case=Acc,Nom|Gender=Fem|Number=Plur|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nmod",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "las",
+     "pos": "PRON",
+     "morph": "Case=Acc|Gender=Fem|Number=Plur|Person=3|PrepCase=Npr|PronType=Prs|fPOS=PRON++",
+     "dep_label": "dobj",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "quiero",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "mucho",
+     "pos": "PRON",
+     "morph": "NumType=Card|PronType=Ind|fPOS=PRON++",
+     "dep_label": "nmod",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "42a4688dd10fae8b10f8ea8b45a8c43a32acb091133651e7ead24cc9e77cec39",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "Estoy lista.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "I",
+     "pos": "PRON",
+     "morph": "Case=Nom|Number=Sing|Person=1|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nsubj",
+     "dep_head": 3
+    },
+    {
+     "i": 2,
+     "word": "am",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBP",
+     "dep_label": "cop",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "ready",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "502383a034edbd03b025b72978e5df54ae012ecde9705bf1d25af2162c3f6561",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "listen",
+   "prompt_text": null,
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Il",
+     "pos": "PRON",
+     "morph": "Gender=Masc|Number=Sing|Person=3|PronType=Prs|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "fait",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 3,
+     "word": "chaud",
+     "pos": "NOUN",
+     "morph": "Gender=Masc|Number=Sing|fPOS=NOUN++",
+     "dep_label": "dobj",
+     "dep_head": 2
+    },
+    {
+     "i": 4,
+     "word": "ici",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 2
+    },
+    {
+     "i": 5,
+     "word": "ou",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 2
+    },
+    {
+     "i": 6,
+     "word": "bien",
+     "pos": "ADV",
+     "morph": "fPOS=ADV++",
+     "dep_label": "advmod",
+     "dep_head": 6
+    },
+    {
+     "i": 7,
+     "word": "c'",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=3|PronType=Dem|fPOS=PRON++",
+     "dep_label": "nsubj",
+     "dep_head": 10
+    },
+    {
+     "i": 8,
+     "word": "est",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 10
+    },
+    {
+     "i": 9,
+     "word": "toi",
+     "pos": "PRON",
+     "morph": "Number=Sing|Person=2|fPOS=PRON++",
+     "dep_label": "conj",
+     "dep_head": 2
+    }
+   ]
+  },
+  {
+   "item_key": "33c9302bd2c96105b6c0256bd4e85bc1c8531a90c410d0ff425855876c9f210b",
+   "track": "en_es",
+   "language": "en",
+   "format": "reverse_tap",
+   "prompt_text": "Ninguno de ellos está vivo.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "None",
+     "pos": "NOUN",
+     "morph": "Number=Sing|fPOS=NOUN++NN",
+     "dep_label": "nsubj",
+     "dep_head": 5
+    },
+    {
+     "i": 2,
+     "word": "of",
+     "pos": "ADP",
+     "morph": "fPOS=ADP++IN",
+     "dep_label": "case",
+     "dep_head": 3
+    },
+    {
+     "i": 3,
+     "word": "them",
+     "pos": "PRON",
+     "morph": "Case=Acc|Number=Plur|Person=3|PronType=Prs|fPOS=PRON++PRP",
+     "dep_label": "nmod",
+     "dep_head": 1
+    },
+    {
+     "i": 4,
+     "word": "is",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++VBZ",
+     "dep_label": "cop",
+     "dep_head": 5
+    },
+    {
+     "i": 5,
+     "word": "alive",
+     "pos": "ADJ",
+     "morph": "Degree=Pos|fPOS=ADJ++JJ",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  },
+  {
+   "item_key": "b2a75f5c5152cf750b8477a1b5e155b6e428060f59f100eafe7440ea610ef766",
+   "track": "fr_en",
+   "language": "fr",
+   "format": "reverse_translate",
+   "prompt_text": "Yours is orange and mine is pink.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "La",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "tienne",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 4
+    },
+    {
+     "i": 3,
+     "word": "est",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 4
+    },
+    {
+     "i": 4,
+     "word": "orange",
+     "pos": "ADJ",
+     "morph": "Gender=Fem|Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    },
+    {
+     "i": 5,
+     "word": "et",
+     "pos": "CONJ",
+     "morph": "fPOS=CONJ++",
+     "dep_label": "cc",
+     "dep_head": 4
+    },
+    {
+     "i": 6,
+     "word": "la",
+     "pos": "DET",
+     "morph": "Definite=Def|Gender=Fem|Number=Sing|fPOS=DET++",
+     "dep_label": "det",
+     "dep_head": 7
+    },
+    {
+     "i": 7,
+     "word": "mienne",
+     "pos": "NOUN",
+     "morph": "Gender=Fem|Number=Sing|fPOS=NOUN++",
+     "dep_label": "nsubj",
+     "dep_head": 9
+    },
+    {
+     "i": 8,
+     "word": "est",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 9
+    },
+    {
+     "i": 9,
+     "word": "rose",
+     "pos": "ADJ",
+     "morph": "Gender=Fem|Number=Sing|fPOS=ADJ++",
+     "dep_label": "conj",
+     "dep_head": 4
+    }
+   ]
+  },
+  {
+   "item_key": "4564c3e6bda6444c24c2a2a33a3821e2d844a4ed9da20c374f6e305f759e080c",
+   "track": "es_en",
+   "language": "es",
+   "format": "reverse_translate",
+   "prompt_text": "It is electric.",
+   "tokens": [
+    {
+     "i": 1,
+     "word": "Es",
+     "pos": "VERB",
+     "morph": "Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|fPOS=VERB++",
+     "dep_label": "cop",
+     "dep_head": 2
+    },
+    {
+     "i": 2,
+     "word": "eléctrica",
+     "pos": "ADJ",
+     "morph": "Gender=Fem|Number=Sing|fPOS=ADJ++",
+     "dep_label": "ROOT",
+     "dep_head": 0
+    }
+   ]
+  }
+ ]
+}

@@ -91,12 +91,24 @@ alpha_prior = "global_train_prior"   # pi_train; also used by default for en_pt 
 
 [engineering_defaults.directories]   # relative to the repository root
 data = "data"
+source_datasets = "datasets"          # researcher-downloaded originals, IMMUTABLE input, git-ignored
 raw = "data/raw"                     # git-ignored
+interim = "data/interim"             # git-ignored regenerable intermediates
 processed = "data/processed"         # git-ignored
 external = "data/external"           # git-ignored
+manifests = "data/manifests"           # TRACKED: small source/split manifests (hashes, provenance)
+data_reports = "data/reports"         # TRACKED: small audit reports
 reports = "reports"
 runs = "runs"                        # git-ignored experiment outputs
 
+[engineering_defaults.sources]       # M1 source scope (docs/data-sources.md, ADR-0008)
+slam_release = "20190204"
+slam_tracks = ["en_es", "es_en", "fr_en"]      # {language learned}_{language of the prompt}
+staple_tracks = ["en_pt"]                      # other STAPLE tracks are profiled but not ingested
+# SLAM gives RELATIVE `days` (since the learner's start), never an absolute date. This
+# anchor only makes a tz-aware timestamp representable. It is SYNTHETIC: the Unix epoch is
+# used on purpose because it can never be mistaken for an observed collection date.
+slam_synthetic_time_anchor = 1970-01-01T00:00:00+00:00
 [engineering_defaults.virtual_time]
 # Deterministic start of the virtual clock (arbitrary; must be timezone-aware).
 epoch = 2026-01-01T00:00:00+00:00

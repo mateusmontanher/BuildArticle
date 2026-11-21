@@ -27,6 +27,14 @@ data/*
 !data/README.md
 !data/manifest.md
 !data/.gitkeep
+# small, reviewable evidence is tracked; bulky/regenerable data is not
+!data/manifests/
+!data/taxonomy/
+!data/reports/
+data/manifests/*.run.json
+/datasets/
+/dataset/
+._*
 
 # Model artefacts and checkpoints
 *.gguf

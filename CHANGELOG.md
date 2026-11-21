@@ -5,6 +5,34 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1 - data engineering, taxonomy and supervision; PARTIAL)
+
+- Gate A: read-only forensic inventory of `datasets/` with SHA-256 per file, duplicate
+  classification and a canonical ingestion map (`data/manifests/`, `data/reports/source-audit.md`,
+  `docs/data-sources.md`, ADR-0008/0009). The `es_en` train file is missing and is reported as
+  such.
+- SLAM 2018 ingestion (`buildarticle.data.slam`): streaming parser, `Y_exercise = max(token
+  labels)`, bias audit by length band, relative `days` plus a clearly marked synthetic time
+  anchor, chronological student histories, assembly into offline `StudentEvent`s, integrity
+  validation (ADR-0010/0011, `docs/slam-processing.md`). Additive schema change: `clock_kind`,
+  `relative_days`, `sequence_index`.
+- Taxonomy v1 (33 subjects derived from UD features), rule-based annotator, Gate B pilot
+  (300 items) with AI-assisted blind reviews. **Gate B verdict: NOT MET**; annotations are
+  provisional (`annotation_status = provisional_gate_b_not_met`). ADR-0012/0013.
+- Student-disjoint 70/20/10 split v1 (seed 20261119, stratified by track, salted-hash manifests),
+  frozen; ADR-0014, `docs/splits.md`.
+- STAPLE en_pt question bank prepared separately from SLAM (no join).
+- CLI `uv run python -m buildarticle.data <subcommand>`; tests under `tests/data/` and
+  `tests/schemas/test_relative_clock.py`; independent QA in `docs/qa-report-m1.md`.
+- `configs/default.toml`: new `engineering_defaults.sources` group and data directories;
+  `.gitignore` covers `/datasets/`, `data/interim/`, `data/processed/`.
+
+### Not included in M1 (by design)
+
+No model training, Transformer, Qwen inference, prequential harness, simulator, curriculum or UI.
+Open: strict-cutoff versus `days` ties (SC-14), a fresh Gate B audit (v1.1), and the missing
+`es_en` train file.
+
 ### Added (M0 - foundation)
 
 - Project skeleton: `src/buildarticle` package (src layout) with docstring-only module

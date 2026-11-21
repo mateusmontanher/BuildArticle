@@ -17,6 +17,13 @@ during M0, not research findings. See `docs/assumptions.md`.
 | [ADR-0005](ADR-0005-central-config-status-taxonomy.md) | Central config with a status taxonomy | Accepted (M0) |
 | [ADR-0006](ADR-0006-m0-scope-boundary.md) | M0 scope boundary | Accepted (M0) |
 | [ADR-0007](ADR-0007-diagnostic-day-slot-representation.md) | Representation of the day-1 diagnostic slot | Accepted (M0) |
+| [ADR-0008](ADR-0008-canonical-source-selection-and-duplicate-policy.md) | Canonical source selection and duplicate policy | Accepted (M1) |
+| [ADR-0009](ADR-0009-source-immutability-and-manifest-provenance.md) | Source immutability and manifest provenance | Accepted (M1) |
+| [ADR-0010](ADR-0010-slam-time-representation-and-policy.md) | SLAM time representation and policy | Accepted (M1) |
+| [ADR-0011](ADR-0011-slam-student-identity-ordering-and-ids.md) | SLAM student identity, ordering and ids | Accepted (M1) |
+| [ADR-0012](ADR-0012-taxonomy-v1-derivation-and-subject-selection.md) | Taxonomy v1 derivation and subject selection | Accepted (M1) |
+| [ADR-0013](ADR-0013-annotator-adapters-gate-b-and-provisional-status.md) | Annotator adapters, Gate B and provisional status | Accepted (M1), annotations provisional |
+| [ADR-0014](ADR-0014-student-split-algorithm-and-freeze-policy.md) | Student split algorithm and freeze policy | Accepted (M1) |
 
 Statuses in use: Proposed, Accepted (M0), Superseded. Keep the Decision and Consequences sections
 aligned with `docs/schemas.md` and `configs/default.toml`.

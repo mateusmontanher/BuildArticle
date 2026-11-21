@@ -118,6 +118,22 @@ rows that touch M0 are:
 Sections 2-7, 12.8, 13 and the rest of 14 are consumed by M1-M8 and are only referenced from
 M0 through the later-milestone table above.
 
+## 5b. M1 deliverables (data engineering, taxonomy and supervision)
+
+Evidence date: 2026-11-21. Status is **PARTIAL** for M1 as a whole: Gate B not met, `es_en` train
+file missing. "Done" means the artifact exists and its automated checks pass; it never means the
+annotations are validated.
+
+| ID | M1 requirement (roadmap) | Spec basis | Repo artifact | Status |
+| --- | --- | --- | --- | --- |
+| M1-1 | Inspect and record the real structure of SLAM and STAPLE (students, attempts, timestamps, sessions, languages, missing data, licence) | §2 | `src/buildarticle/data/inventory.py`, `data/manifests/source-inventory.*`, `canonical-sources.json`, `data/reports/source-audit.md`, `docs/data-sources.md`, ADR-0008/0009, `tests/data/test_inventory*.py` | Done. 112 files inventoried; `es_en` train missing (MISSING_REQUIRED) |
+| M1-2 | Consolidate events per exercise, order per student/time, `Y_exercise = max(token labels)`, bias audit by length 1-3 / 4-7 / 8+ | §2, §11.2 | `src/buildarticle/data/slam/*`, `data/reports/slam-processing.md`, `slam-label-bias.md`, `docs/slam-processing.md`, ADR-0010/0011, `tests/data/slam/*`, `tests/schemas/test_relative_clock.py` | Done. Timestamps are relative days with a synthetic anchor (A-07, A-13); SC-14 open for M2 |
+| M1-3 | Content labelling with multi-tag, `offline_training_subject` independent of outcome, confidence and provenance, QA sample | §2, §11.2, §14.3 | `src/buildarticle/data/taxonomy/*`, `data/taxonomy/*`, `data/reports/taxonomy-*.md`, `docs/taxonomy.md`, ADR-0012/0013, `tests/data/taxonomy/*` | Partial. Taxonomy v1 and rule-based annotator exist; Gate B NOT MET, annotations provisional; reviewers are AI agents. Jev is an unavailable stub, no labels fabricated |
+| M1-4 | Student split 70/20/10, seed 20261119, chronology preserved, no student in two sets | §6, §11.2 | `src/buildarticle/data/splits*.py`, `data/manifests/split-v1.*`, `data/reports/split-coverage.md`, `docs/splits.md`, ADR-0014, `tests/data/test_splits*.py` | Done. `splits-validate --events`: 17 checks, 0 errors, 6,448 students |
+| M1-5 | SLAM and STAPLE separate; no student join; shift and unknown-ID risk recorded | §2 | `data/reports/taxonomy-staple-compat.md`, `data/processed/staple/en_pt` (ignored), `staple-prepare` | Done |
+| M1-6 | Synthetic fixtures and tests (duplication, timestamps, tags, missing values, labels, future data, sample consistency) | §10 item 4, §14.7 | `tests/data/**` | Done |
+| M1-DoD | Source and split manifests, versioned processed data without redistribution of raw data, taxonomy QA, integrity validation with coverage report | roadmap M1 | `data/manifest.md`, `data/manifests/*`, `data/reports/*`, `slam-validate --events` (382 checks, 0 failures), `docs/qa-report-m1.md` | Partial, see M1-3 |
+
 ## 6. Roadmap maintenance
 
 The roadmap says each execution updates its milestone row with status, commit or artifact,
