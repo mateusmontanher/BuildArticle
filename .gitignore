@@ -82,3 +82,4 @@ $RECYCLE.BIN/
 # C0.5 local review exports contain source text and pseudonymized trajectories.
 /data/reports/m1_1_micro_pilot_events.csv
 /data/reports/m1_1_micro_pilot_items.csv
+/data/reports/m1_1_c051_*.csv

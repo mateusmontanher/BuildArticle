@@ -231,9 +231,22 @@ def operational_subject(tags: tuple[str, ...], scores: dict[str, float]) -> str 
     return min(tags, key=lambda tag: (-scores[tag], tag)) if tags else None
 
 
-def totals(db: sqlite3.Connection) -> dict[str, Any]:
+Scope = Literal["c05", "c051"]
+C051_BUDGET = 250_000_000
+Decision = tuple[Literal["classified", "abstained", "needs_review"], tuple[str, ...], str | None]
+
+
+def ledger_sql(sql: str, scope: Scope) -> str:
+    if scope not in ("c05", "c051"):
+        raise ValueError("unknown ledger")
+    return sql.replace("c05_", scope + "_")
+
+
+def totals(db: sqlite3.Connection, scope: Scope = "c05") -> dict[str, Any]:
     return dict(
-        db.execute("""
+        db.execute(
+            ledger_sql(
+                """
        SELECT count(*) AS reserved_calls,
          count(*) FILTER (WHERE status <> 'reserved') AS attempted_calls,
          count(*) FILTER (WHERE status = 'success') AS successful_calls,
@@ -244,45 +257,70 @@ def totals(db: sqlite3.Connection) -> dict[str, Any]:
          coalesce(sum(billed_nano_usd),0) AS metered_nano_usd,
          coalesce(sum(coalesce(billed_nano_usd,reserved_nano_usd)),0) AS accounted_nano_usd
        FROM c05_usage
-    """).fetchone()
+    """,
+                scope,
+            )
+        ).fetchone()
     )
 
 
-def bind_scope(db: sqlite3.Connection, fingerprint: str, keys: Set[str]) -> None:
-    db.executescript(LEDGER)
+def bind_scope(
+    db: sqlite3.Connection, fingerprint: str, keys: Set[str], scope: Scope = "c05"
+) -> None:
+    db.executescript(ledger_sql(LEDGER, scope))
     with db:
         db.execute("BEGIN IMMEDIATE")
-        db.execute("INSERT OR IGNORE INTO c05_scope VALUES (1,?)", (fingerprint,))
+        db.execute(
+            ledger_sql("INSERT OR IGNORE INTO c05_scope VALUES (1,?)", scope), (fingerprint,)
+        )
         if (
-            db.execute("SELECT fingerprint FROM c05_scope WHERE singleton=1").fetchone()[0]
+            db.execute(
+                ledger_sql("SELECT fingerprint FROM c05_scope WHERE singleton=1", scope)
+            ).fetchone()[0]
             != fingerprint
         ):
             raise ValueError("database is bound to another C0.5 dry run")
-        current = {row[0] for row in db.execute("SELECT classification_key FROM c05_scope_items")}
-        charged = {row[0] for row in db.execute("SELECT classification_key FROM c05_usage")}
+        current = {
+            row[0]
+            for row in db.execute(
+                ledger_sql("SELECT classification_key FROM c05_scope_items", scope)
+            )
+        }
+        charged = {
+            row[0]
+            for row in db.execute(ledger_sql("SELECT classification_key FROM c05_usage", scope))
+        }
         if (current and current != keys) or not charged <= keys:
             raise ValueError("classification keys differ from the frozen scope")
         db.executemany(
-            "INSERT OR IGNORE INTO c05_scope_items VALUES (?)", ((key,) for key in sorted(keys))
+            ledger_sql("INSERT OR IGNORE INTO c05_scope_items VALUES (?)", scope),
+            ((key,) for key in sorted(keys)),
         )
 
 
-def reserve(db: sqlite3.Connection, key: str, budget: int = TASK_BUDGET) -> bool:
-    if not 0 <= budget <= TASK_BUDGET:
+def reserve(
+    db: sqlite3.Connection, key: str, budget: int = TASK_BUDGET, *, scope: Scope = "c05"
+) -> bool:
+    if not 0 <= budget <= (TASK_BUDGET if scope == "c05" else C051_BUDGET):
         raise ValueError("invalid task budget")
     with db:
         db.execute("BEGIN IMMEDIATE")
         if not db.execute(
-            "SELECT 1 FROM c05_scope_items WHERE classification_key=?", (key,)
+            ledger_sql("SELECT 1 FROM c05_scope_items WHERE classification_key=?", scope), (key,)
         ).fetchone():
             raise ValueError("item is outside the frozen C0.5 scope")
-        if db.execute("SELECT 1 FROM c05_usage WHERE classification_key=?", (key,)).fetchone():
+        if db.execute(
+            ledger_sql("SELECT 1 FROM c05_usage WHERE classification_key=?", scope), (key,)
+        ).fetchone():
             return False
-        if totals(db)["accounted_nano_usd"] + REQUEST_RESERVE > budget:
+        if totals(db, scope)["accounted_nano_usd"] + REQUEST_RESERVE > budget:
             raise ValueError("task budget exhausted")
         db.execute(
-            "INSERT INTO c05_usage VALUES (?,?,'reserved',NULL,NULL,NULL,NULL,NULL,"
-            "NULL,NULL,CURRENT_TIMESTAMP)",
+            ledger_sql(
+                "INSERT INTO c05_usage VALUES (?,?,'reserved',NULL,NULL,NULL,NULL,NULL,"
+                "NULL,NULL,CURRENT_TIMESTAMP)",
+                scope,
+            ),
             (key, REQUEST_RESERVE),
         )
         return True
@@ -294,15 +332,22 @@ def classify(
     payload: str,
     taxonomy: Taxonomy,
     send: Callable[[bytes], Reply] = post,
+    *,
+    scope: Scope = "c05",
+    versions: Versions = VERSIONS,
+    build: Callable[[str, Taxonomy], bytes] = request_body,
+    decide: Callable[[dict[str, float]], Decision] | None = None,
 ) -> bool:
     """Persist one attempt. A failed or interrupted reservation is charged conservatively."""
-    body = request_body(payload, taxonomy)
-    prior = lookup(db, payload, item_hash, VERSIONS)
+    body = build(payload, taxonomy)
+    prior = lookup(db, payload, item_hash, versions)
     if prior is not None and prior["status"] != "pending":
         return False
-    key = enqueue(db, payload, item_hash, VERSIONS)
+    key = enqueue(db, payload, item_hash, versions)
     worker = uuid4().hex
-    if not reserve(db, key) or not claim(db, key, worker):
+    if not reserve(
+        db, key, TASK_BUDGET if scope == "c05" else C051_BUDGET, scope=scope
+    ) or not claim(db, key, worker):
         return False
     try:
         reply = send(body)
@@ -310,10 +355,13 @@ def classify(
     except ProviderFailure as error:
         with db:
             db.execute(
-                """
+                ledger_sql(
+                    """
                 UPDATE c05_usage SET status='failed',error_code=?,response_sha256=?,
                 provider_request_id=? WHERE classification_key=?
             """,
+                    scope,
+                ),
                 (error.code, error.response_sha256, error.request_id, key),
             )
             finish(
@@ -323,30 +371,41 @@ def classify(
                 Result(
                     "failed",
                     "jev",
-                    f"c05_usage:{key}",
+                    f"{scope}_usage:{key}",
                     provider_model_id=MODEL,
-                    prompt_schema_version=PROTOCOL,
+                    prompt_schema_version=versions.protocol,
                     request_id=error.request_id,
                     error_code=error.code,
                 ),
                 taxonomy.ids,
             )
         raise
-    tags = tags_from(response)
     scores = {name: value.noul for name, value in response.answers.items()}
     expense = response.usage.input_tokens * PRICE_NANO_USD_PER_INPUT_TOKEN
-    reason = None
-    if not tags:
-        reason = (
-            "insufficient_semantic_evidence" if scores[EVIDENCE] < POSITIVE else "no_clear_subject"
-        )
+    status: Literal["classified", "abstained", "needs_review"] = "abstained"
+    if decide is None:
+        tags = tags_from(response)
+        reason = None
+        if tags:
+            status = "classified"
+        else:
+            reason = (
+                "insufficient_semantic_evidence"
+                if scores[EVIDENCE] < POSITIVE
+                else "no_clear_subject"
+            )
+    else:
+        status, tags, reason = decide(scores)
     with db:
         db.execute(
-            """
+            ledger_sql(
+                """
             UPDATE c05_usage SET status='success',billed_nano_usd=?,input_tokens=?,
             output_tokens=?,provider_request_id=?,response_sha256=?,validated_answers=?
             WHERE classification_key=?
         """,
+                scope,
+            ),
             (
                 expense,
                 response.usage.input_tokens,
@@ -362,12 +421,12 @@ def classify(
             key,
             worker,
             Result(
-                "classified" if tags else "abstained",
+                status,
                 "jev",
-                f"c05_usage:{key}",
+                f"{scope}_usage:{key}",
                 tags,
                 provider_model_id=response.model,
-                prompt_schema_version=PROTOCOL,
+                prompt_schema_version=versions.protocol,
                 request_id=reply.request_id,
                 token_count=response.usage.input_tokens,
                 estimated_cost=expense / 1e9,

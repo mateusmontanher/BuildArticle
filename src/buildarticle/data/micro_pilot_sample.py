@@ -42,13 +42,25 @@ def item_link(db: sqlite3.Connection, row: dict[str, Any]) -> sqlite3.Row:
     return item
 
 
-def freeze(data: Path, db: sqlite3.Connection) -> dict[str, Any]:
+def signature(
+    history: list[dict[str, Any]], day: str, mode: str
+) -> tuple[tuple[float, int, str], ...]:
+    return tuple(sorted((r[day], r["sequence_index"], r[mode]) for r in history))
+
+
+def freeze(
+    data: Path,
+    db: sqlite3.Connection,
+    *,
+    baseline: dict[str, Any] | None = None,
+    seed: int = SEED,
+) -> dict[str, Any]:
     split = read_json(data / "manifests/split-v1.json")
     split_path = data / "manifests/split-v1.csv"
     verify(split_path, split["csv_sha256"])
     with split_path.open(encoding="utf-8", newline="") as handle:
         train = {
-            r["student_ref"]
+            r["student_ref"]: r["group_key"]
             for r in csv.DictReader(handle)
             if r["split"] == "train" and r["track"] in TRACKS
         }
@@ -58,13 +70,23 @@ def freeze(data: Path, db: sqlite3.Connection) -> dict[str, Any]:
     if key is None or key[0] != original_c0["corpus_fingerprint"]:
         raise ValueError("cache differs from the verified C0 snapshot")
     output: dict[str, Any] = {
-        "sample_seed": SEED,
+        "sample_seed": seed,
         "student_selection_policy": POLICY,
         "split_sha256": split["csv_sha256"],
         "corpus_fingerprint": key[0],
         "distributions": {},
         "events": [],
     }
+    previous: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    if baseline:
+        for event in baseline["events"]:
+            previous[event["student_alias"]].append(event)
+    used_people: set[str] = set()
+    selected_people: set[str] = set()
+    if baseline:
+        output["student_selection_policy"] = (
+            POLICY + "; disjoint people; greedy match on length and listening/tap shares"
+        )
     for track in TRACKS:
         metadata = manifest["tracks"][track]["outputs"]["exercises"]
         path = data / "interim/slam" / metadata["path"]
@@ -94,7 +116,44 @@ def freeze(data: Path, db: sqlite3.Connection) -> dict[str, Any]:
                 eligible.append((ref, history, links))
         if len(eligible) < PER_TRACK:
             raise ValueError(f"insufficient eligible histories for {track}: {len(eligible)}")
-        eligible.sort(key=lambda x: (len(x[1]), sha256(f"{SEED}:{x[0]}")))
+        eligible.sort(key=lambda x: (len(x[1]), sha256(f"{seed}:{x[0]}")))
+        selected = eligible[:PER_TRACK]
+        if baseline:
+            old = [h for h in previous.values() if h[0]["track"] == track]
+            signatures = {signature(h, "day_relative", "exercise_type") for h in old}
+            excluded = {
+                train[ref]
+                for ref, history, _ in eligible
+                if signature(history, "days", "format") in signatures
+            }
+            if len(excluded) != PER_TRACK:
+                raise ValueError("could not identify the complete original cohort")
+            if excluded & selected_people:
+                raise ValueError("matched cohort overlaps original people across tracks")
+            used_people.update(excluded)
+            selected = []
+            for reference in old:
+
+                def distance(
+                    candidate: tuple[str, list[dict[str, Any]], list[sqlite3.Row]],
+                    reference: list[dict[str, Any]] = reference,
+                ) -> tuple[float, str]:
+                    ref, history, _ = candidate
+                    mismatch = abs(len(history) - len(reference)) / len(reference)
+                    mismatch += sum(
+                        abs(
+                            sum(r["format"] == mode for r in history) / len(history)
+                            - sum(r["exercise_type"] == mode for r in reference) / len(reference)
+                        )
+                        for mode in ("listen", "reverse_tap")
+                    )
+                    return mismatch, sha256(f"{seed}:{ref}")
+
+                candidates = [x for x in eligible if train[x[0]] not in used_people]
+                chosen = min(candidates, key=distance)
+                used_people.add(train[chosen[0]])
+                selected_people.add(train[chosen[0]])
+                selected.append(chosen)
         output["distributions"][track] = {
             "source_train_students": len(counts),
             "histories_by_length": {
@@ -102,8 +161,9 @@ def freeze(data: Path, db: sqlite3.Connection) -> dict[str, Any]:
             },
             "eligible": len(eligible),
         }
-        for rank, (_, history, links) in enumerate(eligible[:PER_TRACK], start=1):
-            alias = f"{track}-{rank:02d}"
+        for rank, (_, history, links) in enumerate(selected, start=1):
+            prefix = "c051-" if baseline else ""
+            alias = f"{prefix}{track}-{rank:02d}"
             paired = sorted(
                 zip(history, links, strict=True),
                 key=lambda x: (x[0]["days"], x[0]["sequence_index"]),
