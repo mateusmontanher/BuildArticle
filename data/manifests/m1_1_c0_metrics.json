@@ -1,0 +1,426 @@
+{
+  "additional_staple_tracks_estimate": {
+    "pricing": {
+      "assumption_status": "unverified",
+      "currency": "USD",
+      "model": null,
+      "price_per_million_input_tokens": null,
+      "provider": "Jev",
+      "source": null,
+      "verified_at": null
+    },
+    "scenarios": {
+      "conservative": {
+        "additional_exclusion_fraction": 0,
+        "bytes_per_token": 3,
+        "elapsed_hours": 11.4583,
+        "eligible_items": 16500,
+        "estimated_attempts": 41250,
+        "estimated_input_cost": null,
+        "estimated_input_tokens": 196195348,
+        "input_cost_multiplier": 196.195348,
+        "mean_tokens_first_pass": 4756.25,
+        "overhead": 2200,
+        "passes": 2,
+        "requests_per_second": 1,
+        "retry_rate": 0.25
+      },
+      "expected": {
+        "additional_exclusion_fraction": 0,
+        "bytes_per_token": 4,
+        "elapsed_hours": 1.2604,
+        "eligible_items": 16500,
+        "estimated_attempts": 18150,
+        "estimated_input_cost": null,
+        "estimated_input_tokens": 54764214,
+        "input_cost_multiplier": 54.764214,
+        "mean_tokens_first_pass": 3017.31,
+        "overhead": 1100,
+        "passes": 1,
+        "requests_per_second": 4,
+        "retry_rate": 0.1
+      },
+      "optimistic": {
+        "additional_exclusion_fraction": 0.1,
+        "bytes_per_token": 5,
+        "elapsed_hours": 0.4166,
+        "eligible_items": 14850,
+        "estimated_attempts": 14999,
+        "estimated_input_cost": null,
+        "estimated_input_tokens": 32822409,
+        "input_cost_multiplier": 32.822409,
+        "mean_tokens_first_pass": 2188.31,
+        "overhead": 500,
+        "passes": 1,
+        "requests_per_second": 10,
+        "retry_rate": 0.01
+      }
+    }
+  },
+  "annotation_protocol_version": "subject-dry-run-v1",
+  "authorized_budget_usd": 0,
+  "corpus_fingerprint": "97460a7c2e617849dcd48167096ac68b04a73afc5ba2ad93b55662eb89585908",
+  "metrics": {
+    "slam/en_es": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 10420,
+      "cache_statuses": {
+        "pending": 10420
+      },
+      "classifiable_item_count": 10420,
+      "classifiable_source_item_count": 757363,
+      "covered_events": 757363,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.9862417361291745,
+      "event_coverage": 0.7183099259461592,
+      "insufficient_evidence_count": 297005,
+      "m1_token_signature_count": 16904,
+      "mapping_statuses": {
+        "classifiable": 757363,
+        "insufficient_evidence": 297005
+      },
+      "max_pending_payload_utf8_bytes": 657,
+      "needs_review_count": 0,
+      "observed_event_count": 1054368,
+      "outcome_counts": [
+        {
+          "events": 560813,
+          "mapping_status": "classifiable",
+          "outcome": 0
+        },
+        {
+          "events": 196550,
+          "mapping_status": "classifiable",
+          "outcome": 1
+        },
+        {
+          "events": 189210,
+          "mapping_status": "insufficient_evidence",
+          "outcome": 0
+        },
+        {
+          "events": 107795,
+          "mapping_status": "insufficient_evidence",
+          "outcome": 1
+        }
+      ],
+      "pending_payload_utf8_bytes": 5527495,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 1054368,
+      "source_record_count": 1054368,
+      "unique_canonical_item_count": 10420
+    },
+    "slam/es_en": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 8313,
+      "cache_statuses": {
+        "pending": 8313
+      },
+      "classifiable_item_count": 8313,
+      "classifiable_source_item_count": 103112,
+      "covered_events": 103112,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.9193789277678641,
+      "event_coverage": 0.5451392560323133,
+      "insufficient_evidence_count": 86036,
+      "m1_token_signature_count": 13694,
+      "mapping_statuses": {
+        "classifiable": 103112,
+        "insufficient_evidence": 86036
+      },
+      "max_pending_payload_utf8_bytes": 617,
+      "needs_review_count": 0,
+      "observed_event_count": 189148,
+      "outcome_counts": [
+        {
+          "events": 67152,
+          "mapping_status": "classifiable",
+          "outcome": 0
+        },
+        {
+          "events": 35960,
+          "mapping_status": "classifiable",
+          "outcome": 1
+        },
+        {
+          "events": 58501,
+          "mapping_status": "insufficient_evidence",
+          "outcome": 0
+        },
+        {
+          "events": 27535,
+          "mapping_status": "insufficient_evidence",
+          "outcome": 1
+        }
+      ],
+      "pending_payload_utf8_bytes": 4378217,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 189148,
+      "source_record_count": 189148,
+      "unique_canonical_item_count": 8313
+    },
+    "slam/fr_en": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 8825,
+      "cache_statuses": {
+        "pending": 8825
+      },
+      "classifiable_item_count": 8825,
+      "classifiable_source_item_count": 323724,
+      "covered_events": 323724,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.9727391234508408,
+      "event_coverage": 0.7854423699821669,
+      "insufficient_evidence_count": 88431,
+      "m1_token_signature_count": 11991,
+      "mapping_statuses": {
+        "classifiable": 323724,
+        "insufficient_evidence": 88431
+      },
+      "max_pending_payload_utf8_bytes": 623,
+      "needs_review_count": 0,
+      "observed_event_count": 412155,
+      "outcome_counts": [
+        {
+          "events": 227652,
+          "mapping_status": "classifiable",
+          "outcome": 0
+        },
+        {
+          "events": 96072,
+          "mapping_status": "classifiable",
+          "outcome": 1
+        },
+        {
+          "events": 55505,
+          "mapping_status": "insufficient_evidence",
+          "outcome": 0
+        },
+        {
+          "events": 32926,
+          "mapping_status": "insufficient_evidence",
+          "outcome": 1
+        }
+      ],
+      "pending_payload_utf8_bytes": 4651213,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 412155,
+      "source_record_count": 412155,
+      "unique_canonical_item_count": 8825
+    },
+    "staple/en_hu": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 5000,
+      "cache_statuses": {
+        "pending": 5000
+      },
+      "classifiable_item_count": 5000,
+      "classifiable_source_item_count": 5000,
+      "covered_events": 0,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.0,
+      "event_coverage": null,
+      "insufficient_evidence_count": 0,
+      "m1_token_signature_count": 0,
+      "mapping_statuses": {
+        "classifiable": 6000
+      },
+      "max_pending_payload_utf8_bytes": 23236,
+      "needs_review_count": 0,
+      "observed_event_count": 0,
+      "outcome_counts": [],
+      "pending_payload_utf8_bytes": 13069430,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 5000,
+      "source_record_count": 6000,
+      "unique_canonical_item_count": 5000
+    },
+    "staple/en_ja": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 3500,
+      "cache_statuses": {
+        "pending": 3500
+      },
+      "classifiable_item_count": 3500,
+      "classifiable_source_item_count": 3500,
+      "covered_events": 0,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.0,
+      "event_coverage": null,
+      "insufficient_evidence_count": 0,
+      "m1_token_signature_count": 0,
+      "mapping_statuses": {
+        "classifiable": 4500
+      },
+      "max_pending_payload_utf8_bytes": 126082,
+      "needs_review_count": 0,
+      "observed_event_count": 0,
+      "outcome_counts": [],
+      "pending_payload_utf8_bytes": 56430775,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 3500,
+      "source_record_count": 4500,
+      "unique_canonical_item_count": 3500
+    },
+    "staple/en_ko": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 3500,
+      "cache_statuses": {
+        "pending": 3500
+      },
+      "classifiable_item_count": 3500,
+      "classifiable_source_item_count": 3500,
+      "covered_events": 0,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.0,
+      "event_coverage": null,
+      "insufficient_evidence_count": 0,
+      "m1_token_signature_count": 0,
+      "mapping_statuses": {
+        "classifiable": 4500
+      },
+      "max_pending_payload_utf8_bytes": 109150,
+      "needs_review_count": 0,
+      "observed_event_count": 0,
+      "outcome_counts": [],
+      "pending_payload_utf8_bytes": 42675785,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 3500,
+      "source_record_count": 4500,
+      "unique_canonical_item_count": 3500
+    },
+    "staple/en_pt": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 5000,
+      "cache_statuses": {
+        "pending": 5000
+      },
+      "classifiable_item_count": 5000,
+      "classifiable_source_item_count": 5000,
+      "covered_events": 0,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.0,
+      "event_coverage": null,
+      "insufficient_evidence_count": 0,
+      "m1_token_signature_count": 0,
+      "mapping_statuses": {
+        "classifiable": 6000
+      },
+      "max_pending_payload_utf8_bytes": 52886,
+      "needs_review_count": 0,
+      "observed_event_count": 0,
+      "outcome_counts": [],
+      "pending_payload_utf8_bytes": 30990712,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 5000,
+      "source_record_count": 6000,
+      "unique_canonical_item_count": 5000
+    },
+    "staple/en_vi": {
+      "ambiguous_identity_count": 0,
+      "cache_hit_count": 0,
+      "cache_miss_count": 4500,
+      "cache_statuses": {
+        "pending": 4500
+      },
+      "classifiable_item_count": 4500,
+      "classifiable_source_item_count": 4500,
+      "covered_events": 0,
+      "cross_dataset_reuse_count": 0,
+      "deduplication_ratio": 0.0,
+      "event_coverage": null,
+      "insufficient_evidence_count": 0,
+      "m1_token_signature_count": 0,
+      "mapping_statuses": {
+        "classifiable": 5500
+      },
+      "max_pending_payload_utf8_bytes": 25751,
+      "needs_review_count": 0,
+      "observed_event_count": 0,
+      "outcome_counts": [],
+      "pending_payload_utf8_bytes": 14341974,
+      "protocol_eligible_for_execution": false,
+      "source_item_count": 4500,
+      "source_record_count": 5500,
+      "unique_canonical_item_count": 4500
+    }
+  },
+  "paid_calls_enabled": false,
+  "prepared_events_m1": {
+    "en_es": 1036979,
+    "es_en": 185976,
+    "fr_en": 396774
+  },
+  "provider_calls": 0,
+  "research_scope_estimate": {
+    "pricing": {
+      "assumption_status": "unverified",
+      "currency": "USD",
+      "model": null,
+      "price_per_million_input_tokens": null,
+      "provider": "Jev",
+      "source": null,
+      "verified_at": null
+    },
+    "scenarios": {
+      "conservative": {
+        "additional_exclusion_fraction": 0,
+        "bytes_per_token": 3,
+        "elapsed_hours": 22.6097,
+        "eligible_items": 32558,
+        "estimated_attempts": 81395,
+        "estimated_input_cost": null,
+        "estimated_input_tokens": 217052568,
+        "input_cost_multiplier": 217.052568,
+        "mean_tokens_first_pass": 2666.66,
+        "overhead": 2200,
+        "passes": 2,
+        "requests_per_second": 1,
+        "retry_rate": 0.25
+      },
+      "expected": {
+        "additional_exclusion_fraction": 0,
+        "bytes_per_token": 4,
+        "elapsed_hours": 2.4871,
+        "eligible_items": 32558,
+        "estimated_attempts": 35814,
+        "estimated_input_cost": null,
+        "estimated_input_tokens": 51934504,
+        "input_cost_multiplier": 51.934504,
+        "mean_tokens_first_pass": 1450.12,
+        "overhead": 1100,
+        "passes": 1,
+        "requests_per_second": 4,
+        "retry_rate": 0.1
+      },
+      "optimistic": {
+        "additional_exclusion_fraction": 0.1,
+        "bytes_per_token": 5,
+        "elapsed_hours": 0.8221,
+        "eligible_items": 29303,
+        "estimated_attempts": 29597,
+        "estimated_input_cost": null,
+        "estimated_input_tokens": 23681032,
+        "input_cost_multiplier": 23.681032,
+        "mean_tokens_first_pass": 800.12,
+        "overhead": 500,
+        "passes": 1,
+        "requests_per_second": 10,
+        "retry_rate": 0.01
+      }
+    }
+  },
+  "source_duplicate_groups": 20,
+  "source_files": 112,
+  "source_tree_sha256": "e5eb42cca4189733c9120c5dd0f46d929e2eab19a024bf5ef288be33ea091225",
+  "split_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+  "students_m1": 6448,
+  "taxonomy_version": "pedagogical-unfrozen-c0"
+}
