@@ -251,7 +251,15 @@ def main() -> None:
                 attempt_ids.remove(event["event_id"])
                 count += 1
             require(count == expected_count, f"{track}: prepared event count")
-    require(db.execute("SELECT count(*) FROM label_cache").fetchone()[0] == 0, "unexpected labels")
+    require(
+        db.execute(
+            """SELECT count(*) FROM label_cache
+               WHERE taxonomy_version=? AND annotation_protocol_version=?""",
+            (manifest["taxonomy_version"], manifest["annotation_protocol_version"]),
+        ).fetchone()[0]
+        == 0,
+        "unexpected labels in the frozen C0 namespace",
+    )
     require(manifest["provider_calls"] == 0 and not manifest["paid_calls_enabled"], "paid calls")
     print(f"PASS. {sum(counts.values()):,} raw records checked, {len(inventory['files'])} digests.")
     db.close()

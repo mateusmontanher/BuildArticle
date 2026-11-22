@@ -1,0 +1,246 @@
+{
+  "taxonomy_version": "pedagogical-c0.5-provisional-v1",
+  "validation_status": "provisional",
+  "subjects": [
+    {
+      "subject_id": "tense_aspect",
+      "name": "Tempo e aspecto verbal",
+      "pedagogical_definition": "Interpretar ou produzir uma distinção temporal/aspectual marcada pelo verbo.",
+      "inclusion_rules": [
+        "A forma do verbo ou auxiliar expressa tempo ou aspecto indispensável ao sentido."
+      ],
+      "exclusion_rules": [
+        "Presente simples que apenas enuncia um fato sem contraste temporal."
+      ],
+      "positive_examples": [
+        "I was reading when she called."
+      ],
+      "negative_examples": [
+        "She likes tea."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "verb_person_agreement",
+      "name": "Pessoa e concordância verbal",
+      "pedagogical_definition": "Relacionar a forma pessoal do verbo ao sujeito.",
+      "inclusion_rules": [
+        "A flexão de pessoa ou número é perceptível e o sujeito está claro, inclusive por elipse recuperável."
+      ],
+      "exclusion_rules": [
+        "Forma invariável ou marcação apenas temporal."
+      ],
+      "positive_examples": [
+        "She walks to work. / Eles caminham."
+      ],
+      "negative_examples": [
+        "They can swim."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "determination",
+      "name": "Artigos e determinação nominal",
+      "pedagogical_definition": "Escolher artigo ou determinante para indicar referência, posse ou quantidade.",
+      "inclusion_rules": [
+        "A tradução obriga a expressar definitude, indefinitude, demonstração ou posse por determinante."
+      ],
+      "exclusion_rules": [
+        "Pronome que substitui o sintagma nominal em vez de determiná-lo."
+      ],
+      "positive_examples": [
+        "Close the door. / Voici mon livre."
+      ],
+      "negative_examples": [
+        "Give it to her."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "nominal_agreement",
+      "name": "Concordância no grupo nominal",
+      "pedagogical_definition": "Reproduzir concordância visível de gênero ou número entre componentes do sintagma.",
+      "inclusion_rules": [
+        "Há concordância observável de artigo, adjetivo ou outro modificador com o nome."
+      ],
+      "exclusion_rules": [
+        "Plural lexical desacompanhado de outra marca de concordância."
+      ],
+      "positive_examples": [
+        "Las puertas blancas. / As portas brancas."
+      ],
+      "negative_examples": [
+        "Books fell."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "pronoun_reference",
+      "name": "Pronomes e referência",
+      "pedagogical_definition": "Selecionar um pronome pela função sintática, referente, cliticização ou reflexividade.",
+      "inclusion_rules": [
+        "A frase permite observar a função ou o referente de pronome, clítico ou construção reflexiva relevante."
+      ],
+      "exclusion_rules": [
+        "Sujeito pronominal genérico que só serve de portador da pessoa verbal e não contrasta referencialmente."
+      ],
+      "positive_examples": [
+        "I gave it to her. / Je me lave."
+      ],
+      "negative_examples": [
+        "It rains."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "preposition_relation",
+      "name": "Preposições e regência",
+      "pedagogical_definition": "Expressar localização, movimento, tempo ou complemento governado usando preposição.",
+      "inclusion_rules": [
+        "A relação semântica ou a regência justifica a escolha de uma preposição/contração."
+      ],
+      "exclusion_rules": [
+        "Partícula que funciona exclusivamente como marcador de infinitivo."
+      ],
+      "positive_examples": [
+        "The keys are under the chair. / Gosto de chá."
+      ],
+      "negative_examples": [
+        "I want to leave."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "negation",
+      "name": "Negação sentencial",
+      "pedagogical_definition": "Construir ou interpretar negação que muda a polaridade.",
+      "inclusion_rules": [
+        "Marca explícita de negação afeta a proposição, inclusive negação bipartida."
+      ],
+      "exclusion_rules": [
+        "Palavra lexicalmente negativa sem operador de negação sentencial."
+      ],
+      "positive_examples": [
+        "Je ne comprends pas. / I do not understand."
+      ],
+      "negative_examples": [
+        "That is unfortunate."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "interrogatives",
+      "name": "Construção de perguntas",
+      "pedagogical_definition": "Reconhecer ou produzir a estrutura interrogativa e seus marcadores.",
+      "inclusion_rules": [
+        "Há palavra interrogativa, inversão, auxiliar ou marcação interrogativa explícita."
+      ],
+      "exclusion_rules": [
+        "O texto responde uma pergunta sem formular outra."
+      ],
+      "positive_examples": [
+        "Where do you live? / ¿Dónde vives?"
+      ],
+      "negative_examples": [
+        "I live nearby."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "clause_linking",
+      "name": "Ligação entre orações",
+      "pedagogical_definition": "Interpretar ou produzir ligação semântica entre orações.",
+      "inclusion_rules": [
+        "Conector liga duas orações em relações como causa, condição, contraste ou tempo."
+      ],
+      "exclusion_rules": [
+        "Coordenação apenas de palavras ou grupos nominais."
+      ],
+      "positive_examples": [
+        "I left because it was late."
+      ],
+      "negative_examples": [
+        "Bread and butter."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    },
+    {
+      "subject_id": "lexical_expression",
+      "name": "Expressões formulaicas",
+      "pedagogical_definition": "Aprender uma expressão convencional cujo emprego depende de uso idiomático ou de rotina comunicativa.",
+      "inclusion_rules": [
+        "Há saudação, despedida, fórmula social ou expressão multi-palavra convencional."
+      ],
+      "exclusion_rules": [
+        "Sentença ordinária de sentido composicional, sem construção fraseológica."
+      ],
+      "positive_examples": [
+        "See you tomorrow! / Até amanhã!"
+      ],
+      "negative_examples": [
+        "The cup is on the table."
+      ],
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "taxonomy_version": "pedagogical-c0.5-provisional-v1"
+    }
+  ]
+}
