@@ -24,7 +24,7 @@ uv run python -m buildarticle.data c052-bundle             # escreve e valida o 
 
 ## Contrato do System One (verificado)
 
-Corpo = `model`, `state`, `questions` (+ `assets`). Sem `context`. A taxonomia viaja em `instructions`/`criteria`; o `state` só tem a evidência (mesmo esquema para SLAM e STAPLE, adaptador de evidência distinto). Respostas: `noul` (probabilidade) e `choice` (opção, confiança, probabilidades). Preço US$ 42/Mtok de entrada; saída gratuita.
+Corpo = `model`, `state`, `questions` (+ `assets`). Sem `context`. A taxonomia viaja em `instructions`/`criteria`; o `state` só tem a evidência (mesmo esquema para SLAM e STAPLE, adaptador de evidência distinto). Respostas: `noul` (probabilidade) e `choice` (opção, confiança, probabilidades). Preço 42 nano-USD por token de entrada (US$ 42 por bilhão = US$ 0,042/Mtok; erratum de 23/11/2026); saída gratuita.
 
 ## Amostras congeladas
 

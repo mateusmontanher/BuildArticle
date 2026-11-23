@@ -1,7 +1,38 @@
-# C0.5.3 — relatório financeiro (dry-run)
+# C0.5.3 — relatório financeiro (Stage B executado)
 
-**Status de autorização: NOT_AUTHORIZED.** `paid_calls_enabled = false`. Autorizações dos gates C0.5,
-C0.5.1 e C0.5.2 não se aplicam. Nenhuma requisição ao provedor foi feita neste gate (0 chamadas, US$ 0,00).
+**Status de autorização: AUTHORIZED (Stage B).** O pesquisador autorizou, em 23/11/2026, gasto
+adicional máximo de **US$ 0,15** exclusivamente para este plano (fingerprint `2141274c54ecfdefd182e6a6d50338317ce572a7850bc250ef56ed0fadbf4c46`:
+201 itens, no máximo 402 requisições, `jev-1.14.0`). O plano selado (abaixo) conserva o rótulo
+`NOT_AUTHORIZED` de quando foi congelado; a autorização veio depois e não alterou o plano. Preço verificado na
+documentação oficial: US$ 42 por **bilhão** de tokens de entrada (US$ 0,042 por Mtok), saída gratuita.
+
+## Execução real (ledger `c053_requests`)
+
+| campo | valor |
+|---|---|
+| authorized_ceiling_usd | 0.15 |
+| requests_recorded | 381 |
+| successful_requests | 381 |
+| failed_requests | 0 |
+| uncertain_charges | 0 |
+| max_requests_authorized | 402 |
+| input_tokens | 1747951 |
+| output_tokens | 118214 |
+| tokens_reconcile_with_responses | True |
+| billed_usd | 0.073413942 |
+| billed_equals_tokens_x_price | True |
+| remaining_budget_usd | 0.076586058 |
+| duplicate_item_stage_requests | 0 |
+| items_with_at_least_one_request | 201 |
+| planned_items | 201 |
+| reservation_overruns | 0 |
+| stage_counts | {'subdomain': 180, 'domain': 201} |
+| retries | 0 |
+
+Zero retentativas. Falha, cobrança incerta ou estouro de reserva parariam a execução.
+
+## Plano congelado (dry-run original)
+
 
 | Item | Valor |
 |---|---|
@@ -9,7 +40,7 @@ C0.5.1 e C0.5.2 não se aplicam. Nenhuma requisição ao provedor foi feita nest
 | Itens na amostra pareada | 201 |
 | Blocos no plano | 201 |
 | Requisições máximas | 402 (domínio + subdomínio por item) |
-| Preço de entrada | 42 nano-USD/token (US$ 42/Mtok); saída gratuita |
+| Preço de entrada | 42 nano-USD/token (US$ 42 por bilhão de tokens = US$ 0,042/Mtok); saída gratuita |
 | Teto pessimista do plano | US$ 0.1460 |
 | **Teto proposto (apenas proposta)** | **US$ 0.15** |
 | Custo esperado (calibrado no V3 real) | US$ 0.0648 (1543602 tokens) |
@@ -34,6 +65,4 @@ C0.5.1 e C0.5.2 não se aplicam. Nenhuma requisição ao provedor foi feita nest
 | 0.30 | 201 | 0.145953 |
 | 0.40 | 201 | 0.145953 |
 
-Execução futura (somente após autorização expressa deste teto e deste fingerprint): `c053-run
---approved-plan <fingerprint>` com `JEV_API_KEY` do `.env`, zero retentativas, parada em qualquer falha,
-cobrança incerta ou estouro de reserva, replay idempotente sem novas chamadas.
+Execução: `c053-run --approved-plan <fingerprint>` com `JEV_API_KEY` do `.env`, zero retentativas, parada em qualquer falha, cobrança incerta ou estouro de reserva, replay idempotente.

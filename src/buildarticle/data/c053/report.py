@@ -36,7 +36,7 @@ def readme(manifest: dict[str, Any], metrics: dict[str, Any]) -> str:
 2. `experiment_manifest.json` e `spacy_model_manifest.json`: configuração, hashes SHA-256 por arquivo,
    proveniência dos dados, modelos spaCy (pacote, versão, componentes) e contagens.
 3. `master_item_comparison.csv`: uma linha por item canônico (398 = 348 SLAM + 50 STAPLE). V3 é o
-   baseline congelado do C0.5.2 (mesmo `item_alias`); V4 está pendente. `not_run` ≠ `abstained`.
+   baseline congelado do C0.5.2 (mesmo `item_alias`); V4 {"é real nos 201 itens autorizados (colunas `v4_*`)" if executed else "está pendente"}. `not_run` ≠ `abstained`.{" Arquivos adicionais da Etapa B: `diagnostic_samples.md`, `financial_ledger.csv`, `scientific_conclusions.md`, `audit_results.json`." if executed else ""}
 4. `spacy_analysis_items.jsonl`: análise morfossintática completa (tokens, offsets, lemas, POS, FEATS,
    dependências, sinais estruturais) por item e papel (`source_prompt`, `target_reference`).
 5. `state_payload_examples.jsonl`: estados V3 × V4 reais (sem chamada), com a prova de que só o campo
@@ -63,12 +63,35 @@ def readme(manifest: dict[str, Any], metrics: dict[str, Any]) -> str:
 """
 
 
-def budget_report(plan: dict[str, Any], manifest: dict[str, Any]) -> str:
+def budget_report(
+    plan: dict[str, Any], manifest: dict[str, Any], ledger: dict[str, Any] | None = None
+) -> str:
     curve = [[k, v["blocks"], v["pessimistic_usd"]] for k, v in plan["cost_curve"].items()]
-    return f"""# C0.5.3 — relatório financeiro (dry-run)
+    if ledger is not None:
+        lrows = [[k, v] for k, v in ledger.items()]
+        executed = f"""# C0.5.3 — relatório financeiro (Stage B executado)
+
+**Status de autorização: AUTHORIZED (Stage B).** O pesquisador autorizou, em 23/11/2026, gasto
+adicional máximo de **US$ 0,15** exclusivamente para este plano (fingerprint `{manifest["plan_fingerprint"]}`:
+201 itens, no máximo 402 requisições, `jev-1.14.0`). O plano selado (abaixo) conserva o rótulo
+`NOT_AUTHORIZED` de quando foi congelado; a autorização veio depois e não alterou o plano. Preço verificado na
+documentação oficial: US$ 42 por **bilhão** de tokens de entrada (US$ 0,042 por Mtok), saída gratuita.
+
+## Execução real (ledger `c053_requests`)
+
+{_t(lrows, ["campo", "valor"])}
+
+Zero retentativas. Falha, cobrança incerta ou estouro de reserva parariam a execução.
+
+## Plano congelado (dry-run original)
+"""
+    else:
+        executed = """# C0.5.3 — relatório financeiro (dry-run)
 
 **Status de autorização: NOT_AUTHORIZED.** `paid_calls_enabled = false`. Autorizações dos gates C0.5,
 C0.5.1 e C0.5.2 não se aplicam. Nenhuma requisição ao provedor foi feita neste gate (0 chamadas, US$ 0,00).
+"""
+    return f"""{executed}
 
 | Item | Valor |
 |---|---|
@@ -76,10 +99,14 @@ C0.5.1 e C0.5.2 não se aplicam. Nenhuma requisição ao provedor foi feita nest
 | Itens na amostra pareada | {plan["sample_items"]} |
 | Blocos no plano | {plan["blocks_selected"]} |
 | Requisições máximas | {plan["max_requests"]} (domínio + subdomínio por item) |
-| Preço de entrada | {plan["price_nano_usd_per_input_token"]} nano-USD/token (US$ 42/Mtok); saída gratuita |
+| Preço de entrada | {
+        plan["price_nano_usd_per_input_token"]
+    } nano-USD/token (US$ 42 por bilhão de tokens = US$ 0,042/Mtok); saída gratuita |
 | Teto pessimista do plano | US$ {plan["pessimistic_total_nano_usd"] / 1e9:.4f} |
 | **Teto proposto (apenas proposta)** | **US$ {plan["proposed_ceiling_nano_usd"] / 1e9:.2f}** |
-| Custo esperado (calibrado no V3 real) | US$ {plan["expected_nano_usd"] / 1e9:.4f} ({plan["expected_input_tokens"]} tokens) |
+| Custo esperado (calibrado no V3 real) | US$ {plan["expected_nano_usd"] / 1e9:.4f} ({
+        plan["expected_input_tokens"]
+    } tokens) |
 | Gasto V3 real nos mesmos itens | US$ {plan["v3_actual_nano_usd_same_items"] / 1e9:.4f} |
 | Extra mediano de estado por requisição | {plan["median_state_extra_bytes"]} bytes |
 | Hits de cache V4 | {plan["v4_cache_hits_excluded"]} |
@@ -94,14 +121,110 @@ C0.5.1 e C0.5.2 não se aplicam. Nenhuma requisição ao provedor foi feita nest
 
 {_t(curve, ["teto US$", "blocos", "pessimista US$"])}
 
-Execução futura (somente após autorização expressa deste teto e deste fingerprint): `c053-run
---approved-plan <fingerprint>` com `JEV_API_KEY` do `.env`, zero retentativas, parada em qualquer falha,
-cobrança incerta ou estouro de reserva, replay idempotente sem novas chamadas.
+{
+        "Execução: `c053-run --approved-plan <fingerprint>` com `JEV_API_KEY` do `.env`, zero retentativas, "
+        "parada em qualquer falha, cobrança incerta ou estouro de reserva, replay idempotente."
+        if ledger is not None
+        else "Execução futura (somente após autorização expressa deste teto e deste fingerprint): `c053-run "
+        "--approved-plan <fingerprint>` com `JEV_API_KEY` do `.env`, zero retentativas, parada em qualquer "
+        "falha, cobrança incerta ou estouro de reserva, replay idempotente sem novas chamadas."
+    }
+"""
+
+
+def stage_b_sections(metrics: dict[str, Any]) -> str:
+    """Tables 1-5 and language/diagnostic summaries, all from real paired results."""
+    b = metrics["paired_v3_v4"]
+    s = metrics["stage_b"]
+    tm = s["transition_matrix"]["matrix"]
+    ledger = s["ledger"]
+    agg = [
+        ["Itens planejados", b["paired_items_planned"], ""],
+        ["Itens V4 concluídos", b["paired_items_with_v4"], ""],
+        ["Classificados (%)", b["coverage_v3_pct"], b["coverage_v4_pct"]],
+        ["Ambíguos (%)", b["ambiguous_pct_v3"], b["ambiguous_pct_v4"]],
+        ["Fora da taxonomia (%)", b["out_of_taxonomy_pct_v3"], b["out_of_taxonomy_pct_v4"]],
+        ["Multilabel (%)", b["multilabel_pct_v3"], b["multilabel_pct_v4"]],
+        [
+            "Classificados ponderados à população (%)",
+            b["coverage_v3_weighted_to_population_pct"],
+            b["coverage_v4_weighted_to_population_pct"],
+        ],
+    ]
+    trans = [
+        [f"V3 {k}", *(v[c] for c in ("classified", "ambiguous", "out_of_taxonomy", "incomplete"))]
+        for k, v in tm.items()
+    ]
+    lang = [
+        [
+            name,
+            v["completed"],
+            f"{v['v3_classified']} → {v['v4_classified']}",
+            f"{v['v3_ambiguous']} → {v['v4_ambiguous']}",
+            f"{v['v3_oot']} → {v['v4_oot']}",
+            v["status_changed"],
+            v["exact_tag_agreement"],
+        ]
+        for name, v in {
+            **s["language"]["by_track"],
+            **{f"dir {k}": v for k, v in s["language"]["by_direction_source_to_target"].items()},
+        }.items()
+    ]
+    regress = [
+        [
+            r["item_alias"],
+            r["kind"],
+            ", ".join(r["v3_tags"]),
+            ", ".join(r["v4_tags"]) or f"(sem tags: {r['v4_status']})",
+            r["short_text_flag"],
+        ]
+        for r in sorted(
+            s["classified_regressions"],
+            key=lambda r: (
+                ("v4_ambiguous", "tags_replaced", "tags_removed", "tags_added").index(r["kind"]),
+                r["item_alias"],
+            ),
+        )[:14]
+    ]
+    fin = [[k, v] for k, v in ledger.items() if not isinstance(v, dict)]
+    return f"""### 4.1 Resultados V3×V4 (itens idênticos, resultados reais)
+
+**Tabela 1 — Comparação agregada** (V3 | V4)
+
+{_t(agg, ["métrica", "V3", "V4"])}
+
+Concordância: domínio {json.dumps(b["domain_agreement"])}; subdomínio {json.dumps(b["subdomain_agreement"])}; Jaccard médio quando há tag {b["mean_subdomain_jaccard_when_any_tag"]}. Teste de sinais exato (descritivo): {json.dumps(b["discordant_pairs"])}. Conjuntos de tags entre itens classificados nos dois: {json.dumps(s["tag_set_changes"], ensure_ascii=False)}.
+
+**Tabela 2 — Matriz de transição** (linhas V3, colunas V4; cada item uma vez)
+
+{_t(trans, ["", "V4 classified", "V4 ambiguous", "V4 out_of_taxonomy", "V4 incomplete"])}
+
+**Tabela 3 — Por trilha e direção** (V3 → V4)
+
+{_t(lang, ["grupo", "concluídos", "classified", "ambiguous", "out_of_taxonomy", "status mudou", "tags idênticas"])}
+
+**Tabela 4 — Principais regressões** (V3 classificava)
+
+{_t(regress, ["item", "tipo", "tags V3", "tags V4", "texto curto"])}
+
+**Tabela 5 — Execução financeira**
+
+{_t(fin, ["campo", "valor"])}
+
+Proximidade dos limiares: {json.dumps(b["scores_near_thresholds"])}. Consistência entre modalidades: {json.dumps(b["cross_modality_consistency"])}.
+
+### Open-set com os resultados reais do V4
+{json.dumps(s["open_set_v4_overlay"], ensure_ascii=False)}
+
 """
 
 
 def report(
-    manifest: dict[str, Any], metrics: dict[str, Any], plan: dict[str, Any], sample: dict[str, Any]
+    manifest: dict[str, Any],
+    metrics: dict[str, Any],
+    plan: dict[str, Any],
+    sample: dict[str, Any],
+    conclusions: str = "",
 ) -> str:
     sp = metrics["spacy"]
     paired = metrics["paired_v3_v4"]
@@ -188,7 +311,21 @@ def report(
         "**PENDING** — sem chamadas pagas. Itens planejados: "
         f"{paired['paired_items_planned']}. Referência V3 nesses itens: {json.dumps(paired.get('v3_reference_on_planned_items'))}."
         if paired["status"] == "PENDING"
-        else json.dumps(paired, ensure_ascii=False)
+        else "Ver as Tabelas 1–5 logo abaixo."
+    )
+    executed_run = metrics["execution_status"] == "executed"
+    stage_b = stage_b_sections(metrics) if executed_run else ""
+    cost_line = (
+        f"Gasto real C0.5.3: US$ {metrics['stage_b']['ledger']['billed_usd']:.6f} em "
+        f"{metrics['stage_b']['ledger']['successful_requests']} requisições (teto autorizado US$ 0,15). "
+        "Ver `budget_report.md`."
+        if executed_run
+        else "Gasto real C0.5.3: US$ 0,00 (nenhuma chamada). Plano: ver `budget_report.md`."
+    )
+    tail = (
+        "\n## 10. Conclusões científicas e recomendação\n" + conclusions + "\n"
+        if conclusions
+        else ""
     )
     return f"""# Gate C0.5.3 — relatório experimental (V4 = V3 + spaCy)
 {status}
@@ -220,6 +357,7 @@ Cobertura: {json.dumps(sample["coverage"], ensure_ascii=False)}. Seleção SHA-2
 ## 4. Comparação pareada V3×V4 (D)
 {comparison}
 
+{stage_b}
 ## 5. Descoberta open-set estrutural (H3)
 - Piscina primária (out_of_taxonomy do V3): {evaluation(prim)}
 - Piscina exploratória (V3 não classificado): {evaluation(expl)}
@@ -230,7 +368,7 @@ Cobertura: {json.dumps(sample["coverage"], ensure_ascii=False)}. Seleção SHA-2
 {json.dumps(metrics["integrity"], ensure_ascii=False)}
 
 ## 7. Custo
-Gasto real C0.5.3: US$ 0,00 (nenhuma chamada). Plano: ver `budget_report.md`.
+{cost_line}
 
 ## 8. Status das hipóteses
 - **H1 (spaCy melhora consistência/defensabilidade):** {h1}
@@ -242,4 +380,4 @@ Gasto real C0.5.3: US$ 0,00 (nenhuma chamada). Plano: ver `budget_report.md`.
 - spaCy `sm` pode errar (ex.: "Niñas" → PROPN), principalmente em textos curtos; o estado declara isso ao Jev.
 - Amostra pareada sobre-representa falhas do V3; use os pesos por célula para estimativas populacionais.
 - Agrupamentos estruturais são hipóteses de revisão; morfossintaxe igual não implica a mesma competência.
-"""
+{tail}"""

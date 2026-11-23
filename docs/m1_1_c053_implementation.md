@@ -1,6 +1,6 @@
 # M1.1 Gate C0.5.3 — V4 spaCy + Jev (implementação)
 
-**Status:** PARCIAL — implementação offline completa; inferência paga **não autorizada**. Nenhuma requisição ao Jev foi feita (gasto US$ 0,00). Decisões: [ADR-0017](adr/ADR-0017-c053-spacy-evidence-in-the-jev-state.md).
+**Status:** Etapa A (offline) completa. **Etapa B executada em 23/11/2026** sob autorização expressa do pesquisador (teto US$ 0,15, plano de fingerprint `2141274c54ecfdefd182e6a6d50338317ce572a7850bc250ef56ed0fadbf4c46`): 201 itens, 381 requisições, 0 falhas, US$ 0,0734. Comparação V3×V4 **inconclusiva** (cobertura idêntica 129/201; ver [conclusões](m1_1_c053_stage_b_findings.md)). C1/C2 pendentes; M1 parcial. Decisões: [ADR-0017](adr/ADR-0017-c053-spacy-evidence-in-the-jev-state.md).
 
 ## Comandos
 

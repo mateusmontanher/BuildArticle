@@ -27,6 +27,7 @@ from buildarticle.data.identity.canonicalization import canonical_json, sha256
 
 NOT_RUN = "not_run"
 PENDING = "pending_paid_execution"
+INCOMPLETE = "incomplete_not_executed"  # planned and authorized, but no V4 decision exists
 NA = "not_applicable"
 V3_TERMINAL = ("classified", "out_of_taxonomy", "ambiguous_requires_review")
 V3_NAME = {
@@ -90,13 +91,15 @@ def decision_sets(decision: dict[str, Any]) -> tuple[set[str], set[str]]:
     return set(decision.get("domain_tags", [])), set(decision.get("subdomain_tags", []))
 
 
-def compare(v3: dict[str, Any] | None, v4: dict[str, Any] | None) -> dict[str, str]:
+def compare(
+    v3: dict[str, Any] | None, v4: dict[str, Any] | None, missing: str = "pending"
+) -> dict[str, str]:
     if v3 is None or v4 is None:
         return {
-            "classification_changed": "pending",
-            "domain_agreement": "pending",
-            "subdomain_agreement": "pending",
-            "abstention_transition": "pending",
+            "classification_changed": missing,
+            "domain_agreement": missing,
+            "subdomain_agreement": missing,
+            "abstention_transition": missing,
         }
     d3, s3 = decision_sets(v3)
     d4, s4 = decision_sets(v4)
@@ -178,7 +181,7 @@ def build_rows(
         if v4_decision is not None:
             v4_state = v4_decision["status"]
         elif sampled:
-            v4_state = PENDING
+            v4_state = INCOMPLETE if executed else PENDING
         else:
             v4_state = NOT_RUN
         d4, s4 = decision_sets(v4_decision) if v4_decision else (None, None)
@@ -188,7 +191,11 @@ def build_rows(
             v2_ = x3.baseline(db, key, rec.payload, v2.V2)
         else:
             v1 = v2_ = {"status": NA, "tags": (), "scores": None, "subject": None}
-        cmp_ = compare(v3_decision if sampled else None, v4_decision)
+        cmp_ = compare(
+            v3_decision if sampled else None,
+            v4_decision,
+            "incomplete" if executed and sampled else "pending",
+        )
         row = {
             "item_alias": aliases[key],
             "canonical_item_hash": key,
@@ -212,6 +219,7 @@ def build_rows(
             "v3_domains": j(v3_decision.get("domain_tags", [])) if v3_decision else None,
             "v3_subdomains": j(v3_decision.get("subdomain_tags", [])) if v3_decision else None,
             "v3_all_tags": j(v3_decision.get("subdomain_tags", [])) if v3_decision else None,
+            "v3_scores": j(v3_decision.get("trace")) if v3_decision else None,
             "spacy_analysis_status": j({r: a["analysis_status"] for r, a in roles.items()}),
             "spacy_source_signals": j(roles["source_prompt"]["signals"]),
             "spacy_target_signals": j(roles["target_reference"]["signals"]),

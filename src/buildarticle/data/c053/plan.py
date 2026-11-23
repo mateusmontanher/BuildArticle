@@ -2,7 +2,7 @@
 """Offline financial plan for Stage B (paid V4 inference). Nothing here sends a request.
 
 The plan is a dry run: exact V4 request sizes, a pessimistic reservation bound (the same rule as
-C0.5.2: min(65536, ceil(0.4 x bytes) + 300) tokens per request at US$42 / Mtok input), an expected
+C0.5.2: min(65536, ceil(0.4 x bytes) + 300) tokens per request at US$42 per billion input tokens), an expected
 cost calibrated on the real V3 spend for the same items, and a cost curve for alternative
 ceilings. ``paid_calls_enabled`` is false and ``authorization_status`` is NOT_AUTHORIZED; the
 proposed ceiling is a proposal only. Earlier authorizations (C0.5, C0.5.1, C0.5.2) do not transfer.

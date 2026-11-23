@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.5.3 Stage B - authorized paid V4 execution; see docs/m1_1_c053_stage_b_findings.md)
+
+- Executed the frozen, explicitly authorized plan (ceiling US$ 0.15): 201 items, 381 requests, 0
+  failures, US$ 0.0734. V3 x V4 comparison, diagnostics (`c053.diagnostics`), financial ledger,
+  stage-B audit (`scripts/audit_c053.py`) and an extended review bundle. Verdict: inconclusive.
+- Erratum: earlier documents wrote the Jev price as "US$ 42/Mtok"; the official price is US$ 42 per
+  billion input tokens (US$ 0.042/Mtok). Code (42 nano-USD/token) and costs were always correct. The
+  published C0.5.2 usage report is left untouched as evidence.
+
 ### Added (M1.1 Gate C0.5.3 - spaCy evidence in the Jev state, V4; see ADR-0017)
 
 - Dependencies: `spacy>=3.8,<3.9` and the pinned `en_core_web_sm`, `es_core_news_sm`,

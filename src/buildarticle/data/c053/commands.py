@@ -25,6 +25,7 @@ from buildarticle.data.c052.executor import BudgetExhausted, RunStopped
 from buildarticle.data.c052.taxonomy import Taxonomy
 from buildarticle.data.c053 import bundle as bd
 from buildarticle.data.c053 import corpus as co
+from buildarticle.data.c053 import diagnostics as dg
 from buildarticle.data.c053 import executor as ex
 from buildarticle.data.c053 import export as xp
 from buildarticle.data.c053 import linguistics as lg
@@ -339,6 +340,36 @@ def bundle(args: argparse.Namespace) -> int:
             }
         )
         live = bd.live_records(db, f.states, built["aliases"], f.tax) if executed else []
+        ledger = (
+            dg.ledger_report(
+                db,
+                f.plan["proposed_ceiling_nano_usd"],
+                f.sample["selected"],
+                f.plan["max_requests"],
+            )
+            if executed
+            else None
+        )
+        ledger_rows = (
+            [
+                {
+                    "item_alias": built["aliases"][r["item_hash"]],
+                    "protocol": r["protocol"],
+                    "stage": r["stage"],
+                    "request_sha256": r["request_sha256"],
+                    "request_bytes": r["request_bytes"],
+                    "status": r["status"],
+                    "input_tokens": r["input_tokens"],
+                    "output_tokens": r["output_tokens"],
+                    "billed_usd": (r["billed_nano_usd"] or 0) / 1e9,
+                    "provider_request_id": r["provider_request_id"],
+                    "error_code": r["error_code"],
+                }
+                for r in db.execute("SELECT * FROM c053_requests ORDER BY created_at, request_key")
+            ]
+            if executed
+            else []
+        )
     finally:
         db.close()
     aliases = built["aliases"]
@@ -379,6 +410,27 @@ def bundle(args: argparse.Namespace) -> int:
         },
     }
     metrics["spacy"]["pass_statistics"]["spacy_version"] = spacy_manifest["spacy_version"]
+    samples_md = ""
+    if executed:
+        detail = built["detail"]
+        chosen, selection_report = dg.select_samples(detail)
+        samples_md = "\n\n".join(dg.render_sample(i, e) for i, e in enumerate(chosen, 1)) + "\n"
+        metrics["cost"]["paid_calls_enabled"] = True
+        metrics["stage_b"] = {
+            "transition_matrix": dg.transition_matrix(detail),
+            "tag_set_changes": dg.tag_set_changes(detail),
+            "language": dg.language_tables(detail),
+            "classified_regressions": dg.classified_regressions(detail),
+            "open_set_v4_overlay": dg.open_set_overlay(detail, metrics["open_set_structural"]),
+            "diagnostic_sample_selection": selection_report,
+            "ledger": ledger,
+            "staple_retrieval_v3_vs_v4": {
+                "v3": metrics["integrity"]["staple_retrieval_v3_tags"],
+                "v4": metrics["integrity"]["staple_retrieval_v4_tags"],
+            },
+        }
+    findings = f.data.parent / "docs" / "m1_1_c053_stage_b_findings.md"
+    conclusions = findings.read_text(encoding="utf-8") if executed and findings.exists() else ""
     manifest: dict[str, Any] = {
         "experiment": "M1.1 Gate C0.5.3 (V4 spaCy + Jev)",
         "execution_status": metrics["execution_status"],
@@ -402,8 +454,13 @@ def bundle(args: argparse.Namespace) -> int:
         "seeds": {"c053_paired_sample": sm.SEED},
         "digests": f.digests,
         "plan_fingerprint": f.fingerprint,
-        "paid_calls_enabled": False,
-        "authorization_status": f.plan["authorization_status"],
+        "paid_calls_enabled": executed,
+        "authorization_status": (
+            "AUTHORIZED by the researcher for Stage B only: ceiling US$ 0.15, frozen plan fingerprint, "
+            "201 items, max 402 requests, model jev-1.14.0"
+            if executed
+            else f.plan["authorization_status"]
+        ),
         "dataset_provenance": {
             "slam": "frozen C0.5.2 cohort (10 train students, pseudonymised) + C0.5/C0.5.1 anchors; no re-selection",
             "staple": "en_pt train gold file via the C0.5.2 sample (dev/test never read); blind/gold provenance preserved",
@@ -455,9 +512,19 @@ def bundle(args: argparse.Namespace) -> int:
         "jev_request_response_sanitized.jsonl": bd.jsonl_bytes(live),
         "metrics.json": bd.json_bytes(metrics),
     }
-    files["budget_report.md"] = rp.budget_report(f.plan, manifest).encode("utf-8")
+    files["budget_report.md"] = rp.budget_report(f.plan, manifest, ledger).encode("utf-8")
     files["README_FIRST.md"] = rp.readme(manifest, metrics).encode("utf-8")
-    files["report.md"] = rp.report(manifest, metrics, f.plan, f.sample).encode("utf-8")
+    files["report.md"] = rp.report(manifest, metrics, f.plan, f.sample, conclusions).encode("utf-8")
+    if executed:
+        files["diagnostic_samples.md"] = (
+            "# Amostras diagnósticas (resultados reais V3×V4; não são referência humana)\n\n"
+            + samples_md
+        ).encode("utf-8")
+        files["financial_ledger.csv"] = bd.csv_bytes(ledger_rows)
+        files["scientific_conclusions.md"] = conclusions.encode("utf-8")
+        audit_file = f.local / "audit-results.json"
+        if audit_file.exists():
+            files["audit_results.json"] = audit_file.read_bytes()
     manifest["files_sha256"] = bd.manifest_hashes({**files, "experiment_manifest.json": b""})
     files["experiment_manifest.json"] = bd.json_bytes(manifest)
     target = f.data / "reports" / BUNDLE_NAME

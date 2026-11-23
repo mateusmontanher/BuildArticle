@@ -64,7 +64,8 @@ MASTER_REQUIRED = (
     "abstention_transition",
     "review_status",
 )
-V4_ABSENT = {"pending_paid_execution", "not_run"}
+V4_ABSENT = {"pending_paid_execution", "not_run", "incomplete_not_executed"}
+V4_STATUSES = {"classified", "ambiguous_requires_review", "out_of_taxonomy"}
 ANALYSIS_FIELDS = (
     "language",
     "text_role",
@@ -216,7 +217,7 @@ def validate(
         missing = [f for f in REQUIRED if f not in names]
         if missing:
             return {"ok": False, "problems": [f"missing files: {missing}"], "checks": checks}
-        data = {n: z.read(f"{ROOT}/{n}") for n in REQUIRED}
+        data = {n: z.read(f"{ROOT}/{n}") for n in sorted(names)}  # required files + extras
     parsed: dict[str, Any] = {}
     for name, blob in data.items():
         try:
@@ -325,8 +326,26 @@ def validate(
             problems.append("paired comparison is not marked PENDING")
         if "NOT_AUTHORIZED" not in data["budget_report.md"].decode("utf-8"):
             problems.append("budget report does not state the authorization status")
-    elif not any(r.get("record_type") == "live_request_response" for r in live):
-        problems.append("executed bundle without live request/response records")
+    else:
+        if not any(r.get("record_type") == "live_request_response" for r in live):
+            problems.append("executed bundle without live request/response records")
+        known = (taxonomy.subject_ids | taxonomy.domain_ids) if taxonomy else set()
+        for r in master:
+            if r["v4_status"] not in V4_STATUSES | V4_ABSENT:
+                problems.append(f"unknown V4 status {r['v4_status']}")
+            for tag in json.loads(r["v4_all_tags"] or "[]") + json.loads(r["v4_domains"] or "[]"):
+                if known and tag not in known:
+                    problems.append(f"unknown V4 tag {tag}")
+        completed = sum(r["v4_status"] in V4_STATUSES for r in master)
+        if completed != metrics["paired_v3_v4"]["paired_items_with_v4"]:
+            problems.append("completed V4 items differ from the metrics")
+        keys = [
+            (x["item_alias"], x["stage"])
+            for x in live
+            if x.get("record_type") == "live_request_response"
+        ]
+        if len(keys) != len(set(keys)):
+            problems.append("an item/stage was billed twice in the sanitized records")
     # --- examples
     for e in examples:
         if (

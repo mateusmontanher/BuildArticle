@@ -15,6 +15,7 @@ import re
 import sqlite3
 import sys
 import zipfile
+from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
@@ -134,6 +135,154 @@ def reread_analysis(record: dict[str, Any], cache: dict[str, Any]) -> list[str]:
     return problems
 
 
+APPROVED_FINGERPRINT = "2141274c54ecfdefd182e6a6d50338317ce572a7850bc250ef56ed0fadbf4c46"
+SAMPLE_SHA256 = "eff007652536551d0c2dbea4375fd8585e0fb0d6b5a70200daa984cb2a83765d"
+TAXONOMY_LF_SHA256 = "cb2e4be71f8533bccbdc588f04180dcdbe0cb868852fd21543739ead0dd434bd"
+CEILING_NANO_USD = 150_000_000
+MAX_REQUESTS = 402
+PRICE = 42
+SHORT = {
+    "classified": "classified",
+    "ambiguous_requires_review": "ambiguous",
+    "out_of_taxonomy": "out_of_taxonomy",
+}
+
+
+def stage_b(
+    data: Path, f: Any, files: dict[str, bytes], problems: list[str], report: dict[str, Any]
+) -> None:
+    """Stage B audit: ledger, request/response replay, independent metric recomputation."""
+    db = readonly(data)
+    sb: dict[str, Any] = {}
+    try:
+        rows = db.execute("SELECT * FROM c053_requests").fetchall()
+        ok = [r for r in rows if r["status"] == "success"]
+        billed = sum(r["billed_nano_usd"] for r in ok)
+        sb.update(
+            requests=len(rows),
+            successful=len(ok),
+            failed=sum(r["status"] == "failed" for r in rows),
+            uncertain=sum(r["status"] == "reserved" for r in rows),
+            input_tokens=sum(r["input_tokens"] for r in ok),
+            output_tokens=sum(r["output_tokens"] for r in ok),
+            billed_usd=billed / 1e9,
+        )
+        if len(ok) != len(rows) or len(rows) > MAX_REQUESTS:
+            problems.append(
+                "ledger has failed/uncertain rows or exceeds the authorized request cap"
+            )
+        if billed > CEILING_NANO_USD:
+            problems.append("billed amount exceeds the authorized ceiling")
+        if billed != sum(r["input_tokens"] * PRICE for r in ok):
+            problems.append("billed amount differs from tokens x price")
+        if any(
+            json.loads(r["response_json"])["usage"]["input_tokens"] != r["input_tokens"] for r in ok
+        ):
+            problems.append("ledger tokens differ from the provider usage in the stored response")
+        dup = Counter((r["item_hash"], r["stage"]) for r in rows)
+        sb["items_billed_twice_for_a_stage"] = sum(v > 1 for v in dup.values())
+        if sb["items_billed_twice_for_a_stage"]:
+            problems.append("an item/stage was billed twice")
+        sb["reservation_overruns"] = sum(r["error_code"] is not None for r in ok)
+        if sb["reservation_overruns"]:
+            problems.append("a reservation overrun was recorded")
+        # ---- replay every V4 decision from the stored responses
+        stored = {
+            r["item_hash"]: json.loads(r["decision_json"])
+            for r in db.execute("SELECT item_hash, decision_json FROM c053_results")
+        }
+        sample_keys = {r["item_hash"] for r in f.sample["items"]}
+        if set(stored) != sample_keys:
+            problems.append("V4 results do not cover exactly the frozen sample")
+        by_item: dict[str, dict[str, Any]] = {}
+        for r in ok:
+            by_item.setdefault(r["item_hash"], {})[r["stage"]] = r
+        mismatches = 0
+        for key in sorted(sample_keys & set(stored)):
+            state = f.states[key]
+            language = p.target_language(state)
+            wire1 = st.domain_request(state, f.tax, key)
+            row1 = by_item[key]["domain"]
+            if hashlib.sha256(wire1).hexdigest() != row1["request_sha256"]:
+                problems.append(f"{key[:10]}: rebuilt domain request differs from the ledger")
+            first = p.parse_response(row1["response_json"].encode(), wire1).answers
+            early, affirmed = p.stage1(f.tax, language, first)
+            if early is None:
+                wire2 = st.subdomain_request(state, f.tax, key, affirmed)
+                row2 = by_item[key]["subdomain"]
+                if hashlib.sha256(wire2).hexdigest() != row2["request_sha256"]:
+                    problems.append(
+                        f"{key[:10]}: rebuilt subdomain request differs from the ledger"
+                    )
+                second = p.parse_response(row2["response_json"].encode(), wire2).answers
+                decision = p.stage2(f.tax, language, first, second, affirmed)
+            else:
+                decision = early
+                if "subdomain" in by_item[key]:
+                    problems.append(f"{key[:10]}: stage 2 sent although stage 1 was terminal")
+            mine = p.encode(decision)
+            theirs = {k: v for k, v in stored[key].items() if k != "operational"}
+            if mine != theirs:
+                mismatches += 1
+        sb["decisions_replayed"] = len(stored)
+        sb["decision_replay_mismatches"] = mismatches
+        if mismatches:
+            problems.append(f"{mismatches} V4 decisions differ from their replay")
+        # ---- independent recomputation of the comparison straight from SQL
+        v3 = {
+            r["item_hash"]: json.loads(r["decision_json"])
+            for r in db.execute(
+                "SELECT item_hash, decision_json FROM c052_results WHERE protocol='v3'"
+            )
+        }
+        matrix: dict[str, Counter[str]] = {s: Counter() for s in SHORT.values()}
+        gains = losses = 0
+        for key in sample_keys:
+            a, b = v3[key]["status"], stored[key]["status"]
+            matrix[SHORT[a]][SHORT[b]] += 1
+            gains += a != "classified" and b == "classified"
+            losses += a == "classified" and b != "classified"
+        metrics = json.loads(files["metrics.json"])
+        claimed = metrics["stage_b"]["transition_matrix"]["matrix"]
+        for s, cols in matrix.items():
+            for c in ("classified", "ambiguous", "out_of_taxonomy"):
+                if claimed[s][c] != cols[c]:
+                    problems.append(f"transition {s}->{c}: bundle {claimed[s][c]} vs SQL {cols[c]}")
+        pd = metrics["paired_v3_v4"]
+        if (
+            pd["discordant_pairs"]["v4_gains_classification"] != gains
+            or pd["discordant_pairs"]["v4_loses_classification"] != losses
+        ):
+            problems.append("gain/loss counts differ from the SQL recomputation")
+        sb["transition_matrix_sql"] = {k: dict(v) for k, v in matrix.items()}
+        sb["gains_losses_sql"] = [gains, losses]
+        # ---- no outcome/identity in any rebuilt request
+        leaks = 0
+        for key in sample_keys:
+            blob = st.domain_request(f.states[key], f.tax, key).decode() + json.dumps(f.states[key])
+            if re.search(r"c05\d-(en_es|fr_en)-\d\d|y_exercise|y_error|student_id", blob):
+                leaks += 1
+        sb["requests_with_outcome_or_identity_patterns"] = leaks
+        if leaks:
+            problems.append("outcome/identity-like text found in a V4 request")
+    finally:
+        db.close()
+    blind = csv_rows(files["blind_human_review.csv"])
+    sb["blind_rows"] = len(blind)
+    if any(r[c] for r in blind for c in r if c.startswith("human_") or c == "reviewer_comments"):
+        problems.append("the blind file is no longer unfilled")
+    live = [
+        json.loads(line)
+        for line in files["jev_request_response_sanitized.jsonl"].decode().splitlines()
+    ]
+    ledger_csv = csv_rows(files["financial_ledger.csv"])
+    sb["sanitized_records"] = len(live)
+    sb["ledger_csv_rows"] = len(ledger_csv)
+    if len(live) != sb["successful"] or len(ledger_csv) != sb["requests"]:
+        problems.append("sanitized records or ledger CSV do not match the database ledger")
+    report["stage_b"] = sb
+
+
 def csv_rows(blob: bytes) -> list[dict[str, str]]:
     return list(csv.DictReader(io.StringIO(blob.decode("utf-8"), newline="")))
 
@@ -236,15 +385,25 @@ def main() -> int:
     if round(weights) != f.sample["population"]:
         problems.append("sample weights do not recover the population")
     # ---- no paid activity unless authorized
-    if report["database"]["c053_requests"] and manifest["paid_calls_enabled"]:
+    if report["database"]["c053_requests"] and not manifest["paid_calls_enabled"]:
         problems.append("requests exist although the bundle says paid calls are disabled")
+    if f.fingerprint != APPROVED_FINGERPRINT:
+        problems.append("the frozen plan fingerprint is not the authorized one")
+    if f.sample["selection_sha256"] != SAMPLE_SHA256:
+        problems.append("the frozen paired sample changed")
+    if f.digests["taxonomy_lf_sha256"] != TAXONOMY_LF_SHA256:
+        problems.append("the frozen taxonomy changed")
+    if report["database"]["c053_requests"]:
+        stage_b(data, f, files, problems, report)
     verdict = {
         "ok": not problems,
         "problems": problems,
         "report": report,
         "manifest_status": manifest["execution_status"],
     }
-    print(json.dumps(verdict, indent=2, ensure_ascii=False))
+    text = json.dumps(verdict, indent=2, ensure_ascii=False)
+    print(text)
+    (f.local / "audit-results.json").write_text(text + "\n", encoding="utf-8")
     return 0 if verdict["ok"] else 1
 
 
