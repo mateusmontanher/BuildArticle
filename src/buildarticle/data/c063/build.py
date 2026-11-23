@@ -50,6 +50,28 @@ WEAK = {
 }
 
 
+# Sonnet review of the 17 assignments only arm A made (item, subject) -> category.
+A_ONLY_REVIEW = {
+    ("C003406", "noun_phrase.gender_number_agreement"): "provisional_definition_decision",
+    ("C005490", "noun_phrase.gender_number_agreement"): "provisional_definition_decision",
+    ("C019565", "noun_phrase.gender_number_agreement"): "provisional_definition_decision",
+    ("C008600", "pronouns.formal_informal_address"): "provisional_definition_decision",
+    ("C011111", "pronouns.subject_pronouns"): "provisional_definition_decision",
+    ("C013155", "pronouns.subject_pronouns"): "provisional_definition_decision",
+    ("C022114", "pronouns.subject_pronouns"): "provisional_definition_decision",
+    ("C001654", "questions.wh_questions"): "arm_a_error_or_source_leak",
+    ("C010250", "questions.wh_questions"): "arm_a_error_or_source_leak",
+    ("C016097", "pronouns.subject_pronouns"): "arm_a_error_or_source_leak",
+    ("C001654", "pronouns.formal_informal_address"): "arguable_arm_c_omission",
+    ("C010250", "pronouns.formal_informal_address"): "arguable_arm_c_omission",
+    ("C020310", "pronouns.formal_informal_address"): "arguable_arm_c_omission",
+    ("C003447", "tense_aspect.past_simple"): "arguable_arm_c_omission",
+    ("C021710", "prepositions.verb_governed"): "arguable_arm_c_omission",
+    ("C013255", "clause_structure.infinitive_gerund_complements"): "arguable_arm_c_omission",
+    ("C012689", "verb_forms.copula_auxiliary_selection"): "arguable_arm_c_omission",
+}
+
+
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -73,6 +95,9 @@ def c_only_review(stage: Path, sample: dict[str, Any]) -> dict[str, int]:
     c_only = {(i, s) for i in c1 for s in (c1[i] | c2[i]) - (a1[i] | a2[i])}
     a_only = {(i, s) for i in a1 for s in (a1[i] | a2[i]) - (c1[i] | c2[i])}
     flagged = DEFINITION_DEPENDENT | BOUNDARY | WEAK
+    if set(A_ONLY_REVIEW) != a_only:
+        raise ValueError("A-only review does not match the computed A-only assignments")
+    a_cats = {c: sum(v == c for v in A_ONLY_REVIEW.values()) for c in set(A_ONLY_REVIEW.values())}
     if not flagged <= c_only:
         raise ValueError(f"reviewed pairs not in the C-only set: {sorted(flagged - c_only)}")
     return {
@@ -82,6 +107,7 @@ def c_only_review(stage: Path, sample: dict[str, Any]) -> dict[str, int]:
         "definition_dependent": len(DEFINITION_DEPENDENT),
         "boundary": len(BOUNDARY),
         "weak": len(WEAK),
+        **{f"a_only_{k}": v for k, v in a_cats.items()},
     }
 
 
