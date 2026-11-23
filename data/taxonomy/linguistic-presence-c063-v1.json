@@ -1,0 +1,1544 @@
+{
+  "taxonomy_version": "linguistic-presence-c063-v1",
+  "derived_from": "pedagogical-hierarchical-c0.5.2-v1",
+  "derived_from_sha256": "dd3c4782b659279282294eb55f95b1f5683dcb5acdb2c95733ee4e7e0cf7c0b0",
+  "validation_status": "provisional_not_expert_validated",
+  "status_note": "Provisional design hypothesis, NOT validated by a linguistics expert. The 38 subject IDs, 11 domains and applicable languages are inherited unchanged from pedagogical-hierarchical-c0.5.2-v1; only the meaning of each label changed (observable realization instead of learning target).",
+  "scope_note": "Observable linguistic contents of sentence-level exercises. The target-language reference is the evidence: a subject applies only when the target reference realises it. The source prompt is context for interpretation and never proves a target construction. Out of scope by design: topical vocabulary of concrete nouns/adjectives, orthography and diacritics, pronunciation and listening. If no subject applies, the exercise has no taxonomy content (`none`). The hierarchy organises the labels; it never removes a candidate subject.",
+  "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt"
+  ],
+  "domains": [
+    {
+      "domain_id": "tense_aspect",
+      "name": "Tense and aspect",
+      "old_definition": "Choosing or producing a verb form that expresses when an event happens or how it unfolds in time.",
+      "presence_definition": "Verb forms in the target reference that locate an event in time or mark how it unfolds.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "tense_aspect.present_simple",
+          "domain_id": "tense_aspect",
+          "name": "Simple present",
+          "old_definition": "Producing a present-tense lexical verb form for habits, routines, general facts or permanent states.",
+          "presence_definition": "The target reference contains a finite, non-copular lexical verb in the simple present indicative.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: base form and third-person -s; es/fr/pt: present-indicative endings, including irregular and stem-changing verbs.",
+          "positive_evidence_rule": "A finite lexical verb form (not only be/ser/estar/être/haver) in the simple present: en base form, -s form or do-support; es/fr/pt present-indicative forms, including irregular and stem-changing verbs. Evidence is the verb form itself, whatever the time reading (habit, fact, state, scheduled event, or an ongoing action in languages without a progressive form).",
+          "negative_evidence_rule": "The only finite verb is a copula or existential; the verb is progressive, perfect, past, future or imperative; modal verbs.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "My brother plays football on Sundays.",
+            "Ellos viven cerca del parque.",
+            "Il mange une pomme.",
+            "Does she live here?"
+          ],
+          "negative_examples": [
+            "The house is old.",
+            "He is running now.",
+            "Estamos esperando el autobús (progressive)."
+          ],
+          "old_inclusion_rules": [
+            "A non-copular lexical verb appears in the present tense and expresses a habit, routine, fact or state."
+          ],
+          "old_exclusion_rules": [
+            "The only verb is a copula or existential (be, ser, estar, être, haver); the verb is progressive, perfect or future."
+          ],
+          "change_rationale": "Removed the habit/routine/fact semantic gate and the 'independent hurdle' wording; the label now records a present-tense lexical verb form. Progressive and copula exclusions kept so present_simple stays distinct from present_progressive.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "tense_aspect.present_progressive",
+          "domain_id": "tense_aspect",
+          "name": "Present progressive",
+          "old_definition": "Expressing an action in progress at the moment of speaking.",
+          "presence_definition": "The target reference contains an explicit present progressive construction.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: be + V-ing; es/pt: estar + gerund (pt-PT also estar a + infinitive); fr: present tense or être en train de.",
+          "positive_evidence_rule": "en: am/is/are + V-ing; es: estar + gerund; pt: estar + gerund or estar a + infinitive; fr: être en train de + infinitive. The construction itself must be in the target reference.",
+          "negative_evidence_rule": "A plain present tense, even if the source prompt is progressive or the action is understood as ongoing; habitual or timeless present; progressive forms referring to past or future.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "The children are painting the fence.",
+            "Estamos esperando el autobús.",
+            "Elle est en train de manger."
+          ],
+          "negative_examples": [
+            "The children paint every Friday.",
+            "Il mange maintenant (target is plain present; source progressive is not evidence)."
+          ],
+          "old_inclusion_rules": [
+            "The sentence describes an action happening now and the target form marks it as ongoing."
+          ],
+          "old_exclusion_rules": [
+            "A habitual or timeless present; a progressive form that refers to the past or future."
+          ],
+          "change_rationale": "Old text required that 'the target form marks it as ongoing'; kept as an overt-construction requirement so source-only progressive meaning is never transferred to the target.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "tense_aspect.past_simple",
+          "domain_id": "tense_aspect",
+          "name": "Simple past (perfective past)",
+          "old_definition": "Expressing a completed event in the past with the language's perfective past form.",
+          "presence_definition": "The target reference contains the language's perfective past form.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: simple past; es: pretérito indefinido; fr: passé composé (or passé simple); pt: pretérito perfeito.",
+          "positive_evidence_rule": "en: simple past (regular, irregular, did-support, was/were); es: pretérito indefinido; fr: passé composé or passé simple; pt: pretérito perfeito simples.",
+          "negative_evidence_rule": "Imperfective forms (used to, was/were + V-ing, imperfecto, imparfait, imperfeito); present perfect (have + participle, pretérito perfecto compuesto, pt perfeito composto).",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "She opened the letter and left.",
+            "Ayer compramos pan.",
+            "I was tired."
+          ],
+          "negative_examples": [
+            "We used to live in Lisbon.",
+            "I have eaten."
+          ],
+          "old_inclusion_rules": [
+            "The sentence reports a finished past event and the target verb is the perfective past form."
+          ],
+          "old_exclusion_rules": [
+            "A past habit or background state (see past_imperfective); a present perfect with current relevance."
+          ],
+          "change_rationale": "Dropped 'reports a finished past event ... learner'; the form in the target is the evidence. Present-perfect and imperfective exclusions kept.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "tense_aspect.past_imperfective",
+          "domain_id": "tense_aspect",
+          "name": "Imperfective past (habitual or ongoing past)",
+          "old_definition": "Expressing a habitual, repeated or ongoing past situation or background state.",
+          "presence_definition": "The target reference contains an imperfective past form.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: past progressive, used to; es/pt: pretérito imperfeito/imperfecto; fr: imparfait.",
+          "positive_evidence_rule": "en: past progressive (was/were + V-ing) or used to + infinitive; es/pt: pretérito imperfecto/imperfeito; fr: imparfait.",
+          "negative_evidence_rule": "A perfective past form (simple past, indefinido, passé composé, perfeito) for a single completed event.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "When I was young, I used to swim every day.",
+            "Il pleuvait toute la nuit.",
+            "Ella estaba cansada."
+          ],
+          "negative_examples": [
+            "He arrived at noon.",
+            "She arrived at noon."
+          ],
+          "old_inclusion_rules": [
+            "The sentence describes a past habit, an ongoing past action or a past background state in an imperfective form."
+          ],
+          "old_exclusion_rules": [
+            "A single completed past event."
+          ],
+          "change_rationale": "Rewritten as a form-based criterion (the imperfective form is present) instead of a description of the speaker's intended habit or background reading.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "tense_aspect.present_perfect",
+          "domain_id": "tense_aspect",
+          "name": "Present perfect",
+          "old_definition": "Expressing a past event or state with relevance to the present using an auxiliary plus past participle.",
+          "presence_definition": "The target reference contains a present-perfect auxiliary construction.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "pt"
+          ],
+          "linguistic_scope": "en: have + past participle; es: pretérito perfecto compuesto; pt: pretérito perfeito composto (limited use). French passé composé is classified under past_simple, not here.",
+          "positive_evidence_rule": "en: have/has + past participle; es: haber (present) + participle; pt: ter (present) + participle (pretérito perfeito composto). French passé composé is past_simple, not this label.",
+          "negative_evidence_rule": "French passé composé; simple past with a past time marker; pluperfect (had + participle), which is not covered by any current subject.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "I have lost my keys.",
+            "Hemos terminado el trabajo.",
+            "She has never visited Rome."
+          ],
+          "negative_examples": [
+            "I lost my keys yesterday.",
+            "Nous avons mangé (passé composé).",
+            "He had left."
+          ],
+          "old_inclusion_rules": [
+            "A present-perfect auxiliary construction is required in the target reference."
+          ],
+          "old_exclusion_rules": [
+            "A French passé composé; a simple past narration with a past time marker."
+          ],
+          "change_rationale": "Removed 'current relevance' semantic gate and 'is required'; auxiliary + participle in the target is the evidence. A source English present perfect does not make a Portuguese or French target a present perfect.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "tense_aspect.future_reference",
+          "domain_id": "tense_aspect",
+          "name": "Future reference",
+          "old_definition": "Expressing a future event, plan or prediction.",
+          "presence_definition": "The target reference contains a verb form that refers to the future.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: will, going to; es/pt: simple future or ir + infinitive; fr: futur simple or futur proche.",
+          "positive_evidence_rule": "en: will, 'll, going to; es/pt: simple future or ir a + infinitive; fr: futur simple or futur proche (aller + infinitive).",
+          "negative_evidence_rule": "A present tense used with a future time word where no future form is built; modal meaning without future reference.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "We will travel to the coast in May.",
+            "Elle va appeler demain.",
+            "Voy a cenar fuera."
+          ],
+          "negative_examples": [
+            "The shop opens at nine.",
+            "Il part demain (present tense)."
+          ],
+          "old_inclusion_rules": [
+            "The target reference contains a verb form whose job is to refer to the future."
+          ],
+          "old_exclusion_rules": [
+            "A present tense used with a future time word where no future form is built; modal meaning without future reference."
+          ],
+          "change_rationale": "Wording changed from 'whose job is to refer to the future' (intent) to an observable future form; exclusions kept.",
+          "representability_status": "operational",
+          "decision_note": ""
+        }
+      ]
+    },
+    {
+      "domain_id": "modality_mood",
+      "name": "Modality and mood",
+      "old_definition": "Expressing ability, obligation, permission, commands, hypotheticals or non-factual meaning through modal verbs and mood.",
+      "presence_definition": "Modal verbs, imperatives, conditional forms and subjunctive forms present in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "modality_mood.modal_verbs",
+          "domain_id": "modality_mood",
+          "name": "Modal verbs",
+          "old_definition": "Using a modal or modal-like verb for ability, permission, obligation, necessity or advice.",
+          "presence_definition": "The target reference contains a modal verb or modal periphrasis expressing ability, permission, obligation, necessity, advice or possibility.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: can, must, should, may; es: poder, deber, tener que; fr: pouvoir, devoir, falloir; pt: poder, dever, ter de.",
+          "positive_evidence_rule": "en: can, could, must, should, may, might, ought to, have to; es: poder, deber, tener que, hay que; fr: pouvoir, devoir, falloir (il faut); pt: poder, dever, ter de/que.",
+          "negative_evidence_rule": "Ordinary lexical verbs followed by an infinitive without modal meaning (want to, querer, aimer); will/would, which are covered by future_reference and conditional_hypothetical.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "You should drink more water.",
+            "Je peux entrer?",
+            "Il faut partir."
+          ],
+          "negative_examples": [
+            "She wants to sleep.",
+            "Quiero comer."
+          ],
+          "old_inclusion_rules": [
+            "A modal verb or periphrasis expresses ability, permission, obligation or advice."
+          ],
+          "old_exclusion_rules": [
+            "Ordinary lexical verbs followed by an infinitive without modal meaning (see infinitive_gerund_complements)."
+          ],
+          "change_rationale": "Old list gave can/must/should/may as examples; could, might, ought to and have to are listed explicitly so 'a genuine modal construction' is checkable. Boundary with infinitive complements kept.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "Whether could/might/ought to/have to belong here was implicit in the old scope ('modal or modal-like verb'); made explicit, not extended to will/would."
+        },
+        {
+          "subject_id": "modality_mood.imperative",
+          "domain_id": "modality_mood",
+          "name": "Imperative",
+          "old_definition": "Giving a command, instruction or request with an imperative form, including negative commands.",
+          "presence_definition": "The target reference contains a verb in the imperative used as a command, instruction or direct request, affirmative or negative.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Affirmative and negative imperative; person and politeness forms differ by language.",
+          "positive_evidence_rule": "An imperative verb form in the target (en base form addressed to someone, Don't + verb; es/fr/pt tú/usted/vous/vosotros commands, including negative commands whose morphology is subjunctive). Sentence type may be read from the pair when the target carries no punctuation, but the target must realise the imperative form.",
+          "negative_evidence_rule": "A polite question or statement that only implies a request (Could you...?); infinitive or declarative forms.",
+          "source_prompt_role": "sentence_type_support",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Close the door, please.",
+            "No abras la ventana.",
+            "Ouvre la porte."
+          ],
+          "negative_examples": [
+            "Could you close the door?",
+            "Pouvez-vous ouvrir la porte ?"
+          ],
+          "old_inclusion_rules": [
+            "The reference is a command, instruction or direct request built with an imperative form."
+          ],
+          "old_exclusion_rules": [
+            "A polite question or statement that merely implies a request."
+          ],
+          "change_rationale": "Wording changed to the observable imperative form. Negative imperatives with subjunctive morphology are imperative, not subjunctive.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "modality_mood.conditional_hypothetical",
+          "domain_id": "modality_mood",
+          "name": "Conditional and hypothetical meaning",
+          "old_definition": "Expressing a condition, wish or hypothetical outcome with conditional forms or if-clauses.",
+          "presence_definition": "The target reference contains a conditional verb form or a conditional (if/si/se) clause.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: would, if-clauses; es: condicional, si-clauses; fr: conditionnel, si-clauses; pt: condicional/futuro do pretérito, se-clauses.",
+          "positive_evidence_rule": "en: would + verb, if-clauses; es: condicional, si-clauses; fr: conditionnel, si-clauses; pt: condicional/futuro do pretérito, se-clauses.",
+          "negative_evidence_rule": "A factual temporal clause with when/quand/cuando; a request or statement with no conditional form and no if-clause.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "I would buy it if it were cheaper.",
+            "Si tuviera tiempo, viajaría.",
+            "I would like some tea.",
+            "Me gustaría un café."
+          ],
+          "negative_examples": [
+            "When it rains, we stay home.",
+            "Can I have some tea?"
+          ],
+          "old_inclusion_rules": [
+            "The reference contains a conditional verb form or a conditional clause with a hypothetical outcome."
+          ],
+          "old_exclusion_rules": [
+            "A factual temporal clause with when; a simple polite request without a condition."
+          ],
+          "change_rationale": "Removed 'hypothetical outcome' as an intended meaning and kept the observable conditional morphology / if-clause. Polite 'would like'/'me gustaría' therefore counts: the form is a conditional.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "Polite conditional forms (would like, me gustaría, je voudrais) carry no hypothetical clause; they are assigned because the old scope names would/condicional/conditionnel as forms. Expect high prevalence in request sentences."
+        },
+        {
+          "subject_id": "modality_mood.subjunctive",
+          "domain_id": "modality_mood",
+          "name": "Subjunctive mood",
+          "old_definition": "Using the subjunctive after expressions of wish, doubt, emotion, necessity or purpose.",
+          "presence_definition": "The target reference contains a subjunctive verb form (es/fr/pt only).",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es/fr/pt: present or imperfect subjunctive. English has only residual subjunctive forms and is out of scope.",
+          "positive_evidence_rule": "es/fr/pt: present or imperfect subjunctive verb form, typically governed by a wish, doubt, emotion, necessity or purpose expression or a conjunction, or in a si/se-clause with imperfect subjunctive.",
+          "negative_evidence_rule": "Indicative forms; English sentences (out of scope); negative or formal imperatives whose morphology coincides with the subjunctive (those are imperative).",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Quiero que vengas mañana.",
+            "Il faut que tu partes.",
+            "Espero que ella venga."
+          ],
+          "negative_examples": [
+            "Pienso que viene mañana.",
+            "No abras la ventana (negative imperative)."
+          ],
+          "old_inclusion_rules": [
+            "A subjunctive verb form is required by a governing expression in the target reference."
+          ],
+          "old_exclusion_rules": [
+            "Indicative verb forms; English sentences."
+          ],
+          "change_rationale": "Dropped 'is required by a governing expression' as a learner requirement; a subjunctive form in a subordinate/governed context in the target is the evidence.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "Morphological overlap with imperative (es/pt/fr) is resolved by clause type: governed subordinate forms are subjunctive, commands are imperative."
+        }
+      ]
+    },
+    {
+      "domain_id": "verb_forms",
+      "name": "Verb agreement and verb selection",
+      "old_definition": "Matching the verb to its subject and choosing among be-type verbs and auxiliaries.",
+      "presence_definition": "Person/number inflection of verbs and the copulas and auxiliaries realised in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "verb_forms.person_number_agreement",
+          "domain_id": "verb_forms",
+          "name": "Subject-verb person and number agreement",
+          "old_definition": "Inflecting the verb for the person and number of its subject.",
+          "presence_definition": "The target reference contains a finite verb whose form overtly marks the person and/or number of its subject.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: third-person singular -s and be/have forms; es/fr/pt: person endings that differ by subject.",
+          "positive_evidence_rule": "en: third-person singular -s/has/does, am/is/are, was/were, have; es/fr/pt: a finite non-imperative verb with person/number endings (the subject may be overt or recoverable from the ending). Evidence is the inflected verb form.",
+          "negative_evidence_rule": "Modal verbs and other invariable forms; en past or base forms with no person/number marking (walked, I walk); infinitives, participles and imperatives; forms where the subject is not recoverable.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "The baby sleeps all afternoon.",
+            "Vous parlez vite.",
+            "My mother sleeps.",
+            "Ellos viven aquí."
+          ],
+          "negative_examples": [
+            "They can swim.",
+            "They walked home.",
+            "She can swim."
+          ],
+          "old_inclusion_rules": [
+            "The verb form changes with the subject and the learner must select the matching form."
+          ],
+          "old_exclusion_rules": [
+            "Modal verbs and other invariable forms; forms where the subject is not recoverable."
+          ],
+          "change_rationale": "Old rule asked whether the learner 'must select the matching form'; replaced by presence of overt person/number inflection on a finite verb. Zero-marked English forms are excluded.",
+          "representability_status": "requires_definition_decision",
+          "decision_note": "Under a presence reading nearly every finite es/fr/pt verb (and every English -s/be form) qualifies, so prevalence will be very high in those languages and the label carries little discriminative information. Researcher should decide whether to keep a near-universal label or restrict it to contrastive agreement evidence."
+        },
+        {
+          "subject_id": "verb_forms.copula_auxiliary_selection",
+          "domain_id": "verb_forms",
+          "name": "Copula and auxiliary selection",
+          "old_definition": "Choosing the right be-type verb or auxiliary for the construction.",
+          "presence_definition": "The target reference contains a copula or auxiliary from a set where the language offers competing options.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es/pt: ser versus estar (also haber/ter as auxiliary); fr: être versus avoir as auxiliary; en: be, have and do as auxiliaries.",
+          "positive_evidence_rule": "es/pt: copular or auxiliary ser/estar, or haber/ter as perfect auxiliary; fr: être or avoir as auxiliary of a compound tense; en: be/have/do functioning as an auxiliary (progressive, perfect, passive, do-support).",
+          "negative_evidence_rule": "A single be-verb with no competing alternative in the target language used as plain copula (en 'I am tall'; fr 'Il est grand'); lexical (main-verb) use of have/avoir/ter.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "La sopa está caliente.",
+            "Elle est arrivée hier.",
+            "Il est parti.",
+            "Ela está cansada."
+          ],
+          "negative_examples": [
+            "I am tall.",
+            "Il est grand."
+          ],
+          "old_inclusion_rules": [
+            "The reference requires a contrast between two be-type verbs or between two auxiliaries."
+          ],
+          "old_exclusion_rules": [
+            "A be-verb with no competing alternative in the target language."
+          ],
+          "change_rationale": "The old rule required 'a contrast between two be-type verbs or two auxiliaries', a choice-based test. The presence reading lists the realizations that belong to a competing set per language.",
+          "representability_status": "requires_definition_decision",
+          "decision_note": "The English part (be/have/do as auxiliaries) was in the old scope but conflicts with its own negative example 'I am tall'; provisionally any auxiliary use counts, which heavily overlaps tense labels. Researcher should decide whether English belongs here at all."
+        }
+      ]
+    },
+    {
+      "domain_id": "noun_phrase",
+      "name": "Noun phrase morphology and structure",
+      "old_definition": "Forming and ordering the parts of a noun phrase: number, gender agreement, adjective position and degree.",
+      "presence_definition": "Plural marking, gender/number concord, attributive adjectives and degree constructions in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "noun_phrase.gender_number_agreement",
+          "domain_id": "noun_phrase",
+          "name": "Gender and number agreement in the noun phrase",
+          "old_definition": "Making articles, adjectives and other modifiers agree with the noun in gender and number.",
+          "presence_definition": "The target reference contains a noun phrase in which a modifier overtly agrees with the noun in gender and/or number (es/fr/pt).",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Observable concord of article or adjective with a noun. English lacks gender concord and is out of scope.",
+          "positive_evidence_rule": "An attributive adjective or participle, or an inflecting possessive/demonstrative/quantifier, whose form agrees in gender and/or number with its noun (las puertas azules, les petites filles, a casa branca).",
+          "negative_evidence_rule": "Invariable modifiers; a noun with only a bare article (los libros: covered by determiners.articles); English; predicate adjectives after a copula, which sit outside the noun phrase.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Las puertas azules.",
+            "Les petites filles.",
+            "Mis amigas españolas."
+          ],
+          "negative_examples": [
+            "Los libros.",
+            "Las casas (article only)."
+          ],
+          "old_inclusion_rules": [
+            "At least one modifier changes form to agree with the noun."
+          ],
+          "old_exclusion_rules": [
+            "Invariable modifiers; a plural noun with no agreeing modifier."
+          ],
+          "change_rationale": "Old definition lists articles among the agreeing modifiers but its own negative example (Los libros) excludes an article-only phrase. The conservative reading that follows the example is used.",
+          "representability_status": "requires_definition_decision",
+          "decision_note": "Whether article-noun concord alone counts is contradictory in the old text (definition vs negative example); provisional reading excludes it. Predicate-adjective concord (La casa es blanca) is also left uncovered. Coverage of these two cases is therefore deliberately low and is reported, not hidden."
+        },
+        {
+          "subject_id": "noun_phrase.plural_formation",
+          "domain_id": "noun_phrase",
+          "name": "Plural noun formation",
+          "old_definition": "Forming the plural of nouns, including irregular patterns.",
+          "presence_definition": "The target reference contains a noun with an overtly marked plural form.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: -s/-es and irregular plurals; es: -s/-es; fr: -s/-x; pt: -s, -ões, -is.",
+          "positive_evidence_rule": "A plural noun carrying a plural suffix or an irregular plural stem: en -s/-es, children/mice; es -s/-es; fr -s/-x; pt -s, -ões, -is.",
+          "negative_evidence_rule": "Plural expressed only by the determiner (fr les with an invariable noun), uncountable nouns, plural pronouns or plural verb forms.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Two children and three mice.",
+            "Los lápices.",
+            "Ellas son niñas."
+          ],
+          "negative_examples": [
+            "The water is cold.",
+            "Le pays (singular noun).",
+            "The water is cold."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains a plural noun whose form requires a rule or an irregular pattern."
+          ],
+          "old_exclusion_rules": [
+            "Plural that only shows up on the determiner; uncountable nouns."
+          ],
+          "change_rationale": "Replaced 'requires a rule or an irregular pattern' by 'overtly marked plural noun'; regular plurals therefore count, which raises prevalence.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "noun_phrase.adjective_placement",
+          "domain_id": "noun_phrase",
+          "name": "Adjective position",
+          "old_definition": "Placing an adjective before or after the noun according to the target language.",
+          "presence_definition": "The target reference contains an attributive adjective in a noun phrase.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: adjective precedes the noun; es/fr/pt: usually follows the noun, with some adjectives that precede or change meaning with position.",
+          "positive_evidence_rule": "An adjective directly modifying a noun inside the noun phrase, before or after it (en yellow umbrella; es/pt/fr casa blanca, une voiture rapide, un bon ami).",
+          "negative_evidence_rule": "A predicate adjective after a copula; participles forming verb tenses; adjectives used as nouns.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "A yellow umbrella.",
+            "Une voiture rapide.",
+            "A beautiful garden."
+          ],
+          "negative_examples": [
+            "The umbrella is yellow.",
+            "Le jardin est beau."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains an attributive adjective whose position differs from the source language or is lexically constrained."
+          ],
+          "old_exclusion_rules": [
+            "A predicate adjective after a copula."
+          ],
+          "change_rationale": "Dropped the clause 'position differs from the source language or is lexically constrained' (a contrast-with-source difficulty criterion). Presence of an attributive adjective is the observable fact.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "Removing the source-contrast clause turns a placement-difficulty label into 'attributive adjective present'. Expect it to co-occur with gender_number_agreement and to fire for English targets."
+        },
+        {
+          "subject_id": "noun_phrase.comparison_degree",
+          "domain_id": "noun_phrase",
+          "name": "Comparatives and superlatives",
+          "old_definition": "Expressing degree of comparison between things or qualities.",
+          "presence_definition": "The target reference contains a comparative, superlative or equative construction.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: -er/more...than, -est/most; es: más...que; fr: plus...que; pt: mais...do que.",
+          "positive_evidence_rule": "en: -er/more...than, -est/most, as...as, better/best; es: más/menos...que, el más, tan...como, mejor; fr: plus/moins...que, le plus, aussi...que, meilleur; pt: mais/menos...do que, o mais, tão...quanto, melhor.",
+          "negative_evidence_rule": "An adjective or adverb with no comparison; intensifiers such as very/muy/très alone.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "This road is longer than that one.",
+            "Ella es la más alta.",
+            "Il est aussi grand que moi."
+          ],
+          "negative_examples": [
+            "The road is long.",
+            "Es muy alta."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains a comparative, superlative or equative construction."
+          ],
+          "old_exclusion_rules": [
+            "Adjective or adverb with no comparison."
+          ],
+          "change_rationale": "Unchanged in substance; wording made presence-based.",
+          "representability_status": "operational",
+          "decision_note": ""
+        }
+      ]
+    },
+    {
+      "domain_id": "determiners",
+      "name": "Determiners and quantity",
+      "old_definition": "Selecting words that introduce a noun to express definiteness, possession, demonstration or quantity.",
+      "presence_definition": "Articles, possessive and demonstrative determiners and indefinite quantifiers present in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "determiners.articles",
+          "domain_id": "determiners",
+          "name": "Articles",
+          "old_definition": "Choosing the definite, indefinite, partitive or zero article.",
+          "presence_definition": "The target reference contains an overt article.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: a/an/the/zero; es/pt: articles, including generic uses; fr: definite, indefinite and partitive (du, de la).",
+          "positive_evidence_rule": "en: a/an/the; es: el/la/los/las/un/una/unos/unas; fr: le/la/l'/les/un/une/des and the partitive du/de la/de l'; pt: o/a/os/as/um/uma/uns/umas. A free-standing article word is the evidence.",
+          "negative_evidence_rule": "Possessive or demonstrative determiners in place of an article; contracted preposition+article forms (al, del, au, aux, no, do), which belong to preposition_article_contraction; a bare noun with no article (zero article is an absence and has no evidence span).",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "I need a pen.",
+            "Je voudrais du pain.",
+            "Je voudrais du pain.",
+            "Os meninos comem."
+          ],
+          "negative_examples": [
+            "This is my pen.",
+            "Vou ao mercado (contraction)."
+          ],
+          "old_inclusion_rules": [
+            "The reference requires choosing between an article and another article or no article."
+          ],
+          "old_exclusion_rules": [
+            "Possessive or demonstrative determiners in place of an article."
+          ],
+          "change_rationale": "Replaced 'choosing between an article and another or no article' by the presence of an overt article. Zero-article uses cannot be shown by a verbatim span.",
+          "representability_status": "requires_definition_decision",
+          "decision_note": "The old scope included the zero article ('en: a/an/the/zero'). Absence cannot be evidenced by a verbatim substring, so zero-article uses (I like apples) are not covered; es->en targets with bare plural/mass nouns therefore get no articles label. Contracted forms (al, del, au, no) go only to preposition_article_contraction to avoid double counting; fr partitive du/de la is an article."
+        },
+        {
+          "subject_id": "determiners.possessives",
+          "domain_id": "determiners",
+          "name": "Possessive determiners",
+          "old_definition": "Expressing possession with a possessive determiner.",
+          "presence_definition": "The target reference contains a possessive determiner before a noun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: my/your/his; es: mi/tu/su; fr: mon/ma/mes; pt: meu/minha, often with an article.",
+          "positive_evidence_rule": "en: my/your/his/her/its/our/their; es: mi/tu/su/nuestro/vuestro; fr: mon/ma/mes/ton/ta/son/notre/votre/leur; pt: meu/minha/teu/seu/nosso (with or without an article).",
+          "negative_evidence_rule": "Possessive pronouns used without a noun (mine, theirs, el mío); the 's genitive of nouns.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Their house is near.",
+            "Où est ma clé?",
+            "Que fait ton père ?"
+          ],
+          "negative_examples": [
+            "The house is theirs.",
+            "Este libro es mío."
+          ],
+          "old_inclusion_rules": [
+            "A possessive determiner appears in the reference and its form depends on the possessor, or on the noun's gender or number."
+          ],
+          "old_exclusion_rules": [
+            "Possessive pronouns used without a noun; the 's possessive of nouns."
+          ],
+          "change_rationale": "Removed 'form depends on the possessor or noun' as a learner-decision clause; presence of the determiner is the criterion.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "determiners.demonstratives",
+          "domain_id": "determiners",
+          "name": "Demonstrative determiners",
+          "old_definition": "Pointing to a referent with a demonstrative determiner.",
+          "presence_definition": "The target reference contains a demonstrative determiner before a noun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: this/that/these/those; es: este/ese/aquel; fr: ce/cet/cette/ces; pt: este/esse/aquele.",
+          "positive_evidence_rule": "en: this/that/these/those + noun; es: este/ese/aquel and inflections; fr: ce/cet/cette/ces; pt: este/esse/aquele and inflections.",
+          "negative_evidence_rule": "A demonstrative pronoun standing alone (Who is that?; esto; ceci).",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "I like those shoes.",
+            "Esta mesa es grande.",
+            "Cette maison est grande."
+          ],
+          "negative_examples": [
+            "Who is that?",
+            "Eso es verdad."
+          ],
+          "old_inclusion_rules": [
+            "A demonstrative determiner appears before a noun in the reference."
+          ],
+          "old_exclusion_rules": [
+            "A demonstrative pronoun standing alone."
+          ],
+          "change_rationale": "Wording unchanged in substance; already a presence criterion.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "determiners.quantity_expressions",
+          "domain_id": "determiners",
+          "name": "Indefinite quantity expressions",
+          "old_definition": "Expressing indefinite amounts with quantifiers.",
+          "presence_definition": "The target reference contains an indefinite quantifier before a noun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: some, any, much, many, few; es: mucho, poco, algunos; fr: beaucoup de, peu de, quelques; pt: muito, pouco, alguns.",
+          "positive_evidence_rule": "en: some, any, much, many, few, a lot of; es: mucho, poco, algunos, varios; fr: beaucoup de, peu de, quelques, plusieurs; pt: muito, pouco, alguns, vários.",
+          "negative_evidence_rule": "Exact numerals, dates and prices (numbers_dates_time); quantifier-like adverbs modifying a verb (I like it a lot, trabaja mucho).",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "We have many friends.",
+            "Il y a peu de lait.",
+            "Tenemos muchos amigos."
+          ],
+          "negative_examples": [
+            "We have three friends.",
+            "Trabaja mucho."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains an indefinite quantifier before a noun."
+          ],
+          "old_exclusion_rules": [
+            "Exact numerals, dates and prices (see numbers_dates_time)."
+          ],
+          "change_rationale": "Wording unchanged in substance; already a presence criterion.",
+          "representability_status": "operational",
+          "decision_note": ""
+        }
+      ]
+    },
+    {
+      "domain_id": "pronouns",
+      "name": "Pronouns and address",
+      "old_definition": "Selecting and placing pronouns, and choosing forms of address.",
+      "presence_definition": "Subject, object and reflexive pronouns and second-person address forms present in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "pronouns.subject_pronouns",
+          "domain_id": "pronouns",
+          "name": "Subject pronouns",
+          "old_definition": "Selecting or omitting the subject pronoun.",
+          "presence_definition": "The target reference contains an overt subject pronoun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en/fr: subject pronoun required (including expletive it and il); es/pt: subject often omitted (null subject).",
+          "positive_evidence_rule": "A personal or expletive subject pronoun realised in the target: en I/you/he/she/it/we/they (including expletive it); fr je/tu/il/elle/on/nous/vous/ils/elles (including expletive il); es/pt overt yo/tú/él/ella/nosotros/eu/ele/ela/nós, etc.",
+          "negative_evidence_rule": "A noun subject; an omitted subject (null-subject clause) with no overt pronoun; object or reflexive pronouns.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Es muy tarde.",
+            "It is raining.",
+            "Il pleut.",
+            "Ellas son niñas."
+          ],
+          "negative_examples": [
+            "The cat sleeps.",
+            "Es muy tarde (no overt subject)."
+          ],
+          "old_inclusion_rules": [
+            "The reference requires deciding which subject pronoun to use, or whether to omit it."
+          ],
+          "old_exclusion_rules": [
+            "A noun subject; a subject pronoun that is the same in source and target with no decision."
+          ],
+          "change_rationale": "Old definition ('selecting or omitting') includes omission in es/pt, which is an absence with no evidence span, and its own positive example (Es muy tarde) is a null-subject sentence.",
+          "representability_status": "requires_definition_decision",
+          "decision_note": "Only overt subject pronouns are covered. Null-subject clauses (frequent in es and pt targets) get no label and the old positive example 'Es muy tarde' would not qualify. Researcher should decide whether to represent omission and how to evidence it."
+        },
+        {
+          "subject_id": "pronouns.object_pronouns",
+          "domain_id": "pronouns",
+          "name": "Object pronouns and clitics",
+          "old_definition": "Selecting and placing direct or indirect object pronouns.",
+          "presence_definition": "The target reference contains a direct or indirect object pronoun or clitic.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: me/him/her/them after the verb; es/fr/pt: clitics before the verb or attached to it, with case and gender forms.",
+          "positive_evidence_rule": "en: me/him/her/us/them/it as verb or preposition object of a verb; es: me/te/lo/la/le/nos/los/las/les/se(le) clitics; fr: me/te/le/la/lui/nous/vous/les/leur; pt: me/te/o/a/lhe/nos/os/as/lhes.",
+          "negative_evidence_rule": "Reflexive pronouns (reflexive_constructions); pronouns after prepositions that are not clitics; subject pronouns; possessive determiners.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "I see him every day.",
+            "Je le vois.",
+            "Elle me donne le livre."
+          ],
+          "negative_examples": [
+            "I see the dog.",
+            "Je me lave (reflexive)."
+          ],
+          "old_inclusion_rules": [
+            "A direct or indirect object pronoun appears in the reference and its form or position matters."
+          ],
+          "old_exclusion_rules": [
+            "Reflexive pronouns (see reflexive_constructions); pronouns after prepositions with no clitic."
+          ],
+          "change_rationale": "Dropped 'form or position matters'; presence of the pronoun is the criterion.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "pronouns.reflexive_constructions",
+          "domain_id": "pronouns",
+          "name": "Reflexive and pronominal verbs",
+          "old_definition": "Using reflexive pronouns or pronominal verbs.",
+          "presence_definition": "The target reference contains a reflexive pronoun or a pronominal verb.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es/fr/pt: reflexive verbs with se/me/te; en: reflexive pronouns such as myself.",
+          "positive_evidence_rule": "es/fr/pt: a verb with reflexive/pronominal me/te/se/nos (me llamo, se laver, lavar-se, se lève); en: a reflexive pronoun ending in -self/-selves.",
+          "negative_evidence_rule": "Non-reflexive object pronouns; passive or impersonal se (se venden zapatos), which is passive_voice.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "She taught herself to swim.",
+            "Me llamo Ana.",
+            "Elle s'appelle Marie."
+          ],
+          "negative_examples": [
+            "She taught him to swim.",
+            "Se venden zapatos."
+          ],
+          "old_inclusion_rules": [
+            "A reflexive pronoun or pronominal verb appears in the reference."
+          ],
+          "old_exclusion_rules": [
+            "Non-reflexive object pronouns."
+          ],
+          "change_rationale": "Wording unchanged in substance; added the passive-se exclusion to separate it from the old passive_voice positive example.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "pronouns.formal_informal_address",
+          "domain_id": "pronouns",
+          "name": "Formal and informal address",
+          "old_definition": "Choosing between informal and polite forms of you.",
+          "presence_definition": "The target reference contains a second-person address form that belongs to a formal/informal contrast (es/fr/pt).",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es: tú/usted; fr: tu/vous; pt: tu/você/o senhor. English has a single form and is out of scope.",
+          "positive_evidence_rule": "es: tú/usted forms (pronoun, verb ending or possessive tu/su addressed to someone); fr: tu/vous (singular or ambiguous with plural) with matching verb/possessive; pt: tu/você/o senhor/a senhora forms. The address form itself is the evidence.",
+          "negative_evidence_rule": "Third-person statements; first-person statements; English (out of scope); clearly plural-only forms (vosotros, ustedes, vous used with a plural referent).",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "¿Cómo está usted?",
+            "Voulez-vous du café?",
+            "¿Dónde vives?",
+            "Pouvez-vous m'aider ?"
+          ],
+          "negative_examples": [
+            "Ella está bien.",
+            "Ela está bem."
+          ],
+          "old_inclusion_rules": [
+            "The reference addresses someone and the learner must choose a formal or informal form."
+          ],
+          "old_exclusion_rules": [
+            "Third-person statements; English sentences."
+          ],
+          "change_rationale": "Replaced 'the learner must choose a formal or informal form' by the presence of a second-person address form from a register pair.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "French 'vous' is ambiguous between formal singular and plural; it is assigned unless the pair clearly marks plural. Any second-person verb ending (vives, tienes) counts as informal address."
+        }
+      ]
+    },
+    {
+      "domain_id": "prepositions",
+      "name": "Prepositions",
+      "old_definition": "Selecting prepositions and their contractions to express relations and governed complements.",
+      "presence_definition": "Prepositions of place, time and direction, governed prepositions and preposition-article contractions in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "prepositions.place_time_direction",
+          "domain_id": "prepositions",
+          "name": "Prepositions of place, time and direction",
+          "old_definition": "Choosing the preposition that expresses location, movement or time.",
+          "presence_definition": "The target reference contains a preposition expressing location, direction/movement or time.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: in/on/at/to; es: en/a/de/desde; fr: à/dans/en/chez; pt: em/a/de/para.",
+          "positive_evidence_rule": "en: in/on/at/to/from/under/over/behind/before/after...; es: en/a/de/desde/hasta/sobre/bajo/entre; fr: à/dans/en/chez/sur/sous/de; pt: em/a/de/para/por/sob. The preposition must carry a spatial or temporal meaning in this sentence.",
+          "negative_evidence_rule": "Prepositions required by a verb with no spatial or temporal meaning (verb_governed); the infinitive marker to; personal a.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "She lives in a small town.",
+            "Vamos a la playa.",
+            "Il habite à Paris."
+          ],
+          "negative_examples": [
+            "I depend on her.",
+            "I depend on her."
+          ],
+          "old_inclusion_rules": [
+            "The reference uses a preposition to express where, when or to where."
+          ],
+          "old_exclusion_rules": [
+            "Prepositions required by a verb with no spatial or temporal meaning."
+          ],
+          "change_rationale": "Wording unchanged in substance; 'whose selection depends on meaning' replaced by the observable spatial/temporal meaning.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "prepositions.verb_governed",
+          "domain_id": "prepositions",
+          "name": "Verb-governed prepositions",
+          "old_definition": "Using the preposition required by a verb, adjective or noun.",
+          "presence_definition": "The target reference contains a preposition required by a verb, adjective or noun (lexically governed).",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: depend on, listen to; es: soñar con, pensar en; fr: penser à, parler de; pt: gostar de, precisar de.",
+          "positive_evidence_rule": "A preposition that has no independent spatial or temporal meaning and is part of a governed combination: en depend on, listen to, afraid of; es soñar con, pensar en; fr penser à, parler de, rêver de; pt gostar de, precisar de.",
+          "negative_evidence_rule": "Prepositions that express place or time; the infinitive marker to; personal a (Veo a María), which is not in the current scope.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "We talked about the plan.",
+            "Elle rêve de voyager.",
+            "Ela gosta de chá."
+          ],
+          "negative_examples": [
+            "The cat is on the sofa.",
+            "The cat is on the sofa."
+          ],
+          "old_inclusion_rules": [
+            "A preposition is selected because the governing word requires it."
+          ],
+          "old_exclusion_rules": [
+            "Prepositions that express place or time."
+          ],
+          "change_rationale": "Wording changed from 'selected because the governing word requires it' (learner selection) to a lexical-government fact observable in the target.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "Telling a governed preposition from a spatial one needs lexical judgment (e.g. pensar en vs. en la casa). Personal a is not in the old scope and is not assigned."
+        },
+        {
+          "subject_id": "prepositions.preposition_article_contraction",
+          "domain_id": "prepositions",
+          "name": "Preposition and article contraction",
+          "old_definition": "Fusing a preposition with the following definite article.",
+          "presence_definition": "The target reference contains a contracted preposition+definite-article form (es/fr/pt).",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es: al, del; fr: au, aux, du, des; pt: no, na, do, da, pelo, ao.",
+          "positive_evidence_rule": "es: al, del; fr: au, aux, du, des when they are de/à + le/les; pt: no, na, nos, nas, do, da, dos, das, pelo, ao, à, etc.",
+          "negative_evidence_rule": "A preposition followed by a noun with no article; fr du/de la/des used as a partitive or indefinite article (du pain, des livres); English.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Voy al mercado.",
+            "Il parle du film.",
+            "Ele vai ao mercado."
+          ],
+          "negative_examples": [
+            "Voy a casa.",
+            "Je veux du café (partitive)."
+          ],
+          "old_inclusion_rules": [
+            "A contracted preposition-article form appears in the target reference."
+          ],
+          "old_exclusion_rules": [
+            "Preposition followed by a noun with no article; English sentences."
+          ],
+          "change_rationale": "Wording unchanged in substance; added the explicit French partitive exclusion.",
+          "representability_status": "operational",
+          "decision_note": ""
+        }
+      ]
+    },
+    {
+      "domain_id": "negation",
+      "name": "Negation",
+      "old_definition": "Making a clause negative and using negative words.",
+      "presence_definition": "Clause negation operators and negative words present in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "negation.sentential_negation",
+          "domain_id": "negation",
+          "name": "Sentential negation",
+          "old_definition": "Building a negated clause with the negation structure of the target language.",
+          "presence_definition": "The target reference contains a negation operator that negates the clause.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: do-support + not, not after be and modals; es/pt: no/não before the verb; fr: ne...pas.",
+          "positive_evidence_rule": "en: not/n't (with do-support, be or a modal); es/pt: no/não before the verb; fr: ne...pas (or ne before the verb with pas).",
+          "negative_evidence_rule": "Negative quantifiers and adverbs alone (nobody, never, nadie, jamais), which belong to negative_polarity_words; interjection 'no'; questions with no negation.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "She does not eat meat.",
+            "No tengo tiempo.",
+            "Je ne comprends pas."
+          ],
+          "negative_examples": [
+            "She eats vegetables.",
+            "No, gracias (answer particle)."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains a negation operator that changes the clause polarity."
+          ],
+          "old_exclusion_rules": [
+            "Negative quantifiers and adverbs (see negative_polarity_words); questions with no negation."
+          ],
+          "change_rationale": "Wording unchanged in substance; already a presence criterion.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "negation.negative_polarity_words",
+          "domain_id": "negation",
+          "name": "Negative words and double negation",
+          "old_definition": "Using negative quantifiers and adverbs and their agreement with the verb negation.",
+          "presence_definition": "The target reference contains a negative pronoun, determiner or adverb.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: nobody, nothing, never; es/pt: nadie, nunca, nada, ninguém, nunca with verb negation; fr: ne...jamais, ne...rien, personne.",
+          "positive_evidence_rule": "en: nobody, nothing, never, none, nowhere, no + noun; es: nadie, nada, nunca, jamás, ningún, tampoco; fr: personne, rien, jamais, plus (ne...plus), aucun; pt: ninguém, nada, nunca, nenhum.",
+          "negative_evidence_rule": "A plain not/no/não/ne...pas negation with no negative word; words that are lexically negative without negation (unhappy, impossible).",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Nobody called me.",
+            "No veo a nadie.",
+            "Il ne voit rien."
+          ],
+          "negative_examples": [
+            "I do not see the bus.",
+            "It is impossible."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains a negative pronoun or adverb and the learner must handle its combination with verb negation."
+          ],
+          "old_exclusion_rules": [
+            "A plain not-negation with no negative word."
+          ],
+          "change_rationale": "Dropped 'the learner must handle its combination with verb negation'; the negative word's presence is the evidence.",
+          "representability_status": "operational",
+          "decision_note": ""
+        }
+      ]
+    },
+    {
+      "domain_id": "questions",
+      "name": "Questions",
+      "old_definition": "Forming interrogative sentences.",
+      "presence_definition": "Interrogative sentences (wh- and yes/no) realised in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "questions.wh_questions",
+          "domain_id": "questions",
+          "name": "Wh- questions",
+          "old_definition": "Forming a question with an interrogative word.",
+          "presence_definition": "The target reference is a question introduced by an interrogative word.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: what/where/who/when/why/how with auxiliary inversion; es/fr/pt: interrogative words with their own word order.",
+          "positive_evidence_rule": "en: what/where/who/when/why/how/which/whose; es: qué/dónde/quién/cuándo/por qué/cómo/cuál/cuánto; fr: que/où/qui/quand/pourquoi/comment/quel; pt: o que/onde/quem/quando/por que/como/qual/quanto. Sentence type may be read from the pair when the target carries no punctuation, but the interrogative word must be in the target.",
+          "negative_evidence_rule": "Yes/no questions; relative or indirect (embedded) uses of wh- words in statements.",
+          "source_prompt_role": "sentence_type_support",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Why are you late?",
+            "Quand arrive-t-il?",
+            "Que fait ton père ?"
+          ],
+          "negative_examples": [
+            "Are you late?",
+            "Je sais où il habite."
+          ],
+          "old_inclusion_rules": [
+            "The reference is a question introduced by an interrogative word."
+          ],
+          "old_exclusion_rules": [
+            "Yes/no questions; relative uses of wh- words."
+          ],
+          "change_rationale": "Wording unchanged in substance; added indirect-question exclusion and the punctuation-less target note, since SLAM references carry no punctuation.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "questions.yes_no_questions",
+          "domain_id": "questions",
+          "name": "Yes/no questions",
+          "old_definition": "Forming a question that can be answered yes or no.",
+          "presence_definition": "The target reference is a yes/no question.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: inversion or do-support; fr: est-ce que, inversion or intonation; es/pt: intonation, with optional inversion.",
+          "positive_evidence_rule": "en: subject-auxiliary inversion or do-support; fr: est-ce que, inversion or rising intonation (tu viens?); es/pt: question mark or marked word order, with optional inversion. The question type may be read from the pair when the target carries no punctuation, but the target must be word-for-word a question form.",
+          "negative_evidence_rule": "Questions introduced by interrogative words; declaratives; question tags only.",
+          "source_prompt_role": "sentence_type_support",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "Do they have a car?",
+            "Est-ce que tu viens?",
+            "¿Tienes hambre?"
+          ],
+          "negative_examples": [
+            "Where is the car?",
+            "Where is the car?"
+          ],
+          "old_inclusion_rules": [
+            "The reference is a yes/no question with a marked structure or marker."
+          ],
+          "old_exclusion_rules": [
+            "Questions introduced by interrogative words."
+          ],
+          "change_rationale": "Wording changed from 'marked structure or marker' (a structure the learner builds) to the observable question form.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "SLAM target text has no punctuation; an es/pt intonation-only question has no target-side marker, so the source prompt is used as sentence-type support only."
+        }
+      ]
+    },
+    {
+      "domain_id": "clause_structure",
+      "name": "Clause structure and linking",
+      "old_definition": "Building and connecting clauses and special sentence patterns.",
+      "presence_definition": "Connectors, relative clauses, verb complements, existentials and passives present in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "clause_structure.connectors",
+          "domain_id": "clause_structure",
+          "name": "Clause connectors",
+          "old_definition": "Linking two clauses with a coordinating or subordinating connector.",
+          "presence_definition": "The target reference contains a connector joining two clauses, each with its own verb.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "and, but, because, although, when, while, so; es/fr/pt equivalents with possible mood requirements.",
+          "positive_evidence_rule": "Coordinating or subordinating connectors between clauses: en and/but/because/although/when/while/so/if/that; es/fr/pt equivalents (y, pero, porque, aunque, cuando, mientras, mais, parce que, et, mas, porque, quando). Subject ellipsis in the second clause is allowed (She opened the letter and left).",
+          "negative_evidence_rule": "Coordination of nouns, adjectives or phrases only; relative pronouns (relative_clauses); complementizers that introduce a reported clause only when they do not link two propositions.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "We stayed home because it rained.",
+            "Il dort mais elle travaille.",
+            "Elle dort et il travaille."
+          ],
+          "negative_examples": [
+            "Salt and pepper.",
+            "Sal y pimienta."
+          ],
+          "old_inclusion_rules": [
+            "A connector joins two clauses, each with its own verb."
+          ],
+          "old_exclusion_rules": [
+            "Coordination of nouns or adjectives only; relative pronouns."
+          ],
+          "change_rationale": "Wording unchanged in substance; added subject-ellipsis clarification.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "Whether a reported-speech 'que' counts is a boundary case; operationally only connectors between two clauses with their own verbs are assigned."
+        },
+        {
+          "subject_id": "clause_structure.relative_clauses",
+          "domain_id": "clause_structure",
+          "name": "Relative clauses",
+          "old_definition": "Using a relative pronoun to attach a clause to a noun.",
+          "presence_definition": "The target reference contains a clause introduced by a relative pronoun that modifies a noun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: who/which/that; es: que/quien; fr: qui/que/dont; pt: que/quem/onde.",
+          "positive_evidence_rule": "en: who/whom/whose/which/that; es: que/quien/donde/cuyo; fr: qui/que/dont/où/lequel; pt: que/quem/onde/cujo. The clause must modify a noun in the target.",
+          "negative_evidence_rule": "Interrogative uses of the same words; conjunction/complementizer 'que' that introduces a reported clause rather than modifying a noun.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "The man who called is my uncle.",
+            "Le livre que j'ai lu.",
+            "La mujer que vive aquí."
+          ],
+          "negative_examples": [
+            "Who called you?",
+            "Creo que viene (complementizer)."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains a clause introduced by a relative pronoun modifying a noun."
+          ],
+          "old_exclusion_rules": [
+            "Interrogative uses of the same words."
+          ],
+          "change_rationale": "Wording unchanged in substance; added complementizer exclusion.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "clause_structure.infinitive_gerund_complements",
+          "domain_id": "clause_structure",
+          "name": "Infinitive and gerund complements",
+          "old_definition": "Combining a main verb with an infinitive, gerund or clause complement.",
+          "presence_definition": "The target reference contains a main verb taking an infinitive, gerund or clause as complement.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: want to, enjoy -ing; es: querer/ir a + infinitive; fr: aimer/savoir + infinitive; pt: gostar de + infinitive.",
+          "positive_evidence_rule": "en: want to, need to, enjoy -ing, like to; es: querer/saber/necesitar + infinitive; fr: aimer/savoir/vouloir + infinitive; pt: gostar de/querer/saber + infinitive.",
+          "negative_evidence_rule": "Modal verbs (modal_verbs); progressive tense forms; future periphrases (going to, ir a, aller) and compound-tense auxiliaries; purpose infinitives with no governing verb.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "She enjoys reading at night.",
+            "Sé nadar.",
+            "Elle aime lire."
+          ],
+          "negative_examples": [
+            "She reads at night.",
+            "Voy a comer (future periphrasis)."
+          ],
+          "old_inclusion_rules": [
+            "A verb takes another verb as complement and the learner must pick the infinitive, gerund or linking word."
+          ],
+          "old_exclusion_rules": [
+            "Modal verbs (see modal_verbs); progressive tense forms."
+          ],
+          "change_rationale": "Dropped 'the learner must pick the infinitive, gerund or linking word'; presence of the verb+complement pattern is the evidence. The old scope listed 'ir a + infinitive' here, which also falls under future_reference.",
+          "representability_status": "requires_definition_decision",
+          "decision_note": "Old scope text names 'es: querer/ir a + infinitive'. Provisional reading assigns ir a/aller/going to only to future_reference, to avoid systematic double labeling; the old scope would also have allowed them here. Researcher decision needed."
+        },
+        {
+          "subject_id": "clause_structure.existential_constructions",
+          "domain_id": "clause_structure",
+          "name": "Existential constructions",
+          "old_definition": "Stating that something exists or is present in a place.",
+          "presence_definition": "The target reference contains a dedicated existential construction.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: there is/are; es: hay; fr: il y a; pt: há/existe/tem.",
+          "positive_evidence_rule": "en: there is/are/was; es: hay/había; fr: il y a; pt: há/existe/tem (existential use).",
+          "negative_evidence_rule": "Ordinary location sentences with a subject and a be-verb (The bank is nearby); lexical possession with have/tener/avoir/ter.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "There is a bank nearby.",
+            "Hay tres libros.",
+            "Il y a un café près d'ici."
+          ],
+          "negative_examples": [
+            "The bank is nearby.",
+            "Tengo dos hermanos."
+          ],
+          "old_inclusion_rules": [
+            "The reference uses a dedicated existential construction."
+          ],
+          "old_exclusion_rules": [
+            "Ordinary location sentences with a subject and be-verb."
+          ],
+          "change_rationale": "Wording unchanged in substance.",
+          "representability_status": "operational",
+          "decision_note": ""
+        },
+        {
+          "subject_id": "clause_structure.passive_voice",
+          "domain_id": "clause_structure",
+          "name": "Passive voice",
+          "old_definition": "Expressing an event with the patient as grammatical subject.",
+          "presence_definition": "The target reference contains a passive construction.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en/fr: be + past participle; es/pt: ser + participle or reflexive passive with se.",
+          "positive_evidence_rule": "en/fr: be/être + past participle with the patient as subject; es/pt: ser + participle, or reflexive passive with se (se venden zapatos).",
+          "negative_evidence_rule": "Active sentences; stative be + adjective (The window is open); participles used only in perfect tenses.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "The window was broken.",
+            "Se venden zapatos.",
+            "La porte est fermée par Paul."
+          ],
+          "negative_examples": [
+            "The window is open.",
+            "Ils ont mangé."
+          ],
+          "old_inclusion_rules": [
+            "The reference uses a passive construction."
+          ],
+          "old_exclusion_rules": [
+            "Active sentences; stative be + adjective."
+          ],
+          "change_rationale": "Wording unchanged in substance.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "Eventive passive vs. stative be + participle adjective can be ambiguous without context; ambiguous cases should surface as uncertainties."
+        }
+      ]
+    },
+    {
+      "domain_id": "lexical_phraseology",
+      "name": "Fixed phrases, numbers and time",
+      "old_definition": "Producing conventional expressions and number or time forms that must be learned as units.",
+      "presence_definition": "Conventional expressions and number, date and clock-time forms present in the target reference.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "subdomains": [
+        {
+          "subject_id": "lexical_phraseology.formulaic_expressions",
+          "domain_id": "lexical_phraseology",
+          "name": "Formulaic expressions",
+          "old_definition": "Using greetings, politeness formulas, fixed phrases and idioms.",
+          "presence_definition": "The target reference is, or contains, a conventional social formula or idiom whose form cannot be derived word by word.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Greetings, farewells, thanks, apologies and idiomatic phrases whose target form cannot be derived word by word.",
+          "positive_evidence_rule": "Greetings, farewells, thanks, apologies, congratulations and wishes, and idiomatic or fixed phrases in the target (You are welcome, Buenas noches, de rien, de nada).",
+          "negative_evidence_rule": "A compositional sentence with ordinary meaning and ordinary vocabulary; free collocations.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "You are welcome.",
+            "Buenas noches.",
+            "De rien."
+          ],
+          "negative_examples": [
+            "The soup is hot.",
+            "La sopa está caliente."
+          ],
+          "old_inclusion_rules": [
+            "The prompt or reference is a conventional social formula or idiom."
+          ],
+          "old_exclusion_rules": [
+            "A compositional sentence with ordinary meaning."
+          ],
+          "change_rationale": "Old rule allowed 'the prompt or reference' to be the formula; the presence reading requires the formula in the target reference.",
+          "representability_status": "operational_with_caveat",
+          "decision_note": "The idiom boundary (fixed collocation vs. compositional) is fuzzy; borderline cases should be uncertainties, not labels."
+        },
+        {
+          "subject_id": "lexical_phraseology.numbers_dates_time",
+          "domain_id": "lexical_phraseology",
+          "name": "Numbers, dates and clock time",
+          "old_definition": "Expressing cardinal or ordinal numbers, dates, prices and clock times.",
+          "presence_definition": "The target reference contains a number word, date, price or clock-time expression.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Number words, date formats and ways of telling time in each language.",
+          "positive_evidence_rule": "Cardinal or ordinal number words (tres, trois, forty), dates, prices and clock-time expressions in the target. Number words used as 'one' count only when they function as numerals, not as articles.",
+          "negative_evidence_rule": "Indefinite quantifiers (quantity_expressions); un/una/um as indefinite articles.",
+          "source_prompt_role": "disambiguation_only",
+          "target_reference_role": "primary_and_sole_proof",
+          "positive_examples": [
+            "It costs forty euros.",
+            "Son las tres y media.",
+            "Tengo dos hermanos."
+          ],
+          "negative_examples": [
+            "We have many friends.",
+            "Un perro corre."
+          ],
+          "old_inclusion_rules": [
+            "The reference contains a number word, date, price or clock-time expression the learner must produce."
+          ],
+          "old_exclusion_rules": [
+            "Indefinite quantifiers (see quantity_expressions)."
+          ],
+          "change_rationale": "Wording unchanged in substance; added the numeral-vs-article boundary.",
+          "representability_status": "operational",
+          "decision_note": ""
+        }
+      ]
+    }
+  ]
+}

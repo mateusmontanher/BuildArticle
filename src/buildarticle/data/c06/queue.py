@@ -10,7 +10,7 @@ import json
 import sqlite3
 import uuid
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -166,8 +166,12 @@ def ingest_shard_output(
     usage: Mapping[str, Any],
     taxonomy_version: str,
     protocol_version: str = p.PROTOCOL_VERSION,
+    validator: Callable[[Any, dict[str, Any]], p.Validated] | None = None,
 ) -> dict[str, Any]:
-    """Validate a worker's JSONL output and persist each valid record immediately."""
+    """Validate a worker's JSONL output and persist each valid record immediately.
+
+    ``validator`` (C0.6.3) replaces the built-in C0.6 schema check for another protocol schema.
+    """
     if provenance not in p.WRITABLE_PROVENANCES:
         raise ValueError(f"provenance {provenance!r} may not be written by this pipeline")
     by_id = {it["item_id"]: (h, it) for h, it in items.items()}
@@ -211,7 +215,11 @@ def ingest_shard_output(
             _fail(db, pass_id, item_hash, "missing from output")
             per_item[iid] = ["missing from output"]
             continue
-        verdict = p.validate_record(parsed[iid], item, subject_ids, protocol_version)
+        verdict = (
+            validator(parsed[iid], item)
+            if validator is not None
+            else p.validate_record(parsed[iid], item, subject_ids, protocol_version)
+        )
         if not verdict.ok or verdict.record is None:
             invalid += 1
             _fail(db, pass_id, item_hash, "; ".join(verdict.errors)[:900])

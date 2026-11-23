@@ -1,0 +1,230 @@
+{
+  "label": "AI_DIAGNOSTIC_NOT_HUMAN_GOLD",
+  "note": "Diagnostics written by Claude Sonnet 5.5 AFTER the protocols and sample were frozen. They never feed any rule, threshold or optimisation, and they are not an independent linguistic or pedagogical accuracy measure.",
+  "cases": [
+    {
+      "item_id": "C000408", "stage": "s2", "category": "stable_both",
+      "what_changed": "O braço C acrescenta pronouns.subject_pronouns (I) ao present_simple que o braço A já dava.",
+      "what_remained_unstable": "Nada: A e C reproduzem os próprios conjuntos nos dois passes.",
+      "assessment": "Ambos defensáveis. O rótulo novo tem evidência verbatim (\"I\") e satisfaz a definição de pronome sujeito explícito.",
+      "uncertainty": "Pronome sujeito explícito ocorre em quase toda sentença inglesa; o rótulo informa pouco sobre dificuldade, só sobre presença.",
+      "question_for_chatgpt": "Rótulos de presença quase universais devem ficar no índice ou ser filtrados na engenharia de atributos?"
+    },
+    {
+      "item_id": "C020748", "stage": "s2", "category": "stable_both",
+      "what_changed": "Nada: A e C dão apenas modal_verbs nos dois passes.",
+      "what_remained_unstable": "Nada.",
+      "assessment": "Consistente com a definição: tener que é perífrase modal; o worker C não adicionou present_simple nem person_number_agreement para Tenemos, o que mostra que a exclusão de perífrase modal foi respeitada.",
+      "uncertainty": "Pode ser omissão (tenemos é flexão de primeira pessoa do plural); não sabemos se um anotador humano a incluiria.",
+      "question_for_chatgpt": "Uma perífrase modal deve suprimir person_number_agreement e present_simple do verbo auxiliar?"
+    },
+    {
+      "item_id": "C003406", "stage": "s2", "category": "unstable_to_stable",
+      "what_changed": "A alternava entre gender_number_agreement e adjective_placement; C reproduz o mesmo conjunto de cinco rótulos nos dois passes.",
+      "what_remained_unstable": "Nada em C.",
+      "assessment": "Defensável. C não atribui gender_number_agreement porque una tortuga verde só tem artigo concordante e adjetivo invariável, seguindo a leitura provisória que exclui concordância só com artigo; articles cobre una.",
+      "uncertainty": "Depende da decisão provisória sobre gender_number_agreement (artigo isolado).",
+      "question_for_chatgpt": "A concordância artigo-substantivo deve contar como gender_number_agreement além de determiners.articles?"
+    },
+    {
+      "item_id": "C005490", "stage": "s2", "category": "unstable_to_stable",
+      "what_changed": "A: gender_number_agreement no passe 1 e out_of_taxonomy no passe 2; C: determiners.articles estável.",
+      "what_remained_unstable": "Nada em C.",
+      "assessment": "Bom exemplo de instabilidade do protocolo antigo causada por inferir dificuldade (gênero lexical de fromage/pain) em vez de conteúdo presente. O artigo está visível no alvo.",
+      "uncertainty": "A candidata do A (gênero gramatical do substantivo) é um conteúdo que a taxonomia não representa; C a omite sem sinalizar.",
+      "question_for_chatgpt": "Vale um subject de gênero lexical, ou ele fica fora do escopo e C está correto em ignorá-lo?"
+    },
+    {
+      "item_id": "C008600", "stage": "s2", "category": "unstable_to_stable",
+      "what_changed": "A oscila em formal_informal_address; C dá imperative, sentential_negation e object_pronouns estáveis.",
+      "what_remained_unstable": "Nada em C; C não atribui formal_informal_address a hagan (plural), seguindo a exclusão de formas só plurais.",
+      "assessment": "Defensável. A negação No antes do verbo é visível; A a omitia sob a definição antiga.",
+      "uncertainty": "A exclusão de usted/ustedes plural vs. singular formal é uma decisão do rascunho de taxonomia, não validada.",
+      "question_for_chatgpt": "Ustedes (plural formal) pertence a formal_informal_address?"
+    },
+    {
+      "item_id": "C005051", "stage": "s2", "category": "new_content",
+      "what_changed": "C acrescenta pronouns.object_pronouns (you em See you tomorrow) a formulaic_expressions.",
+      "what_remained_unstable": "Nada.",
+      "assessment": "Suportado: you é objeto de see. Em A o pronome objeto era ignorado por estar embutido numa fórmula fixa.",
+      "uncertainty": "Pronome objeto dentro de fórmula não-composicional pode ser contado como redundante.",
+      "question_for_chatgpt": "Fórmulas fixas devem bloquear rótulos gramaticais internos?"
+    },
+    {
+      "item_id": "C002748", "stage": "s2", "category": "many_tags",
+      "what_changed": "A dá dois rótulos; C dá sete (passe 1) e seis (passe 2): existencial, polaridade negativa, negação sentencial, lugar, contração em+a, pessoa/número e gênero/número.",
+      "what_remained_unstable": "gender_number_agreement (coisa alguma) aparece só no passe 1.",
+      "assessment": "Todos os rótulos têm evidência visível no alvo. O de gênero/número em coisa alguma é suportado (alguma concorda com coisa), mas só um passe o viu.",
+      "uncertainty": "Os rótulos negação sentencial e polaridade negativa descrevem a mesma estrutura de negação dupla; contagem redundante é esperada.",
+      "question_for_chatgpt": "Como tratar redundância entre sentential_negation e negative_polarity_words em uma dupla negação?"
+    },
+    {
+      "item_id": "C003447", "stage": "s2", "category": "questionable",
+      "what_changed": "A marcou ambiguous no passe 1 e past_simple no passe 2; C dá present_simple estável nos dois passes.",
+      "what_remained_unstable": "Nenhum em C; a estabilidade é o problema.",
+      "assessment": "Estável, porém duvidoso: encontramos é homógrafo (presente/pretérito) e o prompt fonte (We found) aponta passado. C ignorou o papel de desambiguação do prompt e rotulou presente com evidência formalmente válida.",
+      "uncertainty": "Uma anotação humana poderia dar ambiguous_requires_review ou past_simple.",
+      "question_for_chatgpt": "O prompt deve poder resolver homografia temporal do alvo, e como a instrução curta deve dizer isso sem reintroduzir inferência pedagógica?"
+    },
+    {
+      "item_id": "C013255", "stage": "s2", "category": "questionable",
+      "what_changed": "C passe 2 acrescenta gender_number_agreement a verão anterior; A não o faz.",
+      "what_remained_unstable": "Esse rótulo só aparece no passe 2.",
+      "assessment": "Inclusão fraca: anterior é invariável em gênero e o singular é zero-marcado; a justificativa do worker (concordância em número singular) não satisfaz bem a regra.",
+      "uncertainty": "Pequena; o passe 1 não a atribui.",
+      "question_for_chatgpt": "A regra deve exigir marca overt de número/gênero no modificador (exclui singular zero-marcado)?"
+    },
+    {
+      "item_id": "C021498", "stage": "s2", "category": "definition_decision",
+      "what_changed": "C acrescenta sentential_negation (not) e verb_forms.copula_auxiliary_selection (do-support) ao imperative+object_pronouns do A.",
+      "what_remained_unstable": "Nada.",
+      "assessment": "Suportado pela definição provisória: do é auxiliar. O rótulo copula_auxiliary_selection fica ativo para qualquer do-support inglês, o que sobrepõe tempos/aspecto.",
+      "uncertainty": "A definição original dava I am tall como exemplo negativo e do/be/have como escopo inglês; decisão do pesquisador pendente.",
+      "question_for_chatgpt": "Auxiliares ingleses pertencem a copula_auxiliary_selection ou o rótulo deve ser só es/pt/fr?"
+    },
+    {
+      "item_id": "C011111", "stage": "s2", "category": "definition_decision",
+      "what_changed": "A: pronouns.subject_pronouns (omissão/ce). C: verb_forms.person_number_agreement em est, sem subject_pronouns.",
+      "what_remained_unstable": "Nada em cada braço.",
+      "assessment": "C ignora o ce impessoal como pronome sujeito explícito de pessoa; A o tratava como decisão do aprendiz. As duas leituras são defensáveis; a presença de ce não é um pronome pessoal.",
+      "uncertainty": "Se ce/c' conta como subject pronoun é decisão de definição.",
+      "question_for_chatgpt": "Pronomes expletivos/impessoais (ce, il, it) devem contar em subject_pronouns?"
+    },
+    {
+      "item_id": "C013155", "stage": "s2", "category": "definition_decision",
+      "what_changed": "A passe 1 atribui subject_pronouns a Es útil (sujeito omitido); C só dá copula_auxiliary_selection e person_number_agreement.",
+      "what_remained_unstable": "A oscila; C não.",
+      "assessment": "Consistente com a leitura provisória de presença overt: sem pronome sujeito no alvo, o rótulo não é atribuído. Mostra a lacuna de cobertura de sujeito nulo.",
+      "uncertainty": "Omissão de sujeito é conteúdo linguístico real em es/pt que a leitura de presença não representa.",
+      "question_for_chatgpt": "Sujeito nulo deve ser um subject próprio ou continuar fora da taxonomia?"
+    },
+    {
+      "item_id": "C001654", "stage": "s2", "category": "source_target_contrast",
+      "what_changed": "A atribuía wh_questions a uma interrogativa embutida e formal_informal_address a Tu sais (passe 1); C descarta wh_questions e dá articles, pronome sujeito, present_simple e pessoa/número.",
+      "what_remained_unstable": "infinitive_gerund_complements aparece só no passe 2 de C; C não vê tu como formal_informal_address nos dois passes.",
+      "assessment": "C trata corretamente a interrogativa embutida como não-pergunta. Porém omite tu como forma de tratamento informal (falso negativo estável), e o complemento oracional como infinitive_gerund_complements é um uso extensivo da definição.",
+      "uncertainty": "Perguntas indiretas e tratamento tu são casos de borda da definição.",
+      "question_for_chatgpt": "Complemento oracional (sais de qui...) deve ser infinitive_gerund_complements?"
+    },
+    {
+      "item_id": "C010250", "stage": "s2", "category": "source_target_contrast",
+      "what_changed": "A dá wh_questions (interrogativa embutida) e formal_informal_address; C dá yes_no_questions estável e omite o tratamento.",
+      "what_remained_unstable": "infinitive_gerund_complements (complemento oracional) só no passe 2 de C.",
+      "assessment": "yes_no_questions é o tipo de sentença correto (do you know where...?). A de wh_questions mistura a oração embutida com o ato de pergunta.",
+      "uncertainty": "Sabe pode ser você ou ele; formal_informal_address não é atribuído por C.",
+      "question_for_chatgpt": "Sabe (3a pessoa/você) com pergunta direta ao interlocutor conta como tratamento?"
+    },
+    {
+      "item_id": "C016097", "stage": "s2", "category": "source_target_contrast",
+      "what_changed": "A passe 2 usou evidência do prompt-fonte (It is not clear water) para atribuir subject_pronouns a um alvo espanhol sem pronome; C não usa fonte como prova.",
+      "what_remained_unstable": "Nada em C.",
+      "assessment": "Evidência de um traço só da língua fonte: exatamente o vazamento que o contrato de presença proíbe. C o elimina pelo validador de evidência no alvo.",
+      "uncertainty": "Nenhuma relevante.",
+      "question_for_chatgpt": "Se o prompt só pode desambiguar, onde registrar contraste fonte-alvo úteis para o diagnóstico do aluno?"
+    },
+    {
+      "item_id": "C009168", "stage": "s2", "category": "none_case",
+      "what_changed": "A: insufficient_source_evidence e out_of_taxonomy com candidata Time adverb selection; C: none nos dois passes.",
+      "what_remained_unstable": "Nada em C; A oscila entre status.",
+      "assessment": "none é o resultado correto para Très tôt (advérbio fora da taxonomia). C distingue none de evidência insuficiente.",
+      "uncertainty": "A taxonomia não cobre advérbios de grau/tempo; diagnóstico out_of_taxonomy separado ficou sem canal no C.",
+      "question_for_chatgpt": "Como acumular as lacunas de none sem reabrir a taxonomia durante a avaliação?"
+    },
+    {
+      "item_id": "C019265", "stage": "s2", "category": "none_case",
+      "what_changed": "A: out_of_taxonomy com candidata muy vs mucho; C: none estável.",
+      "what_remained_unstable": "Nada.",
+      "assessment": "none apropriado: Muy lejos não instancia nenhum dos 38 subjects.",
+      "uncertainty": "Sem verificação humana; apenas coerência com as definições.",
+      "question_for_chatgpt": "Os 2 itens none em 80 (2,5%) são esperados para este corpus?"
+    },
+    {
+      "item_id": "C013561", "stage": "s2", "category": "taxonomy_gap",
+      "what_changed": "A: out_of_taxonomy (pronome demonstrativo isolado). C: apenas verb_forms.person_number_agreement sobre is.",
+      "what_remained_unstable": "Nada.",
+      "assessment": "O rótulo de C é formalmente suportado mas trivial; o conteúdo real (pronome demonstrativo e adjetivo predicativo) não tem subject. C não usa none porque o be inflectido satisfaz a definição.",
+      "uncertainty": "Rótulo de presença pode mascarar uma lacuna da taxonomia.",
+      "question_for_chatgpt": "Quando só um rótulo quase universal é atribuído, deve-se também registrar uma lacuna out_of_taxonomy?"
+    },
+    {
+      "item_id": "C015420", "stage": "s2", "category": "taxonomy_gap",
+      "what_changed": "A: out_of_taxonomy (adjetivo predicativo). C: articles e person_number_agreement.",
+      "what_remained_unstable": "Nada.",
+      "assessment": "Rótulos suportados; o conteúdo de concordância do adjetivo predicativo continua sem subject (exclusão explícita na regra provisória).",
+      "uncertainty": "Ver C013561.",
+      "question_for_chatgpt": "Concordância predicativa deve virar uma regra de gender_number_agreement?"
+    },
+    {
+      "item_id": "C005795", "stage": "s2", "category": "c_less_stable",
+      "what_changed": "A oscila em sentential_negation; C estabiliza a negação.",
+      "what_remained_unstable": "person_number_agreement (pouvais) só no passe 2 de C.",
+      "assessment": "A única instabilidade de C está num rótulo quase universal sinalizado como requires_definition_decision.",
+      "uncertainty": "Pequena.",
+      "question_for_chatgpt": "A instabilidade residual de C se concentra em person_number_agreement?"
+    },
+    {
+      "item_id": "C018614", "stage": "s2", "category": "c_less_stable",
+      "what_changed": "A estável (connectors, verb_governed, past_simple); C instável.",
+      "what_remained_unstable": "C passe 1 dá connectors e verb_governed; passe 2 dá infinitive_gerund_complements (acho que ...).",
+      "assessment": "Instabilidade genuína de C, um dos 7 itens em que A era estável e C não: fronteira entre conector que e complemento oracional.",
+      "uncertainty": "A definição de infinitive_gerund_complements inclui complemento oracional, o que sobrepõe connectors.",
+      "question_for_chatgpt": "O que completivo (acho que ...) é connectors ou complemento do verbo?"
+    },
+    {
+      "item_id": "C001241", "stage": "s2", "category": "c_less_stable",
+      "what_changed": "A estável (modal_verbs, formal_informal_address); C instável.",
+      "what_remained_unstable": "formal_informal_address (para ti) e person_number_agreement (posso) só no passe 2 de C.",
+      "assessment": "Ilustra que o protocolo novo não elimina instabilidade em rótulos de borda (tratamento).",
+      "uncertainty": "Em C o rótulo de tratamento mudou de lugar: ora presente, ora ausente.",
+      "question_for_chatgpt": "Formas de segunda pessoa (para ti) bastam como evidência de tratamento?"
+    },
+    {
+      "item_id": "C022233", "stage": "s2", "category": "many_tags",
+      "what_changed": "A dá dois rótulos; C dá sete ou oito.",
+      "what_remained_unstable": "verb_governed (conmigo) só no passe 1.",
+      "assessment": "Cinco dos sete rótulos fixos têm evidência clara; conmigo como verb_governed é discutível (con governada pelo verbo ou preposição de companhia).",
+      "uncertainty": "A fronteira governada vs. lugar/companhia é lexical.",
+      "question_for_chatgpt": "Preposição de companhia (con) conta como governada?"
+    },
+    {
+      "item_id": "C003738", "stage": "s2", "category": "many_tags",
+      "what_changed": "A dá dois rótulos; C dá sete idênticos nos dois passes.",
+      "what_remained_unstable": "Nada.",
+      "assessment": "Rótulos suportados (artigo, adjetivo antes do nome, plural, pronome, presente, pessoa/número, gênero/número). Densidade alta sem instabilidade.",
+      "uncertainty": "Sobreposição entre articles, gender_number_agreement e plural_formation sobre a mesma frase nominal.",
+      "question_for_chatgpt": "Sete rótulos para quatro palavras é aceitável para indexar histórico?"
+    },
+    {
+      "item_id": "C017184", "stage": "s2", "category": "c_less_stable",
+      "what_changed": "A estável (formulaic_expressions); C instável.",
+      "what_remained_unstable": "imperative (Sauve) só no passe 1.",
+      "assessment": "Fórmula idiomática com forma imperativa; ambos os passes são defensáveis; C é menos estável.",
+      "uncertainty": "Se um verbo dentro de uma fórmula conta.",
+      "question_for_chatgpt": "Fórmulas fixas devem bloquear rótulos gramaticais internos? (ver C005051)"
+    },
+    {
+      "item_id": "C000105", "stage": "s1", "category": "source_target_contrast",
+      "what_changed": "A (passe 1) e B (passe 1) atribuíram present_progressive a um alvo francês no presente simples; C dá present_simple estável.",
+      "what_remained_unstable": "Nada em C; B oscila em present_progressive.",
+      "assessment": "Atribuir present_progressive ao alvo por causa do inglês is eating é vazamento da fonte. Só o braço C (prompt + taxonomia novos) o elimina, o que sugere efeito da definição, não só do prompt.",
+      "uncertainty": "Âncora única; exploratório.",
+      "question_for_chatgpt": "O braço B mostra que a instrução curta sozinha não basta para impedir vazamento fonte-alvo?"
+    },
+    {
+      "item_id": "C000134", "stage": "s1", "category": "unstable_to_stable",
+      "what_changed": "B oscila (adjective_placement/gender_number_agreement em um passe só); C estável com três rótulos.",
+      "what_remained_unstable": "Nada em C.",
+      "assessment": "bon après-midi: adjetivo antes de substantivo composto; A (formulaic apenas) é conservador, C mais completo.",
+      "uncertainty": "Fórmula de saudação pode bloquear gramática interna (ver C005051).",
+      "question_for_chatgpt": "Em saudações, rótulos gramaticais internos são desejáveis?"
+    },
+    {
+      "item_id": "C000117", "stage": "s1", "category": "many_tags",
+      "what_changed": "STAPLE longo: A dá 3 rótulos, B 7 e C 8 idênticos nos dois passes.",
+      "what_remained_unstable": "B muda de composição entre os passes; C não.",
+      "assessment": "B (prompt novo, taxonomia antiga) já eleva a densidade para sete rótulos mas muda de composição entre passes; C reproduz os mesmos oito rótulos nos dois passes. Todos têm evidência verbatim no alvo.",
+      "uncertainty": "Item único.",
+      "question_for_chatgpt": "A queda de instabilidade em STAPLE longo se mantém além da âncora?"
+    }
+  ]
+}

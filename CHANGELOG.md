@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.3 - presence-based linguistic labeling; see docs/m1_1_c063_implementation.md)
+
+- New package `buildarticle.data.c063` and taxonomy `linguistic-presence-c063-v1` (same 38 subject IDs, definitions
+  rewritten as observable presence; 6 definitions flagged `requires_definition_decision`). New worker protocol
+  `c0.6.3-haiku-presence-v1`; frozen `c0.6-haiku-direct-v2` and `pedagogical-hierarchical-c0.5.2-v1` untouched.
+- Controlled comparison: 20 historical anchors (A cached / B prompt-only / C prompt+taxonomy) and 80 new content keys
+  (A vs C), two Haiku passes each, 400 new item-level classifications, 0 Jev calls, USD 0. Exploratory result: exact
+  tag-set agreement 53.8% -> 78.8%, Jaccard 0.744 -> 0.950, tags per item x2.3; no human gold. 27 new tests; ADR-0021.
+- `c06.queue.ingest_shard_output` gained an optional `validator` argument (default behaviour unchanged).
+
 ### Added (M1.1 Gate C0.6.2 - authorized Jev V3 census + offline ensemble benchmark; see docs/m1_1_c062_implementation.md)
 
 - New package `buildarticle.data.c062`: budget-guarded executor for the exact C0.6.1 Plan B (fingerprint

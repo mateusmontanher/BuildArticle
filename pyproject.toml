@@ -49,3 +49,9 @@ en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/dow
 es-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl" }
 fr-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/fr_core_news_sm-3.8.0/fr_core_news_sm-3.8.0-py3-none-any.whl" }
 pt-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl" }
+
+[tool.ruff.lint.per-file-ignores]
+# C0.6.3 carries long frozen definitions, Portuguese report prose and docstring headers
+"src/buildarticle/data/c063/*.py" = ["E501"]
+"tests/test_c063_presence.py" = ["E501"]
+

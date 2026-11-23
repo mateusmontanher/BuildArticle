@@ -1,0 +1,13 @@
+{
+ "zip": "data\\reports\\m1_1_c063_PRESENCE_REVIEW_BUNDLE.zip",
+ "bytes": 292279,
+ "sha256": "eaf84bffab9210e92b3837c47613e8ee836adfaf62b655d6af48e675b1cf9af7",
+ "members": 79,
+ "testzip": null,
+ "checksum_mismatches": [],
+ "missing_from_zip": [],
+ "missing_required": [],
+ "duplicate_member_names": 0,
+ "offline_reproduction_ok": true,
+ "offline_reproduction_output": "PASS  member checksums  78 files; mismatches=[]\nPASS  20 historical anchors  20\nPASS  80 new items  80\nPASS  anchors and new items disjoint  \nPASS  20 new items per direction  {'es>en': 20, 'en>fr': 20, 'en>pt': 20, 'en>es': 20}\nPASS  5 anchors per direction  {'en>es': 5, 'es>en': 5, 'en>pt': 5, 'en>fr': 5}\nPASS  s1 arm A: 20 items in both passes  20/20\nPASS  s1 arm B: 20 items in both passes  20/20\nPASS  s1 arm C: 20 items in both passes  20/20\nPASS  s2 arm A: 80 items in both passes  80/80\nPASS  s2 arm C: 80 items in both passes  80/80\nPASS  recomputed comparisons/stage1_ablation.csv identical  \nPASS  recomputed comparisons/stage2_paired_item_results.csv identical  \nPASS  recomputed comparisons/per_subject_stability.csv identical  \nPASS  recomputed comparisons/per_language_results.csv identical  \nPASS  recomputed comparisons/evidence_span_comparison.csv identical  \nPASS  recomputed comparisons/tag_density_analysis.csv identical  \nPASS  recomputed analysis/metrics.json identical  \n\n18/18 checks passed; network calls: 0 (sockets blocked)\n"
+}
