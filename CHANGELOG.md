@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6 - direct Haiku labeling under Sonnet supervision; see docs/m1_1_c06_implementation.md)
+
+- New package `buildarticle.data.c06` (protocol/validator, resume-safe queue, pilot, full-corpus content-key
+  scope, analysis, review bundle) and frozen worker instructions `configs/c06/worker-instructions-v{1,2}.md`.
+  Jev V1-V4, caches, ledgers and the taxonomy are untouched. No paid API call; no financial authorization used.
+- Pilot (201 items) + independent review + v2 + v2 retest + first production batch (200 content keys =
+  287 hashes) with Haiku 5.5 workers (self-reported model id; T3 `delegate_task` unavailable). Labels are
+  provisional, no human gold; see `data/reports/m1_1_c06_report.md`. 1045 tests pass.
+
 ### Added (M1.1 Gate C0.5.3 Stage B - authorized paid V4 execution; see docs/m1_1_c053_stage_b_findings.md)
 
 - Executed the frozen, explicitly authorized plan (ceiling US$ 0.15): 201 items, 381 requests, 0
