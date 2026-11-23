@@ -26,6 +26,7 @@ during M0, not research findings. See `docs/assumptions.md`.
 | [ADR-0014](ADR-0014-student-split-algorithm-and-freeze-policy.md) | Student split algorithm and freeze policy | Accepted (M1) |
 | [ADR-0015](ADR-0015-c0-observed-task-identity.md) | C0 identity from observed task evidence | Accepted (M1.1 C0) |
 | [ADR-0016](ADR-0016-c052-hierarchical-taxonomy-and-system-one-contract.md) | C0.5.2 hierarchical taxonomy and System One contract | Accepted (M1.1 C0.5.2), taxonomy provisional |
+| [ADR-0017](ADR-0017-c053-spacy-evidence-in-the-jev-state.md) | C0.5.3 spaCy evidence in the Jev state (V4) | Accepted (M1.1 C0.5.3), paid inference not authorized |
 
 Statuses in use: Proposed, Accepted (M0), Superseded. Keep the Decision and Consequences sections
 aligned with `docs/schemas.md` and `configs/default.toml`.

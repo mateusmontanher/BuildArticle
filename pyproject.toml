@@ -9,7 +9,12 @@ description = "Do We Really Need LLMs for Personalized Learning? A Longitudinal 
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "en-core-web-sm",
+    "es-core-news-sm",
+    "fr-core-news-sm",
+    "pt-core-news-sm",
     "pydantic>=2.7,<3",
+    "spacy>=3.8,<3.9",
 ]
 
 [dependency-groups]
@@ -38,3 +43,9 @@ python_version = "3.11"
 strict = true
 files = ["src", "tests", "scripts"]
 plugins = ["pydantic.mypy"]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+es-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl" }
+fr-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/fr_core_news_sm-3.8.0/fr_core_news_sm-3.8.0-py3-none-any.whl" }
+pt-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/pt_core_news_sm-3.8.0/pt_core_news_sm-3.8.0-py3-none-any.whl" }

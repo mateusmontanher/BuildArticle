@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.5.3 - spaCy evidence in the Jev state, V4; see ADR-0017)
+
+- Dependencies: `spacy>=3.8,<3.9` and the pinned `en_core_web_sm`, `es_core_news_sm`,
+  `fr_core_news_sm`, `pt_core_news_sm` 3.8.0 models (`pyproject.toml`, `uv.lock`).
+- `buildarticle.data.c053`: multilingual morphosyntactic analysis (trained pipelines only, honest
+  missingness, source/target roles, versioned cache), V4 state = V3 state + `linguistic_analysis`
+  with a controlled-request proof, structural open-set discovery, frozen stratified paired sample,
+  dry-run financial plan, a separate `c053_*` ledger with paid calls disabled by default, STAPLE
+  label conventions, review bundle and independent validator.
+- CLI `c053-prepare`, `c053-run --approved-plan`, `c053-bundle`; `scripts/audit_c053.py`; tests under
+  `tests/data/c053/`.
+- Status: PARTIAL. Offline work is complete; paid V4 inference is not authorized and was not run.
+  C0, C0.5, C0.5.1 and C0.5.2 artefacts, caches, ledgers and labels are unchanged.
+
 ### Added (M1.1 Gate C0.5.2 - hierarchical Jev classification; see ADR-0016)
 
 - Frozen taxonomy `pedagogical-hierarchical-c0.5.2-v1` (11 domains, 38 subdomains, shared by SLAM
