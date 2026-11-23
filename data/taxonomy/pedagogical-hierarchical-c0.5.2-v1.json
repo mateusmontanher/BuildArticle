@@ -1,0 +1,1356 @@
+{
+  "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+  "validation_status": "provisional",
+  "status_note": "Frozen before any C0.5.2 cohort selection or paid classification. Provisional design hypothesis: NOT human-validated; Gate B/C1 evidence is still pending.",
+  "scope_note": "Observable linguistic competencies in sentence-level translation / reconstruction tasks (prompt plus target-language reference). Out of scope by design: topical vocabulary of concrete nouns/adjectives (colours, food, clothing, professions), orthography and diacritics, pronunciation and listening. Items whose only competency is topical vocabulary are expected to be out_of_taxonomy and feed the discovery queue.",
+  "languages": [
+    "en",
+    "es",
+    "fr",
+    "pt"
+  ],
+  "domains": [
+    {
+      "domain_id": "tense_aspect",
+      "parent_id": null,
+      "name": "Tense and aspect",
+      "definition": "Choosing or producing a verb form that expresses when an event happens or how it unfolds in time.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Finite verb forms and auxiliary constructions that carry time reference or aspect. Forms differ by language: the same label does not imply the same morphology.",
+      "inclusion_rules": [
+        "The target-language reference contains a finite verb form whose tense or aspect the learner must select or build."
+      ],
+      "exclusion_rules": [
+        "Modal meaning (ability, obligation) with no tense decision; imperative forms; bare copula sentences with no temporal contrast."
+      ],
+      "positive_examples": [
+        "Yesterday we visited my aunt.",
+        "She is cooking right now."
+      ],
+      "negative_examples": [
+        "Open the window.",
+        "The soup is hot."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "tense_aspect.present_simple",
+          "parent_id": "tense_aspect",
+          "name": "Simple present",
+          "definition": "Producing a present-tense lexical verb form for habits, routines, general facts or permanent states.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: base form and third-person -s; es/fr/pt: present-indicative endings, including irregular and stem-changing verbs.",
+          "inclusion_rules": [
+            "A non-copular lexical verb appears in the present tense and expresses a habit, routine, fact or state."
+          ],
+          "exclusion_rules": [
+            "The only verb is a copula or existential (be, ser, estar, être, haver); the verb is progressive, perfect or future."
+          ],
+          "positive_examples": [
+            "My brother plays football on Sundays.",
+            "Ellos viven cerca del parque."
+          ],
+          "negative_examples": [
+            "The house is old.",
+            "He is running now."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "tense_aspect.present_progressive",
+          "parent_id": "tense_aspect",
+          "name": "Present progressive",
+          "definition": "Expressing an action in progress at the moment of speaking.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: be + V-ing; es/pt: estar + gerund (pt-PT also estar a + infinitive); fr: present tense or être en train de.",
+          "inclusion_rules": [
+            "The sentence describes an action happening now and the target form marks it as ongoing."
+          ],
+          "exclusion_rules": [
+            "A habitual or timeless present; a progressive form that refers to the past or future."
+          ],
+          "positive_examples": [
+            "The children are painting the fence.",
+            "Estamos esperando el autobús."
+          ],
+          "negative_examples": [
+            "The children paint every Friday."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "tense_aspect.past_simple",
+          "parent_id": "tense_aspect",
+          "name": "Simple past (perfective past)",
+          "definition": "Expressing a completed event in the past with the language's perfective past form.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: simple past; es: pretérito indefinido; fr: passé composé (or passé simple); pt: pretérito perfeito.",
+          "inclusion_rules": [
+            "The sentence reports a finished past event and the target verb is the perfective past form."
+          ],
+          "exclusion_rules": [
+            "A past habit or background state (see past_imperfective); a present perfect with current relevance."
+          ],
+          "positive_examples": [
+            "She opened the letter and left.",
+            "Ayer compramos pan."
+          ],
+          "negative_examples": [
+            "We used to live in Lisbon."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "tense_aspect.past_imperfective",
+          "parent_id": "tense_aspect",
+          "name": "Imperfective past (habitual or ongoing past)",
+          "definition": "Expressing a habitual, repeated or ongoing past situation or background state.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: past progressive, used to; es/pt: pretérito imperfeito/imperfecto; fr: imparfait.",
+          "inclusion_rules": [
+            "The sentence describes a past habit, an ongoing past action or a past background state in an imperfective form."
+          ],
+          "exclusion_rules": [
+            "A single completed past event."
+          ],
+          "positive_examples": [
+            "When I was young, I used to swim every day.",
+            "Il pleuvait toute la nuit."
+          ],
+          "negative_examples": [
+            "He arrived at noon."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "tense_aspect.present_perfect",
+          "parent_id": "tense_aspect",
+          "name": "Present perfect",
+          "definition": "Expressing a past event or state with relevance to the present using an auxiliary plus past participle.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "pt"
+          ],
+          "linguistic_scope": "en: have + past participle; es: pretérito perfecto compuesto; pt: pretérito perfeito composto (limited use). French passé composé is classified under past_simple, not here.",
+          "inclusion_rules": [
+            "A present-perfect auxiliary construction is required in the target reference."
+          ],
+          "exclusion_rules": [
+            "A French passé composé; a simple past narration with a past time marker."
+          ],
+          "positive_examples": [
+            "I have lost my keys.",
+            "Hemos terminado el trabajo."
+          ],
+          "negative_examples": [
+            "I lost my keys yesterday."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "tense_aspect.future_reference",
+          "parent_id": "tense_aspect",
+          "name": "Future reference",
+          "definition": "Expressing a future event, plan or prediction.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: will, going to; es/pt: simple future or ir + infinitive; fr: futur simple or futur proche.",
+          "inclusion_rules": [
+            "The target reference contains a verb form whose job is to refer to the future."
+          ],
+          "exclusion_rules": [
+            "A present tense used with a future time word where no future form is built; modal meaning without future reference."
+          ],
+          "positive_examples": [
+            "We will travel to the coast in May.",
+            "Elle va appeler demain."
+          ],
+          "negative_examples": [
+            "The shop opens at nine."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "modality_mood",
+      "parent_id": null,
+      "name": "Modality and mood",
+      "definition": "Expressing ability, obligation, permission, commands, hypotheticals or non-factual meaning through modal verbs and mood.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Modal verbs, imperative, conditional and subjunctive forms.",
+      "inclusion_rules": [
+        "The target reference contains a modal verb, an imperative, a conditional construction or a subjunctive form."
+      ],
+      "exclusion_rules": [
+        "Plain indicative statements without modal or non-factual meaning."
+      ],
+      "positive_examples": [
+        "You must wear a helmet.",
+        "If I had time, I would help you."
+      ],
+      "negative_examples": [
+        "The market opens early."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "modality_mood.modal_verbs",
+          "parent_id": "modality_mood",
+          "name": "Modal verbs",
+          "definition": "Using a modal or modal-like verb for ability, permission, obligation, necessity or advice.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: can, must, should, may; es: poder, deber, tener que; fr: pouvoir, devoir, falloir; pt: poder, dever, ter de.",
+          "inclusion_rules": [
+            "A modal verb or periphrasis expresses ability, permission, obligation or advice."
+          ],
+          "exclusion_rules": [
+            "Ordinary lexical verbs followed by an infinitive without modal meaning (see infinitive_gerund_complements)."
+          ],
+          "positive_examples": [
+            "You should drink more water.",
+            "Je peux entrer?"
+          ],
+          "negative_examples": [
+            "She wants to sleep."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "modality_mood.imperative",
+          "parent_id": "modality_mood",
+          "name": "Imperative",
+          "definition": "Giving a command, instruction or request with an imperative form, including negative commands.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Affirmative and negative imperative; person and politeness forms differ by language.",
+          "inclusion_rules": [
+            "The reference is a command, instruction or direct request built with an imperative form."
+          ],
+          "exclusion_rules": [
+            "A polite question or statement that merely implies a request."
+          ],
+          "positive_examples": [
+            "Close the door, please.",
+            "No abras la ventana."
+          ],
+          "negative_examples": [
+            "Could you close the door?"
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "modality_mood.conditional_hypothetical",
+          "parent_id": "modality_mood",
+          "name": "Conditional and hypothetical meaning",
+          "definition": "Expressing a condition, wish or hypothetical outcome with conditional forms or if-clauses.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: would, if-clauses; es: condicional, si-clauses; fr: conditionnel, si-clauses; pt: condicional/futuro do pretérito, se-clauses.",
+          "inclusion_rules": [
+            "The reference contains a conditional verb form or a conditional clause with a hypothetical outcome."
+          ],
+          "exclusion_rules": [
+            "A factual temporal clause with when; a simple polite request without a condition."
+          ],
+          "positive_examples": [
+            "I would buy it if it were cheaper.",
+            "Si tuviera tiempo, viajaría."
+          ],
+          "negative_examples": [
+            "When it rains, we stay home."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "modality_mood.subjunctive",
+          "parent_id": "modality_mood",
+          "name": "Subjunctive mood",
+          "definition": "Using the subjunctive after expressions of wish, doubt, emotion, necessity or purpose.",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es/fr/pt: present or imperfect subjunctive. English has only residual subjunctive forms and is out of scope.",
+          "inclusion_rules": [
+            "A subjunctive verb form is required by a governing expression in the target reference."
+          ],
+          "exclusion_rules": [
+            "Indicative verb forms; English sentences."
+          ],
+          "positive_examples": [
+            "Quiero que vengas mañana.",
+            "Il faut que tu partes."
+          ],
+          "negative_examples": [
+            "Pienso que viene mañana."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "verb_forms",
+      "parent_id": null,
+      "name": "Verb agreement and verb selection",
+      "definition": "Matching the verb to its subject and choosing among be-type verbs and auxiliaries.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Person/number inflection and the selection of copulas and auxiliaries.",
+      "inclusion_rules": [
+        "The target reference requires the learner to inflect a verb for its subject or select a copula or auxiliary."
+      ],
+      "exclusion_rules": [
+        "Tense choice with no agreement or auxiliary decision; invariable forms with no person marking."
+      ],
+      "positive_examples": [
+        "They walk to school.",
+        "Nosotros somos amigos."
+      ],
+      "negative_examples": [
+        "Good morning."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "verb_forms.person_number_agreement",
+          "parent_id": "verb_forms",
+          "name": "Subject-verb person and number agreement",
+          "definition": "Inflecting the verb for the person and number of its subject.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: third-person singular -s and be/have forms; es/fr/pt: person endings that differ by subject.",
+          "inclusion_rules": [
+            "The verb form changes with the subject and the learner must select the matching form."
+          ],
+          "exclusion_rules": [
+            "Modal verbs and other invariable forms; forms where the subject is not recoverable."
+          ],
+          "positive_examples": [
+            "The baby sleeps all afternoon.",
+            "Vous parlez vite."
+          ],
+          "negative_examples": [
+            "They can swim."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "verb_forms.copula_auxiliary_selection",
+          "parent_id": "verb_forms",
+          "name": "Copula and auxiliary selection",
+          "definition": "Choosing the right be-type verb or auxiliary for the construction.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es/pt: ser versus estar (also haber/ter as auxiliary); fr: être versus avoir as auxiliary; en: be, have and do as auxiliaries.",
+          "inclusion_rules": [
+            "The reference requires a contrast between two be-type verbs or between two auxiliaries."
+          ],
+          "exclusion_rules": [
+            "A be-verb with no competing alternative in the target language."
+          ],
+          "positive_examples": [
+            "La sopa está caliente.",
+            "Elle est arrivée hier."
+          ],
+          "negative_examples": [
+            "I am tall."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "noun_phrase",
+      "parent_id": null,
+      "name": "Noun phrase morphology and structure",
+      "definition": "Forming and ordering the parts of a noun phrase: number, gender agreement, adjective position and degree.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Number marking, gender and number concord, adjective placement and comparison inside the noun phrase.",
+      "inclusion_rules": [
+        "The target reference contains a noun phrase whose form or order depends on a grammatical rule."
+      ],
+      "exclusion_rules": [
+        "Determiner choice alone (see determiners); pronouns (see pronouns)."
+      ],
+      "positive_examples": [
+        "The red books are new.",
+        "Las casas blancas."
+      ],
+      "negative_examples": [
+        "I like it."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "noun_phrase.gender_number_agreement",
+          "parent_id": "noun_phrase",
+          "name": "Gender and number agreement in the noun phrase",
+          "definition": "Making articles, adjectives and other modifiers agree with the noun in gender and number.",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Observable concord of article or adjective with a noun. English lacks gender concord and is out of scope.",
+          "inclusion_rules": [
+            "At least one modifier changes form to agree with the noun."
+          ],
+          "exclusion_rules": [
+            "Invariable modifiers; a plural noun with no agreeing modifier."
+          ],
+          "positive_examples": [
+            "Las puertas azules.",
+            "Les petites filles."
+          ],
+          "negative_examples": [
+            "Los libros."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "noun_phrase.plural_formation",
+          "parent_id": "noun_phrase",
+          "name": "Plural noun formation",
+          "definition": "Forming the plural of nouns, including irregular patterns.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: -s/-es and irregular plurals; es: -s/-es; fr: -s/-x; pt: -s, -ões, -is.",
+          "inclusion_rules": [
+            "The reference contains a plural noun whose form requires a rule or an irregular pattern."
+          ],
+          "exclusion_rules": [
+            "Plural that only shows up on the determiner; uncountable nouns."
+          ],
+          "positive_examples": [
+            "Two children and three mice.",
+            "Los lápices."
+          ],
+          "negative_examples": [
+            "The water is cold."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "noun_phrase.adjective_placement",
+          "parent_id": "noun_phrase",
+          "name": "Adjective position",
+          "definition": "Placing an adjective before or after the noun according to the target language.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: adjective precedes the noun; es/fr/pt: usually follows the noun, with some adjectives that precede or change meaning with position.",
+          "inclusion_rules": [
+            "The reference contains an attributive adjective whose position differs from the source language or is lexically constrained."
+          ],
+          "exclusion_rules": [
+            "A predicate adjective after a copula."
+          ],
+          "positive_examples": [
+            "A yellow umbrella.",
+            "Une voiture rapide."
+          ],
+          "negative_examples": [
+            "The umbrella is yellow."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "noun_phrase.comparison_degree",
+          "parent_id": "noun_phrase",
+          "name": "Comparatives and superlatives",
+          "definition": "Expressing degree of comparison between things or qualities.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: -er/more...than, -est/most; es: más...que; fr: plus...que; pt: mais...do que.",
+          "inclusion_rules": [
+            "The reference contains a comparative, superlative or equative construction."
+          ],
+          "exclusion_rules": [
+            "Adjective or adverb with no comparison."
+          ],
+          "positive_examples": [
+            "This road is longer than that one.",
+            "Ella es la más alta."
+          ],
+          "negative_examples": [
+            "The road is long."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "determiners",
+      "parent_id": null,
+      "name": "Determiners and quantity",
+      "definition": "Selecting words that introduce a noun to express definiteness, possession, demonstration or quantity.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Articles, possessive and demonstrative determiners and indefinite quantifiers.",
+      "inclusion_rules": [
+        "The target reference contains a determiner whose selection or form the learner must decide."
+      ],
+      "exclusion_rules": [
+        "Pronouns that replace a noun phrase; numerals used as numbers (see numbers_dates_time)."
+      ],
+      "positive_examples": [
+        "Give me that book.",
+        "Voici mon livre."
+      ],
+      "negative_examples": [
+        "Give it to her."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "determiners.articles",
+          "parent_id": "determiners",
+          "name": "Articles",
+          "definition": "Choosing the definite, indefinite, partitive or zero article.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: a/an/the/zero; es/pt: articles, including generic uses; fr: definite, indefinite and partitive (du, de la).",
+          "inclusion_rules": [
+            "The reference requires choosing between an article and another article or no article."
+          ],
+          "exclusion_rules": [
+            "Possessive or demonstrative determiners in place of an article."
+          ],
+          "positive_examples": [
+            "I need a pen.",
+            "Je voudrais du pain."
+          ],
+          "negative_examples": [
+            "This is my pen."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "determiners.possessives",
+          "parent_id": "determiners",
+          "name": "Possessive determiners",
+          "definition": "Expressing possession with a possessive determiner.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: my/your/his; es: mi/tu/su; fr: mon/ma/mes; pt: meu/minha, often with an article.",
+          "inclusion_rules": [
+            "A possessive determiner appears in the reference and its form depends on the possessor, or on the noun's gender or number."
+          ],
+          "exclusion_rules": [
+            "Possessive pronouns used without a noun; the 's possessive of nouns."
+          ],
+          "positive_examples": [
+            "Their house is near.",
+            "Où est ma clé?"
+          ],
+          "negative_examples": [
+            "The house is theirs."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "determiners.demonstratives",
+          "parent_id": "determiners",
+          "name": "Demonstrative determiners",
+          "definition": "Pointing to a referent with a demonstrative determiner.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: this/that/these/those; es: este/ese/aquel; fr: ce/cet/cette/ces; pt: este/esse/aquele.",
+          "inclusion_rules": [
+            "A demonstrative determiner appears before a noun in the reference."
+          ],
+          "exclusion_rules": [
+            "A demonstrative pronoun standing alone."
+          ],
+          "positive_examples": [
+            "I like those shoes.",
+            "Esta mesa es grande."
+          ],
+          "negative_examples": [
+            "Who is that?"
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "determiners.quantity_expressions",
+          "parent_id": "determiners",
+          "name": "Indefinite quantity expressions",
+          "definition": "Expressing indefinite amounts with quantifiers.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: some, any, much, many, few; es: mucho, poco, algunos; fr: beaucoup de, peu de, quelques; pt: muito, pouco, alguns.",
+          "inclusion_rules": [
+            "The reference contains an indefinite quantifier before a noun."
+          ],
+          "exclusion_rules": [
+            "Exact numerals, dates and prices (see numbers_dates_time)."
+          ],
+          "positive_examples": [
+            "We have many friends.",
+            "Il y a peu de lait."
+          ],
+          "negative_examples": [
+            "We have three friends."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "pronouns",
+      "parent_id": null,
+      "name": "Pronouns and address",
+      "definition": "Selecting and placing pronouns, and choosing forms of address.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Subject, object and reflexive pronouns, clitics and formal or informal address.",
+      "inclusion_rules": [
+        "The target reference contains a pronoun whose form, presence or position the learner must decide."
+      ],
+      "exclusion_rules": [
+        "Determiners that introduce a noun; relative pronouns introducing clauses (see relative_clauses)."
+      ],
+      "positive_examples": [
+        "I gave it to her.",
+        "Je me lave."
+      ],
+      "negative_examples": [
+        "This book is mine."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "pronouns.subject_pronouns",
+          "parent_id": "pronouns",
+          "name": "Subject pronouns",
+          "definition": "Selecting or omitting the subject pronoun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en/fr: subject pronoun required (including expletive it and il); es/pt: subject often omitted (null subject).",
+          "inclusion_rules": [
+            "The reference requires deciding which subject pronoun to use, or whether to omit it."
+          ],
+          "exclusion_rules": [
+            "A noun subject; a subject pronoun that is the same in source and target with no decision."
+          ],
+          "positive_examples": [
+            "Es muy tarde.",
+            "It is raining."
+          ],
+          "negative_examples": [
+            "The cat sleeps."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "pronouns.object_pronouns",
+          "parent_id": "pronouns",
+          "name": "Object pronouns and clitics",
+          "definition": "Selecting and placing direct or indirect object pronouns.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: me/him/her/them after the verb; es/fr/pt: clitics before the verb or attached to it, with case and gender forms.",
+          "inclusion_rules": [
+            "A direct or indirect object pronoun appears in the reference and its form or position matters."
+          ],
+          "exclusion_rules": [
+            "Reflexive pronouns (see reflexive_constructions); pronouns after prepositions with no clitic."
+          ],
+          "positive_examples": [
+            "I see him every day.",
+            "Je le vois."
+          ],
+          "negative_examples": [
+            "I see the dog."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "pronouns.reflexive_constructions",
+          "parent_id": "pronouns",
+          "name": "Reflexive and pronominal verbs",
+          "definition": "Using reflexive pronouns or pronominal verbs.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es/fr/pt: reflexive verbs with se/me/te; en: reflexive pronouns such as myself.",
+          "inclusion_rules": [
+            "A reflexive pronoun or pronominal verb appears in the reference."
+          ],
+          "exclusion_rules": [
+            "Non-reflexive object pronouns."
+          ],
+          "positive_examples": [
+            "She taught herself to swim.",
+            "Me llamo Ana."
+          ],
+          "negative_examples": [
+            "She taught him to swim."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "pronouns.formal_informal_address",
+          "parent_id": "pronouns",
+          "name": "Formal and informal address",
+          "definition": "Choosing between informal and polite forms of you.",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es: tú/usted; fr: tu/vous; pt: tu/você/o senhor. English has a single form and is out of scope.",
+          "inclusion_rules": [
+            "The reference addresses someone and the learner must choose a formal or informal form."
+          ],
+          "exclusion_rules": [
+            "Third-person statements; English sentences."
+          ],
+          "positive_examples": [
+            "¿Cómo está usted?",
+            "Voulez-vous du café?"
+          ],
+          "negative_examples": [
+            "Ella está bien."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "prepositions",
+      "parent_id": null,
+      "name": "Prepositions",
+      "definition": "Selecting prepositions and their contractions to express relations and governed complements.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Prepositions of place, time and direction, verb-governed prepositions and preposition-article fusion.",
+      "inclusion_rules": [
+        "The target reference contains a preposition whose selection depends on meaning or on the governing word."
+      ],
+      "exclusion_rules": [
+        "The infinitive marker to; particles that carry no relation."
+      ],
+      "positive_examples": [
+        "The keys are under the chair.",
+        "Gosto de chá."
+      ],
+      "negative_examples": [
+        "I want to leave."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "prepositions.place_time_direction",
+          "parent_id": "prepositions",
+          "name": "Prepositions of place, time and direction",
+          "definition": "Choosing the preposition that expresses location, movement or time.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: in/on/at/to; es: en/a/de/desde; fr: à/dans/en/chez; pt: em/a/de/para.",
+          "inclusion_rules": [
+            "The reference uses a preposition to express where, when or to where."
+          ],
+          "exclusion_rules": [
+            "Prepositions required by a verb with no spatial or temporal meaning."
+          ],
+          "positive_examples": [
+            "She lives in a small town.",
+            "Vamos a la playa."
+          ],
+          "negative_examples": [
+            "I depend on her."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "prepositions.verb_governed",
+          "parent_id": "prepositions",
+          "name": "Verb-governed prepositions",
+          "definition": "Using the preposition required by a verb, adjective or noun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: depend on, listen to; es: soñar con, pensar en; fr: penser à, parler de; pt: gostar de, precisar de.",
+          "inclusion_rules": [
+            "A preposition is selected because the governing word requires it."
+          ],
+          "exclusion_rules": [
+            "Prepositions that express place or time."
+          ],
+          "positive_examples": [
+            "We talked about the plan.",
+            "Elle rêve de voyager."
+          ],
+          "negative_examples": [
+            "The cat is on the sofa."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "prepositions.preposition_article_contraction",
+          "parent_id": "prepositions",
+          "name": "Preposition and article contraction",
+          "definition": "Fusing a preposition with the following definite article.",
+          "applicable_languages": [
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "es: al, del; fr: au, aux, du, des; pt: no, na, do, da, pelo, ao.",
+          "inclusion_rules": [
+            "A contracted preposition-article form appears in the target reference."
+          ],
+          "exclusion_rules": [
+            "Preposition followed by a noun with no article; English sentences."
+          ],
+          "positive_examples": [
+            "Voy al mercado.",
+            "Il parle du film."
+          ],
+          "negative_examples": [
+            "Voy a casa."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "negation",
+      "parent_id": null,
+      "name": "Negation",
+      "definition": "Making a clause negative and using negative words.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Sentence negation structures and negative polarity words.",
+      "inclusion_rules": [
+        "The target reference contains an explicit negation marker or negative word."
+      ],
+      "exclusion_rules": [
+        "Words that are lexically negative in meaning without a negation operator."
+      ],
+      "positive_examples": [
+        "I do not understand.",
+        "Je ne comprends pas."
+      ],
+      "negative_examples": [
+        "That is unfortunate."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "negation.sentential_negation",
+          "parent_id": "negation",
+          "name": "Sentential negation",
+          "definition": "Building a negated clause with the negation structure of the target language.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: do-support + not, not after be and modals; es/pt: no/não before the verb; fr: ne...pas.",
+          "inclusion_rules": [
+            "The reference contains a negation operator that changes the clause polarity."
+          ],
+          "exclusion_rules": [
+            "Negative quantifiers and adverbs (see negative_polarity_words); questions with no negation."
+          ],
+          "positive_examples": [
+            "She does not eat meat.",
+            "No tengo tiempo."
+          ],
+          "negative_examples": [
+            "She eats vegetables."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "negation.negative_polarity_words",
+          "parent_id": "negation",
+          "name": "Negative words and double negation",
+          "definition": "Using negative quantifiers and adverbs and their agreement with the verb negation.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: nobody, nothing, never; es/pt: nadie, nunca, nada, ninguém, nunca with verb negation; fr: ne...jamais, ne...rien, personne.",
+          "inclusion_rules": [
+            "The reference contains a negative pronoun or adverb and the learner must handle its combination with verb negation."
+          ],
+          "exclusion_rules": [
+            "A plain not-negation with no negative word."
+          ],
+          "positive_examples": [
+            "Nobody called me.",
+            "No veo a nadie."
+          ],
+          "negative_examples": [
+            "I do not see the bus."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "questions",
+      "parent_id": null,
+      "name": "Questions",
+      "definition": "Forming interrogative sentences.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Question words, inversion, do-support, est-ce que and interrogative intonation marking.",
+      "inclusion_rules": [
+        "The reference is a question whose structure the learner must build."
+      ],
+      "exclusion_rules": [
+        "A statement answering a question; a statement with a question tag only."
+      ],
+      "positive_examples": [
+        "Where do you live?",
+        "¿Dónde vives?"
+      ],
+      "negative_examples": [
+        "I live nearby."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "questions.wh_questions",
+          "parent_id": "questions",
+          "name": "Wh- questions",
+          "definition": "Forming a question with an interrogative word.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: what/where/who/when/why/how with auxiliary inversion; es/fr/pt: interrogative words with their own word order.",
+          "inclusion_rules": [
+            "The reference is a question introduced by an interrogative word."
+          ],
+          "exclusion_rules": [
+            "Yes/no questions; relative uses of wh- words."
+          ],
+          "positive_examples": [
+            "Why are you late?",
+            "Quand arrive-t-il?"
+          ],
+          "negative_examples": [
+            "Are you late?"
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "questions.yes_no_questions",
+          "parent_id": "questions",
+          "name": "Yes/no questions",
+          "definition": "Forming a question that can be answered yes or no.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: inversion or do-support; fr: est-ce que, inversion or intonation; es/pt: intonation, with optional inversion.",
+          "inclusion_rules": [
+            "The reference is a yes/no question with a marked structure or marker."
+          ],
+          "exclusion_rules": [
+            "Questions introduced by interrogative words."
+          ],
+          "positive_examples": [
+            "Do they have a car?",
+            "Est-ce que tu viens?"
+          ],
+          "negative_examples": [
+            "Where is the car?"
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "clause_structure",
+      "parent_id": null,
+      "name": "Clause structure and linking",
+      "definition": "Building and connecting clauses and special sentence patterns.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Connectors, relative clauses, verb complement patterns, existentials and passives.",
+      "inclusion_rules": [
+        "The target reference contains a multi-clause structure or a special clause pattern the learner must construct."
+      ],
+      "exclusion_rules": [
+        "Coordination of single words or noun phrases only."
+      ],
+      "positive_examples": [
+        "I left because it was late.",
+        "There are two cafés near here."
+      ],
+      "negative_examples": [
+        "Bread and butter."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "clause_structure.connectors",
+          "parent_id": "clause_structure",
+          "name": "Clause connectors",
+          "definition": "Linking two clauses with a coordinating or subordinating connector.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "and, but, because, although, when, while, so; es/fr/pt equivalents with possible mood requirements.",
+          "inclusion_rules": [
+            "A connector joins two clauses, each with its own verb."
+          ],
+          "exclusion_rules": [
+            "Coordination of nouns or adjectives only; relative pronouns."
+          ],
+          "positive_examples": [
+            "We stayed home because it rained.",
+            "Il dort mais elle travaille."
+          ],
+          "negative_examples": [
+            "Salt and pepper."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "clause_structure.relative_clauses",
+          "parent_id": "clause_structure",
+          "name": "Relative clauses",
+          "definition": "Using a relative pronoun to attach a clause to a noun.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: who/which/that; es: que/quien; fr: qui/que/dont; pt: que/quem/onde.",
+          "inclusion_rules": [
+            "The reference contains a clause introduced by a relative pronoun modifying a noun."
+          ],
+          "exclusion_rules": [
+            "Interrogative uses of the same words."
+          ],
+          "positive_examples": [
+            "The man who called is my uncle.",
+            "Le livre que j'ai lu."
+          ],
+          "negative_examples": [
+            "Who called you?"
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "clause_structure.infinitive_gerund_complements",
+          "parent_id": "clause_structure",
+          "name": "Infinitive and gerund complements",
+          "definition": "Combining a main verb with an infinitive, gerund or clause complement.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: want to, enjoy -ing; es: querer/ir a + infinitive; fr: aimer/savoir + infinitive; pt: gostar de + infinitive.",
+          "inclusion_rules": [
+            "A verb takes another verb as complement and the learner must pick the infinitive, gerund or linking word."
+          ],
+          "exclusion_rules": [
+            "Modal verbs (see modal_verbs); progressive tense forms."
+          ],
+          "positive_examples": [
+            "She enjoys reading at night.",
+            "Sé nadar."
+          ],
+          "negative_examples": [
+            "She reads at night."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "clause_structure.existential_constructions",
+          "parent_id": "clause_structure",
+          "name": "Existential constructions",
+          "definition": "Stating that something exists or is present in a place.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en: there is/are; es: hay; fr: il y a; pt: há/existe/tem.",
+          "inclusion_rules": [
+            "The reference uses a dedicated existential construction."
+          ],
+          "exclusion_rules": [
+            "Ordinary location sentences with a subject and be-verb."
+          ],
+          "positive_examples": [
+            "There is a bank nearby.",
+            "Hay tres libros."
+          ],
+          "negative_examples": [
+            "The bank is nearby."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "clause_structure.passive_voice",
+          "parent_id": "clause_structure",
+          "name": "Passive voice",
+          "definition": "Expressing an event with the patient as grammatical subject.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "en/fr: be + past participle; es/pt: ser + participle or reflexive passive with se.",
+          "inclusion_rules": [
+            "The reference uses a passive construction."
+          ],
+          "exclusion_rules": [
+            "Active sentences; stative be + adjective."
+          ],
+          "positive_examples": [
+            "The window was broken.",
+            "Se venden zapatos."
+          ],
+          "negative_examples": [
+            "The window is open."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    },
+    {
+      "domain_id": "lexical_phraseology",
+      "parent_id": null,
+      "name": "Fixed phrases, numbers and time",
+      "definition": "Producing conventional expressions and number or time forms that must be learned as units.",
+      "applicable_languages": [
+        "en",
+        "es",
+        "fr",
+        "pt"
+      ],
+      "linguistic_scope": "Formulaic expressions, idioms, numerals, dates and clock time.",
+      "inclusion_rules": [
+        "The reference contains a convention-bound expression or number/time form."
+      ],
+      "exclusion_rules": [
+        "Compositional sentences with ordinary topical vocabulary."
+      ],
+      "positive_examples": [
+        "See you tomorrow!",
+        "It is half past five."
+      ],
+      "negative_examples": [
+        "The cup is on the table."
+      ],
+      "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+      "subdomains": [
+        {
+          "subject_id": "lexical_phraseology.formulaic_expressions",
+          "parent_id": "lexical_phraseology",
+          "name": "Formulaic expressions",
+          "definition": "Using greetings, politeness formulas, fixed phrases and idioms.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Greetings, farewells, thanks, apologies and idiomatic phrases whose target form cannot be derived word by word.",
+          "inclusion_rules": [
+            "The prompt or reference is a conventional social formula or idiom."
+          ],
+          "exclusion_rules": [
+            "A compositional sentence with ordinary meaning."
+          ],
+          "positive_examples": [
+            "You are welcome.",
+            "Buenas noches."
+          ],
+          "negative_examples": [
+            "The soup is hot."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        },
+        {
+          "subject_id": "lexical_phraseology.numbers_dates_time",
+          "parent_id": "lexical_phraseology",
+          "name": "Numbers, dates and clock time",
+          "definition": "Expressing cardinal or ordinal numbers, dates, prices and clock times.",
+          "applicable_languages": [
+            "en",
+            "es",
+            "fr",
+            "pt"
+          ],
+          "linguistic_scope": "Number words, date formats and ways of telling time in each language.",
+          "inclusion_rules": [
+            "The reference contains a number word, date, price or clock-time expression the learner must produce."
+          ],
+          "exclusion_rules": [
+            "Indefinite quantifiers (see quantity_expressions)."
+          ],
+          "positive_examples": [
+            "It costs forty euros.",
+            "Son las tres y media."
+          ],
+          "negative_examples": [
+            "We have many friends."
+          ],
+          "taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1"
+        }
+      ]
+    }
+  ]
+}

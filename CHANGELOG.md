@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.5.2 - hierarchical Jev classification; see ADR-0016)
+
+- Frozen taxonomy `pedagogical-hierarchical-c0.5.2-v1` (11 domains, 38 subdomains, shared by SLAM
+  and STAPLE) and an explicit V1/V2 -> V3 crosswalk with non-comparable categories reported, not
+  forced (`data/taxonomy/`).
+- `buildarticle.data.c052`: System One contract adapter (no `context` field; taxonomy in question
+  criteria), V3 Choice + Noul protocol with open-set states, V2-style flat ablation on the V3
+  taxonomy, deterministic cohort/STAPLE/anchor sampling, budget-guarded idempotent executor with a
+  separate ledger, local discovery clustering (candidate/proposed only), STAPLE subdomain retrieval
+  index, and the single review bundle with an independent validator.
+- CLI `c052-prepare`, `c052-run --approved-plan`, `c052-bundle`; tests under `tests/data/c052/`.
+- C0, C0.5 and C0.5.1 artefacts, caches and labels are unchanged.
 ### Added (M1 - data engineering, taxonomy and supervision; PARTIAL)
 
 - Gate A: read-only forensic inventory of `datasets/` with SHA-256 per file, duplicate

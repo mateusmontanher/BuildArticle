@@ -83,3 +83,6 @@ $RECYCLE.BIN/
 /data/reports/m1_1_micro_pilot_events.csv
 /data/reports/m1_1_micro_pilot_items.csv
 /data/reports/m1_1_c051_*.csv
+
+# C0.5.2 review bundle contains source text samples (STAPLE licence unknown); keep local
+/data/reports/m1_1_c052_REVIEW_BUNDLE.zip

@@ -1,0 +1,143 @@
+{
+  "crosswalk_version": "crosswalk-c0.5-flat-to-c0.5.2-hier-v1",
+  "source_taxonomy_version": "pedagogical-c0.5-provisional-v1",
+  "target_taxonomy_version": "pedagogical-hierarchical-c0.5.2-v1",
+  "frozen_before_paid_classification": true,
+  "vocabulary": {
+    "mapping_type": "Relation of the OLD category to the NEW subdomain set: exact (same extension), broader (the old category spans several narrower new subdomains), narrower (the old category is a strict part of the new target), many_to_many (partial overlaps in both directions), no_mapping (no defensible target).",
+    "domain_mapping_type": "Same vocabulary, but the old category compared with the whole NEW domain.",
+    "comparison_level": "Level at which V1/V2 labels are projected for paired comparison with V3: 'domain' or 'subdomain'. 'none' would mean non-comparable. Raw old IDs are never compared with raw new leaf IDs."
+  },
+  "entries": [
+    {
+      "old_subject_id": "tense_aspect",
+      "new_domain_id": "tense_aspect",
+      "new_subdomain_ids": [
+        "tense_aspect.present_simple",
+        "tense_aspect.present_progressive",
+        "tense_aspect.past_simple",
+        "tense_aspect.past_imperfective",
+        "tense_aspect.present_perfect",
+        "tense_aspect.future_reference"
+      ],
+      "mapping_type": "broader",
+      "domain_mapping_type": "narrower",
+      "comparison_level": "domain",
+      "mapping_justification": "The old subject required a temporal contrast and excluded bare present-simple statements; the new domain also includes habitual simple present, so the old subject is narrower than the new domain and broader than each tense subdomain. Differences at this domain are partly definitional."
+    },
+    {
+      "old_subject_id": "verb_person_agreement",
+      "new_domain_id": "verb_forms",
+      "new_subdomain_ids": ["verb_forms.person_number_agreement"],
+      "mapping_type": "exact",
+      "domain_mapping_type": "narrower",
+      "comparison_level": "subdomain",
+      "mapping_justification": "Same competency (match the verb to the subject's person and number). The new domain also contains copula and auxiliary selection, which has no old counterpart."
+    },
+    {
+      "old_subject_id": "determination",
+      "new_domain_id": "determiners",
+      "new_subdomain_ids": [
+        "determiners.articles",
+        "determiners.possessives",
+        "determiners.demonstratives",
+        "determiners.quantity_expressions"
+      ],
+      "mapping_type": "broader",
+      "domain_mapping_type": "exact",
+      "comparison_level": "domain",
+      "mapping_justification": "The old subject covered definiteness, possession, demonstration and quantity by determiner; the new domain splits the same extension into four subdomains."
+    },
+    {
+      "old_subject_id": "nominal_agreement",
+      "new_domain_id": "noun_phrase",
+      "new_subdomain_ids": ["noun_phrase.gender_number_agreement"],
+      "mapping_type": "exact",
+      "domain_mapping_type": "narrower",
+      "comparison_level": "subdomain",
+      "mapping_justification": "Same competency (visible gender/number concord in the noun phrase). The old taxonomy listed English as applicable; the new subdomain is limited to es, fr, pt because English has no gender concord. The new domain adds plural formation, adjective position and degree, with no old counterpart."
+    },
+    {
+      "old_subject_id": "pronoun_reference",
+      "new_domain_id": "pronouns",
+      "new_subdomain_ids": [
+        "pronouns.object_pronouns",
+        "pronouns.reflexive_constructions",
+        "pronouns.subject_pronouns"
+      ],
+      "mapping_type": "many_to_many",
+      "domain_mapping_type": "narrower",
+      "comparison_level": "domain",
+      "mapping_justification": "The old subject covered object, clitic and reflexive pronouns and excluded bare subject pronouns that only carry person; the new domain includes subject-pronoun selection and formal/informal address. Overlap is partial, so only the domain is compared."
+    },
+    {
+      "old_subject_id": "preposition_relation",
+      "new_domain_id": "prepositions",
+      "new_subdomain_ids": [
+        "prepositions.place_time_direction",
+        "prepositions.verb_governed",
+        "prepositions.preposition_article_contraction"
+      ],
+      "mapping_type": "broader",
+      "domain_mapping_type": "exact",
+      "comparison_level": "domain",
+      "mapping_justification": "The old subject covered location, movement, time and governed complements with contraction; the new domain splits the same extension into three subdomains."
+    },
+    {
+      "old_subject_id": "negation",
+      "new_domain_id": "negation",
+      "new_subdomain_ids": ["negation.sentential_negation", "negation.negative_polarity_words"],
+      "mapping_type": "broader",
+      "domain_mapping_type": "exact",
+      "comparison_level": "domain",
+      "mapping_justification": "Old sentential negation including bipartite negation corresponds to the new domain, divided into plain clause negation and negative words with double negation."
+    },
+    {
+      "old_subject_id": "interrogatives",
+      "new_domain_id": "questions",
+      "new_subdomain_ids": ["questions.wh_questions", "questions.yes_no_questions"],
+      "mapping_type": "broader",
+      "domain_mapping_type": "exact",
+      "comparison_level": "domain",
+      "mapping_justification": "The old subject covered interrogative words, inversion and auxiliaries; the new domain divides the same extension by question type."
+    },
+    {
+      "old_subject_id": "clause_linking",
+      "new_domain_id": "clause_structure",
+      "new_subdomain_ids": ["clause_structure.connectors"],
+      "mapping_type": "exact",
+      "domain_mapping_type": "narrower",
+      "comparison_level": "subdomain",
+      "mapping_justification": "Old connectors between clauses equal the new connectors subdomain. The new domain adds relative clauses, complements, existentials and passives, with no old counterpart."
+    },
+    {
+      "old_subject_id": "lexical_expression",
+      "new_domain_id": "lexical_phraseology",
+      "new_subdomain_ids": ["lexical_phraseology.formulaic_expressions"],
+      "mapping_type": "exact",
+      "domain_mapping_type": "narrower",
+      "comparison_level": "subdomain",
+      "mapping_justification": "Old formulaic expressions equal the new formulaic subdomain. The new domain adds numbers, dates and clock time."
+    }
+  ],
+  "new_categories_without_old_counterpart": {
+    "domains": ["modality_mood"],
+    "subdomains": [
+      "modality_mood.modal_verbs",
+      "modality_mood.imperative",
+      "modality_mood.conditional_hypothetical",
+      "modality_mood.subjunctive",
+      "verb_forms.copula_auxiliary_selection",
+      "noun_phrase.plural_formation",
+      "noun_phrase.adjective_placement",
+      "noun_phrase.comparison_degree",
+      "pronouns.formal_informal_address",
+      "clause_structure.relative_clauses",
+      "clause_structure.infinitive_gerund_complements",
+      "clause_structure.existential_constructions",
+      "clause_structure.passive_voice",
+      "lexical_phraseology.numbers_dates_time"
+    ],
+    "note": "V3 tags in these categories cannot be matched against V1/V2 labels. They are reported as non-comparable instead of being forced onto an old subject."
+  }
+}

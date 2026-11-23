@@ -25,6 +25,7 @@ during M0, not research findings. See `docs/assumptions.md`.
 | [ADR-0013](ADR-0013-annotator-adapters-gate-b-and-provisional-status.md) | Annotator adapters, Gate B and provisional status | Accepted (M1), annotations provisional |
 | [ADR-0014](ADR-0014-student-split-algorithm-and-freeze-policy.md) | Student split algorithm and freeze policy | Accepted (M1) |
 | [ADR-0015](ADR-0015-c0-observed-task-identity.md) | C0 identity from observed task evidence | Accepted (M1.1 C0) |
+| [ADR-0016](ADR-0016-c052-hierarchical-taxonomy-and-system-one-contract.md) | C0.5.2 hierarchical taxonomy and System One contract | Accepted (M1.1 C0.5.2), taxonomy provisional |
 
 Statuses in use: Proposed, Accepted (M0), Superseded. Keep the Decision and Consequences sections
 aligned with `docs/schemas.md` and `configs/default.toml`.
