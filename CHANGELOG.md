@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.1 - hybrid Haiku + Jev V3 + Sonnet labeling; see docs/m1_1_c061_implementation.md)
+
+- New package `buildarticle.data.c061` extending C0.6: exhaustive content-key equivalence audit (G0: 22,484
+  groups, 10,074 modality-only merges, 0 invalid), independent second Haiku v2 pass on the 200 production keys
+  (G1), frozen deterministic risk routing with stratified random control (G2), cache-only Jev V3 pairing and tag-level
+  consolidation with provenance states (G3), AI adjudication of 28 cases, and unauthorized financial plans.
+- No paid Jev request and no new spending; only cached V3 rows with a verified classification key are reused.
+  Labels remain provisional (no human gold). 28 new tests; see `data/reports/m1_1_c061_report.md` and ADR-0019.
+
 ### Added (M1.1 Gate C0.6 - direct Haiku labeling under Sonnet supervision; see docs/m1_1_c06_implementation.md)
 
 - New package `buildarticle.data.c06` (protocol/validator, resume-safe queue, pilot, full-corpus content-key

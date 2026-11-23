@@ -1,0 +1,472 @@
+{
+ "provenance": "sonnet_adjudication",
+ "human_gold": false,
+ "note": "AI adjudication by Claude Sonnet 5.5 against the frozen taxonomy rules; not independent human annotation",
+ "n_cases": 28,
+ "verdicts": [
+  {
+   "item_id": "P128",
+   "unit_id": "c7b67c439972c3348105b7c05d175a785ab209c8a77e608a702abcd37bfbf3d4",
+   "case_type": "A_jev_dispute",
+   "subject_id": "modality_mood.subjunctive",
+   "verdict": "accept",
+   "rationale": "'se eu pudesse': imperfect subjunctive is required after hypothetical 'se'; concrete error 'posso/poderia'."
+  },
+  {
+   "item_id": "P101",
+   "unit_id": "f577c4cf04456305649a14bd44856e515ac97f496e0f2efdf424d72383ab0967",
+   "case_type": "A_jev_dispute",
+   "subject_id": "determiners.possessives",
+   "verdict": "accept",
+   "rationale": "'meu filho': possessive form depends on the noun's gender/number (meu/minha)."
+  },
+  {
+   "item_id": "P101",
+   "unit_id": "f577c4cf04456305649a14bd44856e515ac97f496e0f2efdf424d72383ab0967",
+   "case_type": "A_jev_dispute",
+   "subject_id": "lexical_phraseology.numbers_dates_time",
+   "verdict": "accept",
+   "rationale": "'dois idiomas': number word the learner must produce, with gender agreement."
+  },
+  {
+   "item_id": "P101",
+   "unit_id": "f577c4cf04456305649a14bd44856e515ac97f496e0f2efdf424d72383ab0967",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.present_progressive",
+   "verdict": "reject",
+   "rationale": "Target form 'aprende' is not progressive; the tag reflects the source 'is learning', not the reference."
+  },
+  {
+   "item_id": "P101",
+   "unit_id": "f577c4cf04456305649a14bd44856e515ac97f496e0f2efdf424d72383ab0967",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unresolved",
+   "rationale": "Target uses simple present for a source progressive; habit vs ongoing reading is not settled by the text."
+  },
+  {
+   "item_id": "P115",
+   "unit_id": "4f466b39d4884972798dfea1e1b6f57376d6a63ade145d0772b0fa01e56c343b",
+   "case_type": "A_jev_dispute",
+   "subject_id": "clause_structure.connectors",
+   "verdict": "unresolved",
+   "rationale": "'se' is a conditional connector but is already covered by conditional_hypothetical; taxonomy rule for connectors is not decisive here."
+  },
+  {
+   "item_id": "P115",
+   "unit_id": "4f466b39d4884972798dfea1e1b6f57376d6a63ade145d0772b0fa01e56c343b",
+   "case_type": "A_jev_dispute",
+   "subject_id": "modality_mood.subjunctive",
+   "verdict": "accept",
+   "rationale": "'estiver' is the future subjunctive required after 'se'; concrete error 'está'."
+  },
+  {
+   "item_id": "P115",
+   "unit_id": "4f466b39d4884972798dfea1e1b6f57376d6a63ade145d0772b0fa01e56c343b",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.future_reference",
+   "verdict": "accept",
+   "rationale": "'iremos' is a future form; concrete error 'vamos'/'iríamos'."
+  },
+  {
+   "item_id": "P137",
+   "unit_id": "999c9bdad328457de132a2be6169f44929cf4bb2d2590e548d7471ffac6c91eb",
+   "case_type": "A_jev_dispute",
+   "subject_id": "determiners.demonstratives",
+   "verdict": "accept",
+   "rationale": "'esse' vs 'este/isto' is a real demonstrative choice for 'this'."
+  },
+  {
+   "item_id": "P137",
+   "unit_id": "999c9bdad328457de132a2be6169f44929cf4bb2d2590e548d7471ffac6c91eb",
+   "case_type": "A_jev_dispute",
+   "subject_id": "noun_phrase.plural_formation",
+   "verdict": "reject",
+   "rationale": "Target 'calçado' is singular; no plural noun to form in the reference."
+  },
+  {
+   "item_id": "P137",
+   "unit_id": "999c9bdad328457de132a2be6169f44929cf4bb2d2590e548d7471ffac6c91eb",
+   "case_type": "A_jev_dispute",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "accept",
+   "rationale": "'é' (ser) vs 'está' (estar) for 'this is' is a genuine be-verb contrast."
+  },
+  {
+   "item_id": "P108",
+   "unit_id": "10f8e2bfbd21df4ffeda6aaef7c80d3d7c1c2570470b4303c62aa013ff9b18ba",
+   "case_type": "A_jev_dispute",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "accept",
+   "rationale": "'they' is gender-neutral; learner must choose 'elas/eles' (reference: feminine)."
+  },
+  {
+   "item_id": "P108",
+   "unit_id": "10f8e2bfbd21df4ffeda6aaef7c80d3d7c1c2570470b4303c62aa013ff9b18ba",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.present_progressive",
+   "verdict": "accept",
+   "rationale": "Reference form 'estão a falar' is progressive; note it mismatches the source simple present (reference quality caveat)."
+  },
+  {
+   "item_id": "P108",
+   "unit_id": "10f8e2bfbd21df4ffeda6aaef7c80d3d7c1c2570470b4303c62aa013ff9b18ba",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "reject",
+   "rationale": "The reference contains no simple-present lexical verb; the tag follows the source text only."
+  },
+  {
+   "item_id": "P095",
+   "unit_id": "3f9cdac3ffdc8553a7d2a760d6e3a4552f18cf076ace028a40e76165a4cc2b28",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.past_imperfective",
+   "verdict": "unresolved",
+   "rationale": "Reference 'nadava' is imperfective but source 'swam' is a completed past; depends on the designated reference."
+  },
+  {
+   "item_id": "P095",
+   "unit_id": "3f9cdac3ffdc8553a7d2a760d6e3a4552f18cf076ace028a40e76165a4cc2b28",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.past_simple",
+   "verdict": "unresolved",
+   "rationale": "Source meaning is simple past, reference form is imperfective; the two readings conflict."
+  },
+  {
+   "item_id": "P118",
+   "unit_id": "0470f99d55e6e0618bcc50c14e600911a5246c9514b87cd7d3ee068514f82077",
+   "case_type": "A_jev_dispute",
+   "subject_id": "clause_structure.infinitive_gerund_complements",
+   "verdict": "unresolved",
+   "rationale": "'para fazer' is a purposive infinitive adjunct, not clearly a verb complement."
+  },
+  {
+   "item_id": "P118",
+   "unit_id": "0470f99d55e6e0618bcc50c14e600911a5246c9514b87cd7d3ee068514f82077",
+   "case_type": "A_jev_dispute",
+   "subject_id": "determiners.articles",
+   "verdict": "accept",
+   "rationale": "'uma semana': indefinite article vs none/definite is a real choice."
+  },
+  {
+   "item_id": "P118",
+   "unit_id": "0470f99d55e6e0618bcc50c14e600911a5246c9514b87cd7d3ee068514f82077",
+   "case_type": "A_jev_dispute",
+   "subject_id": "determiners.possessives",
+   "verdict": "reject",
+   "rationale": "Reference 'a lição de casa' has no possessive determiner."
+  },
+  {
+   "item_id": "P118",
+   "unit_id": "0470f99d55e6e0618bcc50c14e600911a5246c9514b87cd7d3ee068514f82077",
+   "case_type": "A_jev_dispute",
+   "subject_id": "lexical_phraseology.numbers_dates_time",
+   "verdict": "unresolved",
+   "rationale": "'uma semana' is a duration with 'uma' as article/numeral; taxonomy boundary unclear."
+  },
+  {
+   "item_id": "P118",
+   "unit_id": "0470f99d55e6e0618bcc50c14e600911a5246c9514b87cd7d3ee068514f82077",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "accept",
+   "rationale": "'possuo' is a non-copular present verb expressing a state."
+  },
+  {
+   "item_id": "P118",
+   "unit_id": "0470f99d55e6e0618bcc50c14e600911a5246c9514b87cd7d3ee068514f82077",
+   "case_type": "A_jev_dispute",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "accept",
+   "rationale": "'possuo' vs 'possui/possuímos'; concrete first-person agreement error."
+  },
+  {
+   "item_id": "P113",
+   "unit_id": "e9ae84a8309f75588cd89fa6df012c34d74625226b7b4414b2d089ec493f63f2",
+   "case_type": "A_jev_dispute",
+   "subject_id": "lexical_phraseology.numbers_dates_time",
+   "verdict": "accept",
+   "rationale": "'dois' is a number word the learner must produce."
+  },
+  {
+   "item_id": "P113",
+   "unit_id": "e9ae84a8309f75588cd89fa6df012c34d74625226b7b4414b2d089ec493f63f2",
+   "case_type": "A_jev_dispute",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "accept",
+   "rationale": "'são' agrees with plural subject 'dois cartões'; concrete error 'é'."
+  },
+  {
+   "item_id": "P132",
+   "unit_id": "dc8e00c446edcded964f43b48bf8dbedadc6587137bc3be83f84d826af67360e",
+   "case_type": "A_jev_dispute",
+   "subject_id": "clause_structure.infinitive_gerund_complements",
+   "verdict": "accept",
+   "rationale": "'é achar': infinitive after copula; concrete error 'achando'."
+  },
+  {
+   "item_id": "P132",
+   "unit_id": "dc8e00c446edcded964f43b48bf8dbedadc6587137bc3be83f84d826af67360e",
+   "case_type": "A_jev_dispute",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "accept",
+   "rationale": "'as melhores respostas', 'a minha aspiração': determiner/adjective agreement."
+  },
+  {
+   "item_id": "P120",
+   "unit_id": "4871e5cbaaede28f9e120547f943c81fdb533c0f357b4d800befd9688df5d602",
+   "case_type": "A_jev_dispute",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "accept",
+   "rationale": "'está' vs 'é' for a comparative predicate is a ser/estar choice (reference choice is marked)."
+  },
+  {
+   "item_id": "P103",
+   "unit_id": "56de6a26ff24173c395a02991b70146290b12fc5de836f000f5b8de5272d282b",
+   "case_type": "A_jev_dispute",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "accept",
+   "rationale": "Reference omits 'eu' (pro-drop); the omission decision is covered by the taxonomy rule."
+  },
+  {
+   "item_id": "P112",
+   "unit_id": "2a4af634757a36f3de19ae881c5f04a05b68686ddf925ebd02863b6e0ae67706",
+   "case_type": "A_jev_dispute",
+   "subject_id": "determiners.possessives",
+   "verdict": "accept",
+   "rationale": "'meus olhos': possessive agreement with masculine plural noun."
+  },
+  {
+   "item_id": "P112",
+   "unit_id": "2a4af634757a36f3de19ae881c5f04a05b68686ddf925ebd02863b6e0ae67706",
+   "case_type": "A_jev_dispute",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "accept",
+   "rationale": "'ao doutor': preposition 'a' expresses direction ('to')."
+  },
+  {
+   "item_id": "P112",
+   "unit_id": "2a4af634757a36f3de19ae881c5f04a05b68686ddf925ebd02863b6e0ae67706",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "accept",
+   "rationale": "'eu vou' expresses a habit with a non-copular verb."
+  },
+  {
+   "item_id": "P112",
+   "unit_id": "2a4af634757a36f3de19ae881c5f04a05b68686ddf925ebd02863b6e0ae67706",
+   "case_type": "A_jev_dispute",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "accept",
+   "rationale": "'estão vermelhos': estar (temporary state) vs ser."
+  },
+  {
+   "item_id": "P096",
+   "unit_id": "9c44a3862c0326eb096ed3a3d95bd14d0a87bd172ab8160ebcda66866fd9ee63",
+   "case_type": "A_jev_dispute",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "accept",
+   "rationale": "'a gente houvesse': 'a gente' takes third-person singular; concrete error 'houvéssemos'."
+  },
+  {
+   "item_id": "P111",
+   "unit_id": "b318413292627f550c0cf27cf60511577e59f336a6c245e56fe14b2beaf7377c",
+   "case_type": "A_jev_dispute",
+   "subject_id": "determiners.possessives",
+   "verdict": "accept",
+   "rationale": "'meus pais': possessive agrees with masculine plural."
+  },
+  {
+   "item_id": "P111",
+   "unit_id": "b318413292627f550c0cf27cf60511577e59f336a6c245e56fe14b2beaf7377c",
+   "case_type": "A_jev_dispute",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "accept",
+   "rationale": "'desde sexta-feira' expresses time with a preposition."
+  },
+  {
+   "item_id": "P111",
+   "unit_id": "b318413292627f550c0cf27cf60511577e59f336a6c245e56fe14b2beaf7377c",
+   "case_type": "A_jev_dispute",
+   "subject_id": "tense_aspect.present_perfect",
+   "verdict": "reject",
+   "rationale": "Reference uses simple present 'estão'; no perfect form in the target. Tension with the English present perfect noted, not a tag."
+  },
+  {
+   "item_id": "C000164",
+   "unit_id": "356ca5e0a3eb7c7c0e0883e8ae3c699bb938bf60232cf19c9ccd6454c55b7558",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "pronouns.formal_informal_address",
+   "verdict": "accept",
+   "rationale": "English 'you' maps to tú/usted; reference 'estás' fixes informal."
+  },
+  {
+   "item_id": "C000176",
+   "unit_id": "f2daba7f5910443e01d11606a46e99eccbda919810f75f19afeac63d828ab184",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "unresolved",
+   "rationale": "'há ... atrás' is a time-ago construction (verb 'haver'), not a clear preposition of time."
+  },
+  {
+   "item_id": "C000169",
+   "unit_id": "532c2e1858c5c14209b5fffe1f858306fb281c6395489e6fa082321b6fd925cb",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "determiners.articles",
+   "verdict": "accept",
+   "rationale": "French needs the definite article in 'tous les chats' where English has none."
+  },
+  {
+   "item_id": "C000169",
+   "unit_id": "532c2e1858c5c14209b5fffe1f858306fb281c6395489e6fa082321b6fd925cb",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "determiners.quantity_expressions",
+   "verdict": "accept",
+   "rationale": "'tous' is an indefinite quantifier before the noun."
+  },
+  {
+   "item_id": "C000169",
+   "unit_id": "532c2e1858c5c14209b5fffe1f858306fb281c6395489e6fa082321b6fd925cb",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "accept",
+   "rationale": "'aimons' is a non-copular present verb."
+  },
+  {
+   "item_id": "C000169",
+   "unit_id": "532c2e1858c5c14209b5fffe1f858306fb281c6395489e6fa082321b6fd925cb",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "accept",
+   "rationale": "'aimons' agrees with 'nous'; concrete error 'aiment'."
+  },
+  {
+   "item_id": "C000156",
+   "unit_id": "d4bbdb4dd028457aaa494330c2de9db7137a998dfe007e832861f52996aa3bbb",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "accept",
+   "rationale": "English 'It' is dropped in Spanish; the omission is the decision."
+  },
+  {
+   "item_id": "C000156",
+   "unit_id": "d4bbdb4dd028457aaa494330c2de9db7137a998dfe007e832861f52996aa3bbb",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "accept",
+   "rationale": "'Es' (ser) rather than 'está' for 'impossible'."
+  },
+  {
+   "item_id": "C000096",
+   "unit_id": "6f803a80b19112946a615d77fdc3198d66ca115b0a0ca1a1d3e7575fd9b433f5",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "determiners.articles",
+   "verdict": "accept",
+   "rationale": "'El toro': Spanish requires the definite article; gender choice."
+  },
+  {
+   "item_id": "C000065",
+   "unit_id": "4adc8aa40f8ea8b12a29fdbeda1d3626c798c4952171b98d8e76339f08d127bf",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "determiners.articles",
+   "verdict": "accept",
+   "rationale": "'as cadeiras': article is required and agrees in gender/number."
+  },
+  {
+   "item_id": "C000184",
+   "unit_id": "06a994c32c7764c52e046594e8c85900b8da7f1798302da9b2b76802a888a8c5",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "lexical_phraseology.numbers_dates_time",
+   "verdict": "accept",
+   "rationale": "'tres' is a number word the learner must produce."
+  },
+  {
+   "item_id": "C000184",
+   "unit_id": "06a994c32c7764c52e046594e8c85900b8da7f1798302da9b2b76802a888a8c5",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "unresolved",
+   "rationale": "'hace' in 'hace tres semanas' is a verb, not a preposition."
+  },
+  {
+   "item_id": "C000060",
+   "unit_id": "30ea6429f5fc18de842e864bfd6ddc2a982e50ede25218389f07597438a0482a",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "determiners.articles",
+   "verdict": "accept",
+   "rationale": "'La chatte': article with feminine agreement."
+  },
+  {
+   "item_id": "C000142",
+   "unit_id": "37650f7309890c699b46bb00f1c35b614509e54e0bee7dbed011e8752e9119b0",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "accept",
+   "rationale": "'sommes' agrees with 'nous'; concrete error 'sont'."
+  },
+  {
+   "item_id": "C000100",
+   "unit_id": "e4160e33b24dd93356a90ef46dec8d392aee11923211d8d1a770026dd0cca87c",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "determiners.possessives",
+   "verdict": "accept",
+   "rationale": "'pai dela': postnominal possessive whose form depends on the possessor."
+  },
+  {
+   "item_id": "C000100",
+   "unit_id": "e4160e33b24dd93356a90ef46dec8d392aee11923211d8d1a770026dd0cca87c",
+   "case_type": "B_interpass_dispute",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "accept",
+   "rationale": "'em um banco': preposition expresses location."
+  },
+  {
+   "item_id": "C000161",
+   "unit_id": "38c5284efb9fd9e886b66f20dfb326dd06ab47c3eb2cef86d2fee8504d0118d4",
+   "case_type": "C_status_differs",
+   "subject_id": "prepositions.preposition_article_contraction",
+   "verdict": "accept",
+   "rationale": "'pela' = por + a contraction."
+  },
+  {
+   "item_id": "C000161",
+   "unit_id": "38c5284efb9fd9e886b66f20dfb326dd06ab47c3eb2cef86d2fee8504d0118d4",
+   "case_type": "C_status_differs",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "accept",
+   "rationale": "'está diferente': estar vs ser contrast."
+  },
+  {
+   "item_id": "C000027",
+   "unit_id": "8834c80bd9b7c9407d59de12c8e9aa21491f73a064d48fa8d2eafc439dc4c870",
+   "case_type": "C_status_differs",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "accept",
+   "rationale": "English 'is' vs 'are'; weak but concrete error."
+  },
+  {
+   "item_id": "C000152",
+   "unit_id": "e22f702392baec3315fc65a5c35e1d248deb2d00073fcc8c18d0ad627a2e127b",
+   "case_type": "C_status_differs",
+   "subject_id": "prepositions.verb_governed",
+   "verdict": "unresolved",
+   "rationale": "'em inglês' is a medium complement, neither clearly governed nor place/time."
+  },
+  {
+   "item_id": "C000152",
+   "unit_id": "e22f702392baec3315fc65a5c35e1d248deb2d00073fcc8c18d0ad627a2e127b",
+   "case_type": "C_status_differs",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "accept",
+   "rationale": "'anoto' is a non-copular present verb."
+  },
+  {
+   "item_id": "C000155",
+   "unit_id": "764bdfb53a810eef51b73b14b00756d54da3feebfdf99122519f4fef33aafecb",
+   "case_type": "C_status_differs",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "accept",
+   "rationale": "English 'is' vs 'are' with singular subject; weak but concrete."
+  }
+ ]
+}

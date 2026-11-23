@@ -28,6 +28,7 @@ during M0, not research findings. See `docs/assumptions.md`.
 | [ADR-0016](ADR-0016-c052-hierarchical-taxonomy-and-system-one-contract.md) | C0.5.2 hierarchical taxonomy and System One contract | Accepted (M1.1 C0.5.2), taxonomy provisional |
 | [ADR-0017](ADR-0017-c053-spacy-evidence-in-the-jev-state.md) | C0.5.3 spaCy evidence in the Jev state (V4) | Accepted (M1.1 C0.5.3), paid inference not authorized |
 | [ADR-0018](ADR-0018-c06-direct-llm-labeling.md) | C0.6 direct LLM labeling (Haiku under Sonnet), independent of Jev | Provisional candidate (M1.1 C0.6), no human gold |
+| [ADR-0019](ADR-0019-c061-hybrid-labeling.md) | C0.6.1 hybrid labeling: Haiku + Jev V3 verifier + Sonnet adjudication | Provisional candidate (M1.1 C0.6.1), no human gold, paid Jev pending |
 
 Statuses in use: Proposed, Accepted (M0), Superseded. Keep the Decision and Consequences sections
 aligned with `docs/schemas.md` and `configs/default.toml`.
