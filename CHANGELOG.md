@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.2 - authorized Jev V3 census + offline ensemble benchmark; see docs/m1_1_c062_implementation.md)
+
+- New package `buildarticle.data.c062`: budget-guarded executor for the exact C0.6.1 Plan B (fingerprint
+  `2b06c135…`, ceiling USD 0.15, dedicated `c062_*` ledger), paired master dataset with a three-state Jev
+  recovery per subject, deterministic offline aggregators S0-S7, stability/complementarity/routing/cost
+  analysis and a self-contained review bundle with a stdlib-only offline replay.
+- Real spend USD 0.050538 (384 requests, 0 retries). Haiku passes, V3 cache, taxonomy, routing policy and
+  earlier ledgers untouched. AI adjudications are `AI_ADJUDICATED_NOT_HUMAN_GOLD`; result inconclusive. 21 new
+  tests; see `data/reports/m1_1_c062_report.md` and ADR-0020.
+
 ### Added (M1.1 Gate C0.6.1 - hybrid Haiku + Jev V3 + Sonnet labeling; see docs/m1_1_c061_implementation.md)
 
 - New package `buildarticle.data.c061` extending C0.6: exhaustive content-key equivalence audit (G0: 22,484

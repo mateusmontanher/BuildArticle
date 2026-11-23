@@ -1,0 +1,1380 @@
+{
+ "version": "c062-ai-adjudications-v1",
+ "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+ "warning": "Judgments by a Claude-family model on items chosen for explanatory value (not a random sample). They are circular with respect to a Claude-family Haiku worker, were never used to tune any aggregator, threshold or compatibility rule, and must not be read as accuracy estimates.",
+ "verdict_vocabulary": {
+  "supported": "taxonomy inclusion rule met by the target reference and no exclusion applies",
+  "unsupported": "an exclusion rule applies or the target reference holds no observable evidence",
+  "unresolved": "depends on context, on a questionable reference, or on a taxonomy boundary"
+ },
+ "verdicts": [
+  {
+   "item_id": "C000095",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "supported",
+   "rationale": "under -> 'abaixo de': locative preposition in the reference.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000095",
+   "subject_id": "prepositions.preposition_article_contraction",
+   "verdict": "supported",
+   "rationale": "'da' = de + a: contraction observable in the reference.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000141",
+   "subject_id": "prepositions.verb_governed",
+   "verdict": "supported",
+   "rationale": "'know about': preposition selected by the verb.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000092",
+   "subject_id": "tense_aspect.future_reference",
+   "verdict": "supported",
+   "rationale": "'ll be renders the Spanish simple future.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000185",
+   "subject_id": "noun_phrase.comparison_degree",
+   "verdict": "supported",
+   "rationale": "superlative 'the best': comparison construction in the reference.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000196",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "zero article before an unmodified profession noun ('es conductor'): article-vs-no-article decision.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000196",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast must be resolved (inclusion rule met).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000196",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'su' selected by the possessor ('her'): possessive determiner whose form depends on the possessor.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000075",
+   "subject_id": "questions.wh_questions",
+   "verdict": "supported",
+   "rationale": "'que pessoa' interrogative.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000075",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'a minha sala': possessive with article, agreeing with feminine noun.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000075",
+   "subject_id": "tense_aspect.past_imperfective",
+   "verdict": "supported",
+   "rationale": "target verb 'lavava' is imperfeito; the learner must produce it for English 'cleaned'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000075",
+   "subject_id": "tense_aspect.past_simple",
+   "verdict": "unsupported",
+   "rationale": "past_simple requires the perfective form; the target reference uses imperfeito 'lavava', so the tag contradicts the target form.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000021",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "pt ser/estar contrast must be resolved ('estão' in the reference).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000021",
+   "subject_id": "noun_phrase.adjective_placement",
+   "verdict": "supported",
+   "rationale": "'pessoas bastante diferentes': adjective follows the noun.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000021",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "supported",
+   "rationale": "numeral 'duas' agrees with feminine 'pessoas'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000021",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "overt 'elas' in a null-subject language (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000018",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'começa' present for a scheduled event.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000018",
+   "subject_id": "prepositions.preposition_article_contraction",
+   "verdict": "supported",
+   "rationale": "'na' = em + a.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000018",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "supported",
+   "rationale": "'na segunda-feira' expresses time with a preposition.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000018",
+   "subject_id": "lexical_phraseology.numbers_dates_time",
+   "verdict": "supported",
+   "rationale": "weekday expression (borderline for 'dates').",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000121",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'a minha lição': possessive agreeing with feminine noun.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000121",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "supported",
+   "rationale": "'minha' agrees with feminine 'lição'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000121",
+   "subject_id": "noun_phrase.plural_formation",
+   "verdict": "unsupported",
+   "rationale": "the reference holds no plural noun ('a minha lição de casa'): plural_formation inclusion rule not met.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000150",
+   "subject_id": "tense_aspect.present_progressive",
+   "verdict": "unresolved",
+   "rationale": "English progressive + 'agora'; the target is simple present 'deixo'; taxonomy scope for pt lists estar+gerund / estar a+infinitive, not the bare present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000150",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'a chácara' definite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000150",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "unsupported",
+   "rationale": "'deixo a chácara agora' contains no preposition: the 'a' is an article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000150",
+   "subject_id": "prepositions.preposition_article_contraction",
+   "verdict": "unsupported",
+   "rationale": "no preposition + article fusion occurs in the reference.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000150",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "1sg 'deixo' (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000135",
+   "subject_id": "pronouns.formal_informal_address",
+   "verdict": "supported",
+   "rationale": "English 'You' must be rendered as tu or vous.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000135",
+   "subject_id": "noun_phrase.adjective_placement",
+   "verdict": "supported",
+   "rationale": "'fromage italien': adjective follows the noun.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000135",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'le fromage' definite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000135",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'mangez' present of a lexical verb (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000135",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "2pl ending 'mangez'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000149",
+   "subject_id": "prepositions.preposition_article_contraction",
+   "verdict": "supported",
+   "rationale": "'no' = em + o.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000149",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'encostam' present of a lexical verb.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000149",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "overt 'elas' in a null-subject language (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000157",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3pl 'lisent' differs from 3sg.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000157",
+   "subject_id": "tense_aspect.present_progressive",
+   "verdict": "supported",
+   "rationale": "taxonomy scope: fr progressive is expressed by the present tense; the prompt is progressive and the target is present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000157",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unsupported",
+   "rationale": "present_simple excludes a progressive; the prompt 'are reading' is progressive, not habitual.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000186",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'a minha companheira': possessive with article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000186",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'um anel' indefinite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000186",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unresolved",
+   "rationale": "English progressive rendered by pt present 'busco'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000186",
+   "subject_id": "tense_aspect.present_progressive",
+   "verdict": "unresolved",
+   "rationale": "English progressive rendered by pt present; fr scope lists the present, pt scope does not.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000154",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000154",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "supported",
+   "rationale": "'una pelota': article agrees with feminine noun.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000154",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'una' indefinite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000042",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast ('es inteligente').",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000073",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'Le pain' definite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000073",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "supported",
+   "rationale": "article and predicate adjective agree with masculine noun.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000192",
+   "subject_id": "clause_structure.infinitive_gerund_complements",
+   "verdict": "supported",
+   "rationale": "'like swimming': gerund complement (positive example in the taxonomy).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000194",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'Firmo' present of a lexical verb (weak, single-word item).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000194",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "1sg ending 'firmo' (Jev Noul 0.66, just under the 0.70 threshold).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000200",
+   "subject_id": "tense_aspect.present_progressive",
+   "verdict": "supported",
+   "rationale": "taxonomy scope: fr progressive is expressed by the present tense; the prompt is progressive.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000200",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unsupported",
+   "rationale": "present_simple excludes a progressive; 'is having tea' is progressive.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000200",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'un thé': indefinite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000200",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'prend'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000156",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000156",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "expletive 'It' omitted in Spanish: omit-or-not decision (evidence cited on the source prompt).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000133",
+   "subject_id": "clause_structure.infinitive_gerund_complements",
+   "verdict": "supported",
+   "rationale": "'want to eat': infinitive complement (positive example in the taxonomy).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000133",
+   "subject_id": "noun_phrase.adjective_placement",
+   "verdict": "supported",
+   "rationale": "'French food': adjective precedes the noun in English.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000002",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000002",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "overt 'Ellas' in a null-subject language (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000002",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "'son' agrees with 3pl subject.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000128",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast (age).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000128",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "'son' agrees with 3pl subject.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000180",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unresolved",
+   "rationale": "single assertion 'dit'; taxonomy asks for habit, routine, fact or state; borderline.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000180",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'dit'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000007",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "English 3sg -s lexical verb 'sleeps' (taxonomy scope en).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000007",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg -s.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000040",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "'is' vs 'are' (scope en: be forms).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000061",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unresolved",
+   "rationale": "scheduled future via the present; the definition (habit, routine, fact, state) does not cover it and no future tag was proposed.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000061",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'comienza'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000100",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'pai dela': postposed possessive.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000100",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'um banco' / 'o pai' articles.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000100",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "supported",
+   "rationale": "'em um banco' locative.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000100",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unsupported",
+   "rationale": "the target reference is the pt-PT progressive 'está a laborar'; present_simple excludes progressive verbs.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000055",
+   "subject_id": "tense_aspect.future_reference",
+   "verdict": "supported",
+   "rationale": "'estarão a ir': future periphrasis.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000055",
+   "subject_id": "determiners.quantity_expressions",
+   "verdict": "supported",
+   "rationale": "'algumas' quantifier agreeing in gender and number.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000055",
+   "subject_id": "prepositions.preposition_article_contraction",
+   "verdict": "supported",
+   "rationale": "'das' = de + as.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000193",
+   "subject_id": "questions.wh_questions",
+   "verdict": "supported",
+   "rationale": "'quantos anos' interrogative.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000193",
+   "subject_id": "noun_phrase.comparison_degree",
+   "verdict": "supported",
+   "rationale": "'mais velha' superlative/comparative.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000193",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'a sua' possessive with article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000193",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "supported",
+   "rationale": "'velha' agrees with feminine 'filha'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000057",
+   "subject_id": "tense_aspect.past_simple",
+   "verdict": "supported",
+   "rationale": "'fizeram' perfective.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000057",
+   "subject_id": "clause_structure.infinitive_gerund_complements",
+   "verdict": "unresolved",
+   "rationale": "causative with the non-standard 'fizeram eu aguardar'; the reference itself is questionable.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000057",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "supported",
+   "rationale": "'durante' duration preposition.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000057",
+   "subject_id": "pronouns.object_pronouns",
+   "verdict": "unsupported",
+   "rationale": "the reference uses subject form 'eu', not an object pronoun.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000057",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "overt 'elas' (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000062",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'possui' present of a lexical verb (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000062",
+   "subject_id": "determiners.quantity_expressions",
+   "verdict": "supported",
+   "rationale": "'bastantes' quantifier.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000062",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'possui'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000098",
+   "subject_id": "tense_aspect.future_reference",
+   "verdict": "supported",
+   "rationale": "'vont fermer' near future.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000098",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'le restaurant'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000098",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "overt 'Elles' required in French.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000066",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'notre chat' possessor-dependent form.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000066",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'aimons' present (state).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000066",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "1pl 'aimons'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000064",
+   "subject_id": "tense_aspect.past_simple",
+   "verdict": "supported",
+   "rationale": "'a permis' passé composé is the fr perfective past (taxonomy scope).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000064",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "unresolved",
+   "rationale": "avoir vs etre auxiliary contrast exists in fr, but 'permettre' offers little contrast (marginal).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000064",
+   "subject_id": "pronouns.object_pronouns",
+   "verdict": "unresolved",
+   "rationale": "'cela' is a demonstrative pronoun object; a clitic alternative exists (marginal).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000052",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'Le mois' definite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000052",
+   "subject_id": "lexical_phraseology.numbers_dates_time",
+   "verdict": "supported",
+   "rationale": "'mois de février' date expression.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000072",
+   "subject_id": "noun_phrase.comparison_degree",
+   "verdict": "supported",
+   "rationale": "'más que' comparison.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000072",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "expletive 'It' omitted in Spanish.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000072",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'un gesto' indefinite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000030",
+   "subject_id": "prepositions.verb_governed",
+   "verdict": "supported",
+   "rationale": "'hablar con'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000030",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "'Mi profesor'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000030",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'habla' present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000030",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'habla'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000175",
+   "subject_id": "prepositions.verb_governed",
+   "verdict": "unresolved",
+   "rationale": "'sont à nous': possession expressed with a, arguably verb/adjective-governed (marginal).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000175",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3pl 'sont' with plural subject.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000048",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "pt ser/estar contrast ('é esplêndido').",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000048",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "expletive 'it' omitted in Portuguese.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000008",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "unresolved",
+   "rationale": "'have' as a possession verb; trivial present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000119",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000031",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000031",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'El arroz' article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000031",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "supported",
+   "rationale": "'blanco' agrees with masculine 'arroz'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000024",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast (identity).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000024",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'un hombre' predicate noun with article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000179",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000179",
+   "subject_id": "noun_phrase.gender_number_agreement",
+   "verdict": "supported",
+   "rationale": "'Los periódicos' ... 'recientes' agreement.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000179",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'Los' definite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000179",
+   "subject_id": "noun_phrase.plural_formation",
+   "verdict": "unresolved",
+   "rationale": "'periódicos' is a regular -s plural; inclusion needs a rule or an irregular pattern.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000118",
+   "subject_id": "clause_structure.infinitive_gerund_complements",
+   "verdict": "supported",
+   "rationale": "'curto escutar': verb + infinitive complement.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000118",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'a chuva' definite article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000173",
+   "subject_id": "clause_structure.infinitive_gerund_complements",
+   "verdict": "supported",
+   "rationale": "'like sleeping': gerund complement.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000173",
+   "subject_id": "prepositions.place_time_direction",
+   "verdict": "supported",
+   "rationale": "'on the ground': locative.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000131",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'firma' present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000131",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'firma'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000151",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'visits' present lexical verb.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000151",
+   "subject_id": "determiners.possessives",
+   "verdict": "supported",
+   "rationale": "possessive form selected by the possessor ('his' for 'su').",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000199",
+   "subject_id": "prepositions.verb_governed",
+   "verdict": "supported",
+   "rationale": "'precisar de': governed preposition.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000199",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "zero article after 'precisar de'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000199",
+   "subject_id": "prepositions.preposition_article_contraction",
+   "verdict": "unsupported",
+   "rationale": "'de dicionario' has no article, so no preposition+article contraction occurs.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000056",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'Bebemos' present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000056",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "1pl ending.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000038",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'bebe' present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000038",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'bebe'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000038",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "'La niña' / zero article before 'jugo' (weak).",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000183",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'sueña' present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000183",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'sueña'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000189",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'come' present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000189",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3sg 'come'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000189",
+   "subject_id": "determiners.articles",
+   "verdict": "supported",
+   "rationale": "generic plural without article.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000093",
+   "subject_id": "tense_aspect.present_simple",
+   "verdict": "supported",
+   "rationale": "'lisent' present.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000093",
+   "subject_id": "verb_forms.person_number_agreement",
+   "verdict": "supported",
+   "rationale": "3pl 'lisent'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000093",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "overt 'Elles' required in French.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000014",
+   "subject_id": "verb_forms.copula_auxiliary_selection",
+   "verdict": "supported",
+   "rationale": "es: ser/estar contrast for dates.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000014",
+   "subject_id": "lexical_phraseology.numbers_dates_time",
+   "verdict": "supported",
+   "rationale": "month name 'enero'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000165",
+   "subject_id": "tense_aspect.future_reference",
+   "verdict": "supported",
+   "rationale": "'we will eat' simple future.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  },
+  {
+   "item_id": "C000165",
+   "subject_id": "pronouns.subject_pronouns",
+   "verdict": "supported",
+   "rationale": "English requires the explicit pronoun 'we'.",
+   "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+   "adjudicator": "claude-sonnet-5-5 (session model)",
+   "criteria": "frozen taxonomy definition/scope/inclusion/exclusion vs. the target reference; the verdict ignores which model proposed the tag"
+  }
+ ]
+}

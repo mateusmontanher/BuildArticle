@@ -1,0 +1,182 @@
+{
+  "version": "c062-diagnostic-cases-v1",
+  "status": "AI_ADJUDICATED_NOT_HUMAN_GOLD",
+  "selection_note": "Items were chosen for explanatory value from the 200 production keys (not a random sample); the per-item facts (prompt, reference, tags, strategy outputs, definitions) are rendered from the stored data, only the interpretation, uncertainty and question texts below are authored.",
+  "cases": [
+    {
+      "item_id": "C000095",
+      "labels": ["complete_agreement", "pt_target", "short_exercise"],
+      "interpretation": "All three predictions are identical and the adjudication finds both tags supported by the target reference: 'abaixo de' (locative) and 'da' = de + a. Every strategy returns the same two tags, so this item cannot discriminate between strategies.",
+      "uncertainty": "Full agreement is not evidence of correctness. Whether a human would see preposition_article_contraction as a competency separate from the locative choice is untested.",
+      "question": "For items like this, should contraction ever be an independent label when the locative preposition is already labeled?"
+    },
+    {
+      "item_id": "C000141",
+      "labels": ["complete_agreement", "en_target"],
+      "interpretation": "es>en. All three sources propose prepositions.verb_governed ('know about'); the verdict is supported. Consistent with the other 24 exact-agreement items, which are mostly single-competency items.",
+      "uncertainty": "Agreement is concentrated on short, one-competency exercises, so it says little about long multi-competency items.",
+      "question": "Is exact agreement on single-competency items a useful calibration set or a trivially easy slice?"
+    },
+    {
+      "item_id": "C000092",
+      "labels": ["complete_agreement", "en_target", "reverse_tap_artifact"],
+      "interpretation": "es>en future. All sources propose tense_aspect.future_reference; supported. The reference 'You 'll be my boyfriend' shows a tile-tokenisation artifact (a separate token \"'ll\"), which did not mislead any classifier.",
+      "uncertainty": "Whether tokenisation artifacts affect other items is not measured.",
+      "question": "Should reference tokens be re-joined before labeling reverse_tap items?"
+    },
+    {
+      "item_id": "C000196",
+      "labels": ["haiku_disagreement_corroborated_by_jev", "intersection_omits_plausible_competence", "es_target", "jev_hierarchy_miss"],
+      "interpretation": "Haiku pass 1 proposed articles + copula, pass 2 possessives + copula. Jev corroborates only the pass-2-only possessives. The adjudication finds all three tags supported (zero article before a profession noun; ser/estar contrast; possessive selected by the possessor). S1 keeps only the copula and drops two supported tags; S4 keeps only the Jev-corroborated possessive as final and demotes the Haiku-stable copula to disputed because Jev rejected it.",
+      "uncertainty": "Jev's explicit rejection of copula_auxiliary_selection conflicts with the taxonomy text (ser/estar contrast required), so a Jev rejection is not proof of a Haiku error.",
+      "question": "When Jev explicitly rejects a Haiku-stable tag that the taxonomy rule supports, which source should the policy trust?"
+    },
+    {
+      "item_id": "C000154",
+      "labels": ["intersection_omits_plausible_competence", "strategies_over_and_under_constrain", "es_target"],
+      "interpretation": "Both Haiku passes agree only on the copula; gender_number_agreement is pass-1-only and articles pass-2-only (corroborated by Jev). All three tags are supported by the adjudication. S1 returns only the copula, S4 returns only articles as final and sends the Haiku-stable copula to disputed (Jev rejected it) and agreement to unresolved. Every strategy loses at least one supported tag.",
+      "uncertainty": "Ser/estar in a bare identity sentence ('Esta es una pelota') is exercised weakly; the taxonomy rule still counts the contrast as required.",
+      "question": "Is copula_auxiliary_selection warranted when only one verb is grammatical (identity)?"
+    },
+    {
+      "item_id": "C000075",
+      "labels": ["jev_tag_contradicts_target_form", "source_target_aspect_conflict", "pt_target", "haiku_only_label"],
+      "interpretation": "English 'cleaned' maps to the Portuguese imperfect 'lavava'. Haiku pass 2 proposes past_imperfective (supported by the target form). Jev proposes past_simple, which requires the perfective form, so the tag contradicts the target reference. S5 (Jev-first) would return the unsupported past_simple and omit the imperfective; S4 puts it in provisional.",
+      "uncertainty": "The taxonomy distinguishes the two tenses by target form, but a human might judge the source tense instead.",
+      "question": "Should tag assignment follow the source tense or the target tense when they diverge?"
+    },
+    {
+      "item_id": "C000021",
+      "labels": ["haiku_passes_no_common_tag", "complementary_haiku_passes", "pt_target", "staple"],
+      "interpretation": "Each Haiku pass saw a different part of the sentence (pass 1: copula, adjective placement; pass 2: gender/number agreement). Their intersection is empty, so S1 is unresolved; Jev corroborates only the copula (and adds subject_pronouns). All proposed tags are supported, so the union is closest to the adjudication here, while the intersection discards everything.",
+      "uncertainty": "The reference 'estão duas pessoas' uses estar where ser would be expected, which may itself be a data issue.",
+      "question": "How should instability between Haiku passes be interpreted when each pass is individually plausible?"
+    },
+    {
+      "item_id": "C000018",
+      "labels": ["jev_only_labels_supported", "intersection_omits_plausible_competence", "pt_target", "staple"],
+      "interpretation": "Both Haiku passes agree on present_simple and the contraction 'na'. Jev adds numbers_dates_time and place_time_direction, which the adjudication finds supported (weekday expression; locative/temporal preposition). S1 and S4-final omit these two supported tags (S4 files them as provisional), whereas Jev-first returns all four.",
+      "uncertainty": "place_time_direction and preposition_article_contraction describe the same word 'na', so this is also an overlap case.",
+      "question": "Is Jev adding real competencies Haiku misses, or a second description of the same token?"
+    },
+    {
+      "item_id": "C000121",
+      "labels": ["jev_only_labels_unsupported", "union_or_jev_first_includes_questionable", "pt_target", "short_exercise"],
+      "interpretation": "Jev adds gender_number_agreement (supported: 'minha' agrees with 'lição') and plural_formation (unsupported: the reference contains no plural noun). Haiku proposes only possessives in both passes. S1/S4-final keep possessives; S3 at threshold 1 and S5 (Jev-first) include the unsupported plural_formation.",
+      "uncertainty": "One example; the rate of unsupported Jev-only tags cannot be estimated from hand-picked cases.",
+      "question": "Does Jev's plural_formation Noul trigger on number agreement of modifiers rather than noun plurals?"
+    },
+    {
+      "item_id": "C000150",
+      "labels": ["jev_only_labels_unsupported", "unresolved_overlap", "source_target_conflict", "pt_target"],
+      "interpretation": "'i'm leaving the farm now' becomes 'deixo a chácara agora'. Jev proposes place_time_direction and preposition_article_contraction, but the reference contains no preposition (the 'a' is an article), so both are unsupported. present_progressive (Haiku pass 1 and Jev) is unresolved: the prompt is progressive but the target is the simple present.",
+      "uncertainty": "The taxonomy scope for pt progressives lists estar + gerund / estar a + infinitive, not the bare present.",
+      "question": "Should a progressive source rendered with a simple-present target carry present_progressive?"
+    },
+    {
+      "item_id": "C000135",
+      "labels": ["haiku_only_labels_supported", "jev_first_loses_competency", "fr_target"],
+      "interpretation": "Both Haiku passes propose pronouns.formal_informal_address ('You' must become tu or vous), which Jev never proposes; the adjudication finds it supported. S1 and S3 keep it, S4 holds it as provisional (Jev unassessed), and S5 (Jev-first) drops it because Jev classified the item with other tags.",
+      "uncertainty": "Jev's domain-level Noul for pronouns is above 0.80, so Jev saw the domain but its Choice gate did not select it.",
+      "question": "Is a Jev-first policy acceptable if it systematically drops Haiku-stable competencies on items Jev classified?"
+    },
+    {
+      "item_id": "C000149",
+      "labels": ["haiku_only_label_supported", "jev_first_replaces_stronger_label", "pt_target", "staple"],
+      "interpretation": "Both Haiku passes propose the contraction 'no' = em + o (supported). Jev proposes only subject_pronouns (overt 'elas'), although its own prepositions domain Noul is 0.82. S4-final is empty for this item; S5 returns subject_pronouns and drops the better supported contraction.",
+      "uncertainty": "subject_pronouns on an overt pronoun is weak evidence.",
+      "question": "Should a Jev-only weak tag outrank a Haiku-stable strong tag in a fallback policy?"
+    },
+    {
+      "item_id": "C000157",
+      "labels": ["unresolved_multilabel_overlap", "source_target_conflict", "fr_target", "reverse_tap"],
+      "interpretation": "'They are reading' → 'Ils lisent'. Haiku pass 1 says present_simple, pass 2 says present_progressive, Jev says person_number_agreement. The taxonomy scope lists the French present as the progressive form, so the adjudication supports present_progressive and agreement but not present_simple (a progressive is excluded from present_simple).",
+      "uncertainty": "The three sources disagree pairwise: S1 is unresolved and S4 leaves the item with no final tag (only person_number_agreement stays provisional).",
+      "question": "Should the taxonomy state explicitly how to label a progressive prompt rendered by a simple present?"
+    },
+    {
+      "item_id": "C000200",
+      "labels": ["union_includes_questionable_competence", "conditionally_conflicting_pair", "fr_target"],
+      "interpretation": "'She is having tea' → 'Elle prend un thé'. The Haiku union contains both present_simple and present_progressive for the same verb 'prend', a pair the compatibility table marks conditionally_conflicting; the adjudication supports the progressive (French present) and rejects present_simple. The union therefore carries one unsupported tag.",
+      "uncertainty": "The compatibility rule is exploratory and was written after seeing these 200 items.",
+      "question": "Can a compatibility rule safely veto one of two conflicting tags, or should it only flag?"
+    },
+    {
+      "item_id": "C000042",
+      "labels": ["jev_first_fallback_recovery", "es_target", "short_exercise"],
+      "interpretation": "Jev leaves the item ambiguous (subdomain_uncertain: person_number_agreement 0.58 and subject_pronouns 0.43 stay below 0.70), while both Haiku passes agree on the copula. Jev scored copula_auxiliary_selection at or below 0.30 inside an affirmed domain, which is an explicit subdomain-level negative, so S4 files the Haiku-stable tag as disputed and the item has no final tag. The Jev-first fallback (S5a) recovers the item with the Haiku intersection because Jev itself did not classify it. The adjudication supports the copula tag (ser/estar contrast).",
+      "uncertainty": "Jev's item-level status is 'ambiguous' but its per-subject evidence contains a rejection; S4 follows the per-subject evidence while S5 follows the item-level status, so the two strategies treat the same observation differently.",
+      "question": "Should an item-level Jev abstention override a per-subject Jev rejection when the policy decides whether to fall back to Haiku?"
+    },
+    {
+      "item_id": "C000073",
+      "labels": ["jev_first_fallback_recovery", "fr_target"],
+      "interpretation": "Jev affirms domains but no subdomain reaches 0.70 (articles 0.63), so it is ambiguous; Haiku passes agree on articles (pass 2 adds gender_number_agreement). The fallback returns the stable Haiku tag; both Haiku tags are supported.",
+      "uncertainty": "A 0.63 Noul is close to the 0.70 threshold; fixed thresholds decide the recovery.",
+      "question": "Should near-threshold Jev Nouls (0.60–0.69) count as weak corroboration?"
+    },
+    {
+      "item_id": "C000192",
+      "labels": ["jev_first_fallback_recovery", "haiku_stable_jev_abstains", "en_target"],
+      "interpretation": "'Me gusta nadar' → 'I like swimming'. Jev is ambiguous (domain_uncertain, no domain affirmed) and its clause_structure domain Noul is at or below 0.30, an explicit domain-level negative; both Haiku passes propose infinitive_gerund_complements, which the taxonomy lists as a positive pattern (gerund complement). S4 therefore files the tag as disputed and the item has no final tag, while S5a recovers it only because Jev did not classify the item.",
+      "uncertainty": "The adjudication supports the Haiku tag, but it is a Claude-family judgment on a Claude-family label.",
+      "question": "Is Jev's explicit rejection of a textbook gerund complement a Choice-gate artifact or a genuine criteria difference?"
+    },
+    {
+      "item_id": "C000133",
+      "labels": ["haiku_stable_jev_explicit_negative", "jev_false_negative_candidate", "en_target"],
+      "interpretation": "'want to eat' is a taxonomy-listed infinitive complement and both Haiku passes propose it; Jev proposes only adjective_placement and records clause_structure as rejected at domain level. The adjudication supports the Haiku tag, so S4's disputed status for it reflects a Jev omission, not a Haiku error.",
+      "uncertainty": "One of 14 Haiku-stable tags that Jev explicitly rejected; the verdict summary in scientific_verdict.md says how many of those tags were adjudicated and how they came out. The adjudicator is a Claude-family model, so the check is circular for Claude-family Haiku.",
+      "question": "Does the Jev Choice gate under-select clause_structure.infinitive_gerund_complements?"
+    },
+    {
+      "item_id": "C000156",
+      "labels": ["haiku_passes_no_common_tag", "jev_abstains", "source_evidence", "es_target"],
+      "interpretation": "'It is absolutely impossible.' → 'Es absolutamente imposible'. Haiku pass 1 proposes copula, pass 2 proposes subject_pronouns (expletive 'it' omitted in Spanish, evidence cited on the source prompt). Jev affirms no domain. Both are supported, but no strategy accepts either: S1 unresolved, S4 unresolved.",
+      "uncertainty": "The source-prompt evidence role is allowed by the data but the taxonomy asks for target-reference evidence.",
+      "question": "Should evidence from the source prompt ever justify a competency tag?"
+    },
+    {
+      "item_id": "C000100",
+      "labels": ["source_target_grammar_conflict", "long_exercise", "jev_tag_contradicts_target_form", "pt_target"],
+      "interpretation": "'her father works at a bank' → 'o pai dela está a laborar em um banco' (pt-PT progressive periphrasis). Jev proposes present_simple with Noul 0.93, but the target verb is progressive, which present_simple excludes. The adjudication supports possessives, articles and the locative and rejects present_simple.",
+      "uncertainty": "The accepted translation is itself unusual; the item may be a poor exemplar.",
+      "question": "Should reference choice (many accepted translations) be part of the state Jev sees?"
+    },
+    {
+      "item_id": "C000055",
+      "labels": ["long_exercise", "pt_target", "haiku_stable_jev_unassessed"],
+      "interpretation": "A long item with several competencies. Both Haiku passes agree on future_reference, quantity_expressions and the contraction 'das'; Jev validates the first two, leaves the contraction unassessed (its prepositions Noul is 0.78 but the Choice gate did not select it). S4 accepts two tags and holds the supported contraction as provisional.",
+      "uncertainty": "Long items have more tags to adjudicate; per-subject denominators are tiny.",
+      "question": "Do long items need a different aggregation rule than short ones?"
+    },
+    {
+      "item_id": "C000194",
+      "labels": ["short_exercise", "threshold_near_miss", "es_target"],
+      "interpretation": "'I sign.' → 'Firmo'. Both Haiku passes: present_simple; Jev: ambiguous because person_number_agreement scored 0.66 (threshold 0.70). The Jev decision flips on a 0.04 margin.",
+      "uncertainty": "A single-word reference leaves little evidence for any competency.",
+      "question": "Should one-word references be excluded from the training signal?"
+    },
+    {
+      "item_id": "C000180",
+      "labels": ["dimension_disagreement", "partial_overlap_relation", "fr_target"],
+      "interpretation": "'She says yes' → 'Elle dit oui'. Haiku (both passes) says present_simple, Jev says person_number_agreement. The two labels describe tense and agreement of the same verb 'dit'; the compatibility table marks them partial_overlap, so this is a difference of dimension, not a contradiction. S4 leaves both as provisional and its final set is empty.",
+      "uncertainty": "present_simple requires a habit, routine, fact or state; the adjudication leaves it unresolved for a single assertion.",
+      "question": "Should co-labeling tense and agreement be the default for conjugated present verbs?"
+    },
+    {
+      "item_id": "C000007",
+      "labels": ["dimension_disagreement", "partial_overlap_relation", "en_target"],
+      "interpretation": "es>en 'My mother sleeps': Haiku present_simple vs Jev person_number_agreement (English 3sg -s). Both are supported by the taxonomy scope for English; again two dimensions of one verb.",
+      "uncertainty": "This pattern repeats in 20 items, which makes it a systematic criteria difference rather than noise; its cause (prompting vs definitions) was not isolated.",
+      "question": "Is this a labeling-granularity difference between models that a single multi-label policy can absorb?"
+    },
+    {
+      "item_id": "C000040",
+      "labels": ["haiku_out_of_taxonomy_vs_label", "en_target", "jev_abstains"],
+      "interpretation": "'La fruta está grande hoy' → 'The fruit is big today'. Pass 1 says out_of_taxonomy, pass 2 proposes person_number_agreement ('is' vs 'are'); Jev is ambiguous and scores person_number_agreement at or below 0.30 inside an affirmed domain, so S4 files it as disputed. The adjudication supports the agreement tag (taxonomy scope en: be forms), so here Jev's rejection and pass 1's abstention are the outliers.",
+      "uncertainty": "A trivial be-agreement may sit at the boundary of what the taxonomy wants to label.",
+      "question": "Should trivial be-agreement items count as classified or out_of_taxonomy?"
+    }
+  ]
+}

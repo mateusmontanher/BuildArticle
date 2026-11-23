@@ -1,0 +1,303 @@
+{
+  "version": "c062-compat-relations-v1",
+  "status": "EXPLORATORY_IN_SAMPLE",
+  "authoring_note": "Authored by Sonnet after seeing the C0.6.2 predictions for the same 200 production keys; the pairs were chosen because they co-occur or split Haiku and Jev in this sample. Relations are grounded in the frozen taxonomy text (definition, inclusion_rules, exclusion_rules, scope) and are NOT validated by human linguists. They never modify tags, never create taxonomy classes and are never used as an optimisation target. Relation vocabulary: compatible = legitimately co-assigned, different dimensions of a sentence; partial_overlap = the two definitions share part of the same linguistic phenomenon; potentially_redundant = one observation can be described by either label; conditionally_conflicting = the taxonomy's own exclusion rules make the pair incompatible for ONE verb/preposition/noun token but not necessarily for the whole sentence; independent = no linguistic link beyond co-occurrence in one sentence.",
+  "relations": [
+    {
+      "a": "tense_aspect.present_simple",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "partial_overlap",
+      "conditional": false,
+      "basis": "present_simple: 'non-copular lexical verb in the present tense' (scope es/fr/pt: present-indicative endings); person_number_agreement: 'the verb form changes with the subject' (scope: person endings that differ by subject). A conjugated present-tense lexical verb carries both a tense and a person/number choice.",
+      "rationale": "Two dimensions of the same finite verb token. Neither exclusion rule forbids the other, so co-labelling is legitimate; a Haiku-only present_simple against a Jev-only person_number_agreement on the same item is a dimension-of-the-same-verb disagreement, not a contradiction."
+    },
+    {
+      "a": "tense_aspect.present_simple",
+      "b": "verb_forms.copula_auxiliary_selection",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "present_simple exclusion: 'The only verb is a copula or existential (be, ser, estar, être, haver)'; copula_auxiliary_selection exclusion: 'A be-verb with no competing alternative'.",
+      "rationale": "On a bare copula sentence the taxonomy excludes present_simple, so proposing it there is a taxonomy-consistency flag; when the sentence also holds a non-copular lexical verb, both labels can hold."
+    },
+    {
+      "a": "tense_aspect.present_progressive",
+      "b": "tense_aspect.present_simple",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "present_simple exclusion: 'the verb is progressive, perfect or future'.",
+      "rationale": "One verb token cannot be both; two clauses with different verbs can carry one each."
+    },
+    {
+      "a": "tense_aspect.past_simple",
+      "b": "tense_aspect.present_simple",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "Both are tense choices for a finite verb; present_simple requires a present-tense verb.",
+      "rationale": "Incompatible for one verb token; compatible when the sentence has two verbs in different tenses."
+    },
+    {
+      "a": "tense_aspect.present_progressive",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "partial_overlap",
+      "conditional": false,
+      "basis": "person_number_agreement scope (en): 'be/have forms'; the progressive is built with an inflected be-auxiliary.",
+      "rationale": "The auxiliary of the progressive agrees with the subject, so the same construction exercises tense/aspect and agreement."
+    },
+    {
+      "a": "tense_aspect.present_progressive",
+      "b": "verb_forms.copula_auxiliary_selection",
+      "relation": "partial_overlap",
+      "conditional": true,
+      "basis": "copula_auxiliary_selection scope (en): 'be, have and do as auxiliaries'; inclusion needs 'a contrast between two be-type verbs or between two auxiliaries'.",
+      "rationale": "Applies only when the reference forces a contrast between auxiliaries; a lone be-auxiliary with no competitor is excluded."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "noun_phrase.gender_number_agreement",
+      "relation": "partial_overlap",
+      "conditional": true,
+      "basis": "gender_number_agreement definition: 'Making articles, adjectives and other modifiers agree with the noun'; articles: 'choosing between an article and another article or no article'. English lacks gender concord (out of scope).",
+      "rationale": "The article is both the object of a type choice (articles) and a modifier that must agree (agreement). Only meaningful for es/fr/pt targets."
+    },
+    {
+      "a": "determiners.possessives",
+      "b": "noun_phrase.gender_number_agreement",
+      "relation": "partial_overlap",
+      "conditional": true,
+      "basis": "possessives inclusion: 'its form depends on the possessor, or on the noun's gender or number'; gender_number_agreement: 'At least one modifier changes form to agree with the noun'.",
+      "rationale": "A possessive that changes with the noun (mi/mis, ma/mes, meu/minha) is an agreeing modifier."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "determiners.possessives",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "articles exclusion: 'Possessive or demonstrative determiners in place of an article'; possessives scope (pt): 'often with an article'.",
+      "rationale": "For the same noun phrase in en/es/fr the possessive replaces the article, so the pair is suspicious; in pt (article + possessive) or with two noun phrases it can hold."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "determiners.quantity_expressions",
+      "relation": "partial_overlap",
+      "conditional": true,
+      "basis": "articles scope: 'fr: definite, indefinite and partitive (du, de la)'; quantity_expressions: 'indefinite amounts with quantifiers'.",
+      "rationale": "Partitive articles and indefinite quantifiers describe overlapping 'some/any' meanings."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "prepositions.preposition_article_contraction",
+      "relation": "partial_overlap",
+      "conditional": false,
+      "basis": "contraction definition: 'Fusing a preposition with the following definite article'.",
+      "rationale": "The contraction contains a definite article; both labels can describe the same fused form."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents (noun phrase vs verb).",
+      "rationale": "Co-occurrence in one sentence carries no linguistic dependency."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "tense_aspect.present_simple",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents (noun phrase vs verb).",
+      "rationale": "Co-occurrence in one sentence carries no linguistic dependency."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "verb_forms.copula_auxiliary_selection",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents (noun phrase vs verb).",
+      "rationale": "Co-occurrence in one sentence carries no linguistic dependency."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "noun_phrase.plural_formation",
+      "relation": "compatible",
+      "conditional": false,
+      "basis": "plural_formation exclusion: 'Plural that only shows up on the determiner'.",
+      "rationale": "Article choice and noun plural morphology are different dimensions of one noun phrase; plural_formation needs a rule on the noun itself."
+    },
+    {
+      "a": "determiners.articles",
+      "b": "noun_phrase.adjective_placement",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different positions in the noun phrase.",
+      "rationale": "No definitional dependency."
+    },
+    {
+      "a": "noun_phrase.adjective_placement",
+      "b": "noun_phrase.gender_number_agreement",
+      "relation": "compatible",
+      "conditional": true,
+      "basis": "adjective_placement: before/after the noun; gender_number_agreement: observable concord (es/fr/pt only).",
+      "rationale": "Position and concord are separate dimensions of the same adjective."
+    },
+    {
+      "a": "noun_phrase.gender_number_agreement",
+      "b": "noun_phrase.plural_formation",
+      "relation": "partial_overlap",
+      "conditional": true,
+      "basis": "plural_formation exclusion: 'Plural that only shows up on the determiner'; gender_number_agreement exclusion: 'a plural noun with no agreeing modifier'.",
+      "rationale": "Number marking on the noun and number concord on modifiers are complementary halves of plural noun phrases; each rule excludes the other's sole-evidence case."
+    },
+    {
+      "a": "noun_phrase.gender_number_agreement",
+      "b": "verb_forms.copula_auxiliary_selection",
+      "relation": "compatible",
+      "conditional": true,
+      "basis": "ser/estar + predicate adjective: copula choice and adjective concord.",
+      "rationale": "Different dimensions of one predicate (es/pt; fr être + adjective has no ser/estar contrast)."
+    },
+    {
+      "a": "pronouns.subject_pronouns",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "partial_overlap",
+      "conditional": true,
+      "basis": "subject_pronouns scope: 'es/pt: subject often omitted (null subject)'; person_number_agreement exclusion: 'forms where the subject is not recoverable'.",
+      "rationale": "In null-subject languages the verb ending is the subject information; omission and agreement are two views of one decision."
+    },
+    {
+      "a": "pronouns.subject_pronouns",
+      "b": "tense_aspect.present_simple",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Pronoun selection vs tense choice.",
+      "rationale": "No definitional dependency."
+    },
+    {
+      "a": "pronouns.subject_pronouns",
+      "b": "verb_forms.copula_auxiliary_selection",
+      "relation": "compatible",
+      "conditional": false,
+      "basis": "Different constituents.",
+      "rationale": "Subject pronoun decision and be-verb choice are separate."
+    },
+    {
+      "a": "pronouns.formal_informal_address",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "partial_overlap",
+      "conditional": true,
+      "basis": "formal_informal_address: 'Choosing between informal and polite forms of you' (es/fr/pt); the choice selects the verb person (tú/usted, tu/vous).",
+      "rationale": "The address choice determines the person of the verb, so the same item exercises both."
+    },
+    {
+      "a": "pronouns.formal_informal_address",
+      "b": "pronouns.subject_pronouns",
+      "relation": "potentially_redundant",
+      "conditional": true,
+      "basis": "Both can describe tu/vous/usted selection when the pronoun is overt.",
+      "rationale": "An overt 'you' pronoun is a subject pronoun and an address-register choice; an annotator may reasonably use either label or both."
+    },
+    {
+      "a": "lexical_phraseology.formulaic_expressions",
+      "b": "pronouns.formal_informal_address",
+      "relation": "compatible",
+      "conditional": true,
+      "basis": "formulaic_expressions includes politeness formulas; formal/informal address is a register choice.",
+      "rationale": "Greetings and politeness formulas often fix an address register."
+    },
+    {
+      "a": "lexical_phraseology.formulaic_expressions",
+      "b": "tense_aspect.present_simple",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "formulaic_expressions exclusion: 'A compositional sentence with ordinary meaning'; inclusion: 'cannot be derived word by word'.",
+      "rationale": "A fixed formula is learned as a unit; decomposing it into grammatical competencies is suspicious unless a productive part remains."
+    },
+    {
+      "a": "clause_structure.infinitive_gerund_complements",
+      "b": "modality_mood.modal_verbs",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "infinitive_gerund_complements exclusion: 'Modal verbs (see modal_verbs)'.",
+      "rationale": "A modal + infinitive belongs to modal_verbs; the complement label is for non-modal verbs such as want to / querer + infinitive."
+    },
+    {
+      "a": "modality_mood.modal_verbs",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "person_number_agreement exclusion: 'Modal verbs and other invariable forms'; English modals are invariable, whereas es/fr/pt modal-like verbs (poder, pouvoir) conjugate.",
+      "rationale": "Language-dependent: conflicting for English modals, potentially compatible for conjugated es/fr/pt modals."
+    },
+    {
+      "a": "modality_mood.modal_verbs",
+      "b": "negation.sentential_negation",
+      "relation": "compatible",
+      "conditional": false,
+      "basis": "Negated modal sentences (can't, no puedo).",
+      "rationale": "Modality and negation are separate dimensions of one clause."
+    },
+    {
+      "a": "modality_mood.modal_verbs",
+      "b": "tense_aspect.past_simple",
+      "relation": "compatible",
+      "conditional": true,
+      "basis": "tense_aspect exclusion: 'Modal meaning with no tense decision'.",
+      "rationale": "Compatible only when the construction contains a genuine tense decision (e.g. a past-tense modal or a second past-tense verb); a bare present modal gives no tense decision."
+    },
+    {
+      "a": "prepositions.place_time_direction",
+      "b": "prepositions.verb_governed",
+      "relation": "conditionally_conflicting",
+      "conditional": true,
+      "basis": "place_time_direction exclusion: 'Prepositions required by a verb with no spatial or temporal meaning'; verb_governed exclusion: 'Prepositions that express place or time'.",
+      "rationale": "Mutually exclusive for one preposition token by the taxonomy's own rules; both can hold when the sentence has two prepositions."
+    },
+    {
+      "a": "prepositions.place_time_direction",
+      "b": "tense_aspect.past_simple",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents.",
+      "rationale": "No definitional dependency."
+    },
+    {
+      "a": "verb_forms.copula_auxiliary_selection",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "potentially_redundant",
+      "conditional": true,
+      "basis": "person_number_agreement scope (en): 'be/have forms'; copula_auxiliary_selection requires a contrast between be-type verbs or auxiliaries.",
+      "rationale": "For English am/is/are the same observation can be described as agreement of be or as selection of the be form; copula_auxiliary_selection is only warranted when a contrast (ser/estar, être/avoir) exists."
+    },
+    {
+      "a": "determiners.possessives",
+      "b": "tense_aspect.present_simple",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents.",
+      "rationale": "No definitional dependency."
+    },
+    {
+      "a": "determiners.possessives",
+      "b": "verb_forms.person_number_agreement",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents.",
+      "rationale": "No definitional dependency."
+    },
+    {
+      "a": "determiners.quantity_expressions",
+      "b": "tense_aspect.present_simple",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents.",
+      "rationale": "No definitional dependency."
+    },
+    {
+      "a": "questions.wh_questions",
+      "b": "determiners.possessives",
+      "relation": "independent",
+      "conditional": false,
+      "basis": "Different constituents.",
+      "rationale": "No definitional dependency."
+    }
+  ]
+}
