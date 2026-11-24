@@ -1,0 +1,28 @@
+{
+  "classification_protocol_sha256_field_holds": "production_protocol_fingerprint (not the G3.1 fingerprint)",
+  "event_id_canonical_item_hash_content_key_prompt_key_are_distinct_identities": true,
+  "example_identity": {
+    "classification_protocol_sha256": "253a64848842fd2e156dfc3a75673bdd5043838b903cf32a3b43af8b6443c4a7",
+    "model_identifier": "haiku-alias-native-agent",
+    "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+    "prompt_key": "<prompt_key>",
+    "schema_version": "source-label-cache-v1",
+    "taxonomy_sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081"
+  },
+  "example_key": "bea505ce2192bb5d08459f47de5fbf4c0f9934ce26e76d36de5765dc4d1b0b40",
+  "identity_fields": [
+    "schema_version",
+    "prompt_key",
+    "taxonomy_sha256",
+    "classification_protocol_sha256",
+    "output_schema_sha256",
+    "model_identifier"
+  ],
+  "isolation_rules": [
+    "no C0.6.3, G2, G3 or G3.1-FC annotation is read, promoted or reused",
+    "a changed taxonomy, protocol, schema or model produces a different key",
+    "the monitoring pass never reads or writes the production cache"
+  ],
+  "key": "classification_cache_key = SHA-256(canonical JSON of the six identity fields)",
+  "schema_version": "source-label-cache-v1"
+}

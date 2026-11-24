@@ -1,0 +1,236 @@
+{
+  "execution_state": {
+    "artifact_fingerprints": {
+      "production_protocol_fingerprint": "253a64848842fd2e156dfc3a75673bdd5043838b903cf32a3b43af8b6443c4a7",
+      "semantic_contract_sha256": "fab8cbb8e1d649f644a16d54530d8868bbea277a97141f4dc5512fc30712624d"
+    },
+    "artifact_paths": {
+      "production_cache_contract": "configs/c064/scale/production_cache_contract.json",
+      "production_protocol": "configs/c064/scale/production_protocol.json",
+      "restricted_ledger_and_cache": "data/processed/m1_1_c064_scale/production/production_store.sqlite (git-ignored)",
+      "restricted_plans": "data/processed/m1_1_c064_scale/plans/ (git-ignored)"
+    },
+    "authorization_records": {
+      "A1": {
+        "blockers": [
+          "authorize_A1_SLAM is not True",
+          "noncommercial_academic_purpose is not True",
+          "required_attribution_preserved is not True",
+          "external_processing_conditions_verified is not True",
+          "confirmation has no provenance (source and statement)"
+        ],
+        "status": "NOT_AUTHORIZED"
+      },
+      "A2": {
+        "blockers": [
+          "authorize_A2_STAPLE is not True",
+          "noncommercial_academic_purpose is not True",
+          "required_attribution_preserved is not True",
+          "external_processing_conditions_verified is not True",
+          "confirmation has no provenance (source and statement)"
+        ],
+        "status": "NOT_AUTHORIZED"
+      },
+      "B": {
+        "blockers": [
+          "phase B (reserved SLAM prompts) is DEFERRED and refused in this stage"
+        ],
+        "status": "DEFERRED"
+      }
+    },
+    "final_counts": {
+      "A1": {
+        "blockers": [
+          "authorize_A1_SLAM is not True",
+          "noncommercial_academic_purpose is not True",
+          "required_attribution_preserved is not True",
+          "external_processing_conditions_verified is not True",
+          "confirmation has no provenance (source and statement)"
+        ],
+        "budget": {
+          "maximum_requested_outputs": 5353,
+          "maximum_technical_retry_outputs": 255,
+          "monitoring_outputs": 0,
+          "primary_outputs": 5098
+        },
+        "inflight": 0,
+        "inventory": {
+          "canonical_exercises": 9581,
+          "events": 535638,
+          "reserved_only_prompts": 300,
+          "students": 1815,
+          "unique_prompts": 5098
+        },
+        "note": "NOT EXECUTED: no corpus text was transmitted and no model was invoked",
+        "pending": 5098,
+        "phase": "A1",
+        "quarantined": 0,
+        "requested_outputs": 0,
+        "status": "NOT_AUTHORIZED",
+        "technical_retries": 0,
+        "unique_prompts": 5098,
+        "valid_classified": 0,
+        "valid_none": 0
+      },
+      "A2": {
+        "blockers": [
+          "authorize_A2_STAPLE is not True",
+          "noncommercial_academic_purpose is not True",
+          "required_attribution_preserved is not True",
+          "external_processing_conditions_verified is not True",
+          "confirmation has no provenance (source and statement)"
+        ],
+        "budget": {
+          "maximum_requested_outputs": 5275,
+          "maximum_technical_retry_outputs": 250,
+          "monitoring_outputs": 25,
+          "primary_outputs": 5000
+        },
+        "inflight": 0,
+        "inventory": {
+          "accepted_translations": 654625,
+          "canonical_exercises": 5000,
+          "unique_prompts": 5000
+        },
+        "note": "NOT EXECUTED: no corpus text was transmitted and no model was invoked",
+        "pending": 5000,
+        "phase": "A2",
+        "quarantined": 0,
+        "requested_outputs": 0,
+        "status": "NOT_AUTHORIZED",
+        "technical_retries": 0,
+        "unique_prompts": 5000,
+        "valid_classified": 0,
+        "valid_none": 0
+      }
+    },
+    "known_limitations": [
+      "no production annotation exists; frequency/density/co-occurrence/coverage analyses were not produced",
+      "model identity is requested-alias only; the harness exposes no verified version",
+      "annotation status will remain AI_ASSISTED_ONLY; no human gold validation",
+      "v2.1 was never run on real STAPLE prompts (hence the monitored startup batch)"
+    ],
+    "phase_B": "DEFERRED",
+    "qa_verdict": {
+      "mypy_strict": true,
+      "pytest": true,
+      "ruff_check": true,
+      "scale_tests": true,
+      "uv_lock_check": true
+    },
+    "researcher_confirmations_recorded": false,
+    "stage": "pre-execution complete; production not executed"
+  },
+  "production_manifest_fingerprint": "217a0c55c4b803b873f65c9337f80c5849590fb8c745cf00994506278fd32a40",
+  "semantic": {
+    "base_git_commit": "5ab3bde",
+    "batch_plan_fingerprints": {
+      "A1": "d24cdc74cb9fd9bcacc1d60a1ffd3c1e68808a21a846530b4832b6e51ff6768e",
+      "A2": "ca223f125b1625b5465da4b90342fe4c0ec9957a9ccadc8bd3cf10f7cdb123c3",
+      "A2_monitor": "7eb050c69d3fdacbf6831b7f5a8ae328071c7e4ff5d4f5f7d30a316fb9f5dfe6"
+    },
+    "batching_policy": {
+      "a1_expected_primary_batches": 204,
+      "a2_expected_primary_batches": 200,
+      "ordering": "ascending SHA-256 of '<seed>|<prompt_key>'; batch ids are SHA-256 of the ordered member keys",
+      "unit": "language-homogeneous batch of at most 25 unique prompts"
+    },
+    "execution_budget": {
+      "A1": {
+        "maximum_requested_outputs": 5353,
+        "maximum_technical_retry_outputs": 255,
+        "monitoring_outputs": 0,
+        "primary_outputs": 5098
+      },
+      "A2": {
+        "maximum_requested_outputs": 5275,
+        "maximum_technical_retry_outputs": 250,
+        "monitoring_outputs": 25,
+        "primary_outputs": 5000
+      },
+      "additional_paid_inference_expenditure_usd": 0.0,
+      "combined": {
+        "absolute_maximum_requested_outputs": 10628,
+        "maximum_technical_retries": 505,
+        "monitoring_classifications": 25,
+        "primary_classifications": 10098
+      },
+      "counting_rule": "requested outputs (including failed, truncated or interrupted requests) are counted, not only validated responses",
+      "retry_budget_transfer_between_phases": "forbidden without explicit researcher authorisation"
+    },
+    "expected_primary_batches": {
+      "A1": 204,
+      "A2": 200
+    },
+    "g1_semantic_fingerprint": "5942a942bd78fc4e3c40ec4e2f26089ad8d44af7fe197bf97c6b5723cd15ead3",
+    "manifest_version": "c064-scale-production-manifest-v1",
+    "model_configuration": {
+      "execution_mechanism": "native Claude Code Agent tool, model=haiku, researcher's subscription (no API key, no paid API)",
+      "model_identifier_for_cache": "haiku-alias-native-agent",
+      "requested_alias": "haiku",
+      "requested_model": "Claude Haiku 5.5 (intended)",
+      "verification_limitation": "the harness exposes no verified model version; only the alias request and the worker's self-declaration are recorded"
+    },
+    "output_schema_fingerprint": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+    "phase_A1_inventory": {
+      "dataset": "SLAM",
+      "direction": "es_to_en",
+      "prompt_key_set_sha256": "9fa70f8efc22db6558c814d236072edd0db926f72159235d06f36e70c534e443",
+      "reconciliation": {
+        "canonical_exercises": 9581,
+        "events": 535638,
+        "reserved_only_prompts": 300,
+        "students": 1815,
+        "unique_prompts": 5098
+      },
+      "release": "20190204",
+      "track": "en_es",
+      "unique_training_present_prompts": 5098
+    },
+    "phase_A2_inventory": {
+      "dataset": "STAPLE",
+      "direction": "en_to_pt",
+      "prompt_key_set_sha256": "c6b98f7ce8861808c434dc4fbfc6750ad99073fc922be13d378714d6ddfe18a5",
+      "reconciliation": {
+        "accepted_translations": 654625,
+        "canonical_exercises": 5000,
+        "unique_prompts": 5000
+      },
+      "release": "2020",
+      "subset": "en_pt",
+      "unique_prompts": 5000
+    },
+    "phase_B_status": {
+      "classified": 0,
+      "reserved_only_prompts": 300,
+      "reserved_prompt_key_set_sha256": "8c40832ad8d27d8ab467dacfd383dead65c3dcf0e02f2e2c991684d737811951",
+      "status": "DEFERRED"
+    },
+    "production_protocol_fingerprint": "253a64848842fd2e156dfc3a75673bdd5043838b903cf32a3b43af8b6443c4a7",
+    "retry_policy": {
+      "allowed_for": [
+        "invalid_schema",
+        "invalid_evidence",
+        "missing_output",
+        "execution_failure"
+      ],
+      "forbidden_for": "valid predictions that are unexpected, or retries to obtain preferred subject frequencies",
+      "maximum_attempts_per_item_and_pass": 2,
+      "quarantine_after": "two failed attempts; both failures are preserved",
+      "retry_granularity": "only the items that failed; a complete batch is never repeated because individual items failed"
+    },
+    "sampling_and_monitoring_policy": {
+      "criteria_fingerprint": "f2b6578b61f21d8f5fc477da1fffdf619a9b7208b4eb45726c7a406d615ceb75",
+      "sample_keys_sha256": "efea69a9f5d642f27bc51c78dd0d6ade6921e9ff6f3d33ee99f43dd94998ac2a",
+      "seed": "c064-scale-a2-monitor-v1"
+    },
+    "semantic_contract_sha256": "fab8cbb8e1d649f644a16d54530d8868bbea277a97141f4dc5512fc30712624d",
+    "taxonomy_sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+    "taxonomy_version": "c064-shared-es-en-v2.1",
+    "validated_baseline_protocol": {
+      "classification_protocol_sha256": "742fa575e2d2ee6fdb493475b2263b9500ca500adfc0133c3bb67b2a9cc17bd1",
+      "stage": "G3.1-FC",
+      "validation_manifest_sha256": "0121437d2692dab3bb2a31e2f7bd1b4f9db927d2c5c832a1424075a0d7ddc72f"
+    }
+  }
+}

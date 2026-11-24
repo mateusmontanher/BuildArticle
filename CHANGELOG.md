@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.4 / Scale - production annotation infrastructure; production NOT executed; see docs/m1_1_c064_scale_implementation.md)
+
+- `buildarticle.data.c064.scale`: production protocol `c064-source-only-haiku-v2-production-1` (semantic contract of the G3.1
+  protocol verified unchanged; new fingerprint because the G3.1 fingerprint hashes retry budgets), per-corpus authorisation gate
+  (A1/A2 independent, phase B always refused), transactional SQLite ledger + `source-label-cache-v1` production cache,
+  supervisor with checkpoint/resume/halt, A2 monitoring design, materialisation/statistics functions, CLI, independent
+  recomputation and review-bundle tooling; `tests/test_c064_scale.py` (32 mocked tests). No corpus text was transmitted
+  (no researcher confirmation recorded): A1 and A2 are NOT_AUTHORIZED, phase B DEFERRED, incremental cost US$ 0.00.
+
 ### Added (M1.1 Gate C0.6.4 / G3 - final adjudication, taxonomy refinement, targeted/independent validation and readiness; see docs/m1_1_c064_g3_implementation.md)
 
 - Adjudication ledger of the 40 G2 provisional reference prompts and the 18 disputed-label records (AI-assisted; blinded A1
