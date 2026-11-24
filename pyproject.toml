@@ -54,4 +54,7 @@ pt-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/do
 # C0.6.3 carries long frozen definitions, Portuguese report prose and docstring headers
 "src/buildarticle/data/c063/*.py" = ["E501"]
 "tests/test_c063_presence.py" = ["E501"]
+# C0.6.4 / G0 audit modules carry wide report tables and long frozen strings
+"src/buildarticle/data/c064/*.py" = ["E501"]
+"tests/test_c064_*.py" = ["E501"]
 

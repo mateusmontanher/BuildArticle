@@ -90,3 +90,6 @@ $RECYCLE.BIN/
 /data/reports/m1_1_c06_REVIEW_BUNDLE.zip
 /data/reports/m1_1_c061_REVIEW_BUNDLE.zip
 /data/reports/m1_1_c063_PRESENCE_REVIEW_BUNDLE.zip
+
+# C0.6.4 / G0 review bundle (SLAM prompt samples; CC BY-NC) stays local
+/data/reports/m1_1_c064_G0_DIRECTION_AUDIT_BUNDLE.zip

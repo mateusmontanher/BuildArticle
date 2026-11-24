@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.4 / G0 - single-direction dataset audit; see docs/m1_1_c064_implementation.md)
+
+- New package `buildarticle.data.c064` (read-only audit; no network, no model calls, USD 0): raw SLAM census by ordered
+  direction (es>en, en>es, en>fr; listening has no text prompt), sequential eligibility funnel, prompt provenance
+  (`observed_original` for 1,184,199 events, 471,472 listening events missing), longitudinal histories, STAPLE inventory
+  (English -> hu/ja/ko/pt/vi only) and SLAM x STAPLE compatibility (no exact match), alternative-bank feasibility.
+- Exact reconciliation with the historical C0 identity map (events, 27,558 canonical hashes, 0 per-event hash mismatches).
+- Independent recomputation by agent A5 (59 groups / 67,617 cells agree, `PASS_WITH_NOTES`); 39 new tests; review bundle
+  `data/reports/m1_1_c064_G0_DIRECTION_AUDIT_BUNDLE.zip`. G1 awaits the researcher; G2/G3 not started.
+- `pyproject.toml`: per-file E501 ignore for `c064` modules and tests.
+
 ### Added (M1.1 Gate C0.6.3 - presence-based linguistic labeling; see docs/m1_1_c063_implementation.md)
 
 - New package `buildarticle.data.c063` and taxonomy `linguistic-presence-c063-v1` (same 38 subject IDs, definitions
