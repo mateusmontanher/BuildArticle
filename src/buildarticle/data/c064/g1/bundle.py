@@ -266,13 +266,23 @@ def verify_zip(zip_path: Path, root: Path, out: Path) -> dict[str, Any]:
         ref_hits = [n for n, t in texts.items() if refs & set(token.findall(t))]
         result["checks"]["no_student_pseudonyms"] = not ref_hits
         result["student_pseudonym_hits"] = ref_hits
-        event_hits = [n for n, t in texts.items() if "slam.en_es.a." in t]
+        # real event ids look like slam.en_es.a.<10+ id characters>; documentation placeholders
+        # such as 'slam.en_es.a.<encoded native id>' or '...a.N{n:09d}' do not match
+        event_id = re.compile(r"slam\.en_es\.a\.[A-Za-z0-9_.\-]{8,}")
+        event_hits = [n for n, t in texts.items() if event_id.search(t)]
         result["checks"]["no_event_level_identifiers"] = not event_hits
-        result["checks"]["no_outcome_artifacts"] = not [
+        result["event_id_hits"] = event_hits
+        # an outcome table has both an event_id and a Y_error column in its header
+        outcome_tables = [
             n
-            for n in names
-            if "outcome" in n.lower() and not n.endswith("train_outcome_summary.csv")
+            for n, t in texts.items()
+            if n.endswith(".csv")
+            and {"event_id", "Y_error"} <= set(t.split("\n", 1)[0].strip().split(","))
         ]
+        result["checks"]["no_outcome_tables"] = not outcome_tables and not [
+            n for n in names if "slam_train_outcomes" in n
+        ]
+        result["outcome_table_hits"] = outcome_tables
         secret = re.compile(r"(sk-[A-Za-z0-9]{20,}|API_KEY\s*=\s*[A-Za-z0-9_\-]{12,})")
         result["checks"]["no_secrets"] = not any(secret.search(t) for t in texts.values())
         # cross-artifact consistency: manifest vs csv vs report
