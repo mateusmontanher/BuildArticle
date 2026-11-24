@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.4 / G1 - definitive dataset selection and materialization; see docs/m1_1_c064_g1_implementation.md)
+
+- New package `buildarticle.data.c064.g1` materializing the approved scope: SLAM 20190204 `en_es` (es->en,
+  `reverse_translate`/`reverse_tap`, lesson/practice/test, no minimum history) with the frozen `split-v1`, a training-only
+  `Y_error` artifact, per-split event indexes, canonical exercise catalog, `prompt-identity-v1` prompt inventory and
+  item->prompt map, plus the STAPLE `en_pt` exercise bank (no students or outcomes). Manifest `g1-selection-v1` with a
+  semantic fingerprint; held-out (validation/test) labels are never decoded (instrumented, tested).
+- No classification, labeling, training or network use; G2/G3 not started. 21 new tests; review bundle
+  `data/reports/m1_1_c064_G1_SELECTION_REVIEW_BUNDLE.zip`.
+- `pyproject.toml`: per-file E501 ignore for the `c064/g1` modules.
+
 ### Added (M1.1 Gate C0.6.4 / G0 - single-direction dataset audit; see docs/m1_1_c064_implementation.md)
 
 - New package `buildarticle.data.c064` (read-only audit; no network, no model calls, USD 0): raw SLAM census by ordered
