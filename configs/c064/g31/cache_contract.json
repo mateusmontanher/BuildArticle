@@ -1,0 +1,28 @@
+{
+  "example_identity": {
+    "classification_protocol_sha256": "742fa575e2d2ee6fdb493475b2263b9500ca500adfc0133c3bb67b2a9cc17bd1",
+    "model_identifier": "haiku-alias-native-agent",
+    "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+    "prompt_key": "<prompt_key>",
+    "schema_version": "source-label-cache-v1",
+    "taxonomy_sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081"
+  },
+  "example_key": "bf3b5d19e58201dafa158a4117acd6c64f69ee6bd03d138b3cfb915134d6863c",
+  "identity_fields": [
+    "schema_version",
+    "prompt_key",
+    "taxonomy_sha256",
+    "classification_protocol_sha256",
+    "output_schema_sha256",
+    "model_identifier"
+  ],
+  "isolation_rules": [
+    "G2 pilot predictions are never read as G3 predictions: a changed taxonomy, protocol, schema or model produces a different key",
+    "validation passes bypass cache reads and writes; each pass has its own run identities",
+    "promotion of experimental predictions to the production cache is refused",
+    "C0.6.3 reference-based caches are never read, overwritten or reused"
+  ],
+  "key": "classification_cache_key = SHA-256(canonical JSON of the six identity fields); sorted keys, compact separators, UTF-8",
+  "production_cache_state_after_g3": "empty (no entry written)",
+  "schema_version": "source-label-cache-v1"
+}

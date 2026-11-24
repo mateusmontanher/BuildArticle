@@ -1,0 +1,169 @@
+{
+  "change_type_definitions": {
+    "boundary_rule_correction": "the edge with an adjacent subject or a lexical edge case changes or is made explicit; can change model inference at the edge",
+    "definition_clarification": "wording clarified; the qualifying set under the criteria is not intended to change",
+    "documentation_correction": "a statement about the taxonomy or its migration is corrected; classifier-visible text unchanged or unchanged in effect",
+    "evidence_rule_correction": "what must be present in the prompt to assign the subject changes or is made explicit",
+    "limited_semantic_alignment": "the central definition is rewritten to match the observable criteria (criteria unchanged); can change model inference"
+  },
+  "changed_subjects": [
+    {
+      "change_types": [
+        "documentation_correction"
+      ],
+      "findings": [
+        "N4"
+      ],
+      "inference_effect": false,
+      "set_effect": "documentation_only",
+      "v2_subject_id": "tense_aspect.present_simple"
+    },
+    {
+      "change_types": [
+        "limited_semantic_alignment"
+      ],
+      "findings": [
+        "D2"
+      ],
+      "inference_effect": true,
+      "set_effect": "form_definition_aligned",
+      "v2_subject_id": "tense_aspect.present_progressive"
+    },
+    {
+      "change_types": [
+        "limited_semantic_alignment"
+      ],
+      "findings": [
+        "D3"
+      ],
+      "inference_effect": true,
+      "set_effect": "form_definition_aligned",
+      "v2_subject_id": "tense_aspect.past_simple"
+    },
+    {
+      "change_types": [
+        "limited_semantic_alignment"
+      ],
+      "findings": [
+        "D1"
+      ],
+      "inference_effect": true,
+      "set_effect": "form_definition_aligned",
+      "v2_subject_id": "tense_aspect.future_reference"
+    },
+    {
+      "change_types": [
+        "definition_clarification",
+        "boundary_rule_correction"
+      ],
+      "findings": [
+        "D4"
+      ],
+      "inference_effect": true,
+      "set_effect": "boundary_adjusted",
+      "v2_subject_id": "noun_phrase.attributive_adjective"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction",
+        "evidence_rule_correction"
+      ],
+      "findings": [
+        "N3"
+      ],
+      "inference_effect": true,
+      "set_effect": "boundary_adjusted",
+      "v2_subject_id": "pronouns.object_pronouns"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction",
+        "evidence_rule_correction"
+      ],
+      "findings": [
+        "N3"
+      ],
+      "inference_effect": true,
+      "set_effect": "boundary_adjusted",
+      "v2_subject_id": "pronouns.reflexive_constructions"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction",
+        "documentation_correction"
+      ],
+      "findings": [
+        "N1",
+        "N2"
+      ],
+      "inference_effect": true,
+      "set_effect": "boundary_adjusted",
+      "v2_subject_id": "lexical_phraseology.formulaic_expressions"
+    }
+  ],
+  "classifier_visible_diff_vs_v2": {
+    "en": [
+      "tense_aspect.present_progressive",
+      "tense_aspect.past_simple",
+      "tense_aspect.future_reference",
+      "noun_phrase.attributive_adjective",
+      "pronouns.object_pronouns",
+      "pronouns.reflexive_constructions",
+      "lexical_phraseology.formulaic_expressions"
+    ],
+    "es": [
+      "tense_aspect.present_progressive",
+      "tense_aspect.past_simple",
+      "tense_aspect.future_reference",
+      "noun_phrase.attributive_adjective",
+      "pronouns.object_pronouns",
+      "pronouns.reflexive_constructions",
+      "lexical_phraseology.formulaic_expressions"
+    ]
+  },
+  "derived_from": "c064-shared-es-en-v2",
+  "derived_from_sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+  "equivalence_status_counts": {
+    "language_specific": 5,
+    "shared_equivalent": 13,
+    "shared_with_defined_limitations": 20
+  },
+  "files_sha256": {
+    "conceptual_decisions.md": "c3ec162670e76c7c24d3d50b20f572ac29fb1f5e8ee4998fc262e12881129261",
+    "definition_evidence_alignment.md": "532fbb37ff968128a7d34c527279bb628803af661bbe642f6f9a103b7aa3cb56",
+    "findings_recovery.csv": "cc983a2e30ee34d14b96df5e34807baf782ff7b31590af8f2c356274cf48f929",
+    "independent_review.md": "cb73e8a49f2fdd2603661ceedb4d78f599c5514776d958d2a55068d86fe5b3b9",
+    "n1_n4_resolutions.md": "d6f45797a84b0d4305ae88828ba222e62be67522908f9c054b615d222b4a853d",
+    "shared_subject_equivalence.csv": "25196069077368ab5dbc79f04e7f13b2d0df6a349e48754a654f7ca36972c3ff",
+    "shared_taxonomy.json": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+    "shared_taxonomy.md": "a9076a8f97b4f430ddc2b18da4d7cb5289e0a6a334ff910a018ba21e3e158e12",
+    "taxonomy_errata_matrix.csv": "d1989b619e592432008bb381cc466e1f9d06e745caf174049494b8f455408949",
+    "taxonomy_migration.csv": "ec72ac95f507f4d14a6517214bcfa3bb0fd5b5b7e36e9584c875a743702f1582",
+    "taxonomy_view_en.md": "346599a261e0bd286121ac8f529850146b2b927e32d4331fb0b747c257890de9",
+    "taxonomy_view_es.md": "01b8be009bcfde2e65f22de5407a6275633a6b068f0b2ad6be43e09eb2c41fbb"
+  },
+  "manifest_fingerprint_note": "taxonomy_sha256 is the SHA-256 of shared_taxonomy.json with CRLF folded to LF (same convention as v1 and v2).",
+  "n2_history_check": {
+    "v1_lacks_added_four": true,
+    "v1_names_six_strings": true,
+    "v2_contains_added_four": true,
+    "v2_says_widens_nothing": true
+  },
+  "set_effect_definitions": {
+    "boundary_adjusted": "edge cases may qualify or not qualify differently",
+    "documentation_only": "classifier-visible text unchanged",
+    "form_definition_aligned": "criteria unchanged; qualifying set under the criteria unchanged; classifier-visible concept changed",
+    "none": "no change"
+  },
+  "subject_count": 38,
+  "subject_ids_equal_v2": true,
+  "taxonomy_migration_sha256": "221ca97151abbfa8a044fa2cf1c786f1079109089ffc079f2552c57777287b16",
+  "taxonomy_schema_version": "c064-shared-taxonomy-schema-v2.1",
+  "taxonomy_sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+  "taxonomy_version": "c064-shared-es-en-v2.1",
+  "taxonomy_view_sha256": {
+    "en": "346599a261e0bd286121ac8f529850146b2b927e32d4331fb0b747c257890de9",
+    "es": "01b8be009bcfde2e65f22de5407a6275633a6b068f0b2ad6be43e09eb2c41fbb"
+  },
+  "validation_status": "provisional_ai_reviewed_not_expert_validated"
+}

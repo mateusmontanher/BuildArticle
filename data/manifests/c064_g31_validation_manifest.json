@@ -1,0 +1,39 @@
+{
+  "config_files_sha256": {
+    "acceptance_criteria.json": "325ac9b4c720fa2481ee80b1437179ab778980a27e68d0930b8c155370b5a18a",
+    "cache_contract.json": "6d4eaf52229d9f3cbd45063fb0423c8f4ec2ce671ada830a2cb62ffae81c3a56",
+    "classification_protocol.json": "52fc6da147361ceac33865889080a36a912f0990bba79a09ff777f8dad9443f6",
+    "output_schema.json": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+    "source_only_prompt.txt": "e9c07b2765be00727a96e2b3dcdee18a833967d5b0873df19277ae4f1d0dbdf9"
+  },
+  "fingerprints": {
+    "acceptance_criteria_sha256": "325ac9b4c720fa2481ee80b1437179ab778980a27e68d0930b8c155370b5a18a",
+    "classification_protocol_sha256": "742fa575e2d2ee6fdb493475b2263b9500ca500adfc0133c3bb67b2a9cc17bd1",
+    "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+    "taxonomy_migration_sha256": "221ca97151abbfa8a044fa2cf1c786f1079109089ffc079f2552c57777287b16",
+    "taxonomy_sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+    "taxonomy_version": "c064-shared-es-en-v2.1",
+    "validation_manifest_sha256": "0121437d2692dab3bb2a31e2f7bd1b4f9db927d2c5c832a1424075a0d7ddc72f"
+  },
+  "inference": {
+    "cost_usd": 0.0,
+    "outputs": 40,
+    "retries": 0
+  },
+  "note": "restricted data (prompts, run folders, evidence) stays in data/processed/m1_1_c064_g31 (git-ignored)",
+  "stage": "C0.6.4 / G3.1-FC",
+  "taxonomy_files_sha256": {
+    "conceptual_decisions.md": "c3ec162670e76c7c24d3d50b20f572ac29fb1f5e8ee4998fc262e12881129261",
+    "definition_evidence_alignment.md": "532fbb37ff968128a7d34c527279bb628803af661bbe642f6f9a103b7aa3cb56",
+    "findings_recovery.csv": "cc983a2e30ee34d14b96df5e34807baf782ff7b31590af8f2c356274cf48f929",
+    "independent_review.md": "cb73e8a49f2fdd2603661ceedb4d78f599c5514776d958d2a55068d86fe5b3b9",
+    "n1_n4_resolutions.md": "d6f45797a84b0d4305ae88828ba222e62be67522908f9c054b615d222b4a853d",
+    "shared_subject_equivalence.csv": "25196069077368ab5dbc79f04e7f13b2d0df6a349e48754a654f7ca36972c3ff",
+    "shared_taxonomy.json": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+    "shared_taxonomy.md": "a9076a8f97b4f430ddc2b18da4d7cb5289e0a6a334ff910a018ba21e3e158e12",
+    "taxonomy_errata_matrix.csv": "d1989b619e592432008bb381cc466e1f9d06e745caf174049494b8f455408949",
+    "taxonomy_migration.csv": "ec72ac95f507f4d14a6517214bcfa3bb0fd5b5b7e36e9584c875a743702f1582",
+    "taxonomy_view_en.md": "346599a261e0bd286121ac8f529850146b2b927e32d4331fb0b747c257890de9",
+    "taxonomy_view_es.md": "01b8be009bcfde2e65f22de5407a6275633a6b068f0b2ad6be43e09eb2c41fbb"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "criteria_version": "c064-g31-acceptance-v1",
+  "errata_resolution": {
+    "findings_resolved_in_taxonomy": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "no_new_material_conceptual_contradiction": "independent review A2c verdict FREEZE",
+    "subject_ids_preserved": 38
+  },
+  "nature": "operational criteria for a small targeted regression test of the v2.1 errata; not population-level accuracy, not an independent replication of G3, not comparable to the G3 aggregate thresholds; passing them says nothing about human-validated accuracy or cross-language predictive transfer",
+  "no_retrospective_modification": true,
+  "paired_historical_comparison": "real prompts with a G3 valid output in both passes are compared per subject under test: corrected / preserved / expected_semantic_change / regressed / unresolved",
+  "regression_controls": {
+    "gender_number_agreement_inter_pass_disagreements": {
+      "op": "==",
+      "scope": "prompts G31-R05, G31-R06, G31-F09 (the only ones with a gender_number_agreement expectation)",
+      "value": 0
+    },
+    "single_pass_control_deviations": "reported individually and reviewed; not an automatic failure",
+    "stable_control_regressions": {
+      "definition": "a control expectation violated in both passes of the same prompt",
+      "op": "==",
+      "value": 0
+    }
+  },
+  "sample": {
+    "absolute_output_ceiling": 44,
+    "distinct_prompts": 20,
+    "paid_api_spend_usd": 0,
+    "planned_outputs": 40,
+    "retry_output_ceiling": 4
+  },
+  "status": "frozen_before_inference",
+  "structural": {
+    "first_attempt_structural_validity": {
+      "basis": "strict validity of the model output as returned",
+      "op": ">=",
+      "value": 0.95
+    },
+    "invalid_subject_ids": {
+      "op": "==",
+      "value": 0
+    },
+    "language_inapplicable_assignments": {
+      "op": "==",
+      "value": 0
+    },
+    "post_retry_structural_validity": {
+      "op": "==",
+      "value": 1.0
+    },
+    "unresolved_material_evidence_defects": {
+      "op": "==",
+      "value": 0
+    }
+  },
+  "targeted_semantic_validation": {
+    "ambiguous_cases": "reported separately; never counted as failures",
+    "complete_multilabel_set_equality_required": false,
+    "critical_expectation_compliance": {
+      "op": "==",
+      "unit": "(prompt, pass, expectation) for non-ambiguous critical expectations; both passes evaluated",
+      "value": 1.0
+    },
+    "finding_resolved_in_validation_iff": "every critical expectation related to the finding is met in both passes"
+  }
+}
