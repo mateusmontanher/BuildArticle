@@ -1,0 +1,105 @@
+{
+  "batching": {
+    "ordering": "ascending SHA-256 of '<seed>|pass<k>|<unit_id>' so that the two passes differ in order and batch membership",
+    "unit": "language- and kind-homogeneous batch of at most 25 prompts",
+    "within_batch_independence": "outputs inside one invocation are NOT statistically independent invocations"
+  },
+  "cache": {
+    "production_cache_state": "empty; no G3 prediction is promoted",
+    "production_promotion": "refused until the researcher authorises scale execution",
+    "validation_passes_bypass_cache": true
+  },
+  "classification_objective": "Identify all taxonomy contents present in the exercise prompt. If none apply, return none.",
+  "classification_protocol_sha256": "a984a1a9dc4f72963cc1d01d38e86668a45d41357811ddfff684a655e5930a5a",
+  "classification_target": "original exercise prompt only (never a translation, reference, student answer, intention or inferred cause)",
+  "duplicate_subject_canonicalization": {
+    "motivation": "all four G2 invalid_schema outputs were duplicated subject_id entries with disjoint evidence",
+    "reporting": "validity is reported strict (as returned, G2 rule) and canonical (after the rule); the readiness criteria are evaluated on strict validity",
+    "rule": "duplicate-subject-merge-v1: entries with the same subject_id are merged in first-occurrence position; their evidence arrays are concatenated in order and exact duplicate evidence texts are dropped; no other field or entry is modified",
+    "scope": "only entries that share a subject_id; no label is added, removed or changed and no evidence is discarded except an exact repeated evidence text"
+  },
+  "input_contract": {
+    "allowed_fields": [
+      "item_id",
+      "original_prompt",
+      "prompt_language"
+    ],
+    "conceptual_input": {
+      "original_prompt": "text",
+      "prompt_language": "es|en"
+    },
+    "item_id_note": "opaque, run-local, derived from a hash; carries no dataset, key, split or order information"
+  },
+  "model": {
+    "execution_mechanism": "native Claude Code Agent tool, model=haiku, researcher's subscription (no API key, no paid API)",
+    "model_identifier_for_cache": "haiku-alias-native-agent",
+    "observable_model_policy": "the worker's self-reported model id is recorded per run in the ledger; the harness does not expose a verified version, so the claim is limited to 'model alias haiku requested' plus the worker's self-declaration",
+    "requested_alias": "haiku",
+    "requested_model": "Claude Haiku 5.5 (intended)"
+  },
+  "output": {
+    "model_statuses": [
+      "classified",
+      "none"
+    ],
+    "none_semantics": "a valid 'none' requires a valid output with empty subjects; missing or invalid outputs are never counted as none",
+    "offset_convention": "code points of the NFC prompt; start inclusive; end exclusive; derived by the orchestrator from verbatim evidence text",
+    "orchestrator_failure_statuses": [
+      "missing_input",
+      "unsupported_language",
+      "invalid_schema",
+      "invalid_evidence",
+      "execution_failure"
+    ],
+    "schema_version": "c064-source-only-output-v1"
+  },
+  "prohibited": [
+    "Jev",
+    "ensembles",
+    "hierarchical routing",
+    "embedding or spaCy classifiers",
+    "semantic voting",
+    "secondary correction",
+    "confidence routing",
+    "automatic subject discovery",
+    "primary-subject selection",
+    "maximum tag count"
+  ],
+  "prompt_file": "configs/c064/g3/source_only_prompt.txt",
+  "prompt_sha256": "e9c07b2765be00727a96e2b3dcdee18a833967d5b0873df19277ae4f1d0dbdf9",
+  "protocol_version": "c064-source-only-haiku-v2",
+  "retry_policy": {
+    "absolute_maximum_outputs": 228,
+    "allowed_for": [
+      "invalid_schema",
+      "invalid_evidence",
+      "missing_output",
+      "execution_failure"
+    ],
+    "forbidden_for": "valid predictions whose labels merely look wrong",
+    "initial_invalid_responses_preserved": true,
+    "maximum_retry_outputs": 12,
+    "not_retried": "outputs that become valid after canonicalization; valid predictions that disagree with expected labels",
+    "planned_outputs_maximum": 216
+  },
+  "structural_validity_is_not_linguistic_correctness": true,
+  "supersedes": "c064-source-only-haiku-v1 (G2, immutable)",
+  "taxonomy": {
+    "language_view_sha256": {
+      "en": "e42c0dc4763b3636b74c19be2f5739ae4eae19ad7325c0426a565d4164857b04",
+      "es": "89d1acad998cd360b1ced8cf0d638ed0cd313d2d74218ba75ccedc7fe67ea1bc"
+    },
+    "sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+    "version": "c064-shared-es-en-v2"
+  },
+  "validation": [
+    "schema correctness and unsupported-field rejection",
+    "valid subject IDs",
+    "applicability of the subject to the prompt language",
+    "evidence text is a verbatim slice of the original prompt (NFC, case-sensitive)",
+    "none handling",
+    "association with the opaque item id of the input",
+    "consistency with the frozen taxonomy version and hash"
+  ],
+  "worker_task_template_sha256": "37b855b4a2f3391769d25b02fa8fe5bd74cc90b5ea55289c12b32fc682fc003d"
+}

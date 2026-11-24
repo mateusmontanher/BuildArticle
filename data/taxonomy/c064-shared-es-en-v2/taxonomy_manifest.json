@@ -1,0 +1,199 @@
+{
+  "change_type_definitions": {
+    "boundary_rule_correction": "the boundary with an adjacent subject or a lexical edge case changes the qualifying set at the edge",
+    "clarification": "wording or examples only; the set of prompts that qualify is unchanged",
+    "eligibility_change": "a recommendation-eligibility flag value changes; never inferred from frequency",
+    "evidence_rule_correction": "what must be present in the prompt to assign the subject changes",
+    "renamed_subject": "the ID/name changes; the migration matrix maps it to its v1 ID",
+    "semantic_change": "the concept the ID denotes changes"
+  },
+  "changed_subjects": [
+    {
+      "change_types": [
+        "clarification"
+      ],
+      "set_effect": "none",
+      "v1_subject_id": "tense_aspect.present_simple",
+      "v2_subject_id": "tense_aspect.present_simple"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction"
+      ],
+      "set_effect": "boundary_adjusted",
+      "v1_subject_id": "tense_aspect.future_reference",
+      "v2_subject_id": "tense_aspect.future_reference"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction"
+      ],
+      "set_effect": "narrowed",
+      "v1_subject_id": "modality_mood.conditional_hypothetical",
+      "v2_subject_id": "modality_mood.conditional_hypothetical"
+    },
+    {
+      "change_types": [
+        "clarification"
+      ],
+      "set_effect": "none",
+      "v1_subject_id": "verb_forms.person_number_agreement",
+      "v2_subject_id": "verb_forms.person_number_agreement"
+    },
+    {
+      "change_types": [
+        "renamed_subject",
+        "semantic_change",
+        "boundary_rule_correction"
+      ],
+      "set_effect": "narrowed",
+      "v1_subject_id": "verb_forms.copula_auxiliary_selection",
+      "v2_subject_id": "verb_forms.copula_selection"
+    },
+    {
+      "change_types": [
+        "evidence_rule_correction",
+        "boundary_rule_correction"
+      ],
+      "set_effect": "boundary_adjusted",
+      "v1_subject_id": "noun_phrase.gender_number_agreement",
+      "v2_subject_id": "noun_phrase.gender_number_agreement"
+    },
+    {
+      "change_types": [
+        "clarification"
+      ],
+      "set_effect": "none",
+      "v1_subject_id": "noun_phrase.plural_formation",
+      "v2_subject_id": "noun_phrase.plural_formation"
+    },
+    {
+      "change_types": [
+        "renamed_subject",
+        "boundary_rule_correction",
+        "eligibility_change"
+      ],
+      "set_effect": "boundary_adjusted",
+      "v1_subject_id": "noun_phrase.adjective_placement",
+      "v2_subject_id": "noun_phrase.attributive_adjective"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction",
+        "clarification"
+      ],
+      "set_effect": "narrowed",
+      "v1_subject_id": "determiners.articles",
+      "v2_subject_id": "determiners.articles"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction"
+      ],
+      "set_effect": "narrowed",
+      "v1_subject_id": "determiners.quantity_expressions",
+      "v2_subject_id": "determiners.quantity_expressions"
+    },
+    {
+      "change_types": [
+        "clarification"
+      ],
+      "set_effect": "none",
+      "v1_subject_id": "pronouns.subject_pronouns",
+      "v2_subject_id": "pronouns.subject_pronouns"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction"
+      ],
+      "set_effect": "broadened",
+      "v1_subject_id": "pronouns.reflexive_constructions",
+      "v2_subject_id": "pronouns.reflexive_constructions"
+    },
+    {
+      "change_types": [
+        "evidence_rule_correction"
+      ],
+      "set_effect": "broadened",
+      "v1_subject_id": "pronouns.formal_informal_address",
+      "v2_subject_id": "pronouns.formal_informal_address"
+    },
+    {
+      "change_types": [
+        "clarification"
+      ],
+      "set_effect": "none",
+      "v1_subject_id": "prepositions.place_time_direction",
+      "v2_subject_id": "prepositions.place_time_direction"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction"
+      ],
+      "set_effect": "broadened",
+      "v1_subject_id": "prepositions.verb_governed",
+      "v2_subject_id": "prepositions.verb_governed"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction",
+        "clarification"
+      ],
+      "set_effect": "boundary_adjusted",
+      "v1_subject_id": "clause_structure.infinitive_gerund_complements",
+      "v2_subject_id": "clause_structure.infinitive_gerund_complements"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction",
+        "clarification"
+      ],
+      "set_effect": "boundary_adjusted",
+      "v1_subject_id": "lexical_phraseology.formulaic_expressions",
+      "v2_subject_id": "lexical_phraseology.formulaic_expressions"
+    },
+    {
+      "change_types": [
+        "boundary_rule_correction"
+      ],
+      "set_effect": "broadened",
+      "v1_subject_id": "lexical_phraseology.numbers_dates_time",
+      "v2_subject_id": "lexical_phraseology.numbers_dates_time"
+    }
+  ],
+  "derived_from": "c064-shared-es-en-v1",
+  "derived_from_sha256": "a241ce56b85fdfdaba83024878f07c7e2a0b0ace46602b25cc7621c7b764fbee",
+  "equivalence_status_counts": {
+    "language_specific": 5,
+    "shared_equivalent": 13,
+    "shared_with_defined_limitations": 20
+  },
+  "files_sha256": {
+    "conceptual_decisions.md": "328b822f6a24313ea3f059daf653e3e0ea1a7940b4cb287bc069ceb94c3d8aa3",
+    "gender_number_agreement_review.md": "83f8bd8c65bf1f8f5f5648d8a9d1be79bd422f582bf27ec207f7286646f5844c",
+    "shared_subject_equivalence.csv": "c3c9b151931968a64a665434f2cbeea5a07c431a22e9ff2d1f933011f9b0a88f",
+    "shared_taxonomy.json": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+    "shared_taxonomy.md": "66a44adad610de3743ea2a5174011b3c855c47aa4e9cefdf0517bd4727e1c8d4",
+    "taxonomy_migration.csv": "ec5520201fca57d893826b5360baa96d4021c389a0d2ced5b974aecfd139f013",
+    "taxonomy_view_en.md": "e42c0dc4763b3636b74c19be2f5739ae4eae19ad7325c0426a565d4164857b04",
+    "taxonomy_view_es.md": "89d1acad998cd360b1ced8cf0d638ed0cd313d2d74218ba75ccedc7fe67ea1bc"
+  },
+  "manifest_fingerprint_note": "taxonomy_sha256 is the SHA-256 of shared_taxonomy.json with CRLF folded to LF (same convention as v1).",
+  "spanish_only_subjects": [
+    "modality_mood.subjunctive",
+    "noun_phrase.gender_number_agreement",
+    "prepositions.preposition_article_contraction",
+    "pronouns.formal_informal_address",
+    "verb_forms.copula_selection"
+  ],
+  "subject_count": 38,
+  "taxonomy_migration_sha256": "c6443e1627fde209ca5be9a10caf47d48cdc54a4635b5887ff920f5064948719",
+  "taxonomy_schema_version": "c064-shared-taxonomy-schema-v2",
+  "taxonomy_sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+  "taxonomy_version": "c064-shared-es-en-v2",
+  "taxonomy_view_sha256": {
+    "en": "e42c0dc4763b3636b74c19be2f5739ae4eae19ad7325c0426a565d4164857b04",
+    "es": "89d1acad998cd360b1ced8cf0d638ed0cd313d2d74218ba75ccedc7fe67ea1bc"
+  },
+  "validation_status": "provisional_ai_reviewed_not_expert_validated"
+}

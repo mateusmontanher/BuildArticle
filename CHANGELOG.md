@@ -5,6 +5,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.4 / G3 - final adjudication, taxonomy refinement, targeted/independent validation and readiness; see docs/m1_1_c064_g3_implementation.md)
+
+- Adjudication ledger of the 40 G2 provisional reference prompts and the 18 disputed-label records (AI-assisted; blinded A1
+  re-annotation + supervisor adjudication), `gender_number_agreement` review and an immutable refined taxonomy
+  `c064-shared-es-en-v2` (v1 untouched) with migration matrix, change types and shared-subject equivalence record
+  (`data/taxonomy/c064-shared-es-en-v2/`).
+- Classification protocol v2 (`configs/c064/g3/`): stronger duplicate-subject instruction plus deterministic canonicalization
+  (strict and canonical validity both reported), predeclared acceptance criteria frozen before inference.
+- Package `buildarticle.data.c064.g3`: fresh independent sample (30 SLAM es + 30 STAPLE en), targeted regression set, bilingual
+  diagnostic re-run, blinded fresh reference, metrics with prompt-level bootstrap intervals, readiness verdicts, full-corpus
+  execution plan with idempotent checkpoint/resume (mocks only), offline-reproducible review bundle without restricted text.
+- 216 Haiku outputs (budget 228), no retries, US$0; no full-corpus run, no training, no cache promotion, no push.
+- `pyproject.toml`: per-file E501 ignores for the `c064/g3` modules and tests.
 ### Added (M1.1 Gate C0.6.4 / G2 - shared es/en taxonomy, source-only classification and controlled pilot; see docs/m1_1_c064_g2_implementation.md)
 
 - Shared taxonomy `c064-shared-es-en-v1` (38 historical IDs preserved; 13 shared_equivalent, 20 shared_with_defined_limitations,

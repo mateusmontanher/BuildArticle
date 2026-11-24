@@ -1,0 +1,237 @@
+{
+  "budget": {
+    "absolute_maximum_outputs": 228,
+    "planned_outputs_maximum": 216,
+    "technical_retry_outputs_maximum": 12
+  },
+  "classifier_criteria_fresh_sample": {
+    "combined_exact_set_agreement_between_passes": {
+      "op": ">=",
+      "value": 0.75
+    },
+    "combined_mean_jaccard_between_passes": {
+      "op": ">=",
+      "value": 0.9
+    },
+    "combined_micro_f1_vs_fresh_provisional_reference": {
+      "evaluated_on": "strict interpretation (uncertain reference subjects treated as absent), pooled over the two passes; the uncertainty-aware value is reported alongside; the confidence interval resamples distinct prompts",
+      "op": ">=",
+      "value": 0.9
+    },
+    "first_attempt_structural_validity": {
+      "evaluated_on": "strict validity (output exactly as returned, G2 rule), pooled over the two passes (120 outputs); canonical validity is reported alongside",
+      "op": ">=",
+      "value": 0.95
+    },
+    "mean_jaccard_per_language": {
+      "op": ">=",
+      "value": 0.85
+    },
+    "no_material_systematic_error_in_a_shared_candidate_subject": {
+      "rule": "a shared-candidate subject with at least 3 reference-positive prompts and recall < 0.5, or with at least 3 predicted-positive prompts and precision < 0.5 (pooled over passes), is flagged; any flagged subject prevents the verdict SUFFICIENT_FOR_PROVISIONAL_SCALE"
+    },
+    "post_retry_structural_validity": {
+      "op": "==",
+      "value": 1.0
+    }
+  },
+  "criteria_version": "c064-g3-acceptance-v1",
+  "diagnostic_criteria": {
+    "evaluated_against": "diagnostic_expected_labels_v2 (versioned; v1 expectations untouched); pooled over the two passes",
+    "expected_shared_concept_recovery": {
+      "op": ">=",
+      "value": 0.95
+    },
+    "prohibited_subject_assignment_rate": {
+      "op": "<=",
+      "value": 0.05
+    }
+  },
+  "frozen_inputs": {
+    "classification_protocol_sha256": "a984a1a9dc4f72963cc1d01d38e86668a45d41357811ddfff684a655e5930a5a",
+    "diagnostic_expected_labels_v2_sha256": "a360dd1ec2bd161fb9b514225bfdcaabd0b8f4b9a25fea85352a4823b9924689",
+    "diagnostic_pairs_v2_sha256": "9a1131e7d7408f8407a3b9d49fbf54ba82ec9547d68da3ed73b3aa267d3bc0ae",
+    "independent_validation_manifest_sha256": "ea1b40c2452629c9895bc4a533ff89a9c53fc9c8f1bfbccba30a2706239bf295",
+    "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+    "targeted_validation_manifest_sha256": "26bc2c18895532a1bf81c87c7d0d6a207a6d1126caddbf8accaf0f3722cd92a5",
+    "taxonomy_migration_sha256": "c6443e1627fde209ca5be9a10caf47d48cdc54a4635b5887ff920f5064948719",
+    "taxonomy_sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+    "taxonomy_version": "c064-shared-es-en-v2"
+  },
+  "integrity_requirements": [
+    "no_reserved_outcome_access",
+    "no_target_reference_exposure",
+    "no_student_leakage",
+    "no_g1_mutation",
+    "no_g2_mutation",
+    "no_unauthorized_data_distribution",
+    "no_full_corpus_execution",
+    "no_unauthorized_api_spending",
+    "reproducible_manifests",
+    "complete_adjudication_ledger",
+    "no_unresolved_material_schema_or_evidence_defect"
+  ],
+  "nature": "engineering acceptance criteria proposed for this project; not universal linguistic benchmarks and not statistically proven scientific thresholds; passing them does not establish human-validated linguistic accuracy or predictive transfer",
+  "non_gating_reports": [
+    "targeted regression statuses (resolved/improved/unchanged/regressed/unresolved) on a sample enriched for known problems",
+    "gender_number_agreement before/after comparison",
+    "per-language and per-subject metrics"
+  ],
+  "shared_taxonomy_criteria": [
+    "every_recommended_shared_candidate_has_a_defensible_conceptual_definition",
+    "language_specific_categories_excluded_from_automatic_shared_eligibility",
+    "material_ambiguity_documented_not_hidden",
+    "known_g2_disagreements_adjudicated_or_explicitly_unresolved",
+    "no_systematic_contradiction_between_shared_definitions_and_language_specific_evidence_rules"
+  ],
+  "status": "frozen_before_inference",
+  "verdict_rules": {
+    "engineering_readiness": {
+      "FAIL": "any integrity requirement fails, post-retry validity < 100%, or a material schema/evidence defect is unresolved",
+      "PASS": "all integrity requirements hold, post-retry validity is 100% and strict first-attempt validity meets its threshold",
+      "PASS_WITH_NOTES": "all integrity requirements hold and post-retry validity is 100%, but strict first-attempt validity is below its threshold while canonical first-attempt validity meets it (the shortfall is wholly canonicalizable duplicate-subject entries), or another documented non-blocking engineering note exists"
+    },
+    "gate_verdict": {
+      "G3 COMPLETE WITH BLOCKING FINDINGS": "G3 executed within budget but any of the above does not hold",
+      "G3 COMPLETE — READY FOR RESEARCHER SCALE DECISION": "engineering PASS or PASS_WITH_NOTES, linguistic SUFFICIENT_FOR_PROVISIONAL_SCALE, shared not BLOCKED, integrity and QA hold",
+      "G3 PARTIAL / BLOCKED": "G3 could not be executed within its constraints (budget, licence, integrity)"
+    },
+    "linguistic_annotation_readiness": {
+      "CONDITIONAL": "at least one classifier or diagnostic criterion fails by no more than 0.05 absolute, or a shared-candidate subject is flagged, and no failure is larger",
+      "INSUFFICIENT": "post-retry validity < 100%, or any classifier criterion fails by more than 0.05 absolute",
+      "SUFFICIENT_FOR_PROVISIONAL_SCALE": "every classifier and diagnostic criterion passes and no shared-candidate subject is flagged; always provisional while the reference is AI-assisted"
+    },
+    "scientific_validation_status": {
+      "AI_ASSISTED_ONLY": "no independent qualified human review exists",
+      "HUMAN_REVIEW_COMPLETED": "a qualified human reviewed the references",
+      "HUMAN_REVIEW_PARTIAL": "a qualified human reviewed part of the references"
+    },
+    "shared_recommendation_readiness": {
+      "BLOCKED": "a shared taxonomy criterion fails",
+      "CONCEPTUAL_CONTRACT_READY": "all shared taxonomy criteria hold and no shared-candidate subject is flagged; corpus support (contract items 3-5) is still unmeasured and no final vocabulary is produced",
+      "CONDITIONAL_ON_CORPUS_SUPPORT": "all shared taxonomy criteria hold but a shared-candidate subject is flagged or shared-subject reliability is only partially established"
+    }
+  },
+  "vocabularies": {
+    "excluded_from_shared_candidate_vocabulary": {
+      "modality_mood.subjunctive": "language_specific",
+      "noun_phrase.attributive_adjective": "not_candidate",
+      "noun_phrase.gender_number_agreement": "language_specific",
+      "prepositions.preposition_article_contraction": "language_specific",
+      "pronouns.formal_informal_address": "language_specific",
+      "verb_forms.copula_selection": "language_specific"
+    },
+    "full_raw_taxonomy": {
+      "en": [
+        "clause_structure.connectors",
+        "clause_structure.existential_constructions",
+        "clause_structure.infinitive_gerund_complements",
+        "clause_structure.passive_voice",
+        "clause_structure.relative_clauses",
+        "determiners.articles",
+        "determiners.demonstratives",
+        "determiners.possessives",
+        "determiners.quantity_expressions",
+        "lexical_phraseology.formulaic_expressions",
+        "lexical_phraseology.numbers_dates_time",
+        "modality_mood.conditional_hypothetical",
+        "modality_mood.imperative",
+        "modality_mood.modal_verbs",
+        "negation.negative_polarity_words",
+        "negation.sentential_negation",
+        "noun_phrase.attributive_adjective",
+        "noun_phrase.comparison_degree",
+        "noun_phrase.plural_formation",
+        "prepositions.place_time_direction",
+        "prepositions.verb_governed",
+        "pronouns.object_pronouns",
+        "pronouns.reflexive_constructions",
+        "pronouns.subject_pronouns",
+        "questions.wh_questions",
+        "questions.yes_no_questions",
+        "tense_aspect.future_reference",
+        "tense_aspect.past_imperfective",
+        "tense_aspect.past_simple",
+        "tense_aspect.present_perfect",
+        "tense_aspect.present_progressive",
+        "tense_aspect.present_simple",
+        "verb_forms.person_number_agreement"
+      ],
+      "es": [
+        "clause_structure.connectors",
+        "clause_structure.existential_constructions",
+        "clause_structure.infinitive_gerund_complements",
+        "clause_structure.passive_voice",
+        "clause_structure.relative_clauses",
+        "determiners.articles",
+        "determiners.demonstratives",
+        "determiners.possessives",
+        "determiners.quantity_expressions",
+        "lexical_phraseology.formulaic_expressions",
+        "lexical_phraseology.numbers_dates_time",
+        "modality_mood.conditional_hypothetical",
+        "modality_mood.imperative",
+        "modality_mood.modal_verbs",
+        "modality_mood.subjunctive",
+        "negation.negative_polarity_words",
+        "negation.sentential_negation",
+        "noun_phrase.attributive_adjective",
+        "noun_phrase.comparison_degree",
+        "noun_phrase.gender_number_agreement",
+        "noun_phrase.plural_formation",
+        "prepositions.place_time_direction",
+        "prepositions.preposition_article_contraction",
+        "prepositions.verb_governed",
+        "pronouns.formal_informal_address",
+        "pronouns.object_pronouns",
+        "pronouns.reflexive_constructions",
+        "pronouns.subject_pronouns",
+        "questions.wh_questions",
+        "questions.yes_no_questions",
+        "tense_aspect.future_reference",
+        "tense_aspect.past_imperfective",
+        "tense_aspect.past_simple",
+        "tense_aspect.present_perfect",
+        "tense_aspect.present_progressive",
+        "tense_aspect.present_simple",
+        "verb_forms.copula_selection",
+        "verb_forms.person_number_agreement"
+      ]
+    },
+    "rule": "the shared-candidate vocabulary is fixed by the declared recommendation flag of taxonomy v2 before inference; it is never edited after seeing stability or accuracy results",
+    "shared_candidate_vocabulary": [
+      "clause_structure.connectors",
+      "clause_structure.existential_constructions",
+      "clause_structure.infinitive_gerund_complements",
+      "clause_structure.passive_voice",
+      "clause_structure.relative_clauses",
+      "determiners.articles",
+      "determiners.demonstratives",
+      "determiners.possessives",
+      "determiners.quantity_expressions",
+      "lexical_phraseology.formulaic_expressions",
+      "lexical_phraseology.numbers_dates_time",
+      "modality_mood.conditional_hypothetical",
+      "modality_mood.imperative",
+      "modality_mood.modal_verbs",
+      "negation.negative_polarity_words",
+      "negation.sentential_negation",
+      "noun_phrase.comparison_degree",
+      "noun_phrase.plural_formation",
+      "prepositions.place_time_direction",
+      "prepositions.verb_governed",
+      "pronouns.object_pronouns",
+      "pronouns.reflexive_constructions",
+      "pronouns.subject_pronouns",
+      "questions.wh_questions",
+      "questions.yes_no_questions",
+      "tense_aspect.future_reference",
+      "tense_aspect.past_imperfective",
+      "tense_aspect.past_simple",
+      "tense_aspect.present_perfect",
+      "tense_aspect.present_progressive",
+      "tense_aspect.present_simple",
+      "verb_forms.person_number_agreement"
+    ]
+  }
+}

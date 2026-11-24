@@ -1,0 +1,204 @@
+{
+  "a1_blind_reannotation_sha256": "3f4ec6c2b3979827a5fbcf9293ca2f17df1ebb64b96994c56b31d77c286821ff",
+  "acceptance_criteria_sha256": "2e08df30cb765f7f3de5977c47185d1b321ef07e37d206966fd6ee53730f0c83",
+  "adjudicated_reference_sha256": "ff02483592ebce152ea722d77fcdb14ad2f5f4b5c058ca9822041fac71a8ac80",
+  "classification_protocol_sha256": "a984a1a9dc4f72963cc1d01d38e86668a45d41357811ddfff684a655e5930a5a",
+  "freeze_log": [
+    {
+      "files": 307,
+      "step": "p0_protected_snapshot",
+      "utc": "2026-11-24T09:54:45+00:00"
+    },
+    {
+      "runs": [
+        "ref-a48adcd5f9",
+        "ref-5730e0bbaf"
+      ],
+      "step": "dispatch_a1_blind_v1",
+      "taxonomy": "c064-shared-es-en-v1",
+      "utc": "2026-11-24T09:55:23+00:00"
+    },
+    {
+      "annotations_sha256": "3f4ec6c2b3979827a5fbcf9293ca2f17df1ebb64b96994c56b31d77c286821ff",
+      "step": "freeze_a1_blind_v1",
+      "utc": "2026-11-24T09:56:24+00:00"
+    },
+    {
+      "n": 24,
+      "sha256": "26bc2c18895532a1bf81c87c7d0d6a207a6d1126caddbf8accaf0f3722cd92a5",
+      "step": "freeze_targeted_manifest",
+      "utc": "2026-11-24T10:03:20+00:00"
+    },
+    {
+      "files": {
+        "adjudicated_reference.jsonl": "ff02483592ebce152ea722d77fcdb14ad2f5f4b5c058ca9822041fac71a8ac80",
+        "disputed_label_resolutions.csv": "f29112b44f3ae22c3df22b0027a4eb6929bd86b1ea5fe202994d7a35ea2e1142",
+        "gna_adjudication.csv": "69733a394dace56aff90dddddf19b10701b20291ed77ad76ed9fc49c6c1b6c38",
+        "reference_migration.csv": "ed71172b3e204cec5089baa8d12a00a48b230a1b3ff25bad033bcc041d6d523d",
+        "unresolved_disputes.csv": "815205997ed8de9d809365b30cfb526d45c1eb90cd05426a276ba6644da8b66e"
+      },
+      "step": "freeze_adjudicated_reference",
+      "utc": "2026-11-24T10:04:50+00:00"
+    },
+    {
+      "step": "freeze_taxonomy_v2",
+      "taxonomy_migration_sha256": "c6443e1627fde209ca5be9a10caf47d48cdc54a4635b5887ff920f5064948719",
+      "taxonomy_sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+      "utc": "2026-11-24T10:11:09+00:00",
+      "version": "c064-shared-es-en-v2"
+    },
+    {
+      "classification_protocol_sha256": "a984a1a9dc4f72963cc1d01d38e86668a45d41357811ddfff684a655e5930a5a",
+      "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+      "prompt_sha256": "e9c07b2765be00727a96e2b3dcdee18a833967d5b0873df19277ae4f1d0dbdf9",
+      "step": "freeze_classifier_protocol_v2",
+      "taxonomy_sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+      "utc": "2026-11-24T10:11:09+00:00"
+    },
+    {
+      "fresh_manifest_sha256": "ea1b40c2452629c9895bc4a533ff89a9c53fc9c8f1bfbccba30a2706239bf295",
+      "sampling_script_sha256": "dfaa8497309dc0220d1d7cae6847a1858daecfa13e0efb9f803f9640fbc86258",
+      "seed": "c064-g3-fresh-v1",
+      "step": "freeze_fresh_sample",
+      "utc": "2026-11-24T10:11:22+00:00"
+    },
+    {
+      "diagnostic_expected_labels_v2_jsonl": "a360dd1ec2bd161fb9b514225bfdcaabd0b8f4b9a25fea85352a4823b9924689",
+      "diagnostic_manifest_json": "30a4672c6966b3a3b1c379c0919044524dcacd379b76924e3ef1026bbd202503",
+      "diagnostic_pairs_v2_jsonl": "9a1131e7d7408f8407a3b9d49fbf54ba82ec9547d68da3ed73b3aa267d3bc0ae",
+      "step": "freeze_diagnostic_expectations_v2",
+      "utc": "2026-11-24T10:12:20+00:00"
+    },
+    {
+      "acceptance_criteria_sha256": "2e08df30cb765f7f3de5977c47185d1b321ef07e37d206966fd6ee53730f0c83",
+      "classification_protocol_sha256": "a984a1a9dc4f72963cc1d01d38e86668a45d41357811ddfff684a655e5930a5a",
+      "diagnostic_expected_labels_v2_sha256": "a360dd1ec2bd161fb9b514225bfdcaabd0b8f4b9a25fea85352a4823b9924689",
+      "diagnostic_pairs_v2_sha256": "9a1131e7d7408f8407a3b9d49fbf54ba82ec9547d68da3ed73b3aa267d3bc0ae",
+      "independent_validation_manifest_sha256": "ea1b40c2452629c9895bc4a533ff89a9c53fc9c8f1bfbccba30a2706239bf295",
+      "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+      "step": "freeze_acceptance_criteria",
+      "targeted_validation_manifest_sha256": "26bc2c18895532a1bf81c87c7d0d6a207a6d1126caddbf8accaf0f3722cd92a5",
+      "taxonomy_migration_sha256": "c6443e1627fde209ca5be9a10caf47d48cdc54a4635b5887ff920f5064948719",
+      "taxonomy_sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+      "taxonomy_version": "c064-shared-es-en-v2",
+      "utc": "2026-11-24T10:12:20+00:00"
+    },
+    {
+      "n": 30,
+      "runs": [
+        "ref-a8a0a6e6ac",
+        "ref-f4a541de4c"
+      ],
+      "step": "dispatch_a4_fresh_reference_v2",
+      "taxonomy": "c064-shared-es-en-v2",
+      "utc": "2026-11-24T10:12:27+00:00"
+    },
+    {
+      "annotations_sha256": "7f3a37ab5131949f5a7121284d921c3218229a7f286c1823b10d17b21b03b324",
+      "n": 30,
+      "step": "freeze_fresh_reference",
+      "utc": "2026-11-24T10:13:22+00:00",
+      "valid": 30
+    },
+    {
+      "note": "Haiku native Agent model=haiku; independent contexts; the other pass was not provided to workers",
+      "runs": 8,
+      "step": "dispatch_pass1",
+      "utc": "2026-11-24T10:13:30+00:00"
+    },
+    {
+      "note": "Haiku native Agent model=haiku; independent contexts; the other pass was not provided to workers",
+      "runs": 8,
+      "step": "dispatch_pass2",
+      "utc": "2026-11-24T10:13:30+00:00"
+    },
+    {
+      "step": "ingest_run-4ac1163f40b3",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-c6db3bba3232",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-485385430261",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-fbbdb3bdc087",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-8952da53228c",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-959bbbad0e25",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-a758d3c68bad",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-7fd5ba42f8c0",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-0df880b25de9",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-267af5006a6a",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-7cc163e65c8d",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-937bda1936b8",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-02be64b7eb67",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-8ae30f837d88",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-653a0f9dc202",
+      "utc": "2026-11-24T10:15:49+00:00"
+    },
+    {
+      "step": "ingest_run-c5d421f1dfd3",
+      "utc": "2026-11-24T10:15:49+00:00"
+    }
+  ],
+  "fresh_reference_sha256": "7f3a37ab5131949f5a7121284d921c3218229a7f286c1823b10d17b21b03b324",
+  "fresh_sample_seed": "c064-g3-fresh-v1",
+  "g1_semantic_fingerprint": "5942a942bd78fc4e3c40ec4e2f26089ad8d44af7fe197bf97c6b5723cd15ead3",
+  "g2_bundle_sha256": "6c3888c9e81af33e0630dc8ebc619712e162e9f0849029252d6e3f47e103e878",
+  "g2_protocol_sha256": "33c03fa69e54aba0e10cfaf289d6d1fec5a8a8b8b0224bde3804da610fd21019",
+  "g2_taxonomy_sha256": "a241ce56b85fdfdaba83024878f07c7e2a0b0ace46602b25cc7621c7b764fbee",
+  "haiku_outputs": 216,
+  "independent_validation_manifest_sha256": "ea1b40c2452629c9895bc4a533ff89a9c53fc9c8f1bfbccba30a2706239bf295",
+  "note": "tracked G3 manifest; restricted data stays in data/processed/m1_1_c064_g3 (git-ignored); the review bundle is built after the final commit",
+  "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+  "prompt_sha256": "e9c07b2765be00727a96e2b3dcdee18a833967d5b0873df19277ae4f1d0dbdf9",
+  "pushed": false,
+  "stage": "C0.6.4 G3",
+  "targeted_validation_manifest_sha256": "26bc2c18895532a1bf81c87c7d0d6a207a6d1126caddbf8accaf0f3722cd92a5",
+  "taxonomy_migration_sha256": "c6443e1627fde209ca5be9a10caf47d48cdc54a4635b5887ff920f5064948719",
+  "taxonomy_sha256": "22fd36c478cdc42fc23875c183efde2e8d3b0893f0b0d3868f62a20af6c3ba63",
+  "taxonomy_version": "c064-shared-es-en-v2",
+  "verdicts": {
+    "engineering_readiness": "PASS_WITH_NOTES",
+    "final_gate_verdict": "G3 COMPLETE WITH BLOCKING FINDINGS",
+    "linguistic_annotation_readiness": "SUFFICIENT_FOR_PROVISIONAL_SCALE",
+    "scientific_validation_status": "AI_ASSISTED_ONLY",
+    "shared_recommendation_readiness": "CONDITIONAL_ON_CORPUS_SUPPORT"
+  }
+}
