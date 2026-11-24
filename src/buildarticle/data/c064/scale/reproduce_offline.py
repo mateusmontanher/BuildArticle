@@ -11,6 +11,7 @@ the archive. Anything that needs the restricted local corpus (inventory recomput
 import csv
 import hashlib
 import json
+import re
 import socket
 from pathlib import Path
 from typing import Any
@@ -130,8 +131,9 @@ def main() -> int:
         name
         for name in manifest["member_sha256"]
         if name.endswith((".json", ".csv", ".md"))
-        and '"original_prompt"'
-        in (ROOT / name).read_text(encoding="utf-8").replace('"original_prompt": "text"', "")
+        and re.search(
+            r'"original_prompt"\s*:\s*"(?!text")', (ROOT / name).read_text(encoding="utf-8")
+        )
         and not name.startswith("code/")
     ]
     if leaked:

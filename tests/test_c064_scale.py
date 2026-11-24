@@ -894,8 +894,8 @@ def test_offline_reproduction_accepts_a_consistent_bundle_and_rejects_a_forged_a
         "semantic": sem,
     }
 
-    def build(forge: bool) -> Path:
-        root = tmp_path / ("forged" if forge else "ok")
+    def build(forge: bool, name: str = "") -> Path:
+        root = tmp_path / (name or ("forged" if forge else "ok"))
         (root / "audit").mkdir(parents=True)
         (root / "authorization").mkdir()
         (root / "execution").mkdir()
@@ -938,6 +938,22 @@ def test_offline_reproduction_accepts_a_consistent_bundle_and_rejects_a_forged_a
         text=True,
     )
     assert ok.returncode == 0 and "RESULT: OK" in ok.stdout, ok.stdout + ok.stderr
+    leaky = build(False, "leaky")
+    (leaky / "execution" / "leak.json").write_text(
+        '{"original_prompt": "Yo como pan"}', encoding="utf-8"
+    )
+    manifest_path = leaky / "manifest.json"
+    man = json.loads(manifest_path.read_text(encoding="utf-8"))
+    man["member_sha256"]["execution/leak.json"] = hashlib.sha256(
+        (leaky / "execution" / "leak.json").read_bytes()
+    ).hexdigest()
+    manifest_path.write_text(json.dumps(man), encoding="utf-8")
+    lk = subprocess.run(
+        [sys.executable, "-I", str(leaky / "code/reproduce_offline.py")],
+        capture_output=True,
+        text=True,
+    )
+    assert lk.returncode == 1 and "restricted prompt field" in lk.stdout
     bad = subprocess.run(
         [sys.executable, "-I", str(build(True) / "code/reproduce_offline.py")],
         capture_output=True,
