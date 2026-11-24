@@ -98,7 +98,7 @@ def main() -> int:
     auth = load("authorization/phase_authorization.json")
     verdict = load("audit/final_qa_verdict.json")
     for ph in ("A1", "A2"):
-        rec = auth["records"][ph]
+        rec = auth["record"]["records"][ph]
         flags = [
             v
             for k, v in rec.items()

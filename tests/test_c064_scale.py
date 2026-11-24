@@ -852,6 +852,100 @@ def test_monitor_sample_is_deterministic_and_from_provider_training_only() -> No
     assert all(units[int(k[1:])]["provider_partition"] == "train" for k in s1)
 
 
+# ------------------------------------------------------------------------------ offline reproduction
+def test_offline_reproduction_accepts_a_consistent_bundle_and_rejects_a_forged_authorisation(
+    tmp_path: Path,
+) -> None:
+    import hashlib
+    import subprocess
+    import sys
+
+    prot = {
+        "semantic_contract": {"x": 1},
+        "derived_from": {"classification_protocol_sha256": "g31"},
+        "execution_budgets": {
+            "A1": {
+                "primary_outputs": 40,
+                "maximum_technical_retry_outputs": 2,
+                "maximum_requested_outputs": 42,
+            },
+            "A2": {
+                "primary_outputs": 20,
+                "maximum_technical_retry_outputs": 1,
+                "maximum_requested_outputs": 46,
+            },
+            "combined": {"absolute_maximum_requested_outputs": 88},
+        },
+    }
+    prot["semantic_contract_sha256"] = hashlib.sha256(
+        json.dumps(prot["semantic_contract"], sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    body = json.dumps(prot, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    prot["production_protocol_fingerprint"] = hashlib.sha256(body.encode()).hexdigest()
+    sem = {
+        "production_protocol_fingerprint": prot["production_protocol_fingerprint"],
+        "phase_A1_inventory": {"unique_training_present_prompts": 40},
+        "phase_A2_inventory": {"unique_prompts": 20},
+    }
+    manifest = {
+        "production_manifest_fingerprint": hashlib.sha256(
+            json.dumps(sem, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+        "semantic": sem,
+    }
+
+    def build(forge: bool) -> Path:
+        root = tmp_path / ("forged" if forge else "ok")
+        (root / "audit").mkdir(parents=True)
+        (root / "authorization").mkdir()
+        (root / "execution").mkdir()
+        (root / "code").mkdir()
+        (root / "code" / "reproduce_offline.py").write_bytes(
+            (c.ROOT / "src/buildarticle/data/c064/scale/reproduce_offline.py").read_bytes()
+        )
+        files: dict[str, str] = {
+            "audit/production_protocol.json": json.dumps(prot),
+            "production_manifest.json": json.dumps(manifest),
+            "authorization/phase_authorization.json": json.dumps({"record": auth.template()}),
+            "audit/final_qa_verdict.json": json.dumps(
+                {
+                    "phase_status": {
+                        "A1": "COMPLETE" if forge else "NOT_AUTHORIZED",
+                        "A2": "NOT_AUTHORIZED",
+                        "B": "DEFERRED",
+                    },
+                    "requested_outputs": {"A1": 3 if forge else 0, "A2": 0},
+                }
+            ),
+            "audit/protected_artifact_checksums.json": json.dumps({"changed": [], "removed": []}),
+            "audit/independent_recomputation.csv": "metric,reported,independently_recomputed,match\nx,1,1,True\n",
+            "execution/batch_statistics.csv": "phase,pass_kind,ordinal,batch_id,language,size,status\n"
+            + "".join(f"A1,primary,{i},b{i},es,{s},NOT_EXECUTED\n" for i, s in enumerate((25, 15)))
+            + "".join(f"A2,primary,{i},c{i},en,{s},NOT_EXECUTED\n" for i, s in enumerate((20,))),
+        }
+        for name, text in files.items():
+            (root / name).write_text(text, encoding="utf-8")
+        shas = {
+            n: hashlib.sha256((root / n).read_bytes()).hexdigest()
+            for n in [*files, "code/reproduce_offline.py"]
+        }
+        (root / "manifest.json").write_text(json.dumps({"member_sha256": shas}), encoding="utf-8")
+        return root
+
+    ok = subprocess.run(
+        [sys.executable, "-I", str(build(False) / "code/reproduce_offline.py")],
+        capture_output=True,
+        text=True,
+    )
+    assert ok.returncode == 0 and "RESULT: OK" in ok.stdout, ok.stdout + ok.stderr
+    bad = subprocess.run(
+        [sys.executable, "-I", str(build(True) / "code/reproduce_offline.py")],
+        capture_output=True,
+        text=True,
+    )
+    assert bad.returncode == 1 and "without a recorded researcher confirmation" in bad.stdout
+
+
 # ------------------------------------------------------------------------------ materialisation
 @needs_tax
 def test_materialisation_keeps_none_distinct_from_missing_and_never_duplicates_events() -> None:

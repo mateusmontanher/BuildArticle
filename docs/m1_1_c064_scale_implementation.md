@@ -46,5 +46,5 @@ Não se afirma semântica exactly-once para a inferência externa.
 
 ## Testes
 
-`tests/test_c064_scale.py` — 32 testes com mocks (os 18 casos obrigatórios + fingerprint, instruções idênticas às da G3.1,
+`tests/test_c064_scale.py` — 33 testes com mocks (os 18 casos obrigatórios + fingerprint, instruções idênticas às da G3.1,
 identidade de cache, batching, halt rolante, monitoramento, materialização). Nenhuma inferência real.
