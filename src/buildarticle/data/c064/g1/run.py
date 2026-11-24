@@ -188,6 +188,21 @@ def schemas() -> dict[str, Any]:
             "source_sha256,native_prompt_id}",
             "licence_note",
         ],
+        "column_semantics": {
+            "event_id": "attempt id of the original SLAM block (slam.en_es.a.<native id>)",
+            "student_id": "student_ref pseudonym of split-v1 (never the raw user id)",
+            "original_split": "provider partition of the block: train, dev or test (event metadata)",
+            "frozen_split": "split-v1 assignment of the student: train, validation or test",
+            "days": "verbatim provider string: days since the student's course start",
+            "original_event_order": "1-based ordinal of the block in the student's provider stream "
+            "(train->dev->test, file order) over ALL raw blocks incl. excluded listening blocks; "
+            "gaps among eligible events are expected",
+            "days_tie_with_previous": "1 when 'days' equals that of the student's immediately "
+            "preceding RAW block; the order of such events is the provider file order and cannot "
+            "be verified beyond it",
+            "source_line": "1-based line of the block start in the provider file",
+            "Y_error": "max over the token labels of the attempt: 0 correct, 1 incorrect (train only)",
+        },
         "encodings": {
             "csv": "UTF-8, LF, RFC 4180 quoting, gzip header mtime=0",
             "jsonl": "UTF-8, canonical JSON per line, gzip header mtime=0",

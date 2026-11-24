@@ -287,7 +287,15 @@ KNOWN_LIMITATIONS: Final = (
     "calibration and predictive validity on STAPLE are NOT demonstrated",
     "Y_error keeps the documented length bias",
     "event order within one student is the provider file order (verified non-decreasing in "
-    "'days'); equal 'days' values are flagged, not re-ordered",
+    "'days'); equal 'days' values are flagged, not re-ordered. 'original_event_order' and "
+    "'days_tie_with_previous' are defined over ALL raw blocks of the student (including excluded "
+    "listening blocks), so 'original_event_order' has gaps among eligible events and the tie flag "
+    "is relative to the preceding RAW block; the eligible-chain tie statistics are reported "
+    "separately in the manifest 'chronology' block",
+    "the es->en direction check is a lexicon instrument (G0 langid) over the texts it can "
+    "determine; a substantial share of prompts is 'undetermined' (see direction_counts) and the "
+    "check is not an independent language identification",
+    "the prompt normalizer is a pinned copy of the C0 normalizer (parity is unit-tested)",
     "the frozen split is student-level and is NOT the provider partition: events of frozen-train "
     "students from provider dev/test files are training events by the frozen design (ADR-0014)",
     "repeated exercises and prompts across students/splits are expected (student-disjoint, not "

@@ -322,8 +322,15 @@ def aggregate_tables(sel: Selection, events: list[Ev]) -> dict[str, Any]:
             cur_user, cur_days, cur_n = e.user, e.days_raw, 1
     if cur_n > 1:
         run_sizes.append(cur_n)
+    eligible_chain_ties = 0
+    prev_user, prev_days = -1, ""
+    for e in sorted(events, key=lambda x: (x.user, x.order)):
+        if e.user == prev_user and e.days_raw == prev_days:
+            eligible_chain_ties += 1
+        prev_user, prev_days = e.user, e.days_raw
     tie_row = {
         "events_with_days_equal_to_previous_block": sum(1 for e in events if e.tie),
+        "events_with_days_equal_to_previous_eligible_event": eligible_chain_ties,
         "students_with_at_least_one_tie": tie_students,
         "eligible_event_runs_with_identical_days": len(run_sizes),
         "eligible_events_in_such_runs": sum(run_sizes),
