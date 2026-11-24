@@ -1,0 +1,96 @@
+{
+ "classification": {
+  "cache_contract_sha256": "5061d21a94e5d2939de20b427ecc0456c255aa5ded9d6a7ef559d272f93673f3",
+  "classification_protocol_sha256": "33c03fa69e54aba0e10cfaf289d6d1fec5a8a8b8b0224bde3804da610fd21019",
+  "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+  "prompt_sha256": "ea17b318d1f84d13c3d83b75a6ca7844e3914199b2423929ec5e5fcbd9d021d1",
+  "protocol_version": "c064-source-only-haiku-v1"
+ },
+ "diagnostic_suite": {
+  "diagnostic_expected_labels.jsonl": "db514c8a2ddc5ea632036751db35fc2dee5adca0c36a1d8efefca3d23ad63b6c",
+  "diagnostic_pairs.jsonl": "8439c44cbd2cb869c7dccb22ec4ac2f28cd5e9ed4b1581d81292d58c451cdb8d",
+  "diagnostic_suite.jsonl": "af5d84bc1a8fe4679f9dbea0cfea9ef3ac494b50dc96c3333999b9a39ebf3aa0"
+ },
+ "execution": {
+  "classification_outputs_total": 252,
+  "incremental_api_cost_usd": 0.0,
+  "invocation_count": 14,
+  "observable_model": [
+   "claude-haiku-5-5 (self-reported by worker)"
+  ],
+  "requested_model": "Claude Haiku 5.5 (alias 'haiku')",
+  "retry_count": 2,
+  "retry_outputs": 4
+ },
+ "final_commit": null,
+ "g1_semantic_fingerprint": "5942a942bd78fc4e3c40ec4e2f26089ad8d44af7fe197bf97c6b5723cd15ead3",
+ "g3": "NOT STARTED",
+ "gate": "C0.6.4 / G2",
+ "passes": {
+  "pass_1_export_sha256": "ca94d96c9450640e041de6e10d0ebfc1ecb48d5feb1d63b450041dc8d6ea10c2",
+  "pass_2_export_sha256": "7775416832660c973538ea90f0a03d7774ae733cf36e5a2f63a7c874e1f6a26c"
+ },
+ "pilot_sample": {
+  "candidate_count": {
+   "slam": 5098,
+   "staple": 4000
+  },
+  "counts": {
+   "slam_es": 50,
+   "staple_en": 50
+  },
+  "sample_manifest_sha256": "d8f4b8f86afade039f9ed34b6d0a7c3c06bc973ae1ffcf902702ad96bac624e5",
+  "sampling_script_sha256": "525f9495559c385da4714fe63fb7aee2c07fab537e4f0510382d04879372ef6c",
+  "seed": "c064-g2-pilot-v1"
+ },
+ "provisional_reference": {
+  "annotations": 40,
+  "nature": "AI-assisted provisional reference, not human gold",
+  "sha256": "a872663bc2a78838370ce9cb5d8ca5a196a28b2a3cda0e5f94fb860c95e6f5d0"
+ },
+ "status": "G2 COMPLETE / AWAITING G3 REVIEW",
+ "taxonomy": {
+  "definition_review": {
+   "a2_report_sha256": "b519142c9a0ed189bc9e033a97fce04b8ee12e484887ece8b6308052b91f4e2f",
+   "draft_taxonomy_sha256": "57046dd9142113cb4905019b3733431dcdac9bf48d589b4e0d919df438ce117f",
+   "findings": {
+    "MATERIAL": 13,
+    "MINOR": 40,
+    "NOTE": 13
+   },
+   "kind": "AI-assisted semantic review (not independent human validation)",
+   "material_findings_resolved_before_freeze": true,
+   "reviewer": "native Claude Code subagent (Sonnet 5.5, self-reported claude-sonnet-5-5)",
+   "status": "completed",
+   "verdict": "PASS_WITH_MATERIAL_FIXES"
+  },
+  "schema_version": "c064-shared-taxonomy-schema-v1",
+  "sha256": "a241ce56b85fdfdaba83024878f07c7e2a0b0ace46602b25cc7621c7b764fbee",
+  "summary": {
+   "by_change_type": {
+    "cross_language_adaptation": 17,
+    "definition_clarified": 2,
+    "language_specific": 5,
+    "unchanged": 14
+   },
+   "language_specific": 5,
+   "new_subject_count": 38,
+   "original_subject_count": 38,
+   "requires_revision": 0,
+   "shared_equivalent": 13,
+   "shared_with_defined_limitations": 20,
+   "spanish_only_subjects": [
+    "modality_mood.subjunctive",
+    "noun_phrase.gender_number_agreement",
+    "prepositions.preposition_article_contraction",
+    "pronouns.formal_informal_address",
+    "verb_forms.copula_auxiliary_selection"
+   ],
+   "subjects_applicable_per_language": {
+    "en": 33,
+    "es": 38
+   }
+  },
+  "version": "c064-shared-es-en-v1"
+ }
+}

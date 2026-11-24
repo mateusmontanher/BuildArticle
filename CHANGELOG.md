@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.4 / G2 - shared es/en taxonomy, source-only classification and controlled pilot; see docs/m1_1_c064_g2_implementation.md)
+
+- Shared taxonomy `c064-shared-es-en-v1` (38 historical IDs preserved; 13 shared_equivalent, 20 shared_with_defined_limitations,
+  5 Spanish-only language_specific) with migration and cross-language equivalence matrices, an AI-assisted semantic review
+  resolved before freezing, and a tracked manifest (`data/taxonomy/c064-shared-es-en-v1/`).
+- Source-only classifier infrastructure `buildarticle.data.c064.g2`: input contract (language + original prompt only), strict
+  output schema and deterministic validator with derived evidence offsets, `source-label-cache-v1` cache contract (pilot
+  bypass, promotion refused), opaque run orchestration with retry budget, frozen protocol under `configs/c064/g2/`.
+- Controlled pilot (50 SLAM es + 50 STAPLE en prompts x 2 Haiku passes, 24-prompt bilingual diagnostic suite, blinded
+  AI-assisted provisional reference), descriptive metrics, independent recomputation and a review bundle. No full-corpus
+  inference, no paid API, no training, no cache promotion.
 ### Added (M1.1 Gate C0.6.4 / G1 - definitive dataset selection and materialization; see docs/m1_1_c064_g1_implementation.md)
 
 - New package `buildarticle.data.c064.g1` materializing the approved scope: SLAM 20190204 `en_es` (es->en,
