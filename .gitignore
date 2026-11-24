@@ -93,3 +93,6 @@ $RECYCLE.BIN/
 
 # C0.6.4 / G0 review bundle (SLAM prompt samples; CC BY-NC) stays local
 /data/reports/m1_1_c064_G0_DIRECTION_AUDIT_BUNDLE.zip
+
+# C0.6.4 / G1 review bundle (aggregates only, but built from CC BY-NC sources) stays local
+/data/reports/m1_1_c064_G1_SELECTION_REVIEW_BUNDLE.zip

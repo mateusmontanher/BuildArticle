@@ -1,0 +1,888 @@
+{
+  "artifact_paths": {
+    "slam_events_test": "data/processed/m1_1_c064_g1/slam/events/slam_events_test.csv.gz",
+    "slam_events_train": "data/processed/m1_1_c064_g1/slam/events/slam_events_train.csv.gz",
+    "slam_events_validation": "data/processed/m1_1_c064_g1/slam/events/slam_events_validation.csv.gz",
+    "slam_exercise_catalog": "data/processed/m1_1_c064_g1/slam/slam_exercise_catalog.csv.gz",
+    "slam_item_prompt_map": "data/processed/m1_1_c064_g1/slam/slam_item_prompt_map.csv.gz",
+    "slam_prompt_inventory": "data/processed/m1_1_c064_g1/slam/slam_prompt_inventory.csv.gz",
+    "slam_train_outcomes": "data/processed/m1_1_c064_g1/slam/outcomes/slam_train_outcomes.csv.gz",
+    "staple_exercise_bank": "data/processed/m1_1_c064_g1/staple/staple_en_pt_exercise_bank.jsonl.gz",
+    "staple_prompt_inventory": "data/processed/m1_1_c064_g1/staple/staple_prompt_inventory.csv.gz"
+  },
+  "artifact_semantic_fingerprints": {
+    "slam_events_test": {
+      "rows": 73921,
+      "semantic_sha256": "2e1d3a8751775401f1b73c445f1c4e90f1b871a29ffdbcda13d19a96197d9ac3"
+    },
+    "slam_events_train": {
+      "rows": 535638,
+      "semantic_sha256": "04cc25d84247b003f62dfb58575a2cbc6d55f52214f5029fcf77f5b0d2587347"
+    },
+    "slam_events_validation": {
+      "rows": 147804,
+      "semantic_sha256": "93d6dcbc6d437f7f81ea848253f8c194748ab6e5bf2e6a293e1d8fb1a7e83fb6"
+    },
+    "slam_exercise_catalog": {
+      "rows": 10420,
+      "semantic_sha256": "affee0b0ce7d7dad83e20a342ac9091dc40b9972ab233489a7cda5b9746afb83"
+    },
+    "slam_item_prompt_map": {
+      "rows": 10420,
+      "semantic_sha256": "7c1d36f1d01c51ede54a8aed359323579c56fc60dc30c90b28cf3ece31b0e06d"
+    },
+    "slam_prompt_inventory": {
+      "rows": 5398,
+      "semantic_sha256": "8a4b74f7f2335e1c16f0e8f8ac085086ae33418f3d95831599bb9b76cef1fbce"
+    },
+    "slam_train_outcomes": {
+      "rows": 535638,
+      "semantic_sha256": "35cbc281ae5a75b813f26db36d7abbbcca0d306dbbf44bd229a3bbd82e369c87"
+    },
+    "staple_exercise_bank": {
+      "rows": 5000,
+      "semantic_sha256": "b985a99624901d4a4154a737a240b845ca05b074e50ca9ec644bf52ff7ff37a3"
+    },
+    "staple_prompt_inventory": {
+      "rows": 5000,
+      "semantic_sha256": "174f49b4550c81ab8dd06079c86a475482b08b1e46a3ea755d0b6d074a3a37d9"
+    }
+  },
+  "base_git_commit": "ce14d8ee758e7a483f886e14639c587449c6b514",
+  "chronology": {
+    "eligible_event_runs_with_identical_days": 222757,
+    "eligible_events_in_such_runs": 691614,
+    "events_with_days_equal_to_previous_block": 556518,
+    "events_with_days_equal_to_previous_eligible_event": 468857,
+    "max_run_length": 41,
+    "ordering_rule": "provider file order train->dev->test (verified non-decreasing in days); intra-run order cannot be verified beyond file order and is flagged, not re-ordered",
+    "students_with_at_least_one_tie": 2593
+  },
+  "counts_by_split": {
+    "test": {
+      "canonical_exercises": 5343,
+      "content_keys": 3715,
+      "events_other_session_type": 0,
+      "metadata_eligible_events": 73921,
+      "reverse_tap_events": 30117,
+      "reverse_translate_events": 43804,
+      "session_lesson_events": 58431,
+      "session_practice_events": 14018,
+      "session_test_events": 1472,
+      "students": 259,
+      "supervised_training_examples": 0,
+      "unique_prompts": 3308
+    },
+    "train": {
+      "canonical_exercises": 9581,
+      "content_keys": 6167,
+      "events_other_session_type": 0,
+      "metadata_eligible_events": 535638,
+      "reverse_tap_events": 238639,
+      "reverse_translate_events": 296999,
+      "session_lesson_events": 427742,
+      "session_practice_events": 99974,
+      "session_test_events": 7922,
+      "students": 1815,
+      "supervised_training_examples": 535638,
+      "unique_prompts": 5098
+    },
+    "validation": {
+      "canonical_exercises": 6434,
+      "content_keys": 4349,
+      "events_other_session_type": 0,
+      "metadata_eligible_events": 147804,
+      "reverse_tap_events": 65595,
+      "reverse_translate_events": 82209,
+      "session_lesson_events": 119086,
+      "session_practice_events": 26706,
+      "session_test_events": 2012,
+      "students": 519,
+      "supervised_training_examples": 0,
+      "unique_prompts": 3807
+    }
+  },
+  "cross_split_overlap": [
+    {
+      "entity": "students",
+      "shared": 0,
+      "shared_share_of_smaller": 0.0,
+      "size_a": 1815,
+      "size_b": 519,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "entity": "students",
+      "shared": 0,
+      "shared_share_of_smaller": 0.0,
+      "size_a": 1815,
+      "size_b": 259,
+      "split_a": "train",
+      "split_b": "test"
+    },
+    {
+      "entity": "students",
+      "shared": 0,
+      "shared_share_of_smaller": 0.0,
+      "size_a": 519,
+      "size_b": 259,
+      "split_a": "validation",
+      "split_b": "test"
+    },
+    {
+      "entity": "students",
+      "in_more_than_one_split": 0,
+      "shared": 0,
+      "shared_share_of_smaller": "",
+      "size_a": 2593,
+      "size_b": "",
+      "split_a": "all_three",
+      "split_b": ""
+    },
+    {
+      "entity": "canonical_exercises",
+      "shared": 5846,
+      "shared_share_of_smaller": 0.908611,
+      "size_a": 9581,
+      "size_b": 6434,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "entity": "canonical_exercises",
+      "shared": 5032,
+      "shared_share_of_smaller": 0.941793,
+      "size_a": 9581,
+      "size_b": 5343,
+      "split_a": "train",
+      "split_b": "test"
+    },
+    {
+      "entity": "canonical_exercises",
+      "shared": 4388,
+      "shared_share_of_smaller": 0.821261,
+      "size_a": 6434,
+      "size_b": 5343,
+      "split_a": "validation",
+      "split_b": "test"
+    },
+    {
+      "entity": "canonical_exercises",
+      "in_more_than_one_split": 6610,
+      "shared": 4328,
+      "shared_share_of_smaller": "",
+      "size_a": 10420,
+      "size_b": "",
+      "split_a": "all_three",
+      "split_b": ""
+    },
+    {
+      "entity": "content_keys",
+      "shared": 3974,
+      "shared_share_of_smaller": 0.913773,
+      "size_a": 6167,
+      "size_b": 4349,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "entity": "content_keys",
+      "shared": 3552,
+      "shared_share_of_smaller": 0.956124,
+      "size_a": 6167,
+      "size_b": 3715,
+      "split_a": "train",
+      "split_b": "test"
+    },
+    {
+      "entity": "content_keys",
+      "shared": 3104,
+      "shared_share_of_smaller": 0.835532,
+      "size_a": 4349,
+      "size_b": 3715,
+      "split_a": "validation",
+      "split_b": "test"
+    },
+    {
+      "entity": "content_keys",
+      "in_more_than_one_split": 4480,
+      "shared": 3075,
+      "shared_share_of_smaller": "",
+      "size_a": 6676,
+      "size_b": "",
+      "split_a": "all_three",
+      "split_b": ""
+    },
+    {
+      "entity": "unique_prompts",
+      "shared": 3574,
+      "shared_share_of_smaller": 0.938797,
+      "size_a": 5098,
+      "size_b": 3807,
+      "split_a": "train",
+      "split_b": "validation"
+    },
+    {
+      "entity": "unique_prompts",
+      "shared": 3224,
+      "shared_share_of_smaller": 0.974607,
+      "size_a": 5098,
+      "size_b": 3308,
+      "split_a": "train",
+      "split_b": "test"
+    },
+    {
+      "entity": "unique_prompts",
+      "shared": 2861,
+      "shared_share_of_smaller": 0.864873,
+      "size_a": 3807,
+      "size_b": 3308,
+      "split_a": "validation",
+      "split_b": "test"
+    },
+    {
+      "entity": "unique_prompts",
+      "in_more_than_one_split": 3971,
+      "shared": 2844,
+      "shared_share_of_smaller": "",
+      "size_a": 5398,
+      "size_b": "",
+      "split_a": "all_three",
+      "split_b": ""
+    }
+  ],
+  "dataset_releases": {
+    "slam": {
+      "dataset": "SLAM-2018",
+      "release": "20190204",
+      "track": "en_es"
+    },
+    "staple": {
+      "dataset": "STAPLE-2020",
+      "pair": "en_pt",
+      "release": "2020"
+    }
+  },
+  "event_eligibility_rules": [
+    "event_identity: the (track, native exercise id) is seen for the first time",
+    "supported_modality: format in {reverse_translate, reverse_tap}; listen and any other format are excluded",
+    "authentic_prompt: the raw block carries a non-empty '# prompt:' line (provenance observed_original); nothing is reconstructed or translated",
+    "direction_verified: the (track, format) stratum has >= 98% lexicon agreement with es prompt and en response (G0 instrument), so the ordered direction is es_to_en",
+    "canonical_identity: the C0 canonical item is 'classifiable' (non-empty prompt and reference)",
+    "student_split_identity: the student maps to exactly one frozen split-v1 assignment",
+    "chronology: 'days' is finite, >= 0 and not smaller than any earlier block of the same student in provider order train -> dev -> test",
+    "train_outcome_valid (frozen-train students ONLY): every token has a label in {0,1} aligned with its token id; held-out students are never checked (metadata eligibility only)"
+  ],
+  "event_identity_contract": {
+    "canonical_item_hash": "C0 item-v1 hash (identity.canonicalization.canonicalize_item) computed with the EVENT's own prompt and the ordered reference tokens; never overwritten",
+    "content_key": "sha256(canonical_json([source_language, target_language, prompt_normalized, reference_material_normalized joined by one space])) (modality independent, as in C0)",
+    "event_id": "slam.en_es.a.<encoded native exercise id> (buildarticle.data.slam.ids.attempt_id)",
+    "prompt_key": "prompt-identity-v1 (prompt only); different entity from the four above",
+    "student_id": "student_ref of split-v1 = sha256('buildarticle.split.student.v1|' + project student id)[:32]; the raw user id is never exported"
+  },
+  "excluded_modalities": [
+    "listen"
+  ],
+  "exclusion_counts": {
+    "funnel_sequential": {
+      "authentic_prompt": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      },
+      "canonical_identity": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      },
+      "chronology": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      },
+      "direction_verified": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      },
+      "event_identity": {
+        "test": 102791,
+        "total": 1054368,
+        "train": 745164,
+        "unassigned": 0,
+        "validation": 206413
+      },
+      "student_split_identity": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      },
+      "supported_modality": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      },
+      "token_structure": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      },
+      "total_raw_blocks": {
+        "test": 102791,
+        "total": 1054368,
+        "train": 745164,
+        "unassigned": 0,
+        "validation": 206413
+      },
+      "train_outcome_valid": {
+        "test": 73921,
+        "total": 757363,
+        "train": 535638,
+        "unassigned": 0,
+        "validation": 147804
+      }
+    },
+    "reasons_non_exclusive": {
+      "chronology_invalid": {
+        "test": 0,
+        "total": 0,
+        "train": 0,
+        "unassigned": 0,
+        "validation": 0
+      },
+      "direction_unverified": {
+        "test": 0,
+        "total": 0,
+        "train": 0,
+        "unassigned": 0,
+        "validation": 0
+      },
+      "duplicate_event": {
+        "test": 0,
+        "total": 0,
+        "train": 0,
+        "unassigned": 0,
+        "validation": 0
+      },
+      "malformed_token_line": {
+        "test": 0,
+        "total": 0,
+        "train": 0,
+        "unassigned": 0,
+        "validation": 0
+      },
+      "missing_prompt": {
+        "test": 28870,
+        "total": 297005,
+        "train": 209526,
+        "unassigned": 0,
+        "validation": 58609
+      },
+      "missing_student_identity": {
+        "test": 0,
+        "total": 0,
+        "train": 0,
+        "unassigned": 0,
+        "validation": 0
+      },
+      "no_canonical_item": {
+        "test": 0,
+        "total": 0,
+        "train": 0,
+        "unassigned": 0,
+        "validation": 0
+      },
+      "train_outcome_invalid": {
+        "test": 0,
+        "total": 0,
+        "train": 0,
+        "unassigned": 0,
+        "validation": 0
+      },
+      "unsupported_modality": {
+        "test": 28870,
+        "total": 297005,
+        "train": 209526,
+        "unassigned": 0,
+        "validation": 58609
+      }
+    }
+  },
+  "fingerprint_serialization": "sha256 over UTF-8 bytes of json.dumps(manifest_without_excluded_keys, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False); excluded top-level keys: semantic_fingerprint, inputs_fingerprint, source_file_sha256, operational, base_git_commit, implementation_git_commit; artifact entries carry the SHA-256 of the UNCOMPRESSED canonical bytes (not of the gzip). The raw-source hashes are covered by the separate inputs_fingerprint because the raw SLAM files physically contain the reserved labels: the semantic fingerprint therefore does not change when a reserved label value changes, the inputs fingerprint does",
+  "heldout_outcome_policy": {
+    "selection_before_access": "the frozen split of a student is resolved from the block header user id BEFORE any label field of the block is interpreted",
+    "sources_unmodified": "raw files are opened read-only",
+    "tests": "changing every held-out label (inline and .key) leaves all artifacts and the semantic fingerprint byte-identical",
+    "validation_test_outcomes": "never decoded, derived, counted, aggregated, validated or exported; key-file lines of held-out students are consumed by line count and token id only"
+  },
+  "identity_stats": {
+    "catalog_items": 10420,
+    "items_with_multiple_raw_variants": 0,
+    "max_items_per_prompt": 12,
+    "prompts": 5398,
+    "prompts_with_multiple_items": 3524,
+    "prompts_with_multiple_raw_variants": 0
+  },
+  "implementation_git_commit": "1f118c01c98dc08f9d025224173943e3746ca968",
+  "included_modalities": [
+    "reverse_translate",
+    "reverse_tap"
+  ],
+  "included_session_types": [
+    "lesson",
+    "practice",
+    "test"
+  ],
+  "inputs_fingerprint": {
+    "algorithm": "sha256",
+    "covers": "source_file_sha256",
+    "value": "140a59f20cb8c2f927737f482d9abcc690a573e7cdf72375c218a6958cd62d8b"
+  },
+  "known_limitations": [
+    "SLAM prompt authenticity rests on the provider changelog statement",
+    "the SLAM/STAPLE direction mismatch (es->en vs en->pt) is accepted; transferability, calibration and predictive validity on STAPLE are NOT demonstrated",
+    "Y_error keeps the documented length bias",
+    "event order within one student is the provider file order (verified non-decreasing in 'days'); equal 'days' values are flagged, not re-ordered. 'original_event_order' and 'days_tie_with_previous' are defined over ALL raw blocks of the student (including excluded listening blocks), so 'original_event_order' has gaps among eligible events and the tie flag is relative to the preceding RAW block; the eligible-chain tie statistics are reported separately in the manifest 'chronology' block",
+    "the es->en direction check is a lexicon instrument (G0 langid) over the texts it can determine; a substantial share of prompts is 'undetermined' (see direction_counts) and the check is not an independent language identification",
+    "the prompt normalizer is a pinned copy of the C0 normalizer (parity is unit-tested)",
+    "the frozen split is student-level and is NOT the provider partition: events of frozen-train students from provider dev/test files are training events by the frozen design (ADR-0014)",
+    "repeated exercises and prompts across students/splits are expected (student-disjoint, not exercise-disjoint, evaluation)",
+    "held-out outcome validity is unverified by design",
+    "STAPLE licence unresolved",
+    "no linguistic subject has been assigned; the shared taxonomy equivalence is unverified"
+  ],
+  "licensing_status": {
+    "distribution": "the underlying corpora and the derived G1 tables are NOT distributed publicly; the review bundle carries only aggregates",
+    "slam": "CC BY-NC 4.0 (datasets/LICENSE.md, (c) 2016 Duolingo); attribution required; NonCommercial; cite Settles et al. (2018) DOI 10.7910/DVN/8SWHNO",
+    "staple": "UNRESOLVED: no licence text in the local folder; README.txt asks for citation of Mayhew et al. (2020); the researcher must confirm the licence before any derived data is published"
+  },
+  "minimum_history_policy": {
+    "minimum_days": null,
+    "minimum_events": null,
+    "rule": "no additional cut; students with a single event are preserved, including the first eligible event; cold start belongs to modeling / prequential evaluation (M2)"
+  },
+  "model_scope": {
+    "benchmark_rule": "all active arms use the same eligible students, outcomes, splits and causal evaluation snapshots; identical internal representations are not required",
+    "llm_comparator": "PLANNED",
+    "logistic_regression_P": "PRIMARY (behavioural attributes alpha, E*, T, V, R are not computed in G1)",
+    "multilingual_expansion": "OUT OF SCOPE",
+    "transformer_kt_v1": "CONDITIONAL / NON-BLOCKING (not implemented, trained, removed or redesigned in G1)"
+  },
+  "normalization_rules": [
+    "CRLF and lone CR become LF",
+    "Unicode NFC (canonical composition only; no NFKC, no compatibility folding)",
+    "runs of ASCII space/TAB inside a line collapse to one space; each line is stripped of ASCII space/TAB; the whole text is stripped",
+    "NOT done: case folding, punctuation removal, accent/diacritic removal, NBSP or other Unicode-space folding, stemming, lemmatization, semantic or approximate matching"
+  ],
+  "operational": {
+    "artifact_file_sha256": {
+      "slam_events_test": "53fdd1d4b171848d7e29fcc6e3a01f9a39d9bba867e632ed0b6d01803f616f88",
+      "slam_events_train": "d35feb2f5b94b91b595c98e3bfdc9f88ab208d1ea2cd37d7331beb87ee031ba8",
+      "slam_events_validation": "a73f97da0b246b9bf614d1072f4b468c7c58265f0154168b845792c79f5132dd",
+      "slam_exercise_catalog": "079f41c2f49f46e43b2bb2706dcf9d9d5cb2257b76a2f91c49d5f8e3b8ef9bff",
+      "slam_item_prompt_map": "e45d1479c116554debdbb9990347a1bbcccae8c5c524e1853b3334781666e4fc",
+      "slam_prompt_inventory": "bf08bc94cec9847ca91c0bd2ca3fa1f636b1921be7d7ff4c22ca017ecf792344",
+      "slam_train_outcomes": "0353123fd332b8bae3d8aa4869b94bb5d7a4358610c368ba8f38f592a776e708",
+      "staple_exercise_bank": "a22e144a22547d4112ee82cbe5a64a47c599807a8979782561dc13c55c2ebb78",
+      "staple_prompt_inventory": "a82a8ffe4a4f03f73f3dd094f89a7d16ffd21a5f4e1ff231b850a66985481f39"
+    },
+    "file_facts": [
+      {
+        "blocks": 824012,
+        "file": "en_es.slam.20190204.train",
+        "partition": "train",
+        "present": true,
+        "token_lines": 2622957
+      },
+      {
+        "blocks": 115770,
+        "file": "en_es.slam.20190204.dev",
+        "partition": "dev",
+        "present": true,
+        "token_lines": 387374
+      },
+      {
+        "blocks": 114586,
+        "file": "en_es.slam.20190204.test",
+        "partition": "test",
+        "present": true,
+        "token_lines": 386604
+      }
+    ],
+    "g0_reconciliation_all_identical": true,
+    "generated_by": "buildarticle.data.c064.g1.run",
+    "key_file_alignment": {
+      "en_es.dev": {
+        "key_lines_consumed": 387374,
+        "key_lines_unused": 0,
+        "misaligned": 0
+      },
+      "en_es.test": {
+        "key_lines_consumed": 386604,
+        "key_lines_unused": 0,
+        "misaligned": 0
+      }
+    },
+    "label_decodes_by_split": {
+      "train": 2401546
+    },
+    "parser_anomalies": {},
+    "platform": "Windows-10-10.0.19045-SP0",
+    "protected_files_changed": [],
+    "protected_files_checked": 77,
+    "python": "3.12.10",
+    "raw_blocks": 1054368,
+    "runtime_seconds": 70.6,
+    "students_seen_in_en_es": 2593
+  },
+  "outcome_contract": {
+    "definition": "max over the binary token error labels of one original student attempt",
+    "known_limitation": "longer responses have more chances to contain a token error (length bias is preserved, not corrected)",
+    "label_sources": {
+      "provider_dev_test_key_file": "second column of the .key line (frozen-train students only)",
+      "provider_train_file": "7th column of the token line (frozen-train students only)"
+    },
+    "name": "Y_error",
+    "unit": "one exercise-level outcome per original student attempt (event); tokens are NOT independent exercises",
+    "values": {
+      "0": "correct exercise",
+      "1": "incorrect exercise"
+    }
+  },
+  "prompt_identity_contract": {
+    "future_classification_cache_identity": "must ADDITIONALLY include taxonomy version, classification protocol version and model version; prompt_key alone is never a cache key",
+    "normalizer": "prompt-normalizer-v1",
+    "payload": {
+      "language": "<iso>",
+      "normalized_prompt": "<text>",
+      "schema_version": "prompt-identity-v1"
+    },
+    "reuse_of_c063_labels": "forbidden: C0.6.3 labels were produced from target references",
+    "schema_version": "prompt-identity-v1",
+    "serialization": "json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False) encoded as UTF-8, then SHA-256 hex"
+  },
+  "prompt_provenance_policy": {
+    "field": "# prompt:",
+    "forbidden": [
+      "reconstructing the prompt by translating the target answer",
+      "inferring linguistic content from the target answer",
+      "machine translation"
+    ],
+    "state": "observed_original",
+    "statement": "SLAM changelog 4.0 (2019-02-13): the prompt the student saw; authenticity rests on the provider statement"
+  },
+  "provider_partition_correspondence": {
+    "test|dev": 7809,
+    "test|test": 7887,
+    "test|train": 58225,
+    "train|dev": 58134,
+    "train|test": 56554,
+    "train|train": 420950,
+    "validation|dev": 15880,
+    "validation|test": 15999,
+    "validation|train": 115925
+  },
+  "schema_version": "g1-selection-v1",
+  "schema_versions": {
+    "contract": "c064-g1-contract-v1",
+    "manifest": "g1-selection-v1",
+    "prompt_identity": "prompt-identity-v1",
+    "prompt_normalizer": "prompt-normalizer-v1",
+    "tables": {
+      "column_semantics": {
+        "Y_error": "max over the token labels of the attempt: 0 correct, 1 incorrect (train only)",
+        "days": "verbatim provider string: days since the student's course start",
+        "days_tie_with_previous": "1 when 'days' equals that of the student's immediately preceding RAW block; the order of such events is the provider file order and cannot be verified beyond it",
+        "event_id": "attempt id of the original SLAM block (slam.en_es.a.<native id>)",
+        "frozen_split": "split-v1 assignment of the student: train, validation or test",
+        "original_event_order": "1-based ordinal of the block in the student's provider stream (train->dev->test, file order) over ALL raw blocks incl. excluded listening blocks; gaps among eligible events are expected",
+        "original_split": "provider partition of the block: train, dev or test (event metadata)",
+        "source_line": "1-based line of the block start in the provider file",
+        "student_id": "student_ref pseudonym of split-v1 (never the raw user id)"
+      },
+      "encodings": {
+        "csv": "UTF-8, LF, RFC 4180 quoting, gzip header mtime=0",
+        "days": "verbatim provider string: days since the student's course start",
+        "jsonl": "UTF-8, canonical JSON per line, gzip header mtime=0"
+      },
+      "slam_events_{train|validation|test}": [
+        "event_id",
+        "student_id",
+        "canonical_item_hash",
+        "prompt_key",
+        "track",
+        "direction",
+        "modality",
+        "session_type",
+        "original_split",
+        "frozen_split",
+        "days",
+        "original_event_order",
+        "days_tie_with_previous",
+        "source_line"
+      ],
+      "slam_exercise_catalog": [
+        "canonical_item_hash",
+        "content_key",
+        "prompt_key",
+        "original_prompt",
+        "normalized_prompt",
+        "prompt_language",
+        "response_language",
+        "direction",
+        "reference_answer",
+        "reference_token_count",
+        "modality",
+        "prompt_provenance",
+        "source_provenance"
+      ],
+      "slam_item_prompt_map": [
+        "canonical_item_hash",
+        "prompt_key"
+      ],
+      "slam_prompt_inventory": [
+        "dataset",
+        "prompt_key",
+        "language",
+        "original_prompt",
+        "normalized_prompt",
+        "direction",
+        "canonical_item_count",
+        "event_count",
+        "event_count_train",
+        "event_count_validation",
+        "event_count_test",
+        "canonical_item_count_train",
+        "canonical_item_count_validation",
+        "canonical_item_count_test",
+        "original_prompt_variant_count",
+        "source_provenance"
+      ],
+      "slam_train_outcomes": [
+        "event_id",
+        "Y_error"
+      ],
+      "staple_exercise_bank": [
+        "canonical_exercise_id",
+        "prompt_key",
+        "original_prompt",
+        "normalized_prompt",
+        "prompt_language",
+        "response_language",
+        "direction",
+        "designated_reference",
+        "designated_reference_rule",
+        "accepted_translations[{text,weight}]",
+        "accepted_translation_count",
+        "source_provenance{dataset,release,pair,provider_partition,source_file,source_line,source_sha256,native_prompt_id}",
+        "licence_note"
+      ],
+      "staple_prompt_inventory": [
+        "dataset",
+        "prompt_key",
+        "language",
+        "original_prompt",
+        "normalized_prompt",
+        "direction",
+        "canonical_item_count",
+        "accepted_translation_count",
+        "source_provenance"
+      ]
+    }
+  },
+  "selected_slam_direction": {
+    "g0_id": "es>en",
+    "id": "es_to_en",
+    "prompt_language": "es",
+    "response_language": "en",
+    "verified_strata": {
+      "reverse_tap": true,
+      "reverse_translate": true
+    }
+  },
+  "selected_slam_track": "en_es",
+  "selected_staple_subset": {
+    "direction": "en_to_pt",
+    "pair": "en_pt",
+    "prompt_language": "en",
+    "response_language": "pt",
+    "role": "demonstration_exercise_bank",
+    "summary": {
+      "accepted_per_exercise_max": 748,
+      "accepted_per_exercise_min": 10,
+      "accepted_translation_total": 654625,
+      "by_provider_partition": {
+        "dev": 500,
+        "test": 500,
+        "train": 4000
+      },
+      "canonical_exercises": 5000,
+      "exercises_with_accepted_translations": 5000,
+      "exercises_with_designated_reference": 5000,
+      "prompts_shared_by_several_exercises": 0,
+      "student_histories": 0,
+      "student_outcomes": 0,
+      "subject_labels": 0,
+      "unique_prompts": 5000
+    }
+  },
+  "semantic_fingerprint": {
+    "algorithm": "sha256",
+    "value": "5942a942bd78fc4e3c40ec4e2f26089ad8d44af7fe197bf97c6b5723cd15ead3"
+  },
+  "shared_taxonomy_contract": {
+    "equivalence_empirically_verified": false,
+    "example": {
+      "en": "I bought a book.",
+      "es": "Yo compré un libro.",
+      "subject_id": "past_simple"
+    },
+    "principle": "one conceptual subject vocabulary; Spanish SLAM prompts and English STAPLE prompts are both classified against the same canonical subject IDs",
+    "recommendation_eligibility": [
+      "defensible shared conceptual semantics",
+      "supported by SLAM training data (thresholds set after labeling, train/validation only)",
+      "STAPLE exercises available",
+      "subsequent coverage and reliability requirements",
+      "if the Transformer is retained: a trained representation exists (no silent random embeddings)"
+    ],
+    "required_per_subject": [
+      "one canonical subject_id",
+      "one shared conceptual definition",
+      "Spanish-specific identification criteria",
+      "English-specific identification criteria",
+      "language-specific evidence examples (positive and negative)",
+      "explicit applicability and limitations",
+      "versioned provenance"
+    ],
+    "rules": [
+      "identical string IDs are insufficient: the conceptual meaning must be shared",
+      "not every category has an equivalent manifestation in both languages; categories without a defensible shared semantics stay outside the common recommendable set",
+      "no mapping between SLAM students and STAPLE is created",
+      "the raw index keeps every valid tag; universal/overlapping classes are evaluated after labeling"
+    ],
+    "starting_point": {
+      "note": "the existing categories are the starting point for G2, not a mandatory final category count",
+      "taxonomy": "linguistic-presence-c063-v1"
+    },
+    "status": "CONTRACT FROZEN; no subject approved, rejected, renamed, merged or assigned in G1",
+    "version": "shared-taxonomy-contract-v1"
+  },
+  "source_file_paths": [
+    "datasets/en_es.slam.20190204.train",
+    "datasets/en_es.slam.20190204.dev",
+    "datasets/en_es.slam.20190204.test",
+    "datasets/en_es.slam.20190204.dev.key",
+    "datasets/en_es.slam.20190204.test.key",
+    "datasets/staple-2020/en_pt/train.en_pt.2020-01-13.gold.txt",
+    "datasets/staple-2020/en_pt/dev.en_pt.2020-02-20.gold.txt",
+    "datasets/staple-2020/en_pt/test.en_pt.2020-02-20.gold.txt",
+    "data/manifests/split-v1.csv",
+    "data/manifests/split-v1.json",
+    "datasets/LICENSE.md",
+    "datasets/CHANGELOG.md",
+    "datasets/CITING.md",
+    "datasets/staple-2020/README.txt"
+  ],
+  "source_file_sha256": {
+    "data/manifests/split-v1.csv": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+    "data/manifests/split-v1.json": "429e318e6055a747625ed610e6f0462554257473971223412a5bda5d1f270388",
+    "datasets/CHANGELOG.md": "2501eb1b49a2dffbbfc5024859bbb3afabe220a8da87182ef5f0cf8c416abb81",
+    "datasets/CITING.md": "6bb792421a2e8f297cb3a40bf94bc4951fe483141ef69db6568f0bf7232861f1",
+    "datasets/LICENSE.md": "9397609dbece8d487b8a2b4f81c357fe9356cbda5a9e6683d035dd4659c182d1",
+    "datasets/en_es.slam.20190204.dev": "43a8e76ed42f75e1abd693a324c84f4161887e2846ccb497ecb0ba97f07ef1f4",
+    "datasets/en_es.slam.20190204.dev.key": "b8873e1eafe619b5b7d19a955df5bfd3977ff5e5799f68024ff7ab8f98d48b37",
+    "datasets/en_es.slam.20190204.test": "803c465cad0a85fda9b7a70a642cf6469a8c39d0d44fa26a8a824078d169931e",
+    "datasets/en_es.slam.20190204.test.key": "cc7c2555c7bf678a8d4bdd07f551b2ca40bd4685224177170bba92d5a6b6c4f6",
+    "datasets/en_es.slam.20190204.train": "5580c5a15e878e58dd80f855087ddb35a1b8e0a38184b752a6643394643c8bee",
+    "datasets/staple-2020/README.txt": "419989f259c69eeeab283b87934b656df937256ce0ff3985bc9d369e40af9777",
+    "datasets/staple-2020/en_pt/dev.en_pt.2020-02-20.gold.txt": "87e6b6bd83aeba37d08723a61b56cba0b833d19a842a94e897e4a57e4aee51f1",
+    "datasets/staple-2020/en_pt/test.en_pt.2020-02-20.gold.txt": "4bc0057e4e8367a0f8e895891ecd1842b13c1d0fbbae0f30d5c289884e74dfa7",
+    "datasets/staple-2020/en_pt/train.en_pt.2020-01-13.gold.txt": "f35b6c179f81c325be0d51f897b58ec37407792a6ec8ad71cde5fb72cd350d7d"
+  },
+  "specification_version": "C0.6.4 section 9 (Notion 4225ccb5), contract c064-g1-contract-v1",
+  "split_contract_version": "split-v1",
+  "split_fingerprint": {
+    "algorithm": {
+      "group_key_length": 32,
+      "group_key_salt": "buildarticle.split.group.v1",
+      "hash_salt": "buildarticle.split.v1",
+      "id": "hash-largest-remainder",
+      "ordering": "groups of a stratum sorted by sha256('{seed}|{hash_salt}|{group_key}') ascending",
+      "primary_stratum": "first track of the group in configuration order",
+      "quotas": "largest remainder (Hamilton), exact rational arithmetic, ties: train, validation, test; first q_train groups to train, next q_validation, then test",
+      "version": 1
+    },
+    "assignment_table_sha256": "c22f75dc82414032e8a4b5fce8bc5a465e43bac0f20df1d081a5e6e2261eecd5",
+    "csv_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+    "en_es_students_by_split": {
+      "test": 259,
+      "train": 1815,
+      "validation": 519
+    },
+    "parameters_sha256": "a23b66a4de2d929879765eeb1181dbc27a205989491f165e83ede2330763f15b"
+  },
+  "student_history_summary": {
+    "test": {
+      "max_events": 1065,
+      "median_events": 252,
+      "min_events": 44,
+      "split": "test",
+      "students": 259,
+      "students_with_single_event": 0
+    },
+    "train": {
+      "max_events": 1818,
+      "median_events": 252,
+      "min_events": 37,
+      "split": "train",
+      "students": 1815,
+      "students_with_single_event": 0
+    },
+    "union": {
+      "max_events": 1818,
+      "median_events": 252,
+      "min_events": 37,
+      "split": "union",
+      "students": 2593,
+      "students_with_single_event": 0
+    },
+    "validation": {
+      "max_events": 1092,
+      "median_events": 248,
+      "min_events": 49,
+      "split": "validation",
+      "students": 519,
+      "students_with_single_event": 0
+    }
+  },
+  "students_in_multiple_splits": 0,
+  "union_counts": {
+    "canonical_exercises": 10420,
+    "content_keys": 6676,
+    "events_other_session_type": 0,
+    "metadata_eligible_events": 757363,
+    "reverse_tap_events": 334351,
+    "reverse_translate_events": 423012,
+    "session_lesson_events": 605259,
+    "session_practice_events": 140698,
+    "session_test_events": 11406,
+    "students": 2593,
+    "supervised_training_examples": 535638,
+    "unique_prompts": 5398
+  }
+}
