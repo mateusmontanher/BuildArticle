@@ -1,0 +1,116 @@
+{
+  "batching": {
+    "ordering": "ascending SHA-256 of '<seed>|pass<k>|<unit_id>' so that the two passes differ in order and batch membership",
+    "unit": "language- and kind-homogeneous batch of at most 25 prompts",
+    "within_batch_independence": "outputs inside one invocation are NOT statistically independent invocations"
+  },
+  "cache": {
+    "pilot_passes_bypass_cache": true,
+    "production_promotion": "refused until G3 approval"
+  },
+  "classification_objective": "Identify all taxonomy contents present in the exercise prompt. If none apply, return none.",
+  "classification_protocol_sha256": "33c03fa69e54aba0e10cfaf289d6d1fec5a8a8b8b0224bde3804da610fd21019",
+  "classification_target": "original exercise prompt only (never a translation, reference, student answer, intention or inferred cause)",
+  "input_contract": {
+    "allowed_fields": [
+      "item_id",
+      "original_prompt",
+      "prompt_language"
+    ],
+    "conceptual_input": {
+      "original_prompt": "text",
+      "prompt_language": "es|en"
+    },
+    "forbidden_fields": [
+      "accepted_translations",
+      "canonical_item_hash",
+      "dataset",
+      "designated_reference",
+      "direction",
+      "event_id",
+      "exercise_error_rate",
+      "exercise_outcome",
+      "future_outcomes",
+      "historical_target_tags",
+      "label",
+      "outcome",
+      "prompt_key",
+      "reference_answer",
+      "split",
+      "student_answer",
+      "student_history",
+      "student_id"
+    ],
+    "item_id_note": "opaque, run-local, derived from a hash; carries no dataset, key, split or order information"
+  },
+  "model": {
+    "execution_mechanism": "native Claude Code Agent tool, model=haiku, researcher's subscription (no API key, no paid API)",
+    "model_identifier_for_cache": "haiku-alias-native-agent",
+    "observable_model_policy": "the worker's self-reported model id is recorded per run in the ledger; the harness does not expose a verified version, so the claim is limited to 'model alias haiku requested'",
+    "requested_alias": "haiku",
+    "requested_model": "Claude Haiku 5.5 (intended)"
+  },
+  "output": {
+    "model_statuses": [
+      "classified",
+      "none"
+    ],
+    "none_semantics": "a valid 'none' requires a valid output with empty subjects; missing or invalid outputs are never counted as none",
+    "offset_convention": "code points of the NFC prompt; start inclusive; end exclusive; derived by the orchestrator from verbatim evidence text",
+    "orchestrator_failure_statuses": [
+      "missing_input",
+      "unsupported_language",
+      "invalid_schema",
+      "invalid_evidence",
+      "execution_failure"
+    ],
+    "schema_version": "c064-source-only-output-v1"
+  },
+  "prohibited": [
+    "Jev",
+    "ensembles",
+    "hierarchical routing",
+    "embedding or spaCy classifiers",
+    "semantic voting",
+    "secondary correction",
+    "confidence routing",
+    "automatic subject discovery"
+  ],
+  "prompt_file": "configs/c064/g2/source_only_prompt.txt",
+  "prompt_sha256": "ea17b318d1f84d13c3d83b75a6ca7844e3914199b2423929ec5e5fcbd9d021d1",
+  "protocol_version": "c064-source-only-haiku-v1",
+  "retry_policy": {
+    "allowed_for": [
+      "malformed JSON",
+      "missing item output",
+      "invalid schema",
+      "invalid evidence",
+      "interrupted execution"
+    ],
+    "forbidden_for": "valid predictions whose labels merely look wrong",
+    "initial_invalid_responses_preserved": true,
+    "maximum_retry_outputs": 12,
+    "maximum_total_outputs": 260,
+    "planned_outputs": 248
+  },
+  "structural_validity_is_not_linguistic_correctness": true,
+  "taxonomy": {
+    "language_view_sha256": {
+      "en": "16411d47fc0f38d8e79a554e4bf3017853d11854bc52605d07fbfc635eb05602",
+      "es": "cd94dfc06ae912fcd81b63683f3d4e51e9d3da78ce101d59d59a46522dca61b5"
+    },
+    "sha256": "a241ce56b85fdfdaba83024878f07c7e2a0b0ace46602b25cc7621c7b764fbee",
+    "version": "c064-shared-es-en-v1"
+  },
+  "validation": [
+    "schema correctness and unsupported-field rejection",
+    "valid subject IDs",
+    "applicability of the subject to the prompt language",
+    "no duplicated subject IDs",
+    "evidence text is a verbatim slice of the original prompt (NFC, case-sensitive)",
+    "none handling",
+    "association with the opaque item id of the input",
+    "consistency with the frozen taxonomy version and hash"
+  ],
+  "worker_task_template_sha256": "37b855b4a2f3391769d25b02fa8fe5bd74cc90b5ea55289c12b32fc682fc003d"
+}

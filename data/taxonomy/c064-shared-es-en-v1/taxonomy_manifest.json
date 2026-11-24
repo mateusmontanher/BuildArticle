@@ -1,0 +1,68 @@
+{
+  "definition_review": {
+    "a2_report_sha256": "b519142c9a0ed189bc9e033a97fce04b8ee12e484887ece8b6308052b91f4e2f",
+    "draft_taxonomy_sha256": "57046dd9142113cb4905019b3733431dcdac9bf48d589b4e0d919df438ce117f",
+    "findings": {
+      "MATERIAL": 13,
+      "MINOR": 40,
+      "NOTE": 13
+    },
+    "kind": "AI-assisted semantic review (not independent human validation)",
+    "material_findings_resolved_before_freeze": true,
+    "reviewer": "native Claude Code subagent (Sonnet 5.5, self-reported claude-sonnet-5-5)",
+    "status": "completed",
+    "verdict": "PASS_WITH_MATERIAL_FIXES"
+  },
+  "derived_from": "linguistic-presence-c063-v1",
+  "derived_from_sha256": "ce1532f3d9c3bfd89d83f290ba91e598d88aad60f9d10aad480ef0dfca1d1fac",
+  "files_sha256": {
+    "cross_language_equivalence_matrix.csv": "4ab22cdc5a8df28e8a2fa8b6f00acbe7ff6c215b2572c85711c274a41a0616e3",
+    "semantic_review.md": "4594182a84b57d76b16f1eb946173c8bfbe9b81076abad18cc43c6cddc1d61a4",
+    "shared_taxonomy.json": "a241ce56b85fdfdaba83024878f07c7e2a0b0ace46602b25cc7621c7b764fbee",
+    "shared_taxonomy.md": "a85b26803373fe75f60bca91c2e052a5e8c52b764d79a2bb9917a9cf85b0b67d",
+    "subject_migration_matrix.csv": "bd9ac63a065a5f9f9c3f8b41edf0b55272404492bd01d78e0da3893fd4fd5030",
+    "taxonomy_view_en.md": "16411d47fc0f38d8e79a554e4bf3017853d11854bc52605d07fbfc635eb05602",
+    "taxonomy_view_es.md": "cd94dfc06ae912fcd81b63683f3d4e51e9d3da78ce101d59d59a46522dca61b5"
+  },
+  "language_specific_rules": [
+    "A language-specific subject is offered only to prompts of its language; it is rejected by the validator for any other language.",
+    "Language-specific and requires_revision subjects stay in the raw annotation vocabulary but are not recommendation candidates.",
+    "Spanish-only subjects: modality_mood.subjunctive, noun_phrase.gender_number_agreement, pronouns.formal_informal_address, prepositions.preposition_article_contraction, verb_forms.copula_auxiliary_selection.",
+    "The same sentence meaning does not guarantee the same label set; equivalence is judged per subject concept, never by full-set equality.",
+    "No subject is assigned because of the likely translation; Spanish null subjects and English zero articles/zero relatives are absences and are not labelled."
+  ],
+  "manifest_fingerprint_note": "taxonomy_sha256 is SHA-256 of shared_taxonomy.json with CRLF folded to LF.",
+  "summary": {
+    "by_change_type": {
+      "cross_language_adaptation": 17,
+      "definition_clarified": 2,
+      "language_specific": 5,
+      "unchanged": 14
+    },
+    "language_specific": 5,
+    "new_subject_count": 38,
+    "original_subject_count": 38,
+    "requires_revision": 0,
+    "shared_equivalent": 13,
+    "shared_with_defined_limitations": 20,
+    "spanish_only_subjects": [
+      "modality_mood.subjunctive",
+      "noun_phrase.gender_number_agreement",
+      "prepositions.preposition_article_contraction",
+      "pronouns.formal_informal_address",
+      "verb_forms.copula_auxiliary_selection"
+    ],
+    "subjects_applicable_per_language": {
+      "en": 33,
+      "es": 38
+    }
+  },
+  "taxonomy_schema_version": "c064-shared-taxonomy-schema-v1",
+  "taxonomy_sha256": "a241ce56b85fdfdaba83024878f07c7e2a0b0ace46602b25cc7621c7b764fbee",
+  "taxonomy_version": "c064-shared-es-en-v1",
+  "taxonomy_view_sha256": {
+    "en": "16411d47fc0f38d8e79a554e4bf3017853d11854bc52605d07fbfc635eb05602",
+    "es": "cd94dfc06ae912fcd81b63683f3d4e51e9d3da78ce101d59d59a46522dca61b5"
+  },
+  "validation_status": "provisional_ai_reviewed_not_expert_validated"
+}

@@ -1,0 +1,1800 @@
+{
+  "taxonomy_version": "c064-shared-es-en-v1",
+  "taxonomy_schema_version": "c064-shared-taxonomy-schema-v1",
+  "derived_from": "linguistic-presence-c063-v1",
+  "languages": [
+    "es",
+    "en"
+  ],
+  "evidence_basis": "original_exercise_prompt",
+  "evidence_note": "The only evidence is the original exercise prompt in the stated language. Translations, reference answers, student answers, intended difficulty and pedagogical purpose are never evidence.",
+  "validation_status": "provisional_ai_reviewed_not_expert_validated",
+  "language_specific_rules": [
+    "A language-specific subject is offered only to prompts of its language; it is rejected by the validator for any other language.",
+    "Language-specific and requires_revision subjects stay in the raw annotation vocabulary but are not recommendation candidates.",
+    "Spanish-only subjects: modality_mood.subjunctive, noun_phrase.gender_number_agreement, pronouns.formal_informal_address, prepositions.preposition_article_contraction, verb_forms.copula_auxiliary_selection.",
+    "The same sentence meaning does not guarantee the same label set; equivalence is judged per subject concept, never by full-set equality.",
+    "No subject is assigned because of the likely translation; Spanish null subjects and English zero articles/zero relatives are absences and are not labelled."
+  ],
+  "global_rules": [
+    "Lists after 'Assign when' are illustrative, not exhaustive: assign any member of the same grammatical class that meets the shared concept. Lists after 'Do NOT assign when' are exhaustive for the exclusions they name.",
+    "Missing accents, punctuation or capitalization: decide by the single most plausible reading of the whole prompt in its language (como/cómo, que/qué, esta/está, tu/tú, si/sí, el/él). If two readings remain equally plausible, do not assign labels that depend on the contested reading. Never resolve it with a translation or a reference answer.",
+    "A prompt may be a fragment or contain several sentences. Assign every label whose observable criterion occurs anywhere in the prompt text; a fragment receives only labels that need no verb.",
+    "Overlap between subjects is legitimate multilabel overlap: do not suppress a valid label because another also applies. The only documented exception is opaque formulas (see formulaic_expressions).",
+    "Tense labels (present_simple, past_simple, past_imperfective) are assigned to lexical and copular verbs, never to modal verbs and never to the auxiliary of a periphrastic or compound form, whose evidence belongs to the construction it builds.",
+    "Not covered by any subject (so no label): pluperfect, future perfect and conditional perfect forms (había comido, will have finished, habría ido), and any phenomenon not listed in a subject's criteria."
+  ],
+  "domains": [
+    {
+      "domain": "tense_aspect",
+      "name": "Tense and aspect",
+      "definition": "Verb forms in the prompt that locate an event in time or mark how it unfolds.",
+      "subjects": [
+        {
+          "subject_id": "tense_aspect.present_simple",
+          "domain": "tense_aspect",
+          "name": "Simple present",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A finite lexical or copular verb (be/ser/estar included) is conjugated in the simple present indicative. Modal verbs and the auxiliary of a periphrastic or compound form are excluded: their evidence belongs to the construction they build. The label records the verb form, not the time reading (habit, state, schedule or ongoing action), and never depends on how the sentence would be translated.",
+          "spanish_identification_criteria": {
+            "assign_when": "A finite lexical or copular verb in the presente de indicativo (como, vive, tenemos, quiere, es, está), regular, irregular or stem-changing, including reflexive verbs (me levanto).",
+            "do_not_assign_when": "The only present verb is haber as auxiliary, existential hay, or a modal/periphrasis (poder, deber, tener que, hay que); the estar of estar + gerundio; the ir of ir a + infinitive; any past, future, imperative or subjunctive form. A tú imperative that coincides with the 3sg present (abre, come) is an imperative when it is a command."
+          },
+          "english_identification_criteria": {
+            "assign_when": "A finite lexical or copular verb in the simple present: base form (they live), third-person -s (she eats), am/is/are as copula (she is tall) or do-support with a lexical verb (does he work?, we do not know). Lexical have/has counts.",
+            "do_not_assign_when": "The only present verb is existential there is, have as perfect auxiliary, a modal (can, must, have to) or the be of a progressive or passive; any past, will-future or imperative form (a base-form command is imperative)."
+          },
+          "spanish_positive_examples": [
+            "Mi hermana trabaja en un banco.",
+            "¿Quieres un café?",
+            "Ella es alta."
+          ],
+          "spanish_negative_examples": [
+            "Estoy leyendo un libro.",
+            "Ayer comimos pizza.",
+            "Tienes que estudiar."
+          ],
+          "english_positive_examples": [
+            "My sister works in a bank.",
+            "Do you want a coffee?",
+            "She is tall."
+          ],
+          "english_negative_examples": [
+            "I am reading a book.",
+            "We ate pizza yesterday.",
+            "You must study."
+          ],
+          "boundary_conditions": [
+            "Tense labels (present_simple, past_simple, past_imperfective) are assigned to lexical and copular verbs, never to modals and never to the auxiliary of a periphrasis or compound form. Puedo cantar / I can sing, Tengo que estudiar / Tuvo que estudiar: modal_verbs only.",
+            "Querer, saber, tener, gustar and want, like, know are lexical verbs and count.",
+            "Present forms with a future time word (Mañana viajo / I leave tomorrow) still count: the form is the evidence."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "deferred_pending_g3_evidence",
+          "historical_subject_mapping": {
+            "historical_subject_id": "tense_aspect.present_simple",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "definition_clarified"
+          },
+          "rationale": "Form-based in both languages. Spanish presente also covers ongoing and near-future readings that English expresses with other forms, so the label records the verb form only. The historical text excluded copulas here but included be in past_simple; review A2 required one uniform rule, so copulas count in all three simple tenses and modals in none.",
+          "remaining_limitations": "Time reading is not distinguished; modal-only prompts get no tense label; near-universal in both languages (expected), so eligibility is decided after classification."
+        },
+        {
+          "subject_id": "tense_aspect.present_progressive",
+          "domain": "tense_aspect",
+          "name": "Present progressive",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A present-tense auxiliary plus a gerund/-ing form of a lexical verb that presents the action as in progress.",
+          "spanish_identification_criteria": {
+            "assign_when": "estar in the present indicative + gerundio (estoy comiendo, están trabajando).",
+            "do_not_assign_when": "A plain present even when the meaning is ongoing (Como ahora); ir a + infinitive; seguir/continuar + gerundio (infinitive_gerund_complements); estar + gerundio in a past tense (past_imperfective)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "am/is/are (also 'm, 's, 're) + V-ing (I am eating, they're working), affirmative, negative or interrogative, even with a future time word.",
+            "do_not_assign_when": "A plain present; was/were + V-ing (past_imperfective); be going to + infinitive (future_reference); an -ing form after another verb (I enjoy swimming); a gerund used as a noun; an -ing word that is an adjective (the movie is interesting, she is charming); be + gerund as predicate (my hobby is swimming)."
+          },
+          "spanish_positive_examples": [
+            "Estamos esperando el autobús.",
+            "¿Qué estás haciendo?"
+          ],
+          "spanish_negative_examples": [
+            "Espero el autobús ahora.",
+            "Estaba durmiendo."
+          ],
+          "english_positive_examples": [
+            "We are waiting for the bus.",
+            "What are you doing?"
+          ],
+          "english_negative_examples": [
+            "I wait for the bus.",
+            "He was sleeping."
+          ],
+          "boundary_conditions": [
+            "Spanish present-tense sentences with an ongoing reading are not progressive; only the overt estar + gerundio construction counts."
+          ],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "tense_aspect.present_progressive",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Same periphrastic construction in both languages; observable by form.",
+          "remaining_limitations": "Form equivalence only: usage and learner difficulty differ (the English progressive is obligatory for actions in progress, the Spanish present is the normal choice)."
+        },
+        {
+          "subject_id": "tense_aspect.past_simple",
+          "domain": "tense_aspect",
+          "name": "Simple past (perfective past)",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A finite lexical or copular verb in a one-word past-tense form that is not itself marked as imperfective. Spanish: pretérito indefinido. English: simple past, whatever its reading (completed event, state or habit). Modals and the auxiliary of a compound form are excluded. Decided by the form in the source prompt only, never by how the sentence would be translated.",
+          "spanish_identification_criteria": {
+            "assign_when": "pretérito indefinido / perfecto simple of any verb, regular or irregular (comí, fue, tuvieron, estuve).",
+            "do_not_assign_when": "pretérito imperfecto (comía, estaba: past_imperfective); pretérito perfecto compuesto (he comido: present_perfect); pluscuamperfecto (había comido); a modal in the indefinido (tuvo que, pudo: modal_verbs only); a present form with a past time word."
+          },
+          "english_identification_criteria": {
+            "assign_when": "The simple past form of any verb, including be (was/were), irregular pasts (went, had) and did-support (did not go, did you see?).",
+            "do_not_assign_when": "used to + infinitive and was/were + V-ing (past_imperfective); have/has + participle (present_perfect); had + participle; habitual would; modals (had to: modal_verbs only); a present form with a past time word."
+          },
+          "spanish_positive_examples": [
+            "Ayer compré un libro.",
+            "Fuimos al cine el sábado."
+          ],
+          "spanish_negative_examples": [
+            "Yo compraba libros cada semana.",
+            "He comprado un libro."
+          ],
+          "english_positive_examples": [
+            "Yesterday I bought a book.",
+            "She was tired last night."
+          ],
+          "english_negative_examples": [
+            "I used to buy books every week.",
+            "I have bought a book."
+          ],
+          "boundary_conditions": [
+            "English simple past is aspectually unmarked: 'When I was young I lived in Madrid' receives past_simple only, because the form, not the habitual reading, is the evidence.",
+            "Spanish indefinido of ser/estar (fue, estuve) counts; imperfecto (era, estaba) does not."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "tense_aspect.past_simple",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Both languages have a simple past, but English has no morphological perfective/imperfective split, so only the form is compared.",
+          "remaining_limitations": "English simple past is a superset of the Spanish indefinido (it also covers readings that Spanish expresses with the imperfecto); counts are not comparable across languages and practice recommendations must not be transferred between languages on this ID alone."
+        },
+        {
+          "subject_id": "tense_aspect.past_imperfective",
+          "domain": "tense_aspect",
+          "name": "Imperfective past (habitual or ongoing past)",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A past-tense form that explicitly marks an ongoing, habitual or background situation rather than a completed unit. Spanish: pretérito imperfecto of a lexical verb or copula. English: was/were + V-ing or used to + infinitive. Decided by the form only, never by how the sentence would be translated.",
+          "spanish_identification_criteria": {
+            "assign_when": "pretérito imperfecto de indicativo (comía, estaba, vivíamos, era, íbamos).",
+            "do_not_assign_when": "indefinido (comí, fue); perfecto compuesto; the imperfecto of a modal (podía, debía: modal_verbs only) or of ir in iba a + infinitive (future_reference); any non-past form."
+          },
+          "english_identification_criteria": {
+            "assign_when": "was/were + V-ing (past progressive) or used to + infinitive.",
+            "do_not_assign_when": "A simple past without these markers, even when the reading is habitual or ongoing; habitual would; was/were going to + infinitive (future_reference); present forms."
+          },
+          "spanish_positive_examples": [
+            "Ella estaba cansada.",
+            "Cuando era niño, jugaba en el parque."
+          ],
+          "spanish_negative_examples": [
+            "Ella llegó al mediodía."
+          ],
+          "english_positive_examples": [
+            "She was sleeping when I called.",
+            "We used to play in the park."
+          ],
+          "english_negative_examples": [
+            "She arrived at noon.",
+            "When I was young I lived in Madrid."
+          ],
+          "boundary_conditions": [
+            "Spanish imperfecto of ser/estar (era, estaba) counts; the label follows the form in the source prompt, whatever a translation would use."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "tense_aspect.past_imperfective",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Same concept (explicit imperfective-past marking) with different mechanisms: one inflection in Spanish, two periphrases in English.",
+          "remaining_limitations": "Spanish imperfecto is far more frequent and unmarked than the English periphrases; apparent prevalence differences are partly structural."
+        },
+        {
+          "subject_id": "tense_aspect.present_perfect",
+          "domain": "tense_aspect",
+          "name": "Present perfect",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "The present tense of the auxiliary have/haber plus a past participle.",
+          "spanish_identification_criteria": {
+            "assign_when": "haber in the present (he, has, ha, hemos, habéis, han) + participio (he comido, ha llegado, ¿has visto?).",
+            "do_not_assign_when": "indefinido; pluscuamperfecto (había comido); haber de/haber que; tener + participio."
+          },
+          "english_identification_criteria": {
+            "assign_when": "have/has/'ve/'s + past participle (I have eaten, she has gone), affirmative, negative or interrogative; has been + V-ing counts.",
+            "do_not_assign_when": "had + participle; have to / have got to as obligation; have got meaning possession (I have got a car); causative have + object + participle (I have my car washed); 's = is (he's tired); lexical have (I have a car); simple past."
+          },
+          "spanish_positive_examples": [
+            "Ella ha visitado Roma.",
+            "¿Has comido ya?"
+          ],
+          "spanish_negative_examples": [
+            "Ella visitó Roma.",
+            "Había comido antes."
+          ],
+          "english_positive_examples": [
+            "She has visited Rome.",
+            "Have you eaten yet?"
+          ],
+          "english_negative_examples": [
+            "She visited Rome.",
+            "I had eaten before."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "tense_aspect.present_perfect",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Identical auxiliary + participle construction in both languages.",
+          "remaining_limitations": "Form equivalence only: the alternation between perfecto compuesto and indefinido differs by Spanish variety and from the English present perfect."
+        },
+        {
+          "subject_id": "tense_aspect.future_reference",
+          "domain": "tense_aspect",
+          "name": "Future reference",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A verb form built with a future tense or a future periphrasis that refers to a time after the present.",
+          "spanish_identification_criteria": {
+            "assign_when": "futuro simple (comeré, iremos, será) or ir a + infinitive in any tense (voy a comer, van a venir, iba a llamarte).",
+            "do_not_assign_when": "Present tense with a future time word (Mañana viajo); ir a meaning movement to a place (Voy a la tienda); subjunctive in future contexts."
+          },
+          "english_identification_criteria": {
+            "assign_when": "will/'ll/won't + base verb, shall + base verb, or be going to + infinitive (also was/were going to).",
+            "do_not_assign_when": "Present or present progressive with a future time word; would; be going to meaning movement (I am going to the shop)."
+          },
+          "spanish_positive_examples": [
+            "Mañana viajaré a Lima.",
+            "Van a venir el lunes."
+          ],
+          "spanish_negative_examples": [
+            "Mañana viajo a Lima.",
+            "Voy a la escuela."
+          ],
+          "english_positive_examples": [
+            "I will travel to Lima tomorrow.",
+            "We are going to eat out."
+          ],
+          "english_negative_examples": [
+            "I travel to Lima tomorrow.",
+            "I am going to school."
+          ],
+          "boundary_conditions": [
+            "will is excluded from modal_verbs by a scoping decision (that label covers ability, permission, obligation, advice and possibility), not because will is not a modal auxiliary.",
+            "ir a / be going to + infinitive is an auxiliary periphrasis, not a main verb that takes a complement."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "tense_aspect.future_reference",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Both languages have a synthetic or auxiliary future and a going-to periphrasis; observable by form.",
+          "remaining_limitations": "The label records the future form: conjectural futuro (Serán las tres), volitional or request will (Will you help?) and hortative vamos a are assigned by form. Form equivalence only; usage differs."
+        }
+      ]
+    },
+    {
+      "domain": "modality_mood",
+      "name": "Modality and mood",
+      "definition": "Modal verbs, imperatives, conditional forms and (Spanish) subjunctive forms in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "modality_mood.modal_verbs",
+          "domain": "modality_mood",
+          "name": "Modal verbs",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A modal verb or modal periphrasis expressing ability, permission, obligation, necessity, advice or possibility.",
+          "spanish_identification_criteria": {
+            "assign_when": "poder, deber (de), tener que + infinitive, or hay que + infinitive, in any tense (puedes, debería, tengo que, tuvo que, hay que).",
+            "do_not_assign_when": "querer, saber, desear, necesitar, preferir + infinitive (lexical verbs: infinitive_gerund_complements); ir a; estar + gerundio."
+          },
+          "english_identification_criteria": {
+            "assign_when": "can, could, may, might, must, should, ought to, have to, had to, have got to, be able to.",
+            "do_not_assign_when": "will and would (future_reference, conditional_hypothetical); want to, need to, like to (lexical verbs); be going to."
+          },
+          "spanish_positive_examples": [
+            "Puedes sentarte aquí.",
+            "Tienes que estudiar más."
+          ],
+          "spanish_negative_examples": [
+            "Quiero comer ahora."
+          ],
+          "english_positive_examples": [
+            "You can sit here.",
+            "You have to study more."
+          ],
+          "english_negative_examples": [
+            "I want to eat now."
+          ],
+          "boundary_conditions": [
+            "Spanish 'podría/debería' (conditional of a modal) receives modal_verbs and, by form, conditional_hypothetical; English 'could/should' receives modal_verbs only. A modal receives no tense label.",
+            "need to / necesitar are lexical in both languages."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "modality_mood.modal_verbs",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Same semantic concept realised by a closed class of auxiliaries in English and lexical verbs/periphrases in Spanish.",
+          "remaining_limitations": "Membership lists differ at the edges (be able to, hay que, deber de); lexical-vs-modal boundary is a listed rule, not a syntactic test."
+        },
+        {
+          "subject_id": "modality_mood.imperative",
+          "domain": "modality_mood",
+          "name": "Imperative",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A verb in the imperative used as a command, instruction or direct request, affirmative or negative. Hortative first-person plural forms are not assigned.",
+          "spanish_identification_criteria": {
+            "assign_when": "Imperative forms for tú, usted, ustedes, vosotros (ven, abre, pase, coman) and negative commands whose morphology is subjunctive (no abras, no hables).",
+            "do_not_assign_when": "A polite question (¿Podrías abrir?); an infinitive instruction (No fumar); subjunctive in a subordinate clause (Quiero que vengas); hortative vamos; que + subjunctive wishes or third-person commands (Que pase), which are subjunctive."
+          },
+          "english_identification_criteria": {
+            "assign_when": "A base-form verb used as a command or request (Open the door, Please sit down), Don't + base verb, and Let me / let him + verb (let's does not count).",
+            "do_not_assign_when": "Could you...? requests; declaratives; let's + verb; subjunctive-like 'I suggest he go'."
+          },
+          "spanish_positive_examples": [
+            "Abre la puerta.",
+            "No abras la ventana."
+          ],
+          "spanish_negative_examples": [
+            "¿Puedes abrir la puerta?",
+            "Espero que abras la puerta."
+          ],
+          "english_positive_examples": [
+            "Open the door.",
+            "Don't open the window."
+          ],
+          "english_negative_examples": [
+            "Can you open the door?",
+            "I hope you open the door."
+          ],
+          "boundary_conditions": [
+            "Negative Spanish commands are imperative, never subjunctive.",
+            "A tú imperative can coincide in form with the 3sg present (abre, come) and an English imperative with the base present: sentence function decides, a command is imperative only."
+          ],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "modality_mood.imperative",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Commands are observable by verb form and sentence type in both languages.",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "modality_mood.conditional_hypothetical",
+          "domain": "modality_mood",
+          "name": "Conditional and hypothetical meaning",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A conditional verb form (Spanish condicional simple; English would/'d) or an explicit conditional if/si clause, assigned by form whether or not the meaning is hypothetical.",
+          "spanish_identification_criteria": {
+            "assign_when": "condicional simple (comería, sería, me gustaría, podrías) or a si-clause with its verb (si llueve, si tuviera tiempo).",
+            "do_not_assign_when": "cuando/mientras temporal clauses with no si; si introducing an indirect yes/no question (No sé si viene); imperfecto used for politeness (quería); futuro."
+          },
+          "english_identification_criteria": {
+            "assign_when": "would/'d/wouldn't + base verb (I would like tea, would you help?), or an if-clause (if it rains, if I were you).",
+            "do_not_assign_when": "when/while clauses; could/might without would or if; will-future; whether or if introducing an indirect yes/no question (I wonder if he comes; Ask if he is here)."
+          },
+          "spanish_positive_examples": [
+            "Me gustaría un té.",
+            "Si llueve, nos quedamos en casa."
+          ],
+          "spanish_negative_examples": [
+            "Cuando llueve, nos quedamos en casa.",
+            "Quiero un té."
+          ],
+          "english_positive_examples": [
+            "I would like some tea.",
+            "If it rains, we stay home."
+          ],
+          "english_negative_examples": [
+            "When it rains, we stay home.",
+            "I want some tea."
+          ],
+          "boundary_conditions": [
+            "Polite conditional forms (me gustaría, I would like) count: the label records the form, not a hypothetical meaning.",
+            "Spanish 'podrías' (conditional form) counts while English 'could' alone does not; this asymmetry is documented, not corrected.",
+            "would is labelled by form, including habitual would and future-in-the-past would (Dijo que vendría; He said he would come)."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "modality_mood.conditional_hypothetical",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "The if-clause is directly shared; the conditional form is morphological in Spanish and periphrastic (would) in English.",
+          "remaining_limitations": "Politeness conditionals inflate prevalence in request sentences; could/podría asymmetry."
+        },
+        {
+          "subject_id": "modality_mood.subjunctive",
+          "domain": "modality_mood",
+          "name": "Subjunctive mood",
+          "applicable_languages": [
+            "es"
+          ],
+          "shared_concept_definition": "A verb in the subjunctive mood. In this taxonomy the label exists for Spanish only.",
+          "spanish_identification_criteria": {
+            "assign_when": "A present, imperfect, present-perfect or pluperfect subjunctive form, governed or independent (quiero que vengas, espero que llueva, ojalá llueva, quizás venga, cuando llegues, para que entiendas, si tuviera tiempo, si hubiera sabido).",
+            "do_not_assign_when": "Indicative forms; imperatives, including negative and formal commands (no abras, abra); infinitives."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Not applicable: this label is never assigned to English prompts.",
+            "do_not_assign_when": "Not assigned to English by a scoping decision: English subjunctives are marginal, formulaic or optional and are not a productive learner category; were in an if-clause is already covered by conditional_hypothetical."
+          },
+          "spanish_positive_examples": [
+            "Espero que ella venga.",
+            "Quiero que me ayudes."
+          ],
+          "spanish_negative_examples": [
+            "No abras la ventana.",
+            "Creo que ella viene."
+          ],
+          "english_positive_examples": [],
+          "english_negative_examples": [
+            "I suggest that he go.",
+            "If I were you, I would wait."
+          ],
+          "boundary_conditions": [
+            "The same morphology is imperative in commands and subjunctive in governed clauses."
+          ],
+          "cross_language_equivalence_status": "language_specific",
+          "recommendation_candidate": "not_candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "modality_mood.subjunctive",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "language_specific"
+          },
+          "rationale": "Spanish has a productive, morphologically distinct subjunctive; English has no counterpart that a learner prompt exposes. Reusing the ID for English would claim an equivalence that does not exist.",
+          "remaining_limitations": "Spanish-only; absent from the English label vocabulary."
+        }
+      ]
+    },
+    {
+      "domain": "verb_forms",
+      "name": "Verb agreement and verb selection",
+      "definition": "Overt person/number inflection of verbs and copulas/auxiliaries in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "verb_forms.person_number_agreement",
+          "domain": "verb_forms",
+          "name": "Subject-verb person and number agreement",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A finite verb form whose inflection overtly marks the person and/or number of its subject.",
+          "spanish_identification_criteria": {
+            "assign_when": "Any finite non-imperative verb with a person/number ending, lexical, copular or auxiliary (como, comes, eran, hemos, es).",
+            "do_not_assign_when": "Infinitives, gerunds, participles, imperatives, and invariable hay."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Overt agreement only: third-person singular -s/-es/has/does/is, am/are, was/were (she works, he has, I am, they were).",
+            "do_not_assign_when": "Zero-marked forms (I work, they work, we went); modals; infinitives; participles."
+          },
+          "spanish_positive_examples": [
+            "Mis padres viven aquí.",
+            "Tú hablas inglés."
+          ],
+          "spanish_negative_examples": [
+            "Tomar café por la mañana.",
+            "Buenos días."
+          ],
+          "english_positive_examples": [
+            "My mother sleeps.",
+            "They were happy."
+          ],
+          "english_negative_examples": [
+            "They walked home.",
+            "She can swim."
+          ],
+          "boundary_conditions": [
+            "Spanish prompts with a finite verb nearly always qualify; English prompts qualify only when an overt agreement form occurs."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "deferred_pending_g3_evidence",
+          "historical_subject_mapping": {
+            "historical_subject_id": "verb_forms.person_number_agreement",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "The concept (overt subject-verb agreement marking) is shared; its observability differs strongly between a rich-inflection and a poor-inflection language.",
+          "remaining_limitations": "Near-universal in Spanish and sparse in English, so prevalence is mostly typological; recommendation eligibility must be decided after classification."
+        },
+        {
+          "subject_id": "verb_forms.copula_auxiliary_selection",
+          "domain": "verb_forms",
+          "name": "Copula and auxiliary selection",
+          "applicable_languages": [
+            "es"
+          ],
+          "shared_concept_definition": "A copula or auxiliary verb drawn from a set of competing options. The competing-set notion exists in Spanish (ser/estar/haber) and has no English counterpart, so a shared concept is not established; in this taxonomy the label exists for Spanish only.",
+          "spanish_identification_criteria": {
+            "assign_when": "ser or estar as copula or as auxiliary (passive, progressive), or haber as perfect auxiliary.",
+            "do_not_assign_when": "Lexical use of tener; existential hay; any non-copular main verb."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Not applicable: this label is never assigned to English prompts.",
+            "do_not_assign_when": "English has a single copula be; its auxiliary uses are already captured by the tense and passive labels."
+          },
+          "spanish_positive_examples": [
+            "Ella está cansada.",
+            "Hemos llegado temprano."
+          ],
+          "spanish_negative_examples": [
+            "Ella tiene hambre."
+          ],
+          "english_positive_examples": [],
+          "english_negative_examples": [
+            "She is reading.",
+            "We have arrived early."
+          ],
+          "boundary_conditions": [
+            "Overlaps by form with present_progressive, present_perfect, passive_voice and the copular tenses; this is legitimate multilabel overlap."
+          ],
+          "cross_language_equivalence_status": "language_specific",
+          "recommendation_candidate": "not_candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "verb_forms.copula_auxiliary_selection",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "language_specific"
+          },
+          "rationale": "The historical definition is a choice among competing be-type verbs. English has one be, so any English reading would be a presence-of-auxiliary label that duplicates the tense and passive labels. Review A2 recommended a Spanish-only label; adopted as a provisional supervisor resolution.",
+          "remaining_limitations": "Provisional resolution (Spanish-only). The researcher may instead define a presence-of-auxiliary label in a separately versioned taxonomy. Excluded from recommendation."
+        }
+      ]
+    },
+    {
+      "domain": "noun_phrase",
+      "name": "Noun phrase morphology and structure",
+      "definition": "Plural marking, attributive adjectives, degree constructions and (Spanish) gender concord in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "noun_phrase.gender_number_agreement",
+          "domain": "noun_phrase",
+          "name": "Gender and number agreement in the noun phrase",
+          "applicable_languages": [
+            "es"
+          ],
+          "shared_concept_definition": "Overt gender and/or number concord between a noun and an attributive modifier inside the noun phrase. In this taxonomy the label exists for Spanish only.",
+          "spanish_identification_criteria": {
+            "assign_when": "An adjective, participle or inflecting possessive/demonstrative/quantifier agreeing in gender and/or number with its noun, attributively or as a predicate after a copula (casas blancas, mis amigas españolas, esos libros, La casa es blanca).",
+            "do_not_assign_when": "An article + noun with no other modifier (los libros: articles); invariable modifiers."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Not applicable: this label is never assigned to English prompts.",
+            "do_not_assign_when": "English has no noun gender; the this/these and that/those number contrast is covered by demonstratives."
+          },
+          "spanish_positive_examples": [
+            "Mis amigas españolas llegan hoy.",
+            "Las casas blancas son bonitas.",
+            "La casa es blanca."
+          ],
+          "spanish_negative_examples": [
+            "Los libros están aquí.",
+            "El niño come."
+          ],
+          "english_positive_examples": [],
+          "english_negative_examples": [
+            "The white houses are pretty."
+          ],
+          "boundary_conditions": [
+            "Article-only concord (los libros) is deliberately left to determiners.articles; predicate-adjective and participle concord counts."
+          ],
+          "cross_language_equivalence_status": "language_specific",
+          "recommendation_candidate": "not_candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "noun_phrase.gender_number_agreement",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "language_specific"
+          },
+          "rationale": "Grammatical gender and noun-phrase concord are Spanish phenomena with no English equivalent.",
+          "remaining_limitations": "Spanish-only; article-only concord is deliberately left to articles."
+        },
+        {
+          "subject_id": "noun_phrase.plural_formation",
+          "domain": "noun_phrase",
+          "name": "Plural noun formation",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A noun overtly marked as plural by an inflectional ending or an irregular plural stem.",
+          "spanish_identification_criteria": {
+            "assign_when": "A plural noun in -s/-es (casas, ciudades, lápices, canciones).",
+            "do_not_assign_when": "A plural shown only by the determiner with an invariable noun (los lunes); uncountable nouns; plural pronouns or verbs. Plurale tantum nouns in -s (gafas, vacaciones) count."
+          },
+          "english_identification_criteria": {
+            "assign_when": "A plural noun in -s/-es/-ies or an irregular plural (cats, boxes, children, men, mice).",
+            "do_not_assign_when": "Uncountable nouns; singular nouns ending in -s (news, bus); plural by agreement only (sheep, people, police); plural pronouns; third-person -s verbs; possessive 's. Plurale tantum nouns in -s (scissors) count."
+          },
+          "spanish_positive_examples": [
+            "Los niños leen libros."
+          ],
+          "spanish_negative_examples": [
+            "El niño lee un libro."
+          ],
+          "english_positive_examples": [
+            "The children read books."
+          ],
+          "english_negative_examples": [
+            "The child reads a book.",
+            "The news is good."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "deferred_pending_g3_evidence",
+          "historical_subject_mapping": {
+            "historical_subject_id": "noun_phrase.plural_formation",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Overt noun plural marking is directly observable and conceptually identical.",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "noun_phrase.adjective_placement",
+          "domain": "noun_phrase",
+          "name": "Attributive adjective (presence; position not evaluated)",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "An attributive adjective modifying a noun inside a noun phrase.",
+          "spanish_identification_criteria": {
+            "assign_when": "An adjective directly modifying a noun, before or after it (casa blanca, un buen amigo, gran ciudad).",
+            "do_not_assign_when": "A predicate adjective after a copula; a participle in a verb form; an adjective used as a noun (los ricos)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "An adjective before a noun, including participial adjectives (a yellow umbrella, the old man, an interesting book, a broken window), or after -thing/-one (something interesting).",
+            "do_not_assign_when": "A predicate adjective (The house is big); a participle in a verb form; a noun used as a modifier (apple pie)."
+          },
+          "spanish_positive_examples": [
+            "Tengo una casa blanca.",
+            "Es un buen amigo."
+          ],
+          "spanish_negative_examples": [
+            "La casa es blanca."
+          ],
+          "english_positive_examples": [
+            "I have a white house.",
+            "He is a good friend."
+          ],
+          "english_negative_examples": [
+            "The house is white."
+          ],
+          "boundary_conditions": [
+            "The label records the presence of an attributive adjective, not a position difficulty."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "noun_phrase.adjective_placement",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Attributive adjective presence is shared. English position is fixed, so the placement difficulty that motivated the historical name is a Spanish phenomenon.",
+          "remaining_limitations": "Not evidence of adjective-placement difficulty in either language: the label records only that an attributive adjective is present. The historical ID is kept for identity continuity."
+        },
+        {
+          "subject_id": "noun_phrase.comparison_degree",
+          "domain": "noun_phrase",
+          "name": "Comparatives and superlatives",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A comparative, superlative or equative construction.",
+          "spanish_identification_criteria": {
+            "assign_when": "más/menos ... que, tan/tanto ... como, el/la/los/las más/menos + adjective, mejor, peor, mayor, menor in a comparison.",
+            "do_not_assign_when": "Intensifiers muy, demasiado and -ísimo; más/menos as a quantifier with no comparison (¿Quieres más café?, Quiero menos azúcar)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "-er/more ... (than), -est/most, less/least, as ... as, better/best, worse/worst.",
+            "do_not_assign_when": "very, too, so; more/most/less as a quantifier with no comparison (one more coffee, Most people like tea, less sugar)."
+          },
+          "spanish_positive_examples": [
+            "Ella es más alta que su hermano.",
+            "Es la ciudad más grande."
+          ],
+          "spanish_negative_examples": [
+            "Ella es muy alta."
+          ],
+          "english_positive_examples": [
+            "She is taller than her brother.",
+            "It is the biggest city."
+          ],
+          "english_negative_examples": [
+            "She is very tall."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "noun_phrase.comparison_degree",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Same constructions with equivalent markers.",
+          "remaining_limitations": ""
+        }
+      ]
+    },
+    {
+      "domain": "determiners",
+      "name": "Determiners and quantity",
+      "definition": "Articles, possessive and demonstrative determiners and indefinite quantifiers in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "determiners.articles",
+          "domain": "determiners",
+          "name": "Articles",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "An overt definite or indefinite article. Zero-article uses are absences and cannot be evidenced.",
+          "spanish_identification_criteria": {
+            "assign_when": "el/la/los/las/un/una/unos/unas as free-standing words; the el inside al/del (a + el, de + el) also counts.",
+            "do_not_assign_when": "lo/la/los/las as clitic pronouns before or after a verb (Los veo); neuter lo + adjective (lo bueno); possessives and demonstratives; un/una used as the numeral 'one' (numbers_dates_time); zero article."
+          },
+          "english_identification_criteria": {
+            "assign_when": "a/an/the.",
+            "do_not_assign_when": "Possessives and demonstratives; a in a lot of (quantity_expressions); zero article."
+          },
+          "spanish_positive_examples": [
+            "El perro come la carne.",
+            "Tengo una idea.",
+            "Voy al mercado."
+          ],
+          "spanish_negative_examples": [
+            "Mi perro come carne.",
+            "Los veo."
+          ],
+          "english_positive_examples": [
+            "The dog eats the meat.",
+            "I have an idea."
+          ],
+          "english_negative_examples": [
+            "My dog eats meat."
+          ],
+          "boundary_conditions": [
+            "Spanish articles carry gender and number; English articles do not. Only the article's presence is recorded. al/del receive both articles and preposition_article_contraction; articles inside clock-time and date expressions (Son las tres, el cinco de mayo) are labelled normally."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "deferred_pending_g3_evidence",
+          "historical_subject_mapping": {
+            "historical_subject_id": "determiners.articles",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Article presence is directly shared. The historical 'choice including zero article' is not representable by an evidence span.",
+          "remaining_limitations": "Zero-article uses are not captured; the label is expected to be near-universal."
+        },
+        {
+          "subject_id": "determiners.possessives",
+          "domain": "determiners",
+          "name": "Possessive determiners",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A possessive determiner accompanying a noun.",
+          "spanish_identification_criteria": {
+            "assign_when": "mi(s), tu(s), su(s), nuestro/a(s), vuestro/a(s) before a noun, or a postposed possessive with a noun (un amigo mío).",
+            "do_not_assign_when": "A possessive pronoun standing alone (el mío); possession expressed by de (el libro de Ana)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "my, your, his, her, its, our, their before a noun.",
+            "do_not_assign_when": "Possessive pronouns (mine, theirs); the 's genitive."
+          },
+          "spanish_positive_examples": [
+            "Mi madre trabaja aquí."
+          ],
+          "spanish_negative_examples": [
+            "Este libro es mío.",
+            "El libro de Ana está aquí."
+          ],
+          "english_positive_examples": [
+            "My mother works here."
+          ],
+          "english_negative_examples": [
+            "This book is mine.",
+            "Ana's book is here."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "determiners.possessives",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Directly observable determiner class in both languages.",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "determiners.demonstratives",
+          "domain": "determiners",
+          "name": "Demonstrative determiners",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A demonstrative determiner directly accompanying a noun.",
+          "spanish_identification_criteria": {
+            "assign_when": "este/esta/estos/estas, ese/esa/esos/esas, aquel/aquella/aquellos/aquellas + noun.",
+            "do_not_assign_when": "Neuter pronouns esto/eso/aquello; a demonstrative pronoun standing alone (Quiero este)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "this/that/these/those + noun.",
+            "do_not_assign_when": "A demonstrative used as a pronoun (That is mine; Who is that?)."
+          },
+          "spanish_positive_examples": [
+            "Esta casa es grande."
+          ],
+          "spanish_negative_examples": [
+            "Eso es verdad."
+          ],
+          "english_positive_examples": [
+            "This house is big."
+          ],
+          "english_negative_examples": [
+            "That is true."
+          ],
+          "boundary_conditions": [
+            "Spanish has a three-way distance contrast, English two-way; the label is the same."
+          ],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "determiners.demonstratives",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Identical syntactic category.",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "determiners.quantity_expressions",
+          "domain": "determiners",
+          "name": "Indefinite quantity expressions",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "An indefinite quantifier before a noun.",
+          "spanish_identification_criteria": {
+            "assign_when": "mucho(s)/mucha(s), poco(s), algunos/algunas, varios, bastante(s), demasiado(s), todos/todas, cada + noun.",
+            "do_not_assign_when": "Exact numerals (numbers_dates_time); muy; an adverbial mucho/poco/bastante/demasiado modifying a verb or adjective (Trabaja mucho, Come poco)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "some, any, many, much, few, a few, little, a lot of, lots of, several, plenty of, enough, all, every, each + noun.",
+            "do_not_assign_when": "Exact numerals; an adverbial a lot/much modifying a verb (He works a lot); no + noun (negative_polarity_words)."
+          },
+          "spanish_positive_examples": [
+            "Tenemos muchos amigos."
+          ],
+          "spanish_negative_examples": [
+            "Ella trabaja mucho."
+          ],
+          "english_positive_examples": [
+            "We have many friends."
+          ],
+          "english_negative_examples": [
+            "She works a lot."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "determiners.quantity_expressions",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Same class of nominal quantifiers.",
+          "remaining_limitations": ""
+        }
+      ]
+    },
+    {
+      "domain": "pronouns",
+      "name": "Pronouns and address",
+      "definition": "Subject, object and reflexive pronouns and (Spanish) second-person address forms in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "pronouns.subject_pronouns",
+          "domain": "pronouns",
+          "name": "Subject pronouns",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "An overt personal pronoun functioning as the subject of a clause.",
+          "spanish_identification_criteria": {
+            "assign_when": "yo, tú, vos, usted(es), él, ella, nosotros/as, vosotros/as, ellos/ellas expressed as subject (Yo como pan; Ella vive aquí).",
+            "do_not_assign_when": "A null-subject clause (Como pan): the omitted subject is not evidence; object, reflexive and prepositional pronouns; noun subjects."
+          },
+          "english_identification_criteria": {
+            "assign_when": "I, you, he, she, it, we, they as subject, including expletive it, which is assigned by form (It is raining).",
+            "do_not_assign_when": "Noun subjects; object pronouns (me, him); imperatives with no subject; relative who."
+          },
+          "spanish_positive_examples": [
+            "Yo trabajo aquí.",
+            "¿Dónde vive usted?"
+          ],
+          "spanish_negative_examples": [
+            "Trabajo aquí.",
+            "Mi hermano trabaja aquí."
+          ],
+          "english_positive_examples": [
+            "I work here.",
+            "It is raining."
+          ],
+          "english_negative_examples": [
+            "My brother works here.",
+            "Come here."
+          ],
+          "boundary_conditions": [
+            "English requires an overt subject; Spanish uses it for emphasis or contrast, so the same meaning can legitimately differ in presence."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "deferred_pending_g3_evidence",
+          "historical_subject_mapping": {
+            "historical_subject_id": "pronouns.subject_pronouns",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Same category (overt subject pronoun) with different obligatoriness and function; the classic non-equivalent pair of translated sentences.",
+          "remaining_limitations": "Presence is obligatory in English and marked in Spanish; null subjects cannot be evidenced; expected to be near-universal in English."
+        },
+        {
+          "subject_id": "pronouns.object_pronouns",
+          "domain": "pronouns",
+          "name": "Object pronouns and clitics",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A personal pronoun functioning as the direct or indirect object of a verb.",
+          "spanish_identification_criteria": {
+            "assign_when": "Clitics me, te, lo, la, le, nos, os, los, las, les, se (for le/les) before the verb or attached to it (me ayuda, dámelo, ayudarlo).",
+            "do_not_assign_when": "Reflexive or reciprocal me/te/se/nos/os (reflexive_constructions); lo/la/los/las as articles; subject pronouns; prepositional pronouns (a mí, para ti)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "me, you, him, her, it, us, them as verb objects (She sees him; give me the book).",
+            "do_not_assign_when": "Reflexive -self forms; subject pronouns; pronouns after a preposition (for him)."
+          },
+          "spanish_positive_examples": [
+            "Ella me da el libro.",
+            "No lo veo."
+          ],
+          "spanish_negative_examples": [
+            "Me lavo las manos.",
+            "Es para ti."
+          ],
+          "english_positive_examples": [
+            "She gives me the book.",
+            "I do not see him."
+          ],
+          "english_negative_examples": [
+            "I wash myself.",
+            "It is for him."
+          ],
+          "boundary_conditions": [
+            "The object pronoun of a preposition is excluded in both languages for symmetry."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "pronouns.object_pronouns",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Same function, different mechanism: preverbal or enclitic clitics versus free post-verbal pronouns.",
+          "remaining_limitations": "Clitic doubling and leísmo have no English counterpart."
+        },
+        {
+          "subject_id": "pronouns.reflexive_constructions",
+          "domain": "pronouns",
+          "name": "Reflexive and pronominal verbs",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A clitic or -self/-selves/reciprocal pronoun co-referent with the subject; Spanish also lexically pronominal verbs (arrepentirse, irse), assigned by form.",
+          "spanish_identification_criteria": {
+            "assign_when": "A verb with reflexive, reciprocal or pronominal me/te/se/nos/os (me llamo, se levanta, nos vemos, lavarse, se arrepiente).",
+            "do_not_assign_when": "Passive se (Se venden casas: passive_voice); impersonal se with no patient (Se vive bien aquí: no label); non-reflexive object clitics (le, lo, la)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "A reflexive pronoun in -self/-selves (He hurt himself, Enjoy yourself) or reciprocal each other/one another.",
+            "do_not_assign_when": "Intensive -self in apposition (I did it myself); object pronouns."
+          },
+          "spanish_positive_examples": [
+            "Me llamo Ana.",
+            "Ellos se ven cada día."
+          ],
+          "spanish_negative_examples": [
+            "Se venden casas."
+          ],
+          "english_positive_examples": [
+            "He hurt himself.",
+            "They see each other every day."
+          ],
+          "english_negative_examples": [
+            "I did it myself.",
+            "He hurt me."
+          ],
+          "boundary_conditions": [
+            "Many Spanish pronominal verbs (levantarse, llamarse) have no reflexive form in English; presence is judged in the source prompt only."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "pronouns.reflexive_constructions",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "The concept (pronoun co-referent with the subject) is shared; Spanish pronominal verbs are far more productive.",
+          "remaining_limitations": "Spanish se with non-reflexive meanings (arrepentirse) is included; English prevalence is much lower."
+        },
+        {
+          "subject_id": "pronouns.formal_informal_address",
+          "domain": "pronouns",
+          "name": "Formal and informal address",
+          "applicable_languages": [
+            "es"
+          ],
+          "shared_concept_definition": "A second-person singular address form of the tú/vos vs usted contrast. In this taxonomy the label exists for Spanish only.",
+          "spanish_identification_criteria": {
+            "assign_when": "A second-person singular form from the tú/vos vs usted contrast: pronoun, verb ending or addressed possessive (tienes, usted tiene, tu casa, ven, venga). usted/su is assigned only with overt evidence in the prompt (usted, a vocative such as señor, or an imperative form such as venga); a bare 3sg verb or su alone is not assigned.",
+            "do_not_assign_when": "First- or third-person statements; clearly plural address (ustedes, vosotros); generic uno."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Not applicable: this label is never assigned to English prompts.",
+            "do_not_assign_when": "English you does not encode a formal/informal contrast; titles (Mr., sir) are not address forms of this label."
+          },
+          "spanish_positive_examples": [
+            "¿Dónde vives?",
+            "¿Dónde vive usted?"
+          ],
+          "spanish_negative_examples": [
+            "Ella vive aquí.",
+            "Ustedes viven aquí."
+          ],
+          "english_positive_examples": [],
+          "english_negative_examples": [
+            "Where do you live?"
+          ],
+          "boundary_conditions": [
+            "Any tú-form verb ending (vives, tienes) counts as informal address."
+          ],
+          "cross_language_equivalence_status": "language_specific",
+          "recommendation_candidate": "not_candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "pronouns.formal_informal_address",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "language_specific"
+          },
+          "rationale": "English has no formal/informal second-person contrast.",
+          "remaining_limitations": "Spanish-only."
+        }
+      ]
+    },
+    {
+      "domain": "prepositions",
+      "name": "Prepositions",
+      "definition": "Prepositions of place, time and direction, governed prepositions and (Spanish) al/del contractions.",
+      "subjects": [
+        {
+          "subject_id": "prepositions.place_time_direction",
+          "domain": "prepositions",
+          "name": "Prepositions of place, time and direction",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A preposition expressing spatial location, movement/direction or time.",
+          "spanish_identification_criteria": {
+            "assign_when": "en, a (movement or time), de/desde (origin or time), hasta, entre, sobre, bajo, para (destination or deadline), por (through, during), hacia, durante, tras, ante and locutions (cerca de, delante de, al lado de) with a spatial or temporal meaning.",
+            "do_not_assign_when": "A preposition required by the verb (pensar en, soñar con: verb_governed); personal a (Veo a María); a/de/para that only introduce an infinitive."
+          },
+          "english_identification_criteria": {
+            "assign_when": "in, on, at, to (direction), from, into, onto, through, across, near, next to, in front of, by (place or deadline), for (duration), under, over, behind, between, before/after (time), until, since, during with a spatial or temporal meaning.",
+            "do_not_assign_when": "Governed prepositions (depend on, listen to); the infinitive marker to; agent by; partitive of."
+          },
+          "spanish_positive_examples": [
+            "Vivo en Madrid.",
+            "Llego a las ocho."
+          ],
+          "spanish_negative_examples": [
+            "Sueño con ella.",
+            "Veo a María."
+          ],
+          "english_positive_examples": [
+            "I live in Madrid.",
+            "I arrive at eight."
+          ],
+          "english_negative_examples": [
+            "I dream about her.",
+            "I want to eat."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "prepositions.place_time_direction",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Same semantic class with different inventories.",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "prepositions.verb_governed",
+          "domain": "prepositions",
+          "name": "Verb-governed prepositions",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A preposition required by a verb, adjective or noun, with no independent spatial or temporal meaning.",
+          "spanish_identification_criteria": {
+            "assign_when": "A governed preposition: soñar con, pensar en, depender de, acordarse de, tratar de, ayudar a + infinitive, preocuparse por, cansado de, interesado en; a recipient a (Doy el libro a María).",
+            "do_not_assign_when": "A preposition of place or time; personal a introducing a human direct object (Veo a María, Ayudo a mi madre)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "A governed preposition: depend on, listen to, look at, wait for, think about, afraid of, interested in; a recipient to (give it to him).",
+            "do_not_assign_when": "A preposition of place or time; the infinitive marker to; phrasal-verb particles (give up, look up)."
+          },
+          "spanish_positive_examples": [
+            "Ella sueña con viajar.",
+            "Dependo de mi familia."
+          ],
+          "spanish_negative_examples": [
+            "El gato está sobre el sofá."
+          ],
+          "english_positive_examples": [
+            "I depend on my family.",
+            "She listens to music."
+          ],
+          "english_negative_examples": [
+            "The cat is on the sofa.",
+            "He gave up."
+          ],
+          "boundary_conditions": [
+            "Separating a governed preposition from a spatial one needs a lexical judgement; uncertain cases are not assigned.",
+            "Empezar a / acabar de / tratar de + infinitive may receive both verb_governed and infinitive_gerund_complements (legitimate multilabel overlap)."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "prepositions.verb_governed",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Lexical government exists in both languages but the governed pairs differ and the boundary with spatial prepositions is fuzzy.",
+          "remaining_limitations": "Lexically driven; low expected reliability at the boundary. Spanish labels the governed linker of verb periphrases (empezar a + infinitive); the English infinitive marker to is never labelled."
+        },
+        {
+          "subject_id": "prepositions.preposition_article_contraction",
+          "domain": "prepositions",
+          "name": "Preposition and article contraction",
+          "applicable_languages": [
+            "es"
+          ],
+          "shared_concept_definition": "A contracted preposition + definite-article form. In this taxonomy the label exists for Spanish only.",
+          "spanish_identification_criteria": {
+            "assign_when": "al (a + el) and del (de + el).",
+            "do_not_assign_when": "a la, de la, a los, de los (no fusion); a preposition followed by a noun with no article."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Not applicable: this label is never assigned to English prompts.",
+            "do_not_assign_when": "English has no preposition-article contraction."
+          },
+          "spanish_positive_examples": [
+            "Voy al mercado.",
+            "El libro del niño."
+          ],
+          "spanish_negative_examples": [
+            "Voy a la escuela."
+          ],
+          "english_positive_examples": [],
+          "english_negative_examples": [
+            "I go to the market."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "language_specific",
+          "recommendation_candidate": "not_candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "prepositions.preposition_article_contraction",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "language_specific"
+          },
+          "rationale": "Obligatory al/del fusion is a Spanish phenomenon.",
+          "remaining_limitations": "Spanish-only."
+        }
+      ]
+    },
+    {
+      "domain": "negation",
+      "name": "Negation",
+      "definition": "Clause negation operators and negative words in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "negation.sentential_negation",
+          "domain": "negation",
+          "name": "Sentential negation",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A negation operator that negates the clause.",
+          "spanish_identification_criteria": {
+            "assign_when": "no before the verb (No tengo dinero; No quiero ir) or negating a non-finite verb inside a clause (Es mejor no ir).",
+            "do_not_assign_when": "Interjection, answer or tag no (No, gracias; Creo que no; ¿no?); a negative word alone (nadie, nunca: negative_polarity_words)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "not/n't with do-support, be, have or a modal (I do not have money, She isn't here, We can't go), or not negating a non-finite verb (Try not to be late).",
+            "do_not_assign_when": "A negative word alone (nobody, never, no + noun); the answer or contrast particle no/not (No, thanks; not him); lexical negatives (impossible)."
+          },
+          "spanish_positive_examples": [
+            "No tengo dinero.",
+            "Ella no vive aquí."
+          ],
+          "spanish_negative_examples": [
+            "No, gracias.",
+            "Nadie vive aquí."
+          ],
+          "english_positive_examples": [
+            "I do not have money.",
+            "She isn't here."
+          ],
+          "english_negative_examples": [
+            "No, thanks.",
+            "Nobody lives here."
+          ],
+          "boundary_conditions": [
+            "A sentence such as No veo a nadie receives both this label (no) and negative_polarity_words (nadie)."
+          ],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "negation.sentential_negation",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "The canonical example of conceptual equality with different surface mechanisms: Spanish preverbal no, English do-support + not.",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "negation.negative_polarity_words",
+          "domain": "negation",
+          "name": "Negative words and double negation",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A negative pronoun, determiner, adverb or conjunction.",
+          "spanish_identification_criteria": {
+            "assign_when": "nadie, nada, nunca, jamás, ninguno/ningún/ninguna, tampoco, ni ... ni (including with a preverbal no: negative concord).",
+            "do_not_assign_when": "Plain no; lexically negative words (imposible, infeliz)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "nobody, no one, nothing, never, none, nowhere, neither, nor, no + noun (no money, no friends).",
+            "do_not_assign_when": "Plain not/n't; lexically negative words (impossible, unhappy)."
+          },
+          "spanish_positive_examples": [
+            "No veo a nadie.",
+            "Nunca como carne."
+          ],
+          "spanish_negative_examples": [
+            "No como carne.",
+            "Es imposible."
+          ],
+          "english_positive_examples": [
+            "I see nobody.",
+            "I never eat meat."
+          ],
+          "english_negative_examples": [
+            "I do not eat meat.",
+            "It is impossible."
+          ],
+          "boundary_conditions": [
+            "No + noun in English (I have no money) counts here, not as sentential_negation, because no operator not/n't is present."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "negation.negative_polarity_words",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "The word class is shared; negative concord is standard in Spanish and non-standard in English.",
+          "remaining_limitations": "Double negation as a phenomenon is Spanish-only; presence is the only comparable fact."
+        }
+      ]
+    },
+    {
+      "domain": "questions",
+      "name": "Questions",
+      "definition": "Direct interrogative sentences (wh- and yes/no) in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "questions.wh_questions",
+          "domain": "questions",
+          "name": "Wh- questions",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A direct question introduced by an interrogative word.",
+          "spanish_identification_criteria": {
+            "assign_when": "qué, quién(es), dónde, cuándo, cómo, por qué, cuál(es), cuánto/a/os/as as the interrogative of a direct question, also after a preposition (¿De dónde eres?, ¿A qué hora llegas?).",
+            "do_not_assign_when": "Yes/no questions; a direct yes/no question that merely embeds a wh- clause (¿Sabes dónde vive?: yes_no_questions only); indirect questions (No sé dónde vive); relative uses; exclamatives (¡Qué bonito!)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "what, where, who, whom, whose, when, why, how, which, how many/much opening a direct question, also after a preposition (At what time...?, Where are you from?).",
+            "do_not_assign_when": "Yes/no questions; a direct yes/no question that merely embeds a wh- clause (Do you know where he lives?: yes_no_questions only); indirect questions (I know where he lives); relative pronouns; exclamatives (What a day!)."
+          },
+          "spanish_positive_examples": [
+            "¿Dónde vives?",
+            "¿Qué quieres comer?"
+          ],
+          "spanish_negative_examples": [
+            "No sé dónde vive.",
+            "¿Vives aquí?"
+          ],
+          "english_positive_examples": [
+            "Where do you live?",
+            "What do you want to eat?"
+          ],
+          "english_negative_examples": [
+            "I know where he lives.",
+            "Do you live here?"
+          ],
+          "boundary_conditions": [
+            "Prompts may lack question marks or capitalization; the interrogative word and sentence type decide."
+          ],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "questions.wh_questions",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Same sentence type and word class.",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "questions.yes_no_questions",
+          "domain": "questions",
+          "name": "Yes/no questions",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A direct question expecting yes or no that is not introduced by an interrogative word.",
+          "spanish_identification_criteria": {
+            "assign_when": "A direct yes/no question: declarative order marked by ¿...? (¿Tú vienes?) or verb-subject inversion (¿Vive ella aquí?, ¿Tienes hambre?); also a direct yes/no question that embeds a wh- clause (¿Sabes dónde vive?).",
+            "do_not_assign_when": "Wh- questions; declaratives; a bare tag (..., ¿verdad?); alternative questions with o (¿Quieres té o café?); indirect questions (No sé si viene)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Subject-auxiliary inversion or do-support in a question (Do you like tea?, Is she here?, Can you swim?, Do you know where he lives?); a declarative with a question mark (You are coming?); a full clause with a tag (You like tea, don't you?).",
+            "do_not_assign_when": "Wh- questions; a bare tag; alternative questions with or (Do you want tea or coffee?); indirect questions (I wonder if he comes); do-support in a command (Do not touch)."
+          },
+          "spanish_positive_examples": [
+            "¿Tienes hambre?"
+          ],
+          "spanish_negative_examples": [
+            "¿Dónde está el coche?",
+            "Tienes hambre."
+          ],
+          "english_positive_examples": [
+            "Do you have a car?"
+          ],
+          "english_negative_examples": [
+            "Where is the car?",
+            "You have a car."
+          ],
+          "boundary_conditions": [
+            "Without punctuation, a Spanish yes/no question has no formal marker; evidence is restricted to what the prompt shows."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "questions.yes_no_questions",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Same sentence type; English is marked by inversion/do-support, Spanish mainly by punctuation and intonation.",
+          "remaining_limitations": "Weak formal marking in Spanish when punctuation is missing."
+        }
+      ]
+    },
+    {
+      "domain": "clause_structure",
+      "name": "Clause structure and linking",
+      "definition": "Connectors, relative clauses, verb complements, existentials and passives in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "clause_structure.connectors",
+          "domain": "clause_structure",
+          "name": "Clause connectors",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A coordinating or subordinating connector joining two clauses that each have their own verb.",
+          "spanish_identification_criteria": {
+            "assign_when": "y/e, pero, o, sino, porque, ya que, aunque, cuando, mientras, si, así que, para que, hasta que, antes de que joining two clauses; conjunctive adverbs (sin embargo, por eso) only when they join two clauses in one sentence.",
+            "do_not_assign_when": "Coordination of nouns, adjectives or phrases (sal y pimienta); relative que; complementizer que after a verb of saying/thinking (Creo que viene); si or an interrogative word introducing an indirect question (No sé si viene); prepositional use (hasta las ocho)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "and, but, or, yet, because, although, when, while, if, so, as, before, after, until, since, unless joining two clauses; conjunctive adverbs (however, therefore) only when they join two clauses in one sentence.",
+            "do_not_assign_when": "Coordination of nouns or phrases (salt and pepper); that as complementizer; relative pronouns; if/whether or a wh- word introducing an indirect question (I wonder if he comes); so as an intensifier; before/after/since as prepositions (before dinner)."
+          },
+          "spanish_positive_examples": [
+            "Ella duerme y él trabaja.",
+            "Salgo porque llueve poco."
+          ],
+          "spanish_negative_examples": [
+            "Sal y pimienta.",
+            "Creo que viene."
+          ],
+          "english_positive_examples": [
+            "She sleeps and he works.",
+            "I go out because it rains little."
+          ],
+          "english_negative_examples": [
+            "Salt and pepper.",
+            "I think that he comes."
+          ],
+          "boundary_conditions": [
+            "Coordinated finite predicates with their own verb count (She opened the letter and left); coordinated infinitives, participles, gerunds, adjectives or nouns do not."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "clause_structure.connectors",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Inventories differ, but the concept of linking two clauses is shared; complementizer cases need an explicit exclusion.",
+          "remaining_limitations": "Boundary with complementizers and relatives; if/si also trigger conditional_hypothetical."
+        },
+        {
+          "subject_id": "clause_structure.relative_clauses",
+          "domain": "clause_structure",
+          "name": "Relative clauses",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A clause introduced by an overt relativizer that modifies a noun.",
+          "spanish_identification_criteria": {
+            "assign_when": "que, quien(es), donde, cuyo, el cual modifying a noun (La mujer que vive aquí; el lugar donde nací).",
+            "do_not_assign_when": "Interrogative qué/dónde; complementizer que (Creo que viene); comparative que (más alto que); free relatives (Lo que quiero es dormir)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "who, whom, whose, which, that, where, when modifying a noun (the woman who lives here; the book that I read).",
+            "do_not_assign_when": "Interrogative use; complementizer that (I think that he left); zero relatives with no overt relativizer (the book I read); free relatives (What I need is sleep); reduced relatives (the man standing there)."
+          },
+          "spanish_positive_examples": [
+            "La mujer que vive aquí es mi tía."
+          ],
+          "spanish_negative_examples": [
+            "Creo que viene."
+          ],
+          "english_positive_examples": [
+            "The woman who lives here is my aunt."
+          ],
+          "english_negative_examples": [
+            "I think that he comes.",
+            "The book I read was good."
+          ],
+          "boundary_conditions": [
+            "English zero relatives are intentionally not assigned; this under-detection is a documented limitation."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "clause_structure.relative_clauses",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Same construction, but English allows a relativizer-less form that has no span anchor.",
+          "remaining_limitations": "English zero relatives are missed by design."
+        },
+        {
+          "subject_id": "clause_structure.infinitive_gerund_complements",
+          "domain": "clause_structure",
+          "name": "Infinitive and gerund complements",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A non-modal main verb whose complement is an infinitive or a gerund/-ing form.",
+          "spanish_identification_criteria": {
+            "assign_when": "querer, necesitar, desear, saber, gustar, preferir, pensar, esperar, decidir + infinitive; empezar a, acabar de, dejar de, tratar de + infinitive; seguir/continuar + gerundio; gustar/encantar + infinitive (Me gusta bailar: counted by listing although the infinitive is formally the subject); dejar/hacer + infinitive (Déjame ir).",
+            "do_not_assign_when": "Modal periphrases (poder, deber, tener que, hay que: modal_verbs); ir a + infinitive (future_reference); estar + gerundio; haber + participle; adjunct infinitives (antes de salir); adjective/noun + infinitive (fácil de hacer, listo para salir); infinitive as subject other than the listed gustar-type verbs."
+          },
+          "english_identification_criteria": {
+            "assign_when": "want, need, like, love, prefer, decide, try, hope, start, begin, stop, keep, finish, enjoy + to-infinitive or -ing; let/make/help + object + bare infinitive (Let him go); want/ask/tell + object + to-infinitive (I want him to come).",
+            "do_not_assign_when": "Modals and have to; be going to; am/is + V-ing; purpose infinitives (I came to help); adjective/noun + infinitive (easy to do, time to go); gerund as subject."
+          },
+          "spanish_positive_examples": [
+            "Quiero comer pizza.",
+            "Ella sigue trabajando."
+          ],
+          "spanish_negative_examples": [
+            "Puedo comer pizza.",
+            "Voy a comer pizza.",
+            "Estoy comiendo pizza."
+          ],
+          "english_positive_examples": [
+            "I want to eat pizza.",
+            "She keeps working."
+          ],
+          "english_negative_examples": [
+            "I can eat pizza.",
+            "I am going to eat pizza.",
+            "I am eating pizza."
+          ],
+          "boundary_conditions": [
+            "ir a / be going to + infinitive is an auxiliary periphrasis (like tener que), not a main verb that takes a complement; it is therefore assigned to future_reference only, on conceptual grounds."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "clause_structure.infinitive_gerund_complements",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "definition_clarified"
+          },
+          "rationale": "The historical text contradicted itself about ir a + infinitive; resolved on conceptual grounds: ir a / be going to are auxiliary periphrases, not verb + complement.",
+          "remaining_limitations": "Verb-class membership is a list, not a syntactic test; the ir a decision is closed on conceptual grounds and listed for researcher confirmation."
+        },
+        {
+          "subject_id": "clause_structure.existential_constructions",
+          "domain": "clause_structure",
+          "name": "Existential constructions",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A dedicated existential construction that asserts the existence or presence of something.",
+          "spanish_identification_criteria": {
+            "assign_when": "Any form of impersonal haber (hay, había, habrá, habría, hubo, ha habido, haya).",
+            "do_not_assign_when": "Locational estar (El banco está cerca); tener for possession; hay que / haber de + infinitive (modal_verbs)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "there is/are/was/were/'s/will be/has been/seems to be ... (There is a café nearby; Is there a bank here?).",
+            "do_not_assign_when": "Locational sentences (The bank is nearby); lexical have; deictic here is/there it is."
+          },
+          "spanish_positive_examples": [
+            "Hay un café cerca de aquí."
+          ],
+          "spanish_negative_examples": [
+            "El café está cerca.",
+            "Tengo dos hermanos."
+          ],
+          "english_positive_examples": [
+            "There is a café near here."
+          ],
+          "english_negative_examples": [
+            "The café is near here.",
+            "I have two brothers."
+          ],
+          "boundary_conditions": [],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "clause_structure.existential_constructions",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Dedicated, directly observable construction in both languages (hay / there is).",
+          "remaining_limitations": ""
+        },
+        {
+          "subject_id": "clause_structure.passive_voice",
+          "domain": "clause_structure",
+          "name": "Passive voice",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A passive construction in which the patient or theme is the grammatical subject.",
+          "spanish_identification_criteria": {
+            "assign_when": "ser + participio (La casa fue construida por Pedro) or the reflexive passive: se + 3rd-person verb with a patient noun (Se venden zapatos; Se habla español).",
+            "do_not_assign_when": "estar + participio as a resulting state (La puerta está cerrada); ser + participle used as a plain adjective with no agent or event reading (Es aburrido, Es casado); impersonal se with no patient (Se vive bien aquí); participles in perfect tenses; active sentences."
+          },
+          "english_identification_criteria": {
+            "assign_when": "be + past participle (The house was built by Pedro; Spanish is spoken here) or the get-passive (He got fired).",
+            "do_not_assign_when": "have + participle; stative be + adjectival participle with no event reading (The door is closed, I am tired, She is married); get + adjective (get tired, get married, get lost); active sentences."
+          },
+          "spanish_positive_examples": [
+            "La casa fue construida en 1990.",
+            "Se venden zapatos."
+          ],
+          "spanish_negative_examples": [
+            "La puerta está cerrada.",
+            "Es aburrido.",
+            "Ellos han comido."
+          ],
+          "english_positive_examples": [
+            "The house was built in 1990.",
+            "Shoes are sold here."
+          ],
+          "english_negative_examples": [
+            "The door is closed.",
+            "She is married.",
+            "They have eaten."
+          ],
+          "boundary_conditions": [
+            "Spanish se-passives receive passive_voice and not reflexive_constructions."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "clause_structure.passive_voice",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "Both languages have a be-passive; Spanish additionally uses a se-passive, which English renders with an actual passive.",
+          "remaining_limitations": "Eventive vs stative participles can be ambiguous; se-passive vs impersonal se is a judgement call."
+        }
+      ]
+    },
+    {
+      "domain": "lexical_phraseology",
+      "name": "Fixed phrases, numbers and time",
+      "definition": "Conventional expressions and number, date, price and clock-time forms in the prompt.",
+      "subjects": [
+        {
+          "subject_id": "lexical_phraseology.formulaic_expressions",
+          "domain": "lexical_phraseology",
+          "name": "Formulaic expressions",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "The prompt is, or contains as a separable utterance, a conventional social formula or an opaque idiom whose form is not built word by word. A politeness marker integrated into a request (please, por favor inside a sentence) is not a formula.",
+          "spanish_identification_criteria": {
+            "assign_when": "Greetings, farewells, thanks, apologies, wishes, fixed phrases and opaque idioms (Buenos días, De nada, Por favor, Mucho gusto, Lo siento, Hasta luego, Feliz cumpleaños, tomar el pelo).",
+            "do_not_assign_when": "A compositional sentence with ordinary words; free collocations; fixed light-verb collocations (tener hambre, hace frío); please/por favor inside a sentence."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Greetings, farewells, thanks, apologies, wishes, fixed phrases and opaque idioms (Good morning, You're welcome, Please, Nice to meet you, I'm sorry, See you later, Happy birthday, kick the bucket).",
+            "do_not_assign_when": "A compositional sentence with ordinary words; free collocations; fixed light-verb collocations (tener hambre, hace frío); please/por favor inside a sentence."
+          },
+          "spanish_positive_examples": [
+            "Buenas noches.",
+            "De nada."
+          ],
+          "spanish_negative_examples": [
+            "La sopa está caliente."
+          ],
+          "english_positive_examples": [
+            "Good night.",
+            "You're welcome."
+          ],
+          "english_negative_examples": [
+            "The soup is hot."
+          ],
+          "boundary_conditions": [
+            "Borderline fixed collocations are not assigned.",
+            "Fully opaque formulas (Por favor, De nada, Hasta luego, Buenos días, Good morning, You're welcome) receive formulaic_expressions only; analysable formulas (Me llamo Ana, Lo siento, I'm sorry, How are you?) keep their normal grammar labels. This is a deliberate, documented exception to the no-suppression rule."
+          ],
+          "cross_language_equivalence_status": "shared_with_defined_limitations",
+          "recommendation_candidate": "candidate_with_limitations",
+          "historical_subject_mapping": {
+            "historical_subject_id": "lexical_phraseology.formulaic_expressions",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "cross_language_adaptation"
+          },
+          "rationale": "The concept (conventional formula) is shared; the inventories are language-specific and the boundary is fuzzy.",
+          "remaining_limitations": "Idiom boundary is subjective; the set of formulas differs per language."
+        },
+        {
+          "subject_id": "lexical_phraseology.numbers_dates_time",
+          "domain": "lexical_phraseology",
+          "name": "Numbers, dates and clock time",
+          "applicable_languages": [
+            "es",
+            "en"
+          ],
+          "shared_concept_definition": "A cardinal or ordinal numeral, date, price or clock-time expression.",
+          "spanish_identification_criteria": {
+            "assign_when": "Numerals (dos, veinte, primero), dates (el cinco de mayo), years, mil, fractions, prices (diez euros), clock times (Son las tres), digits; weekday/month names only as part of a dated expression.",
+            "do_not_assign_when": "un/una as the indefinite article (Un perro corre; articles); indefinite quantifiers (mucho); primero as a discourse adverb (Primero, abre el libro)."
+          },
+          "english_identification_criteria": {
+            "assign_when": "Numerals (two, twenty, first), dates (May fifth), years, million, fractions, prices ($10), clock times (three o'clock, 3:30), digits; weekday/month names only as part of a dated expression.",
+            "do_not_assign_when": "a/an as the indefinite article; indefinite quantifiers (many); the pronoun one (the red one); first as a discourse adverb (First, open the book)."
+          },
+          "spanish_positive_examples": [
+            "Tengo dos hermanos.",
+            "Son las tres."
+          ],
+          "spanish_negative_examples": [
+            "Un perro corre."
+          ],
+          "english_positive_examples": [
+            "I have two brothers.",
+            "It is three o'clock."
+          ],
+          "english_negative_examples": [
+            "A dog runs."
+          ],
+          "boundary_conditions": [
+            "Singular un/una and a/an are articles unless explicitly contrastive 'one'.",
+            "Articles inside clock-time and date expressions are labelled normally."
+          ],
+          "cross_language_equivalence_status": "shared_equivalent",
+          "recommendation_candidate": "candidate",
+          "historical_subject_mapping": {
+            "historical_subject_id": "lexical_phraseology.numbers_dates_time",
+            "historical_taxonomy": "linguistic-presence-c063-v1",
+            "change_type": "unchanged"
+          },
+          "rationale": "Numerals, dates and times are directly observable and conceptually identical.",
+          "remaining_limitations": ""
+        }
+      ]
+    }
+  ]
+}

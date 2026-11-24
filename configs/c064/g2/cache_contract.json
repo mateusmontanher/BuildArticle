@@ -1,0 +1,36 @@
+{
+  "distinct_identities": {
+    "canonical_item_hash": "one canonical exercise (never part of the key)",
+    "classification_cache_key": "prompt_key + taxonomy + protocol + output schema + model",
+    "event_id": "one student attempt (never part of the key)",
+    "prompt_key": "language + normalised prompt text (prompt-identity-v1)"
+  },
+  "example_identity": {
+    "classification_protocol_sha256": "33c03fa69e54aba0e10cfaf289d6d1fec5a8a8b8b0224bde3804da610fd21019",
+    "model_identifier": "haiku-alias-native-agent",
+    "output_schema_sha256": "4ce5b6c3abacc27b03cdb9267674c70e1d0406f56fa9a2718a0fd9d37ef3c1c5",
+    "prompt_key": "<prompt_key>",
+    "schema_version": "source-label-cache-v1",
+    "taxonomy_sha256": "a241ce56b85fdfdaba83024878f07c7e2a0b0ace46602b25cc7621c7b764fbee"
+  },
+  "example_key": "ee2c6baa7b75d3413b0147644ae6801c497cd9904bdff3d1ff61a6935f08c1a3",
+  "identity_fields": [
+    "schema_version",
+    "prompt_key",
+    "taxonomy_sha256",
+    "classification_protocol_sha256",
+    "output_schema_sha256",
+    "model_identifier"
+  ],
+  "isolation_rules": [
+    "C0.6.3 reference-based caches are never read, overwritten or reused",
+    "target-reference annotations are never treated as source-only annotations",
+    "pilot repetitions bypass cache reads and writes; each pass has its own run identities",
+    "promotion of experimental predictions to the production cache is refused before G3 approval",
+    "a changed taxonomy, protocol, schema or model produces a different key"
+  ],
+  "key": "classification_cache_key = SHA-256(canonical JSON of the six identity fields); sorted keys, compact separators, UTF-8",
+  "production_cache_state_after_g2": "empty (no entry written)",
+  "reuse_rule": "several canonical exercises that share a prompt_key reuse one validated classification; exercises, references and events are never merged",
+  "schema_version": "source-label-cache-v1"
+}
