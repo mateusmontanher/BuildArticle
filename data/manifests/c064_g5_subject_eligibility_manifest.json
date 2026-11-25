@@ -1,0 +1,230 @@
+{
+ "annotation_status": "AI_ASSISTED_ONLY",
+ "blockers": [
+  "G1_PARTITION_INTERPRETATION",
+  "MULTILABEL_ATTRIBUTION",
+  "SYSTEMATIC_ANNOTATION_DEFECTS",
+  "OUTCOME_SUPPORT_UNVERIFIED",
+  "PASSIVE_VOICE_NO_SLAM_SUPPORT"
+ ],
+ "bundle": {
+  "bytes": 345770,
+  "members": 79,
+  "offline_reproduction_exit": 0,
+  "path": "data/reports/m1_1_c064_G5_SUBJECT_ELIGIBILITY_REVIEW_BUNDLE.zip",
+  "sha256": "caa25ee0b234ac8d5b421dad230f528f6a58cbf22d10a9763ebd079dec2ed94f"
+ },
+ "code_commit": "54c0f7f",
+ "g4_bundle_sha256": "eaf84c661aaa4b68b393a495911066751fa801f9c9ec940e0e864826689cb02c",
+ "g5_config_fingerprint": "37a27b2fd6e873ca7ba06c3b31170491ab5cb2578ed92105a87a4d59ee42be93",
+ "independent_verification": {
+  "checks": 3178,
+  "passed": 3178
+ },
+ "inventory_matches_expected": true,
+ "partition_audit": {
+  "historical_claim_114688_verified": true,
+  "training_events_by_provider_partition": {
+   "dev": 58134,
+   "test": 56554,
+   "train": 420950
+  },
+  "training_events_from_provider_dev_or_test": 114688
+ },
+ "phase_B": "DEFERRED",
+ "policy_status": "PROPOSED_NOT_FROZEN",
+ "production_manifest_fingerprint": "217a0c55c4b803b873f65c9337f80c5849590fb8c745cf00994506278fd32a40",
+ "production_protocol_fingerprint": "253a64848842fd2e156dfc3a75673bdd5043838b903cf32a3b43af8b6443c4a7",
+ "qa": {
+  "mypy": "exit 0: Success: no issues found in 366 source files (mypy --strict)",
+  "pytest": "exit 0: 1374 passed in 75.89s (0:01:15)",
+  "ruff": "exit 0: All checks passed!",
+  "uv_lock": "exit 0: Resolved 60 packages in 985ms (uv lock --check)"
+ },
+ "recommended_scenario": "B_intermediate (proposal only)",
+ "sampling_manifest_fingerprint": "85f54ff098cfd6cdc1d621bca8f1e2ffe8c28441806c784b545bc19fb2ccd2ed",
+ "scenarios": {
+  "A_permissive": {
+   "counts": {
+    "BANK_ONLY": 3,
+    "CANDIDATE_SHARED": 29,
+    "CANDIDATE_SLAM_ONLY": 6
+   },
+   "shared_candidates": [
+    "clause_structure.connectors",
+    "clause_structure.existential_constructions",
+    "clause_structure.infinitive_gerund_complements",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.conditional_hypothetical",
+    "modality_mood.imperative",
+    "modality_mood.modal_verbs",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.comparison_degree",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.reflexive_constructions",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.past_imperfective",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_perfect",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+   ],
+   "thresholds": {
+    "concentration_gate": null,
+    "min_active_days": 2,
+    "min_exposures_per_student": 2,
+    "min_staple_exercises": 10,
+    "min_students": 25,
+    "semantic_gate": "none (review concerns are reported as risk flags only)"
+   },
+   "training_candidates": 35
+  },
+  "B_intermediate": {
+   "counts": {
+    "BANK_ONLY": 9,
+    "CANDIDATE_SHARED": 21,
+    "CANDIDATE_SLAM_ONLY": 5,
+    "INSUFFICIENT_SUPPORT": 2,
+    "SEMANTIC_REVIEW_REQUIRED": 1
+   },
+   "shared_candidates": [
+    "clause_structure.infinitive_gerund_complements",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.imperative",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.reflexive_constructions",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple"
+   ],
+   "thresholds": {
+    "concentration_gate": null,
+    "min_active_days": 3,
+    "min_exposures_per_student": 5,
+    "min_staple_exercises": 25,
+    "min_students": 100,
+    "semantic_gate": "SEMANTIC_REVIEW_REQUIRED flag blocks candidacy"
+   },
+   "training_candidates": 26
+  },
+  "C_conservative": {
+   "counts": {
+    "BANK_ONLY": 18,
+    "CANDIDATE_SHARED": 7,
+    "CANDIDATE_SLAM_ONLY": 6,
+    "INSUFFICIENT_SUPPORT": 4,
+    "SEMANTIC_REVIEW_REQUIRED": 3
+   },
+   "shared_candidates": [
+    "determiners.articles",
+    "determiners.possessives",
+    "lexical_phraseology.numbers_dates_time",
+    "pronouns.object_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.present_simple"
+   ],
+   "thresholds": {
+    "concentration_gate": "N_eff (exposure concentration) >= min_students",
+    "min_active_days": 5,
+    "min_exposures_per_student": 10,
+    "min_staple_exercises": 50,
+    "min_students": 200,
+    "semantic_gate": "SEMANTIC_REVIEW_REQUIRED or MINOR_CONCERNS flag blocks candidacy"
+   },
+   "training_candidates": 13
+  }
+ },
+ "schema": "c064-g5-subject-eligibility-manifest-v1",
+ "semantic_review": {
+  "authorisation": "recorded from an explicit researcher answer in the G5 execution conversation",
+  "ceiling": 676,
+  "divergences": 39,
+  "metric_kind": "AI-vs-AI agreement, not accuracy",
+  "paid_api_usd": 0.0,
+  "probabilistic": {
+   "SLAM": {
+    "exact_set_agreement": 0.91,
+    "exact_set_agreement_ci95_wilson": [
+     0.8377378707781101,
+     0.9519274602313131
+    ],
+    "mean_jaccard": 0.9773214285714286,
+    "mean_jaccard_ci95_bootstrap": [
+     0.9608333333333333,
+     0.9914880952380952
+    ],
+    "n_prompts": 100
+   },
+   "STAPLE": {
+    "exact_set_agreement": 0.92,
+    "exact_set_agreement_ci95_wilson": [
+     0.8500189223072278,
+     0.9589065387268155
+    ],
+    "mean_jaccard": 0.9781666666666666,
+    "mean_jaccard_ci95_bootstrap": [
+     0.9625,
+     0.9921666666666666
+    ],
+    "n_prompts": 100
+   }
+  },
+  "requested_outputs": {
+   "primary": 324,
+   "retry": 0,
+   "total": 324
+  },
+  "reviewer": "sonnet (native Claude Code Agent tool, model=sonnet; researcher subscription; no paid API)",
+  "systematic_defects": [
+   "STAPLE verb_forms.person_number_agreement omission on auxiliaries",
+   "SLAM pronouns.formal_informal_address omission with tu-forms"
+  ]
+ },
+ "stage": "C0.6.4 G5 subject reliability, coverage and eligibility analysis",
+ "start_commit": "0fce439",
+ "status": {
+  "overall": "COMPLETE_ANALYSIS",
+  "qa_ok": true,
+  "subphases": {
+   "G5.0": "COMPLETE",
+   "G5.1": "COMPLETE",
+   "G5.2": "COMPLETE",
+   "G5.3": "COMPLETE",
+   "G5.4": "COMPLETE",
+   "G5.5": "COMPLETE",
+   "G5.6": "COMPLETE (PROPOSED_NOT_FROZEN)",
+   "G5.7": "AWAITING_RESEARCHER",
+   "G5.8": "COMPLETE"
+  }
+ },
+ "taxonomy": {
+  "sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+  "version": "c064-shared-es-en-v2.1"
+ }
+}
