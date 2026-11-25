@@ -1,0 +1,292 @@
+{
+ "adjudication": {
+  "calibration": {
+   "D1": {
+    "agreeing": 10,
+    "by_decision": {
+     "negative:NOT_SUPPORTED": 5,
+     "positive:SUPPORTED": 5
+    },
+    "calibrated": true,
+    "controls": 10,
+    "negative_judged_supported": 0,
+    "positive_judged_not_supported": 0
+   },
+   "D2": {
+    "agreeing": 10,
+    "by_decision": {
+     "negative:NOT_SUPPORTED": 5,
+     "positive:SUPPORTED": 5
+    },
+    "calibrated": true,
+    "controls": 10,
+    "negative_judged_supported": 0,
+    "positive_judged_not_supported": 0
+   }
+  },
+  "counts": {
+   "D1": {
+    "approved_for_correction": 108,
+    "by_decision": {
+     "ALREADY_CORRECT": 0,
+     "AMBIGUOUS": 0,
+     "CONFIRMED_INCORRECT_INCLUSION": 0,
+     "CONFIRMED_OMISSION": 108,
+     "INSUFFICIENT_EVIDENCE": 0
+    },
+    "by_rule": {
+     "R1": 7,
+     "R5": 101
+    },
+    "by_source": {
+     "g51r_review": 101,
+     "g5_adjudication_reuse": 7
+    },
+    "candidates": 108,
+    "confirmed_with_evidence_outside_retrieval_markers": 2,
+    "held": {}
+   },
+   "D2": {
+    "approved_for_correction": 28,
+    "by_decision": {
+     "ALREADY_CORRECT": 0,
+     "AMBIGUOUS": 0,
+     "CONFIRMED_INCORRECT_INCLUSION": 0,
+     "CONFIRMED_OMISSION": 28,
+     "INSUFFICIENT_EVIDENCE": 0
+    },
+    "by_rule": {
+     "R1": 4,
+     "R5": 24
+    },
+    "by_source": {
+     "g51r_review": 24,
+     "g5_adjudication_reuse": 4
+    },
+    "candidates": 28,
+    "confirmed_with_evidence_outside_retrieval_markers": 2,
+    "held": {}
+   }
+  },
+  "fingerprint": "3da914d4fef2c892cf2ddde04d05eaa147a49c7551cc27d149c13c036ba3a75b",
+  "rules_version": "c064-g51r-adjudication-rules-v1"
+ },
+ "baseline": {
+  "annotation_state": {
+   "A1": {
+    "prompts": 5098,
+    "record_fingerprint": "f114da8cac5e99f7c871b48b228beb46ac2db3790143fee37062df6afe4d5408",
+    "subject_set_fingerprint": "26c20f9c37ea70a846587aa116594f298bda0152a3bf138127c270013c81ccc1"
+   },
+   "A2": {
+    "prompts": 5000,
+    "record_fingerprint": "670deb76792ca35e65b34da0f466121abfab0dac562e795d8b2502763f04ef69",
+    "subject_set_fingerprint": "23aec824c26633133f681e473d5c77de79d6bcca84cc8afb9b3c3a24f23398f5"
+   },
+   "record_revisions": 1
+  },
+  "checks": {
+   "g5_bundle_sha256_matches": true,
+   "g5_inventory_all_match": true,
+   "g5_inventory_checks_all_true": true,
+   "reported_baseline_table_matches": true,
+   "single_prior_revision_g4_alert1": true,
+   "store_unchanged_since_g5": true,
+   "taxonomy_sha256_matches": true
+  },
+  "store_sha256": "4b996cbb0023aa309f8983a01620523d58fa4a924bddf7b390cf927392ec132d"
+ },
+ "bundle": {
+  "bytes": 137562,
+  "members": 39,
+  "path": "data/reports/m1_1_c064_G51R_SEMANTIC_REMEDIATION_BUNDLE.zip",
+  "sha256": "d82d3ddd714d3b170fe3041a299789e7fd5563a1df7232915870700ddd2d6c44"
+ },
+ "candidate_manifest": {
+  "counts": {
+   "D1": {
+    "candidates": 108,
+    "controls": {
+     "negative": 5,
+     "positive": 5
+    },
+    "flags": {
+     "contraction_s_is_or_has": 23,
+     "only_are": 6
+    },
+    "g5_arm_only": 0,
+    "g5_reported_candidates": 108,
+    "hard_counterexamples": 0,
+    "in_g5_review": 7,
+    "marker_classes": {
+     "be_1sg_present": 3,
+     "be_3sg_present": 25,
+     "be_are_present": 6,
+     "be_sg_past": 18,
+     "be_were_past": 1,
+     "contraction_m": 13,
+     "contraction_re": 5,
+     "contraction_s": 23,
+     "do_3sg": 4,
+     "have_3sg": 10
+    },
+    "regex_retrieved": 108,
+    "reproduces_g5": true,
+    "with_g5_adjudication": 7
+   },
+   "D2": {
+    "candidates": 28,
+    "controls": {
+     "negative": 5,
+     "positive": 5
+    },
+    "flags": {},
+    "g5_arm_only": 2,
+    "g5_reported_candidates": 26,
+    "hard_counterexamples": 0,
+    "in_g5_review": 4,
+    "marker_classes": {
+     "possessive_tu": 16,
+     "possessive_tus": 10
+    },
+    "regex_retrieved": 26,
+    "reproduces_g5": true,
+    "with_g5_adjudication": 4
+   }
+  },
+  "fingerprint": "2109e0c9b7ec11d3b09a7091b895571bbf56c8781127cdc12a079905dfb91a31"
+ },
+ "changed_subjects": [
+  {
+   "corpus": "SLAM",
+   "events_after": 37180,
+   "events_before": 34027,
+   "events_delta": 3153,
+   "items_after": 1075,
+   "items_before": 1029,
+   "items_delta": 46,
+   "prompts_after": 590,
+   "prompts_before": 562,
+   "prompts_delta": 28,
+   "students_after": 1814,
+   "students_before": 1814,
+   "students_delta": 0,
+   "subject_id": "pronouns.formal_informal_address"
+  },
+  {
+   "corpus": "STAPLE",
+   "items_after": 2349,
+   "items_before": 2241,
+   "items_delta": 108,
+   "prompts_after": 2349,
+   "prompts_before": 2241,
+   "prompts_delta": 108,
+   "subject_id": "verb_forms.person_number_agreement"
+  }
+ ],
+ "correction_manifest_fingerprint": "72f322ba35eedd19e6646513773b067a30176b4a97e39b2068c6fe81747177e4",
+ "dry_run": {
+  "checks": {
+   "changed_prompts_equal_manifest_prompts": true,
+   "every_change_equals_manifest": true,
+   "idempotent_second_apply": true,
+   "only_investigated_subjects_added": true,
+   "previous_fingerprints_equal_baseline": true,
+   "reconstruction_equals_pre_state": true,
+   "store_reconcile_A1": true,
+   "store_reconcile_A2": true,
+   "unchanged_records_identical": true,
+   "unrelated_subject_evidence_preserved": true,
+   "validation_after_apply_all_already_applied": true,
+   "validation_before_apply_all_pending": true
+  },
+  "diff_fingerprint": "d14f2522f487bdff5e6ae318683cc4fc752526104efbde9c21144804261727ea"
+ },
+ "independent_qa": {
+  "checks": 107,
+  "failed": [],
+  "post_promotion": {
+   "checks": 123,
+   "failed": [],
+   "result": "PASS"
+  },
+  "result": "PASS"
+ },
+ "post_remediation_annotation_state": {
+  "A1": {
+   "prompts": 5098,
+   "record_fingerprint": "4c0e2df221f866f7c0a08a8e8c9e6777149ff40ef86e20b08c863aef4e4672aa",
+   "subject_set_fingerprint": "da8a07c0ecd9b39ccad4b80221ad562422f657c08318111cafa82b4e8142dabe"
+  },
+  "A2": {
+   "prompts": 5000,
+   "record_fingerprint": "e3f50461359186d2e99ceccecc46b0d6a34437a47882464628b044703c87cf14",
+   "subject_set_fingerprint": "7b9620b5e8301cc1bd01ff9e62c011e063c675cfb3185bbc876e09ec4089da73"
+  },
+  "record_revisions": 137
+ },
+ "promotion": {
+  "apply": {
+   "outcomes": {
+    "applied": 136
+   },
+   "prompts": 136
+  },
+  "checks": {
+   "production_equal_to_snapshot_before_promotion": true,
+   "production_records_equal_dry_run_records": true,
+   "promotion_diff_equals_dry_run_diff": true,
+   "reconstruction_equals_pre_state": true,
+   "unchanged_records_identical": true,
+   "validation_all_pending_before_promotion": true
+  },
+  "diff_fingerprint": "d14f2522f487bdff5e6ae318683cc4fc752526104efbde9c21144804261727ea",
+  "status": "PROMOTED",
+  "store_sha256_after": "b65a32a108c133cbf6b9d497275f15c43b6d6af2c2e9bad72e8e0c76c5639f4c",
+  "store_sha256_before": "4b996cbb0023aa309f8983a01620523d58fa4a924bddf7b390cf927392ec132d"
+ },
+ "protocol_version": "c064-g51r-remediation-protocol-v1",
+ "quality_gates": {
+  "mypy": {
+   "exit": 0,
+   "summary": "Success: no issues found in 381 source files"
+  },
+  "pytest": {
+   "exit": 0,
+   "summary": "1429 passed in 102.24s (0:01:42)"
+  },
+  "ruff": {
+   "exit": 0,
+   "summary": "All checks passed!"
+  },
+  "uv_lock": {
+   "exit": 0,
+   "summary": "Resolved 60 packages in 1.30s"
+  }
+ },
+ "remaining": {
+  "G1_partition_conflict": "UNRESOLVED",
+  "G5.2-R": "NOT_STARTED",
+  "G6": "NOT_STARTED",
+  "eligibility_policy": "PROPOSED_NOT_FROZEN",
+  "population_B": "DEFERRED"
+ },
+ "review_inference": {
+  "model": "sonnet (native Agent tool)",
+  "paid_api_usd": 0.0
+ },
+ "schema": "c064-g51r-semantic-remediation-manifest-v1",
+ "stale_artefacts": 35,
+ "statistics_fingerprint": "043d9a033b7d3856c09b8dd7426f558aad616f23d6da0fbba5cd1cadc60a9282",
+ "status": {
+  "gates": "PASS",
+  "overall": "COMPLETE",
+  "promotion": "PROMOTED",
+  "qa": "PASS"
+ },
+ "taxonomy": {
+  "sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+  "unchanged": true,
+  "version": "c064-shared-es-en-v2.1"
+ }
+}
