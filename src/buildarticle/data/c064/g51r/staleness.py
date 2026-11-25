@@ -71,15 +71,15 @@ def register(promoted: bool) -> list[dict[str, Any]]:
     for name, why in G5_DEPENDENT.items():
         p = c.G5_SANITIZED / name
         rows.append({"artefact": _rel(p), "exists": p.exists(), "depends_on_corrected_annotations": True,
-                     "status": dep_status, "reason": why})  # fmt: skip
+                     "status": dep_status, "dependency": why})  # fmt: skip
     for name, why in G5_NOT_DEPENDENT.items():
         p = c.G5_SANITIZED / name
         rows.append({"artefact": _rel(p), "exists": p.exists(), "depends_on_corrected_annotations": False,
-                     "status": "VALID_HISTORICAL", "reason": why})  # fmt: skip
+                     "status": "VALID_HISTORICAL", "dependency": why})  # fmt: skip
     for rel, why in OTHER_DEPENDENT.items():
         p = c.ROOT / rel
         rows.append({"artefact": rel, "exists": p.exists(), "depends_on_corrected_annotations": True,
-                     "status": dep_status, "reason": why})  # fmt: skip
+                     "status": dep_status, "dependency": why})  # fmt: skip
     return rows
 
 
