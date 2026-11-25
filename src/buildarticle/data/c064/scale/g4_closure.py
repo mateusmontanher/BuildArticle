@@ -334,8 +334,7 @@ def report_pt(f: dict[str, Any], qa: dict[str, Any], commit: str, start_commit: 
         f"{r['exercises_delta']:+d} | {r.get('events_delta', '')} | {r.get('students_delta', '')} |"
         for r in changed
     )
-    return (
-        f"""# C0.6.4 / G4 — Fechamento final da anotação e recuperação das quarentenas
+    return f"""# C0.6.4 / G4 — Fechamento final da anotação e recuperação das quarentenas
 
 **Veredito: A1 — {f["status"]["A1"]} ({n(a["A1"]["validated"])}/{n(a["A1"]["units"])}). A2 — {f["status"]["A2"]} ({n(a["A2"]["validated"])}/{n(a["A2"]["units"])}). B — DEFERRED. Revisão dos alertas semânticos — CONCLUÍDA (1 CONFIRMED_ERROR corrigido por revisão versionada; 1 CONFIRMED_VALID com ressalva de evidência).**
 Completude estrutural de 100% não é acurácia linguística de 100%: status científico AI_ASSISTED_ONLY.
