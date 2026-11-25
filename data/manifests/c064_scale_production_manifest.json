@@ -1,5 +1,22 @@
 {
   "execution_state": {
+    "a2_monitoring": {
+      "checks": {
+        "exact_agreement": true,
+        "mean_jaccard": true,
+        "no_language_inapplicable_subjects": true,
+        "no_material_systematic_defect": true,
+        "valid_paired_outputs": true
+      },
+      "criteria_fingerprint": "f2b6578b61f21d8f5fc477da1fffdf619a9b7208b4eb45726c7a406d615ceb75",
+      "exact_agreement": 21,
+      "inapplicable_assignments": 0,
+      "mean_jaccard": 0.9633333333333333,
+      "sample_size": 25,
+      "semantic_review_defect_free": true,
+      "valid_pairs": 25,
+      "verdict": "PASS"
+    },
     "artifact_fingerprints": {
       "production_protocol_fingerprint": "253a64848842fd2e156dfc3a75673bdd5043838b903cf32a3b43af8b6443c4a7",
       "semantic_contract_sha256": "fab8cbb8e1d649f644a16d54530d8868bbea277a97141f4dc5512fc30712624d"
@@ -7,29 +24,18 @@
     "artifact_paths": {
       "production_cache_contract": "configs/c064/scale/production_cache_contract.json",
       "production_protocol": "configs/c064/scale/production_protocol.json",
+      "restricted_annotation_indexes": "data/processed/m1_1_c064_scale/final/restricted/ (git-ignored)",
       "restricted_ledger_and_cache": "data/processed/m1_1_c064_scale/production/production_store.sqlite (git-ignored)",
-      "restricted_plans": "data/processed/m1_1_c064_scale/plans/ (git-ignored)"
+      "sanitized_analysis": "data/processed/m1_1_c064_scale/final/analysis/ (bundled)"
     },
     "authorization_records": {
       "A1": {
-        "blockers": [
-          "authorize_A1_SLAM is not True",
-          "noncommercial_academic_purpose is not True",
-          "required_attribution_preserved is not True",
-          "external_processing_conditions_verified is not True",
-          "confirmation has no provenance (source and statement)"
-        ],
-        "status": "NOT_AUTHORIZED"
+        "blockers": [],
+        "status": "AUTHORIZED"
       },
       "A2": {
-        "blockers": [
-          "authorize_A2_STAPLE is not True",
-          "noncommercial_academic_purpose is not True",
-          "required_attribution_preserved is not True",
-          "external_processing_conditions_verified is not True",
-          "confirmation has no provenance (source and statement)"
-        ],
-        "status": "NOT_AUTHORIZED"
+        "blockers": [],
+        "status": "AUTHORIZED"
       },
       "B": {
         "blockers": [
@@ -40,18 +46,24 @@
     },
     "final_counts": {
       "A1": {
-        "blockers": [
-          "authorize_A1_SLAM is not True",
-          "noncommercial_academic_purpose is not True",
-          "required_attribution_preserved is not True",
-          "external_processing_conditions_verified is not True",
-          "confirmation has no provenance (source and statement)"
-        ],
+        "authorisation": "AUTHORIZED",
         "budget": {
           "maximum_requested_outputs": 5353,
           "maximum_technical_retry_outputs": 255,
           "monitoring_outputs": 0,
           "primary_outputs": 5098
+        },
+        "canonicalised_duplicate_subject_records": 0,
+        "first_attempt_primary": {
+          "items": 5098,
+          "strict_valid": 5077,
+          "validated": 5077
+        },
+        "halted": null,
+        "harness_observed": {
+          "agent_ms_sum": 11872759,
+          "agents": 213,
+          "tokens": 18872263
         },
         "inflight": 0,
         "inventory": {
@@ -61,30 +73,55 @@
           "students": 1815,
           "unique_prompts": 5098
         },
-        "note": "NOT EXECUTED: no corpus text was transmitted and no model was invoked",
-        "pending": 5098,
+        "ledger_cache_reconcile": {
+          "duplicate_records": 0,
+          "ok": true,
+          "problems": []
+        },
+        "pending": 0,
         "phase": "A1",
-        "quarantined": 0,
-        "requested_outputs": 0,
-        "status": "NOT_AUTHORIZED",
-        "technical_retries": 0,
+        "quarantined": 2,
+        "requested_outputs": 5119,
+        "rolling_validity_last_window": {
+          "batches": 10,
+          "canonical_valid_items": 248,
+          "canonical_validity": 1.0,
+          "items": 248,
+          "strict_valid_items": 248,
+          "strict_validity": 1.0,
+          "window_full": true
+        },
+        "status": "PARTIAL",
         "unique_prompts": 5098,
-        "valid_classified": 0,
-        "valid_none": 0
+        "usage": {
+          "monitoring_first_attempts": 0,
+          "primary_first_attempts": 5098,
+          "requested_outputs": 5119,
+          "technical_retry_outputs": 21
+        },
+        "valid_classified": 5041,
+        "valid_none": 55,
+        "validated": 5096
       },
       "A2": {
-        "blockers": [
-          "authorize_A2_STAPLE is not True",
-          "noncommercial_academic_purpose is not True",
-          "required_attribution_preserved is not True",
-          "external_processing_conditions_verified is not True",
-          "confirmation has no provenance (source and statement)"
-        ],
+        "authorisation": "AUTHORIZED",
         "budget": {
           "maximum_requested_outputs": 5275,
           "maximum_technical_retry_outputs": 250,
           "monitoring_outputs": 25,
           "primary_outputs": 5000
+        },
+        "canonicalised_duplicate_subject_records": 0,
+        "first_attempt_primary": {
+          "items": 5000,
+          "strict_valid": 4891,
+          "validated": 4891
+        },
+        "halted": null,
+        "harness_observed": {
+          "agent_ms_sum": 13486586,
+          "agents": 241,
+          "tokens": 19831363
         },
         "inflight": 0,
         "inventory": {
@@ -92,25 +129,49 @@
           "canonical_exercises": 5000,
           "unique_prompts": 5000
         },
-        "note": "NOT EXECUTED: no corpus text was transmitted and no model was invoked",
-        "pending": 5000,
+        "ledger_cache_reconcile": {
+          "duplicate_records": 0,
+          "ok": true,
+          "problems": []
+        },
+        "pending": 0,
         "phase": "A2",
-        "quarantined": 0,
-        "requested_outputs": 0,
-        "status": "NOT_AUTHORIZED",
-        "technical_retries": 0,
+        "quarantined": 14,
+        "requested_outputs": 5136,
+        "rolling_validity_last_window": {
+          "batches": 10,
+          "canonical_valid_items": 246,
+          "canonical_validity": 0.984,
+          "items": 250,
+          "strict_valid_items": 246,
+          "strict_validity": 0.984,
+          "window_full": true
+        },
+        "status": "PARTIAL",
         "unique_prompts": 5000,
-        "valid_classified": 0,
-        "valid_none": 0
+        "usage": {
+          "monitoring_first_attempts": 25,
+          "primary_first_attempts": 5000,
+          "requested_outputs": 5136,
+          "technical_retry_outputs": 111
+        },
+        "valid_classified": 4973,
+        "valid_none": 13,
+        "validated": 4986
       }
     },
     "known_limitations": [
-      "no production annotation exists; frequency/density/co-occurrence/coverage analyses were not produced",
-      "model identity is requested-alias only; the harness exposes no verified version",
-      "annotation status will remain AI_ASSISTED_ONLY; no human gold validation",
-      "v2.1 was never run on real STAPLE prompts (hence the monitored startup batch)"
+      "annotation status AI_ASSISTED_ONLY; no human gold validation",
+      "model identity is the requested alias plus worker self-declaration; no harness-verified version",
+      "quarantined prompts preserved (not none); recovery requires explicit researcher authorisation",
+      "monitoring and semantic review on a 25-prompt sample, AI-assisted"
     ],
     "phase_B": "DEFERRED",
+    "phase_status": {
+      "A1": "PARTIAL",
+      "A2": "PARTIAL",
+      "B": "DEFERRED"
+    },
     "qa_verdict": {
       "mypy_strict": true,
       "pytest": true,
@@ -118,8 +179,8 @@
       "scale_tests": true,
       "uv_lock_check": true
     },
-    "researcher_confirmations_recorded": false,
-    "stage": "pre-execution complete; production not executed"
+    "researcher_confirmations_recorded": true,
+    "stage": "production executed"
   },
   "production_manifest_fingerprint": "217a0c55c4b803b873f65c9337f80c5849590fb8c745cf00994506278fd32a40",
   "semantic": {
