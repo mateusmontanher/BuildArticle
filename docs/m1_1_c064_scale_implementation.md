@@ -21,6 +21,25 @@ A2: PASS (25/25 pares, 21/25 exatos, Jaccard 0,963, 0 inaplicáveis; revisão ce
 Interrupções: limite de 5 h da assinatura (HTTP 429; parado e retomado após o reset) e falha TLS do lado do cliente (lotes
 mantidos INFLIGHT e redespachados sem consumir tentativa). Detalhes: `execution_notes.md` e o bundle.
 
+## G4 — fechamento da anotação (2026-11-25)
+
+Estado após G4: **A1 COMPLETE 5.098/5.098, A2 COMPLETE 5.000/5.000, 0 quarentenas, B DEFERRED** (completude estrutural;
+status científico AI_ASSISTED_ONLY). Módulos: `recovery.py` (tabelas append-only `g4_recovery`, `g4_attempts`,
+`record_revisions`, `semantic_alerts` no mesmo SQLite; transição QUARANTINED→VALIDATED atômica e idempotente; teto G4
+separado de 36 saídas), `g4_verify.py` (verificação independente stdlib, 51 checagens), `g4_closure.py` (deltas, bundle,
+relatório), `g4_reproduce_offline.py`; testes `tests/test_c064_g4.py`.
+
+- 16 quarentenas: 13 recuperadas pela regra determinística `discontinuous-evidence-split-v1` (evidência de construção
+  descontínua unida em perguntas com inversão; cada palavra ocorre uma única vez no prompt); 3 por reclassificação Haiku
+  dirigida (2 A1 com ID sem prefixo `future_reference`; 1 A2 com passiva na fronteira estativo/eventivo). 4 saídas Haiku
+  (3 primárias + 1 retry) sob extensão de autorização registrada; US$ 0,00.
+- Alertas semânticos (2 prompts A1 válidos, fora das quarentenas): alert-1 CONFIRMED_ERROR → revisão versionada 1
+  (formulaic_expressions removido; present_progressive e formal_informal_address adicionados; original preservado);
+  alert-2 CONFIRMED_VALID com ressalva de evidência incompleta. Revisão cega por agente Sonnet separado (assistida por IA).
+- Manifesto `data/manifests/c064_g4_annotation_closure_manifest.json`; bundle
+  `data/reports/m1_1_c064_G4_ANNOTATION_CLOSURE_BUNDLE.zip`. O manifesto de escala e o bundle de escala anteriores são
+  preservados como registro histórico do estado PARTIAL.
+
 ## Pós-execução
 
 - `analysis.py` (`python -m buildarticle.data.c064.scale.analysis`): índices restritos `final/restricted/{A1,A2}_prompt_annotation_index.jsonl.gz`

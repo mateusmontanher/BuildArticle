@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.4 / G4 - final annotation closure and quarantine recovery; see docs/m1_1_c064_scale_implementation.md)
+
+- `scale/recovery.py`: append-only G4 layer on the production store (`g4_recovery`, `g4_attempts`, `record_revisions`,
+  `semantic_alerts`), deterministic `discontinuous-evidence-split-v1` repair, targeted Haiku re-inference with a separate
+  36-output ceiling, versioned semantic revisions; `g4_verify.py` (independent stdlib verification, 51 checks),
+  `g4_closure.py` (deltas, bundle, report), `g4_reproduce_offline.py`; `tests/test_c064_g4.py`.
+- Result: all 16 quarantines recovered (13 deterministic, 3 Haiku; 4 Haiku outputs, US$ 0.00); A1 5,098/5,098 and A2
+  5,000/5,000 COMPLETE (structural); 2 semantic alerts adjudicated (1 confirmed error corrected by revision, 1 valid with an
+  evidence note); phase B DEFERRED; AI_ASSISTED_ONLY.
+
 ### Added (M1.1 Gate C0.6.4 / Scale - production annotation EXECUTED; see docs/m1_1_c064_scale_implementation.md)
 
 - Production source-only annotation run with Haiku only under recorded researcher confirmations: A1 SLAM 5,096/5,098 prompts

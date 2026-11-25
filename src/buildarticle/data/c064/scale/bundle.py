@@ -75,7 +75,16 @@ def run_qa() -> dict[str, Any]:
         "mypy_strict": _run([*PY, "-m", "mypy", "--strict"]),
         "uv_lock_check": _run(["uv", "lock", "--check"]),
         "scale_tests": _run(
-            [*PY, "-m", "pytest", "tests/test_c064_scale.py", "-q", "-p", "no:cacheprovider"]
+            [
+                *PY,
+                "-m",
+                "pytest",
+                "tests/test_c064_scale.py",
+                "tests/test_c064_g4.py",
+                "-q",
+                "-p",
+                "no:cacheprovider",
+            ]
         ),
     }
     c.write_json(c.OUT / "qa" / "qa_commands.json", qa)
