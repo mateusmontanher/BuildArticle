@@ -349,7 +349,7 @@ Baseline: commit `{start_commit}`, bundle de escala `6c7a82a3…1efb` (conferido
 ## B. Diagnóstico das 16 quarentenas
 16 chaves únicas confirmadas (A1 2, A2 14). Causas na tentativa final: {", ".join(f"{k}: {v}" for k, v in sorted(final_causes.items()))}.
 - **A. Identificador de subject inválido (prefixo de domínio omitido):** `future_reference` em vez de `tense_aspect.future_reference` — 2 prompts A1 (ambas as tentativas) e a 2ª tentativa de 1 prompt A2.
-- **B. Evidência de construção descontínua unida:** em perguntas com inversão sujeito–auxiliar, o modelo juntou as palavras separadas num só trecho inexistente no prompt (ex.: forma "has … been" registrada como "has been"; "are … going"; "there … are" na ordem invertida). Em todos os 14 prompts A2 (ao menos uma tentativa). Nenhum caso de normalização Unicode, espaço, pontuação ou offset (testado: nenhuma normalização localizaria a evidência; offsets são derivados pelo orquestrador, não pelo modelo).
+- **B. Evidência de construção descontínua unida:** em perguntas com inversão sujeito–auxiliar, o modelo juntou as palavras separadas pelo sujeito (auxiliar + particípio, auxiliar + forma -ing, there + be, be going to + infinitivo) num só trecho inexistente no prompt, às vezes na ordem declarativa. Em todos os 14 prompts A2 (ao menos uma tentativa). Nenhum caso de normalização Unicode, espaço, pontuação ou offset (testado: nenhuma normalização localizaria a evidência; offsets são derivados pelo orquestrador, não pelo modelo).
 - **C. Semântica:** 1 prompt A2 com evidência de passiva na fronteira estativo/eventivo da definição (`clause_structure.passive_voice`), o que impediu o reparo determinístico.
 - **D. Operacional:** nenhum (toda tentativa tinha saída completa e associada ao prompt correto).
 
