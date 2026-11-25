@@ -6,10 +6,28 @@ ensemble, gasto pago, treino preditivo nem push.
 
 ## Estado
 
-**Preparo offline completo; produção não executada.** Nenhuma confirmação explícita do pesquisador consta na conversa de execução
-(`authorize_A1_SLAM`, `authorize_A2_STAPLE`, `noncommercial_academic_purpose`, `required_attribution_preserved`,
-`external_processing_conditions_verified`), e o prompt não é, por si só, atestado dessas condições. Resultado: A1 `NOT_AUTHORIZED`,
-A2 `NOT_AUTHORIZED`, fase B `DEFERRED`; 0 textos transmitidos, 0 saídas Haiku solicitadas, US$ 0,00.
+**Produção executada (2026-11-24/25).** As confirmações do pesquisador para A1 e A2 foram registradas com procedência antes de
+qualquer transmissão (`authorisation/phase_authorisation.json`, restrito). Classificação somente Haiku (ferramenta Agent nativa,
+`model=haiku`, auto-declarado `claude-haiku-5-5`), assinatura, US$ 0,00 incremental.
+
+| Fase | Status | Validados | Classificados | None válidos | Quarentena | Saídas solicitadas / teto | Retries / teto |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A1 SLAM es | PARTIAL | 5.096 / 5.098 | 5.041 | 55 | 2 | 5.119 / 5.353 | 21 / 255 |
+| A2 STAPLE en | PARTIAL | 4.986 / 5.000 | 4.973 | 13 | 14 | 5.136 / 5.275 | 111 / 250 |
+| B | DEFERRED | — | — | — | — | — | — |
+
+PARTIAL = fase inteira processada, unidades em quarentena preservadas (recuperação só com autorização explícita). Lote monitorado
+A2: PASS (25/25 pares, 21/25 exatos, Jaccard 0,963, 0 inaplicáveis; revisão cega Sonnet assistida por IA sem defeito).
+Interrupções: limite de 5 h da assinatura (HTTP 429; parado e retomado após o reset) e falha TLS do lado do cliente (lotes
+mantidos INFLIGHT e redespachados sem consumir tentativa). Detalhes: `execution_notes.md` e o bundle.
+
+## Pós-execução
+
+- `analysis.py` (`python -m buildarticle.data.c064.scale.analysis`): índices restritos `final/restricted/{A1,A2}_prompt_annotation_index.jsonl.gz`
+  (com evidência) e `{A1,A2}_item_subject_index.jsonl.gz`; estatísticas sanitizadas em `final/analysis/` (frequências por prompt,
+  exercício, evento e aluno, separadas por idioma; densidade; coocorrência; cobertura dos 32 candidatos; subjects não resolvidos).
+- `independent_recompute.py` agora também recalcula as estatísticas de anotação lendo o SQLite em modo só-leitura (42/42 batem).
+- CLI: `prepare --next --count N [--retry-only]`, `ingest-ready`, `halt <fase> <motivo>`, `resume --clear-capacity-halt`.
 
 ## Pacote `src/buildarticle/data/c064/scale/`
 
@@ -46,5 +64,5 @@ Não se afirma semântica exactly-once para a inferência externa.
 
 ## Testes
 
-`tests/test_c064_scale.py` — 33 testes com mocks (os 18 casos obrigatórios + fingerprint, instruções idênticas às da G3.1,
+`tests/test_c064_scale.py` — 35 testes com mocks (os 18 casos obrigatórios + fingerprint, instruções idênticas às da G3.1,
 identidade de cache, batching, halt rolante, monitoramento, materialização). Nenhuma inferência real.

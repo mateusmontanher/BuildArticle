@@ -1,11 +1,13 @@
-"""Offline reproduction of the C0.6.4 scale pre-execution quantities from the review ZIP (stdlib only; no network).
+"""Offline reproduction of the C0.6.4 scale quantities from the review ZIP (stdlib only; no network).
 
     python code/reproduce_offline.py
 
 Checks member checksums, recomputes the production-protocol and production-manifest fingerprints from their content,
 re-derives the budget arithmetic and batch counts, verifies that no phase is marked executed or authorised without a
-recorded researcher confirmation, that the protected-artifact digests are unchanged and that no restricted text is in
-the archive. Anything that needs the restricted local corpus (inventory recomputation) is listed as NOT checkable here.
+recorded researcher confirmation, that per-phase ledger counters add up and stay within the ceilings, that the
+protected-artifact digests are unchanged and that no restricted text, evidence span or identifier column is in the
+archive. Anything that needs the restricted local data (inventory and annotation recomputation) is listed as NOT
+checkable here.
 """
 
 import csv
@@ -13,6 +15,7 @@ import hashlib
 import json
 import re
 import socket
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +45,28 @@ def load(rel: str) -> Any:
 
 def ceil20(n: int) -> int:
     return -(-n // 20)
+
+
+FORBIDDEN_COLUMNS = {"original_prompt", "evidence", "student_id", "canonical_item_hash", "event_id"}
+
+
+def restricted_findings(root: Path, names: Iterable[str]) -> list[str]:
+    """Restricted content in data members (code/ excluded): a prompt-text field with a real value, an evidence-span
+    field with a value, or a CSV column that would carry prompt text, evidence or item/event/student identifiers."""
+    out: list[str] = []
+    for name in names:
+        if name.startswith("code/") or not name.endswith((".json", ".csv", ".md")):
+            continue
+        text = (root / name).read_text(encoding="utf-8")
+        if re.search(r'"original_prompt"\s*:\s*"(?!text")', text):
+            out.append(f"restricted prompt field present in: {name}")
+        if re.search(r'"evidence"\s*:\s*(\{\s*"|"[^"])', text):
+            out.append(f"evidence span field present in: {name}")
+        if name.endswith(".csv") and text:
+            header = set(next(csv.reader([text.splitlines()[0]])))
+            if header & FORBIDDEN_COLUMNS:
+                out.append(f"restricted column {sorted(header & FORBIDDEN_COLUMNS)} in {name}")
+    return out
 
 
 def main() -> int:
@@ -127,17 +152,22 @@ def main() -> int:
     )
     if not rec_rows or any(r["match"] != "True" for r in rec_rows):
         problems.append("independent recomputation table has mismatches")
-    leaked = [
-        name
-        for name in manifest["member_sha256"]
-        if name.endswith((".json", ".csv", ".md"))
-        and re.search(
-            r'"original_prompt"\s*:\s*"(?!text")', (ROOT / name).read_text(encoding="utf-8")
-        )
-        and not name.startswith("code/")
-    ]
-    if leaked:
-        problems.append(f"restricted prompt field present in: {leaked}")
+    problems += restricted_findings(ROOT, manifest["member_sha256"])
+    for ph in ("A1", "A2"):
+        p = ROOT / f"execution/phase_{ph}_summary.json"
+        if not p.exists():
+            continue
+        s = json.loads(p.read_text(encoding="utf-8"))
+        if s["validated"] + s["quarantined"] + s["pending"] + s["inflight"] != s["unique_prompts"]:
+            problems.append(f"{ph} ledger counters do not add up to the unit count")
+        if s["valid_classified"] + s["valid_none"] != s["validated"]:
+            problems.append(f"{ph} classified + none != validated")
+        if s["usage"]["requested_outputs"] > b[ph]["maximum_requested_outputs"]:
+            problems.append(f"{ph} requested outputs exceed the ceiling")
+        if s["usage"]["technical_retry_outputs"] > b[ph]["maximum_technical_retry_outputs"]:
+            problems.append(f"{ph} technical retries exceed the ceiling")
+        if s["status"] != verdict["phase_status"][ph]:
+            problems.append(f"{ph} status differs between summary and verdict")
     print("members checked:", len(manifest["member_sha256"]))
     print("production protocol fingerprint:", prot["production_protocol_fingerprint"])
     print("production manifest fingerprint:", pm["production_manifest_fingerprint"])

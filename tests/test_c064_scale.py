@@ -1008,3 +1008,41 @@ def test_materialisation_keeps_none_distinct_from_missing_and_never_duplicates_e
         materialize.shared_candidate_ids(tax)
     ) == 32 and "noun_phrase.attributive_adjective" not in materialize.shared_candidate_ids(tax)
     assert len(tx.all_subjects(tax)) == 38
+
+
+# ------------------------------------------------------------------------------ post-execution analysis
+def test_exposure_coverage_counts_quarantined_prompts_as_uncovered_and_weights_density() -> None:
+    from buildarticle.data.c064.scale import analysis
+
+    records = {"p1": rec("a", "b"), "p2": rec()}  # p3 quarantined: no record
+    items = {"i1": "p1", "i2": "p1", "i3": "p2", "i4": "p3"}
+    cov = analysis.coverage(
+        records, items, {"p1": 6, "p2": 3, "p3": 1}, {"p1": {"s1"}, "p2": {"s2"}, "p3": {"s3"}}
+    )
+    assert (
+        cov["exercises_with_validated_annotation"] == 3 and cov["exercises_without_annotation"] == 1
+    )
+    assert (cov["events"], cov["events_covered"], cov["events_uncovered"]) == (10, 9, 1)
+    assert (cov["students"], cov["students_with_any_covered_event"]) == (3, 2)
+    assert analysis.weighted_density(records, {"p1": 2, "p2": 1}) == 4 / 3
+    assert analysis.weighted_density({}, {}) is None
+
+
+def test_offline_reproduction_flags_evidence_spans_and_identifier_columns(tmp_path: Path) -> None:
+    from buildarticle.data.c064.scale import reproduce_offline as ro
+
+    files = {
+        "analysis/ok.csv": "subject_id,prompts\na,1\n",
+        "analysis/ok.json": '{"evidence_policy": "none", "evidence": {}}',
+        "analysis/ev.json": '{"evidence": {"s": "como pan"}}',
+        "analysis/ev2.json": '{"evidence": "como pan"}',
+        "analysis/ids.csv": "student_id,n\nx,1\n",
+        "code/impl.py": '{"evidence": "allowed in code"}',
+    }
+    for name, text in files.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    found = ro.restricted_findings(tmp_path, files)
+    assert any("ev.json" in f for f in found) and any("ev2.json" in f for f in found)
+    assert any("ids.csv" in f for f in found)
+    assert not any(n in f for f in found for n in ("ok.csv", "ok.json", "impl.py"))

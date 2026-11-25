@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 Gate C0.6.4 / Scale - production annotation EXECUTED; see docs/m1_1_c064_scale_implementation.md)
+
+- Production source-only annotation run with Haiku only under recorded researcher confirmations: A1 SLAM 5,096/5,098 prompts
+  validated (2 quarantined), A2 STAPLE 4,986/5,000 (14 quarantined), A2 monitored batch PASS, phase B DEFERRED; 10,255 of
+  10,628 requested outputs, US$ 0.00 incremental.
+- `scale/analysis.py`: restricted prompt/item annotation indexes and sanitized descriptive statistics (per-subject prompt,
+  exercise, event and student frequencies by language, label density, co-occurrence, 32 shared-candidate coverage).
+- CLI `prepare --count/--retry-only`, `ingest-ready`, `halt`, `resume --clear-capacity-halt`; independent recomputation
+  extended to the annotation statistics (read-only SQLite); review bundle rebuilt for the executed state with stronger
+  restricted-content checks in the offline reproduction; 2 new tests (35 total).
+
 ### Added (M1.1 Gate C0.6.4 / Scale - production annotation infrastructure; production NOT executed; see docs/m1_1_c064_scale_implementation.md)
 
 - `buildarticle.data.c064.scale`: production protocol `c064-source-only-haiku-v2-production-1` (semantic contract of the G3.1
