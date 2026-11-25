@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "created_at": "2026-11-25T05:11:59+00:00",
+    "scale_bundle_sha256": "6c7a82a3433b0cb7c3781f582e035996c0ee036c6e612e1f0644af3d999c1efb",
+    "store_copy_sha256": "d07b025dcd4baa505088ada02a8614921c99b38e0646a6e161cb576df18559d2"
+  },
+  "code_commit": "ac73eb4",
+  "deterministic_rule": "discontinuous-evidence-split-v1: an evidence text that is not a verbatim substring of the NFC prompt is split on whitespace into its words; it is repaired only when it has at least two distinct words and EVERY word occurs exactly once in the NFC prompt, both as a whole word and as a substring. The words replace that evidence item, in the model's order, as separate evidence items (the protocol's noncontiguous-support form). Status, subject IDs and all other evidence are unchanged; the raw output stays immutable; the result must pass the frozen validator.",
+  "g4_inference": {
+    "authorisation_recorded_at": "2026-11-25T05:12:29+00:00",
+    "authorised": {
+      "alert_primary": 0,
+      "alert_retry": 0,
+      "recovery_primary": 3,
+      "recovery_retry": 3
+    },
+    "budget": {
+      "absolute": 36,
+      "alert_primary": 2,
+      "alert_retry": 2,
+      "recovery_primary": 16,
+      "recovery_retry": 16
+    },
+    "paid_api_usd": 0.0,
+    "usage": {
+      "absolute": 4,
+      "alert_primary": 0,
+      "alert_retry": 0,
+      "recovery_primary": 3,
+      "recovery_retry": 1
+    }
+  },
+  "phase_status": {
+    "A1": "COMPLETE",
+    "A2": "COMPLETE",
+    "B": "DEFERRED"
+  },
+  "pre_g4_quarantined": 16,
+  "production_manifest_fingerprint": "217a0c55c4b803b873f65c9337f80c5849590fb8c745cf00994506278fd32a40",
+  "production_protocol_fingerprint": "253a64848842fd2e156dfc3a75673bdd5043838b903cf32a3b43af8b6443c4a7",
+  "record_revisions": 1,
+  "recoveries": {
+    "deterministic_evidence_split": 13,
+    "haiku_reclassification": 3
+  },
+  "semantic_alerts": {
+    "alert-1": "CONFIRMED_ERROR",
+    "alert-2": "CONFIRMED_VALID"
+  },
+  "semantic_status": "AI_ASSISTED_ONLY; residual flags: A2 e12a22c2153b passive_voice stative/eventive boundary; alert-2 evidence completeness",
+  "stage": "C0.6.4 G4 final annotation closure",
+  "start_commit": "fda78af",
+  "taxonomy_sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+  "taxonomy_version": "c064-shared-es-en-v2.1"
+}
