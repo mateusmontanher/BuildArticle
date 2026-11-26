@@ -364,7 +364,7 @@ PHASE3_VOLATILE = (
 )
 SEMANTIC_EXCLUDED = ("semantic_fingerprint", "generated_at", "operational")
 MANIFEST_SCHEMA = "c064-g52r-preliminary-eligibility-policy-v1"
-FROZEN_STATUS = "FROZEN_PRELIMINARY"
+FROZEN_STATUS = "PRELIMINARY_FROZEN"  # spec G5.2-R section 11 vocabulary
 REQUIRED_DECISIONS = (
     "scenario",
     "reliability_input",

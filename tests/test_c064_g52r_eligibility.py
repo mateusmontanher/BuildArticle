@@ -237,7 +237,7 @@ def test_freeze_refuses_tampered_or_non_draft() -> None:
     with pytest.raises(PermissionError, match="does not match"):
         el.freeze_manifest(d, _approval(d))
     d = _draft()
-    d["status"] = "FROZEN_PRELIMINARY"
+    d["status"] = el.FROZEN_STATUS
     with pytest.raises(PermissionError, match="expected PROPOSED_NOT_FROZEN"):
         el.freeze_manifest(d, _approval(d))
 
