@@ -98,3 +98,6 @@ $RECYCLE.BIN/
 /data/reports/m1_1_c064_G1_SELECTION_REVIEW_BUNDLE.zip
 /data/reports/m1_1_c064_G2_SHARED_TAXONOMY_PILOT_BUNDLE.zip
 /data/reports/m1_1_c064_G3_FINAL_VALIDATION_BUNDLE.zip
+
+# C0.6.4 / G5.2-R partition and eligibility bundle (sanitized aggregates of CC BY-NC sources) stays local
+/data/reports/m1_1_c064_G52R_PARTITION_AND_ELIGIBILITY_BUNDLE.zip

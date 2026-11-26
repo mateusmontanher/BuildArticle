@@ -183,6 +183,21 @@ students; AGG = G1 manifest aggregate; PROJ = projected).
 * Before G6/G7, the remaining authorisations are: outcome access for an evaluation phase,
   population B (still DEFERRED), the other G5 blockers and Researcher Gate 2 (subject eligibility).
 
+## Amendments
+
+* **2026-11-26, G5.2-R residual outcome-access remediation (researcher-authorised, bounded).**
+  Decision 9's guard was extended from the two M1 trees to a deny-by-default registry of 20
+  outcome-bearing sources (56 files: raw SLAM files, `.key` files, C0 identity SQLite stores, M1
+  stats/metrics, C0.5.x cohorts and exports, the C0.5.2/C0.5.3 review bundles and the C0.6.3 presence
+  bundle), plus metadata-only helpers (SQLite authorizer denying outcome columns, ZIP header
+  projection) and an opt-in runtime audit hook (`outcome_guard.outcome_audit()`). These are
+  application-level guards only; no filesystem-level enforcement was applied (see
+  `data/processed/m1_1_c064_g52r/residual/sanitized/residual_access_report.md`).
+* **2026-11-26, Researcher Gate 2 (C0.6.3 adjudication).** The C0.6.3 presence bundle stored exercise
+  outcomes of 1 en_es project-validation student (6 of 147,804 validation events), never used in
+  any decision. The researcher decided to disclose it and keep the student in validation; split-v1
+  and this protocol are unchanged.
+
 ## Spec refs
 
 Spec sections 6 and 11.2; Notion C0.6.4 sections 9.1, 9.3, 9.4, 11.1, 15.2, 20.1 and 20C.2;

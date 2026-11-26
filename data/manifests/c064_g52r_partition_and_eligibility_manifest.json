@@ -1,0 +1,719 @@
+{
+ "bundle": {
+  "bytes": 489920,
+  "final_commit": "e013b45",
+  "members": 95,
+  "path": "data/reports/m1_1_c064_G52R_PARTITION_AND_ELIGIBILITY_BUNDLE.zip",
+  "restricted_scan": "PASS",
+  "sha256": "52d602f6ecc9eb8cb3d903c537c43b946188e70c8ced4da88b6c5123b715f25d"
+ },
+ "commits": [
+  {
+   "commit": "766a7c2",
+   "scope": "phases 0-2 (baseline, partition reconciliation, protocol v1); PARTIAL checkpoint after the usage-limit interruption"
+  },
+  {
+   "commit": "a0a2623",
+   "scope": "residual outcome-access remediation (R2, R3)"
+  },
+  {
+   "commit": "0e5bad3",
+   "scope": "phases 3-4 (G5 recomputation under Policy B, stale register)"
+  },
+  {
+   "commit": "17c60f3",
+   "scope": "phase 5 (preliminary eligibility, PROPOSED_NOT_FROZEN)"
+  },
+  {
+   "commit": "a09f921",
+   "scope": "Researcher Gate 2 freeze (PRELIMINARY_FROZEN)"
+  },
+  {
+   "commit": "e013b45",
+   "scope": "phase 6 independent QA verifier (126/126 PASS)"
+  }
+ ],
+ "cost": {
+  "agent_work": "Claude Code agents on the researcher subscription",
+  "external_transmission": false,
+  "incremental_usd": 0.0,
+  "model_classification_calls": 0,
+  "paid_api_calls": 0
+ },
+ "counts": {
+  "before_after": {
+   "by_attribution": {
+    "CORPUS_AGGREGATE_OF_REVISED_ANNOTATIONS": 251,
+    "CO_LABEL_ON_REVISED_PROMPT": 30,
+    "DIRECT_REMEDIATED_SUBJECT": 98,
+    "PAIR_WITH_REMEDIATED_SUBJECT": 1269,
+    "RETROSPECTIVE_RELIABILITY_OF_REMEDIATED_SUBJECT": 18
+   },
+   "cells_changed": 1666,
+   "cells_compared": 49059,
+   "control_reproduction": {
+    "byte_identical": 25,
+    "total": 25
+   },
+   "partition_contribution_to_deltas": 0,
+   "remediation_revisions": 144,
+   "subjects_with_any_change": [
+    "pronouns.formal_informal_address",
+    "verb_forms.person_number_agreement"
+   ],
+   "tables_compared": 23,
+   "unexplained_cells": 0
+  },
+  "frozen_policy": {
+   "bank_only": 9,
+   "insufficient": 2,
+   "review": 0,
+   "shared": 22,
+   "slam_only": 5,
+   "training": 27
+  },
+  "independent_qa": {
+   "checks": 126,
+   "fail": 0,
+   "pass": 126,
+   "verdict": "PASS"
+  },
+  "membership_changes_vs_g5_attributable_to_remediation_alone": 0,
+  "partition": {
+   "events_by_project_split": {
+    "test": 73921,
+    "train": 535638,
+    "validation": 147804
+   },
+   "events_moved": 0,
+   "events_total": 757363,
+   "invariants": {
+    "fail": 0,
+    "pass": 14,
+    "total": 14
+   },
+   "students_by_project_split": {
+    "test": 259,
+    "train": 1815,
+    "validation": 519
+   },
+   "students_moved": 0,
+   "training_events_by_provider_split": {
+    "dev": 58134,
+    "test": 56554,
+    "train": 420950
+   }
+  },
+  "residual_inventory": {
+   "files": 56,
+   "files_excluding_appledouble_stubs": 41,
+   "now_blocked_files": 56,
+   "previously_unguarded_files": 47,
+   "previously_unguarded_non_stub_files": 32,
+   "registered_sources": 20
+  },
+  "scenario_membership": {
+   "g5_historical": {
+    "A_permissive": {
+     "bank_only": 3,
+     "insufficient": 0,
+     "review": 0,
+     "shared": 29,
+     "slam_only": 6,
+     "training": 35
+    },
+    "B_intermediate": {
+     "bank_only": 9,
+     "insufficient": 2,
+     "review": 1,
+     "shared": 21,
+     "slam_only": 5,
+     "training": 26
+    },
+    "C_conservative": {
+     "bank_only": 18,
+     "insufficient": 4,
+     "review": 3,
+     "shared": 7,
+     "slam_only": 6,
+     "training": 13
+    }
+   },
+   "i_carryover_g5": {
+    "A_permissive": {
+     "bank_only": 3,
+     "insufficient": 0,
+     "review": 0,
+     "shared": 29,
+     "slam_only": 6,
+     "training": 35
+    },
+    "B_intermediate": {
+     "bank_only": 9,
+     "insufficient": 2,
+     "review": 1,
+     "shared": 21,
+     "slam_only": 5,
+     "training": 26
+    },
+    "C_conservative": {
+     "bank_only": 18,
+     "insufficient": 4,
+     "review": 3,
+     "shared": 7,
+     "slam_only": 6,
+     "training": 13
+    }
+   },
+   "ii_reassessed": {
+    "A_permissive": {
+     "bank_only": 3,
+     "insufficient": 0,
+     "review": 0,
+     "shared": 29,
+     "slam_only": 6,
+     "training": 35
+    },
+    "B_intermediate": {
+     "bank_only": 9,
+     "insufficient": 2,
+     "review": 0,
+     "shared": 22,
+     "slam_only": 5,
+     "training": 27
+    },
+    "C_conservative": {
+     "bank_only": 18,
+     "insufficient": 4,
+     "review": 3,
+     "shared": 7,
+     "slam_only": 6,
+     "training": 13
+    }
+   },
+   "iii_retrospective_mechanical": {
+    "A_permissive": {
+     "bank_only": 3,
+     "insufficient": 0,
+     "review": 0,
+     "shared": 29,
+     "slam_only": 6,
+     "training": 35
+    },
+    "B_intermediate": {
+     "bank_only": 9,
+     "insufficient": 2,
+     "review": 0,
+     "shared": 22,
+     "slam_only": 5,
+     "training": 27
+    },
+    "C_conservative": {
+     "bank_only": 18,
+     "insufficient": 4,
+     "review": 2,
+     "shared": 8,
+     "slam_only": 6,
+     "training": 14
+    }
+   }
+  },
+  "sensitivity": {
+   "cells": 144,
+   "monotonicity": {
+    "comparisons": 408,
+    "violations": 0
+   }
+  },
+  "stale_register": {
+   "dispositions": {
+    "DEFERRED_WITH_JUSTIFICATION": 1,
+    "HISTORICAL_ONLY": 23,
+    "PENDING_PHASE5": 0,
+    "REGENERATED": 24,
+    "STILL_STALE": 0,
+    "SUPERSEDED": 7
+   },
+   "original_stale": 41,
+   "rows": 55
+  }
+ },
+ "decisions": {
+  "c063_exposure_adjudication": {
+   "decision": "disclose and keep the en_es validation student (1/519 students, 6/147,804 events); Policy B and partitions unchanged (Gate 2)",
+   "events_by_split": {
+    "UNRESOLVED": 0,
+    "test": 7,
+    "train": 12,
+    "validation": 11
+   },
+   "finding": "3 of the 5 slice students are project validation/test students; 18 of their events carry an observed outcome stored row-level in the original bundle. In the C0.6.4 SLAM track (en_es, the G1/Policy B population) this is 1 held-out student(s) with 6 event(s) ({'validation/en_es': {'students': 1, 'events': 6}}); the rest are held-out students of other M1 tracks (outside the C0.6.4 SLAM selection, still project split-v1 validation/test students).",
+   "heldout_in_c064_slam_track": {
+    "validation/en_es": {
+     "events": 6,
+     "students": 1
+    }
+   },
+   "original_bundle_sha256_unchanged": true,
+   "students_by_split": {
+    "UNRESOLVED": 0,
+    "test": 1,
+    "train": 2,
+    "validation": 2
+   }
+  },
+  "habias": {
+   "decision": "keep unlabelled: pluperfect exclusion prevails; definition clarification, no annotation revision (145 revisions)",
+   "membership_consequence": "none (1 of 597 FIA prompts; no threshold or scenario moves)",
+   "record_revisions": 145
+  },
+  "researcher_gate_1": {
+   "adr": "docs/adr/ADR-0022-c064-student-disjoint-longitudinal-benchmark.md (Accepted)",
+   "agent_recommendation": "C (B + provider strata + provider-train-only sensitivity run)",
+   "decided_utc": "2026-11-26T01:09:30+00:00",
+   "decision": "POLICY_B_APPROVED",
+   "m1_outcome_guard": "APPROVED",
+   "not_adopted_from_C": [
+    "mandatory provider-stratified reporting of validation/test metrics",
+    "pre-registered provider-train-only training-sensitivity run"
+   ],
+   "policy": "B: project-defined student-disjoint longitudinal benchmark (split-v1 only)",
+   "record": "data/processed/m1_1_c064_g52r/phase1/researcher_gate1_answer.txt",
+   "record_sha256": "d2624463b147a52b223b2492e8e3b3735fad95fadfa905595fddaaaa05b3e287"
+  },
+  "researcher_gate_2": {
+   "approved_at": "2026-11-26T02:44:42+00:00",
+   "approved_semantic_fingerprint": "36b2f23707d7ee2ee77145259b6239166d2ec3aa378aae01b9a6187657805fb8",
+   "decision": "APPROVED",
+   "decisions": {
+    "attributive_adjective": "SLAM-only training candidate; excluded from the shared recommendation list",
+    "c063_exposure": "disclose and keep the en_es validation student (1/519 students, 6/147,804 events); Policy B unchanged",
+    "habias": "keep unlabelled: pluperfect exclusion prevails; definition clarification, no annotation revision (145 revisions)",
+    "passive_voice": "BANK_ONLY",
+    "reliability_input": "ii_reassessed (MINOR_CONCERNS for verb_forms.person_number_agreement@STAPLE and pronouns.formal_informal_address@SLAM)",
+    "scenario": "B_intermediate"
+   },
+   "record": "data/processed/m1_1_c064_g52r/phase5/researcher_gate2_answer.txt",
+   "record_sha256": "bd9a47254519a412a4e3796a33c9ff33910ab747d8bf318114089832419c2838"
+  }
+ },
+ "definition_of_done": {
+  "01_partition_contradiction_investigated": {
+   "direct": {
+    "outcome_access_audit_rows_14": true,
+    "reconciliation_has_contradiction": true,
+    "residual_risks_listed": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": []
+   }
+  },
+  "02_partition_policy_approved": {
+   "direct": {
+    "gate1_decision_POLICY_B": true,
+    "gate1_record_sha_matches_protocol": true,
+    "protocol_status_APPROVED_POLICY_B": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "P.20"
+    ]
+   }
+  },
+  "03_partition_implemented_and_independently_verified": {
+   "direct": {
+    "invariants_14_of_14": true,
+    "rollback_check_PASS": true,
+    "students_moved_0": true,
+    "training_events_moved_0": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "P.01",
+     "P.02",
+     "P.03",
+     "P.04",
+     "P.05",
+     "P.06",
+     "P.07",
+     "P.08",
+     "P.09",
+     "P.10",
+     "P.11",
+     "P.12",
+     "P.13",
+     "P.14",
+     "P.15",
+     "P.16",
+     "P.17",
+     "P.18",
+     "P.19",
+     "P.20",
+     "P.21",
+     "P.22",
+     "P.23",
+     "P.24",
+     "P.25",
+     "P.26",
+     "P.27",
+     "P.28",
+     "P.29",
+     "P.30"
+    ]
+   }
+  },
+  "04_g5_evidence_recomputed": {
+   "direct": {
+    "all_deltas_explained": true,
+    "control_25_byte_identical": true,
+    "unexplained_cells_0": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "R.20",
+     "R.21",
+     "ST.01",
+     "ST.02",
+     "ST.03",
+     "ST.04",
+     "ST.05",
+     "ST.06",
+     "ST.07",
+     "ST.08",
+     "ST.09",
+     "ST.10",
+     "ST.11",
+     "ST.12",
+     "ST.13",
+     "ST.14",
+     "ST.15",
+     "ST.16",
+     "ST.17",
+     "ST.18",
+     "ST.19",
+     "ST.20",
+     "ST.21"
+    ]
+   }
+  },
+  "05_eligibility_artefacts_current": {
+   "direct": {
+    "pending_phase5_0": true,
+    "phase5_protocol_fp_current": true,
+    "still_stale_0": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "R.01",
+     "R.02",
+     "R.03",
+     "R.04",
+     "R.05",
+     "R.06.phase3",
+     "R.06.phase5",
+     "R.07.phase3",
+     "R.07.phase5",
+     "R.10",
+     "R.19"
+    ]
+   }
+  },
+  "06_all_38_subjects_have_dispositions": {
+   "direct": {
+    "categories_partition_38": true,
+    "dispositions_38": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "R.16"
+    ]
+   }
+  },
+  "07_preliminary_policy_approved": {
+   "direct": {
+    "approval_APPROVED": true,
+    "approved_fp_equals_draft_fp": true,
+    "gate2_record_sha_matches": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "R.14",
+     "R.15"
+    ]
+   }
+  },
+  "08_policy_versioned_and_frozen": {
+   "direct": {
+    "non_definitive_framing": true,
+    "status_PRELIMINARY_FROZEN": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "R.12",
+     "R.13",
+     "R.18",
+     "SCI.05"
+    ]
+   }
+  },
+  "09_independent_qa_pass": {
+   "direct": {
+    "126_of_126": true,
+    "verdict_PASS": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": []
+   }
+  },
+  "10_quality_gates_pass": {
+   "direct": {
+    "mypy": true,
+    "pytest": true,
+    "ruff": true,
+    "uv_lock": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "QG.01",
+     "QG.02",
+     "QG.03",
+     "QG.04"
+    ]
+   }
+  },
+  "11_documentation_reflects_decisions": {
+   "direct": {
+    "adr_0022_accepted": true,
+    "adr_index_row_accepted": true,
+    "docs_state_policy_b_and_scenario_b": true,
+    "implementation_doc_and_report_present": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": []
+   }
+  },
+  "12_population_b_and_outcomes_untouched": {
+   "direct": {
+    "no_outcome_values_read_by_residual": true,
+    "population_b_deferred": true
+   },
+   "holds": true,
+   "qa": {
+    "all_pass": true,
+    "checks": [
+     "A.10",
+     "C63.01",
+     "C63.02",
+     "C63.03",
+     "C63.04",
+     "RES.01",
+     "RES.02",
+     "RES.03",
+     "RES.04",
+     "RES.05",
+     "RES.06",
+     "RES.07",
+     "RES.08",
+     "RES.09",
+     "RES.10",
+     "S0.03",
+     "SCI.01",
+     "SCI.02",
+     "SCI.03",
+     "SCI.04",
+     "SCI.06"
+    ]
+   }
+  }
+ },
+ "fingerprints": {
+  "baseline": "52505f9d051ef873cf95c222eec51e213ea18545cbae0f830f919b6e633a1a09",
+  "c063_bundle": {
+   "original_sha256": "9e4de48e97deabf7bcb2f99ef30cb9ef5ff5eb1888d4eff06f9aebfbae7b13d1",
+   "sanitized_replacement_sha256": "4ffc91b975c91f0f62d6168661e1ff8f54f0925fcc1dd87eee405459f21baa2a"
+  },
+  "g1_manifest": {
+   "file_sha256": "8a6057825d4f3c2c0da9f445918ff22fca6de6cdf7607d856a785e4e866fff87",
+   "semantic_fingerprint": "5942a942bd78fc4e3c40ec4e2f26089ad8d44af7fe197bf97c6b5723cd15ead3"
+  },
+  "g5_config": "37a27b2fd6e873ca7ba06c3b31170491ab5cb2578ed92105a87a4d59ee42be93",
+  "independent_qa": {
+   "git_head_at_run": "a09f9211e9554da917a092f73fb0a566f65d5bbe",
+   "json_sha256": "36b5f313301c7c81ee2bb5345b3513bff3ed66c09327e1a48a770718543ef4af"
+  },
+  "partition_migration_diff": "eeb9cf6b6253d9b0fea0b7bf54ec3eecb913bc391c9aaf7271bc98c0827325ab",
+  "partition_protocol": {
+   "file_sha256": "5ef81adb89638a534374d568fe6b7796fad3a3566464dd2fa4c4357ae95ca056",
+   "path": "data/manifests/c064_g52r_partition_protocol_v1.json",
+   "semantic_fingerprint": "82fa25f58cdb7f76ed4d20d878e050544813ac57f4e867551fdbacab52aa8e7d",
+   "status": "APPROVED_POLICY_B"
+  },
+  "phase3": {
+   "evidence": "0c0dc901baaa0a0e597e37911292fa9246b3d6fbfe2a7bacad9b0bf4a927ba74",
+   "sanitized": "1193db25294f151702230bfcc80b948b32e10625687301a9b022912660e25bd2",
+   "sanitized_files": 40
+  },
+  "phase5": {
+   "membership_sha256": "ede2e78b839c0fb0cc722549275780eab686208b457329c6c5ec7036e74c3509",
+   "sanitized_files": 12,
+   "variants": "46cc4af96897de7c75352e2d20738598382a20f2998898b43f0a75b452e8aaa1"
+  },
+  "preliminary_policy": {
+   "draft_semantic_fingerprint": "36b2f23707d7ee2ee77145259b6239166d2ec3aa378aae01b9a6187657805fb8",
+   "file_sha256": "6fe3c9e5c0e2309fca0b85378e0881e008ef0d820d71a6386e2395f30f3ba89d",
+   "path": "data/manifests/c064_g52r_preliminary_eligibility_policy_v1.json",
+   "semantic_fingerprint": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+   "status": "PRELIMINARY_FROZEN"
+  },
+  "restricted_training_partition_table_sha256": "84f383e59b2d8b5ae7ecd472a18a00a31a4061d80e44af78eddcaac123280b90",
+  "split_v1": {
+   "assignment_table_sha256": "c22f75dc82414032e8a4b5fce8bc5a465e43bac0f20df1d081a5e6e2261eecd5",
+   "csv_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+   "json_sha256": "429e318e6055a747625ed610e6f0462554257473971223412a5bda5d1f270388",
+   "parameters_sha256": "a23b66a4de2d929879765eeb1181dbc27a205989491f165e83ede2330763f15b",
+   "seed": 20261119
+  },
+  "store_logical": {
+   "A1": {
+    "prompts": 5098,
+    "record_fingerprint": "ae0485ab0bdb2ae2a1e9068886617a1e1a422cab400baa80d4c66e184dcd073e",
+    "subject_set_fingerprint": "a204078ca849d3ccff75edc94deb73fbc72f50c42be33807ce3df80627cd1a85"
+   },
+   "A2": {
+    "prompts": 5000,
+    "record_fingerprint": "0fb13b65eff83958beadd3a5f0951270b8f851bb62432a70a5e57b0a0284272c",
+    "subject_set_fingerprint": "69e7e47c08b1fb550f96231e3370b7517eb947e350c8fa50487edc7d4238c59a"
+   },
+   "database_logical_fingerprint": "38bc173b3b537be87708935cdd08c03d044118ced6adff39f1d615f3b4d2e928",
+   "record_revisions": 145
+  },
+  "store_physical_sha256": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303",
+  "taxonomy": {
+   "sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+   "version": "c064-shared-es-en-v2.1"
+  }
+ },
+ "gate": "C0.6.4 G5.2-R",
+ "interruption": {
+  "cause": "account weekly usage limit (HTTP 429) during phase 3 of the first run",
+  "checkpoint_commit": "766a7c2",
+  "partial_draft": "data/processed/m1_1_c064_g52r/recompute_PARTIAL_agentD.py.txt (quarantined, not importable, kept unchanged as evidence)",
+  "resume_review": "REPAIR (16 findings, phase3/sanitized/partial_draft_review.md)"
+ },
+ "limitations": [
+  "outcome guard is application-level (Python checks and an audit-hook tripwire); no filesystem-level isolation of held-out outcomes",
+  "held-out outcome aggregates already seen in M1/Gate A (R1) cannot be withdrawn",
+  "semantic reliability evidence for the two remediated pairs is AI-only, same model (Sonnet) for G5.1-R and G5.1-R.1, single heuristic, retrieval-bounded",
+  "no human and no cross-family model validation",
+  "'Habías' kept unlabelled (pluperfect exclusion); definition clarification only",
+  "C0.6.3 bundle exposed row-level outcomes of 3 held-out students (1 en_es validation student, 6 events); disclosed, student kept, row viewing UNKNOWN",
+  "provider-partition and held-out exposures are descriptive; no outcome was read in G5.2-R"
+ ],
+ "not_established": [
+  "definitive supervised eligibility of any subject",
+  "sufficient correct/incorrect outcome support per subject (no outcome was read in G5 or G5.2-R)",
+  "authorisation to train any model",
+  "that the Policy B protocol is leakage-free (prior decoding is disclosed, not excluded)",
+  "comparability with the SLAM 2018 shared task"
+ ],
+ "operational": {
+  "generated_at": "2026-11-26T03:13:23+00:00",
+  "generator": "buildarticle.data.c064.g52r.bundle",
+  "git_head": "e013b45034650fe4148f04cd7b6bb670ae068558"
+ },
+ "phases": {
+  "phase0_baseline": {
+   "baseline_fingerprint": "52505f9d051ef873cf95c222eec51e213ea18545cbae0f830f919b6e633a1a09",
+   "checks": "83/83",
+   "status": "COMPLETE"
+  },
+  "phase1_partition_investigation": {
+   "outcome_access_audit_rows": 14,
+   "recommendation": "C (B + provider strata + provider-train-only sensitivity run)",
+   "status": "COMPLETE"
+  },
+  "phase2_partition_implementation": {
+   "invariants": "14/14 PASS",
+   "rollback_check": "PASS",
+   "status": "COMPLETE"
+  },
+  "phase3_recompute": {
+   "interrupted_draft_decision": "REPAIR (16 findings)",
+   "status": "COMPLETE"
+  },
+  "phase4_stale_reconciliation": {
+   "status": "COMPLETE"
+  },
+  "phase5_eligibility": {
+   "status": "PRELIMINARY_FROZEN"
+  },
+  "phase6_independent_qa": {
+   "status": "PASS"
+  },
+  "phase7_documentation": {
+   "status": "COMPLETE"
+  },
+  "residual_outcome_access_remediation": {
+   "enforcement": "application-level only; filesystem-level not applied (out of scope)",
+   "status": "COMPLETE"
+  }
+ },
+ "privacy": "no student_ref, group_key, student_id, event_id, prompt key, prompt text or outcome",
+ "quality_gates": {
+  "mypy": {
+   "exit": 0,
+   "summary": "Success: no issues found in 409 source files"
+  },
+  "mypy_scope": "pyproject [tool.mypy] files = src, tests, scripts; plain `mypy --strict` checks 409 files (408 before the QA verifier; 393 at G5.1-R.1); the 310 reported by the interrupted run came from passing `src` explicitly",
+  "pytest": {
+   "exit": 0,
+   "summary": "1599 passed in 147.35s (0:02:27)"
+  },
+  "ruff": {
+   "exit": 0,
+   "summary": "All checks passed!"
+  },
+  "uv_lock": {
+   "exit": 0,
+   "summary": "Resolved 60 packages in 1.12s"
+  }
+ },
+ "remaining": {
+  "G6": "NOT_STARTED; G5.2-R prerequisites met; needs its own researcher authorisation for outcome access and any external semantic processing",
+  "G7": "NOT_STARTED",
+  "eligibility_policy": "PRELIMINARY_FROZEN (subject to G6/G7 evidence)",
+  "filesystem_level_isolation": "NOT_APPLIED",
+  "population_B": "DEFERRED"
+ },
+ "schema": "c064-g52r-partition-and-eligibility-manifest-v1",
+ "semantic_fingerprint": {
+  "algorithm": "sha256",
+  "value": "548d2558a70a3471cb5cfbc0ecad19b31059b34664d52f608a47cf1837f3cc64"
+ },
+ "semantic_fingerprint_serialization": "sha256 over UTF-8 json.dumps(manifest without ['semantic_fingerprint', 'operational', 'bundle'], sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)",
+ "start_commit": "7f19ddbb101a6b6ccb7db4546ad0aa517adb8c0d",
+ "status": "COMPLETE",
+ "title": "Partition resolution and preliminary subject eligibility (source-only, outcome-free)"
+}
