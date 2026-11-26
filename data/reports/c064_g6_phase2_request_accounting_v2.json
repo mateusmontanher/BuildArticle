@@ -1,0 +1,97 @@
+{
+  "schema": "c064-g6-phase2-request-accounting-v2",
+  "protocol_fingerprint": "2a86f9d1e4530319da6e7dce6bf46919c414dc585c42d298c323791301a77982",
+  "classifiers": {
+    "unique_patterns_upper_bound": 391,
+    "probability_patterns": 320,
+    "directed_patterns_upper_bound": 71,
+    "per_model": {
+      "primary_inferences": 391,
+      "repeat_inferences": 40,
+      "nominal_inferences": 431,
+      "retry_allowance": 44,
+      "attempt_cap": 475,
+      "max_attempts_per_key": 2
+    },
+    "nominal_inferences_total": 862,
+    "attempt_cap_total": 950,
+    "binding_rule": "the cap is per model (431 nominal + 44 retries = 475); 950 = 2 x 475. The design report's global figure 949 = 862 + ceil(10% x 862) is a rounding artefact of the same allowance and is not a separate limit",
+    "haiku_http_requests": "1 Messages API request per attempt (thinking is internal, not a request)",
+    "jev_http_requests": "1 POST /v1/systemone per attempt; questions inside it are not requests",
+    "jev_questions_per_request": {
+      "error_pattern": "3 x subjects + 4",
+      "correct_pattern": "2 x subjects + 2",
+      "error_mean_subjects_4_2": 16.6,
+      "correct_mean_subjects_4_0": 10,
+      "max_error_10_subjects": 34
+    },
+    "adjudication": "counted separately (adjudication_accounting); never part of the 950"
+  },
+  "adjudication": {
+    "units": {
+      "calibration_development": 20,
+      "calibration_test_retest": 5,
+      "audit_probability": 240,
+      "audit_directed": 44,
+      "s0_changed_statistical_assisted": 40
+    },
+    "observation_family": {
+      "calibration_development": "adjudicator_calibration_only",
+      "calibration_test_retest": "adjudicator_calibration_only",
+      "audit_probability": "semantic_only_design_based",
+      "audit_directed": "semantic_only_directed_no_inclusion_probability",
+      "s0_changed_statistical_assisted": "statistical_assisted_separate"
+    },
+    "total_units": 349,
+    "primary_requests": 698,
+    "request_types": {
+      "stage1_blind_payload_only": 349,
+      "stage2_ab_rating": 349,
+      "medium_escalation_requests_cap": 106,
+      "retry_allowance": 70
+    },
+    "request_upper_bound": 874,
+    "per_unit": {
+      "low_expected": {
+        "input_tokens": 8500,
+        "output_tokens": 1600,
+        "api_usd": 0.066
+      },
+      "low_worst": {
+        "input_tokens": 23334,
+        "output_tokens": 8192,
+        "api_usd": 0.2572
+      },
+      "medium_expected": {
+        "input_tokens": 9550,
+        "output_tokens": 4000,
+        "api_usd": 0.1182
+      },
+      "medium_worst": {
+        "input_tokens": 27430,
+        "output_tokens": 16384,
+        "api_usd": 0.4374
+      }
+    },
+    "expected": {
+      "escalated_units": 18,
+      "retries": 35,
+      "requests": 769,
+      "input_tokens": 3332650,
+      "output_tokens": 661900,
+      "api_usd": 26.57,
+      "plan_route_tokens_incl_harness_overhead": 19374550
+    },
+    "worst_case": {
+      "escalated_units": 53,
+      "retries": 70,
+      "requests": 874,
+      "input_tokens": 10994626,
+      "output_tokens": 4300800,
+      "api_usd": 129.99,
+      "plan_route_tokens_incl_harness_overhead": 32775426
+    },
+    "label": "ASSUMED_PRE_CALIBRATION (payload sizes measured; other tokens assumed)"
+  },
+  "minimum_probability_units": 146
+}
