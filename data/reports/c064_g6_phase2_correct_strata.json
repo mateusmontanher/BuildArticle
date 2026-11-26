@@ -1,0 +1,32 @@
+{
+  "schema": "c064-g6-phase2-correct-strata-v1",
+  "unit": "exact fully-correct pattern (usable dependency graph)",
+  "stratification": "exercise format x source label band 0/1/2+",
+  "correct_population_fingerprint": "da6029cdbbd356bc67429d7545139ba77e02b79e5686a20eb82befb999d760c3",
+  "strata": {
+    "reverse_tap|labels=0": {
+      "patterns": 45,
+      "events": 16514
+    },
+    "reverse_tap|labels=1": {
+      "patterns": 352,
+      "events": 63789
+    },
+    "reverse_tap|labels=2+": {
+      "patterns": 2833,
+      "events": 127335
+    },
+    "reverse_translate|labels=0": {
+      "patterns": 56,
+      "events": 10371
+    },
+    "reverse_translate|labels=1": {
+      "patterns": 367,
+      "events": 27029
+    },
+    "reverse_translate|labels=2+": {
+      "patterns": 3781,
+      "events": 142716
+    }
+  }
+}

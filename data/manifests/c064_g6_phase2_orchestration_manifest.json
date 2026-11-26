@@ -1,0 +1,60 @@
+{
+  "schema": "c064-g6-phase2-orchestration-manifest-v1",
+  "updated": "2026-11-26",
+  "phase": "G6 Phase II (G6.3, G6.4, G6.5)",
+  "baseline_commit": "e81026a",
+  "state": "LOCAL_PREPARATION_COMPLETE_AWAITING_GATE_A",
+  "gate_a": {
+    "status": "PENDING_RESEARCHER_DECISION",
+    "proposed_protocol": "data/manifests/c064_g6_phase2_protocol_proposed.json",
+    "proposed_protocol_fingerprint": "a8b12778b782d3ed84494cc778e73e6a82554e7994f2391f71f36a975ee9b113",
+    "package": "docs/g6_phase2_gate_a_package.md",
+    "approval_record": null
+  },
+  "gate_b": {"status": "NOT_REACHED"},
+  "incremental_spend_usd": 0,
+  "external_transmissions": 0,
+  "agents": {
+    "A_protocol_governance": {
+      "executor": "orchestrator (Claude Sonnet 5.5, local)",
+      "deliverables": ["docs/g6_phase2_baseline_integrity.md", "data/reports/c064_g6_phase2_baseline_integrity.json", "scripts/g6_phase2_gate_a_protocol.py", "data/manifests/c064_g6_phase2_protocol_proposed.json", "docs/g6_phase2_gate_a_package.md"],
+      "status": "DONE (baseline PASS 38/38; protocol PROPOSED)"
+    },
+    "B_alignment_assessability": {
+      "executor": "orchestrator (local; restricted data processed only by local deterministic code)",
+      "deliverables": ["src/buildarticle/data/c064/g6/assessability.py", "tests/test_c064_g6_assessability.py", "docs/g6_phase2_assessability_protocol.md", "docs/g6_phase2_correct_event_assessability.md", "data/reports/c064_g6_phase2_assessability_local.json", "data/reports/c064_g6_phase2_correct_strata.json"],
+      "status": "DONE (candidate protocol; validation requires pilot)"
+    },
+    "C_classifier_infrastructure": {
+      "executor": "subagent (synthetic fixtures only)",
+      "deliverables": ["src/buildarticle/data/c064/g6/contract.py", "src/buildarticle/data/c064/g6/adapters.py", "src/buildarticle/data/c064/g6/ledger.py", "tests/test_c064_g6_adapters.py", "tests/test_c064_g6_ledger.py", "docs/g6_phase2_classifier_io_spec.md"],
+      "status": "DONE (no real inference)"
+    },
+    "D_independent_adjudication": {
+      "executor": "not started",
+      "deliverables": [],
+      "status": "BLOCKED_BY_GATE_A (protocol defined in proposed manifest)"
+    },
+    "E_statistical_reconciliation": {
+      "executor": "subagent (synthetic fixtures only)",
+      "deliverables": ["src/buildarticle/data/c064/g6/reconciliation.py", "src/buildarticle/data/c064/g6/estimation.py", "tests/test_c064_g6_reconciliation.py", "tests/test_c064_g6_estimation.py", "docs/g6_phase2_s0_reconciliation_spec.md"],
+      "status": "DONE (rule PROPOSED, not evaluated)"
+    },
+    "F_production_economics": {
+      "executor": "subagent (aggregate inputs only)",
+      "deliverables": ["src/buildarticle/data/c064/g6/sampling_design.py", "src/buildarticle/data/c064/g6/economics.py", "tests/test_c064_g6_sampling_design.py", "tests/test_c064_g6_economics.py", "scripts/g6_phase2_design_proposal.py", "data/reports/c064_g6_phase2_design_proposal.json", "scripts/g6_phase2_payload_sizes.py", "data/reports/c064_g6_phase2_payload_sizes.json"],
+      "status": "DONE (pre-pilot model; measured payload sizes)"
+    },
+    "Q_independent_qa": {
+      "executor": "subagent writes verifier; orchestrator runs restricted group",
+      "deliverables": ["scripts/g6_phase2_independent_check.py", "tests/test_c064_g6_phase2_independent.py", "data/reports/c064_g6_phase2_independent_check.json"],
+      "status": "see final checkpoint"
+    },
+    "G_documentation": {
+      "executor": "orchestrator",
+      "deliverables": ["docs/g6_phase2_provider_authorization_matrix.md", "docs/g6_phase2_checkpoint.md", "Notion §22 reconciliation + §23"],
+      "status": "see final checkpoint"
+    }
+  },
+  "resume_instructions": "After Gate A approval: record the approval (protocol fingerprint, channels, caps) in this manifest, freeze the sample with pilot.sample(seed from the protocol), bind a restricted ledger under data/processed/m1_1_c064_g6/restricted/ to the approved fingerprint, then run development first, audit second. Never repeat a key with a success row in the ledger (ledger.resume_plan)."
+}

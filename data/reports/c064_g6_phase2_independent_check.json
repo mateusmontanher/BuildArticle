@@ -1,0 +1,463 @@
+{
+  "schema": "c064-g6-phase2-independent-check-v1",
+  "agent": "Agent Q - independent quality assurance (did not write the implementation)",
+  "scope": "G6 Phase II pre-Gate-A local preparation; no network, no model calls",
+  "groups": {
+    "public": {
+      "status": "PASS",
+      "passed": 20,
+      "total": 20,
+      "advisory_failed": [],
+      "checks": [
+        {
+          "check": "phase1_files_byte_identical_to_e81026a",
+          "status": "PASS",
+          "values": {
+            "files_compared": 40,
+            "modules_compared": 17,
+            "tests_compared": 14,
+            "scripts_compared": 9,
+            "mismatched": [],
+            "absent": [],
+            "required_modules_missing_at_commit": [],
+            "phase2_modules_already_at_commit": []
+          }
+        },
+        {
+          "check": "no_tracked_file_modified_or_staged",
+          "status": "PASS",
+          "values": {
+            "head": "e81026a",
+            "phase1_commit_is_ancestor_of_head": true,
+            "modified_tracked_files": [],
+            "staged_files": []
+          }
+        },
+        {
+          "check": "s0_configuration_unchanged",
+          "status": "PASS",
+          "values": {
+            "normalization_version": "unicode-nfc-case-preserving-v1",
+            "estimate_grid_points": 1681,
+            "estimate_grid_mismatches": 0,
+            "s0_key_is_nfc_surface_only": true,
+            "s0_case_preserving": true,
+            "s1_includes_pos": true,
+            "reconciliation_uses_ranking_normalization": true,
+            "alternative_normalization_in": []
+          }
+        },
+        {
+          "check": "nothing_restricted_tracked_or_staged",
+          "status": "PASS",
+          "values": {
+            "tracked_under_data_processed": 0,
+            "tracked_restricted_or_sqlite": 0,
+            "staged_restricted_or_sqlite": 0,
+            "status_restricted_or_sqlite": 0,
+            "probe_paths_ignored": 3,
+            "probe_paths": 3,
+            "gitignore_rule_present": true
+          }
+        },
+        {
+          "check": "no_g6_attribution_ledger_file",
+          "status": "PASS",
+          "values": {
+            "files_scanned_by_name": 4217,
+            "g6_ledger_or_attribution_db": []
+          }
+        },
+        {
+          "check": "no_network_code_in_phase2",
+          "status": "PASS",
+          "values": {
+            "files_scanned": 12,
+            "findings": {}
+          }
+        },
+        {
+          "check": "correct_population_consistency",
+          "status": "PASS",
+          "values": {
+            "event_classes_patterns": 7434,
+            "event_classes_events": 387754,
+            "strata_patterns": 7434,
+            "strata_events": 387754,
+            "aggregate_patterns": 7434,
+            "aggregate_events": 387754,
+            "fingerprints_agree": true,
+            "labels0_strata_equal_no_source_subjects_class": true,
+            "classes_reported": [
+              "ALL_SUBJECTS_CANDIDATE",
+              "NO_DEFENSIBLE_SUBJECT",
+              "NO_SOURCE_SUBJECTS",
+              "PARTIALLY_CANDIDATE"
+            ]
+          }
+        },
+        {
+          "check": "subject_decision_table_consistency",
+          "status": "PASS",
+          "values": {
+            "priors_match_module": true,
+            "detector_subjects_match_module": true,
+            "preserved_or_partial_without_detector": [],
+            "subjects_correct": 37,
+            "subjects_error": 37,
+            "correct_subject_pattern_incidences": 29490,
+            "correct_label_lower_bound": 13947,
+            "error_subject_pattern_incidences": 92186,
+            "error_label_lower_bound": 42110,
+            "workload_bounds_hold": true,
+            "problems": {},
+            "note": "exact per-subject incidence equality needs restricted data (see --restricted); public check bounds each subject by public incidences and quarantine counts"
+          }
+        },
+        {
+          "check": "correct_assessability_doc_numbers",
+          "status": "PASS",
+          "values": {
+            "mismatched_rows": [],
+            "not_preserved_candidates": 4,
+            "preliminary_candidates": 27,
+            "candidate_claim_ok": true,
+            "fingerprint_cited": true
+          }
+        },
+        {
+          "check": "design_allocations_and_weights",
+          "status": "PASS",
+          "values": {
+            "allocation_sums": {
+              "error_audit": 180,
+              "error_development": 60,
+              "correct_audit": 60,
+              "correct_development": 20
+            },
+            "directed_totals": {
+              "audit": 44,
+              "development": 27
+            },
+            "problems": {}
+          }
+        },
+        {
+          "check": "expected_inference_volume_rederived",
+          "status": "PASS",
+          "values": {
+            "unique_probability_patterns": 320,
+            "directed_patterns_upper_bound": 71,
+            "unique_patterns_upper_bound": 391,
+            "repeat_inferences_per_model": 40,
+            "inferences_per_model": 431,
+            "inferences_per_model_without_directed": 360,
+            "models": 2,
+            "model_inferences_total": 862,
+            "retry_allowance": 87,
+            "model_attempts_upper_bound": 949,
+            "independent_adjudication_planned": 60,
+            "independent_adjudication_upper_bound": 284,
+            "differing_fields": []
+          }
+        },
+        {
+          "check": "pilot_cost_rederived_42_nano_usd",
+          "status": "PASS",
+          "values": {
+            "stated_price_nano_usd_per_input_token": 42,
+            "module_price_matches": true,
+            "reserve_tokens_per_request": 65536,
+            "jev_expected_nano_usd": 113337882,
+            "jev_worst_case_nano_usd": 399678300,
+            "jev_reservation_upper_bound_nano_usd": 1307443200,
+            "differing_fields": []
+          }
+        },
+        {
+          "check": "production_projection_rederived",
+          "status": "PASS",
+          "values": {
+            "scenarios": 3,
+            "r1_jev_only_expected_nano_usd": 7753261866,
+            "r1_selective_expected_nano_usd": 1550952606,
+            "differing_fields": [],
+            "differing_count": 0
+          }
+        },
+        {
+          "check": "payload_sizes_report_complete",
+          "status": "PASS",
+          "values": {
+            "present": true,
+            "status": "MEASURED_LOCALLY_NOT_TRANSMITTED",
+            "patterns": {
+              "error": 22079,
+              "correct": 7434
+            },
+            "failures": {},
+            "subjects_mean": {
+              "error": 4.2,
+              "correct": 4.0
+            },
+            "jev_body_mean_bytes": {
+              "error": 23825.7,
+              "correct": 17643.7
+            },
+            "design_assumed_mean_bytes": 23826,
+            "note": "expects every exact usable pattern (22079 error + 7434 correct) built with zero failures and non-empty candidate subjects; a stale report fails here"
+          }
+        },
+        {
+          "check": "design_and_economics_deterministic",
+          "status": "PASS",
+          "values": {
+            "repeat_identical": true,
+            "input_order_independent": true,
+            "on_disk_design_report_regenerates_byte_identical": true,
+            "sha256": "343945f1f98d33e785ef7196accbb7dc4c50b940af41282ef52ae81c09b3b9e5"
+          }
+        },
+        {
+          "check": "contract_rejects_adversarial_outputs",
+          "status": "PASS",
+          "values": {
+            "positive_controls_accepted": [
+              true,
+              true
+            ],
+            "cases": 26,
+            "accepted_but_should_reject": [],
+            "rejection_codes": {
+              "invalid_subject_id": "invalid_subject_id",
+              "extra_unknown_subject": "invalid_subject_id",
+              "token_position_above_range": "invalid_token_reference",
+              "token_position_negative": "invalid_token_reference",
+              "relational_position_out_of_range": "invalid_token_reference",
+              "error_supported_on_correct_token": "error_evidence_on_correct_token",
+              "error_relational_not_touching_incorrect": "error_evidence_not_linked_to_incorrect_token",
+              "correct_supported_on_incorrect_token": "correct_evidence_on_incorrect_token",
+              "correct_supported_not_preserved": "supported_state_not_assessable",
+              "error_supported_not_preserved": "supported_state_not_assessable",
+              "supported_insufficient_evidence": "supported_state_not_assessable",
+              "supported_without_positions": "supported_state_without_evidence",
+              "fabricated_justification": "fabricated_submission",
+              "fabricated_correspondence": "fabricated_submission",
+              "fabricated_competing_interpretation": "fabricated_submission",
+              "fabricated_event_note": "fabricated_submission",
+              "missing_subject": "missing_subject",
+              "duplicate_subject": "duplicate_subject",
+              "silent_unexplained_error": "unexplained_error_without_attribution",
+              "error_supported_in_fully_correct_event": "error_in_fully_correct_event",
+              "error_flag_in_fully_correct_event": "error_flag_in_fully_correct_event",
+              "annotation_note_mismatch": "annotation_defect_note_mismatch",
+              "extra_field_student_id": "ValidationError",
+              "extra_event_field_days": "ValidationError",
+              "state_outside_enum": "ValidationError",
+              "wrong_schema_version": "ValidationError"
+            }
+          }
+        },
+        {
+          "check": "technical_failure_rejected_by_aggregation",
+          "status": "PASS",
+          "values": {
+            "rejected": {
+              "attribute_event": true,
+              "occurrences_from_result": true,
+              "aggregate_flag": true
+            },
+            "failure_record_has_no_evidence": true
+          }
+        },
+        {
+          "check": "payload_minimization_synthetic",
+          "status": "PASS",
+          "values": {
+            "taxonomy_subjects_in_payload": 38,
+            "injected_value_hits": {
+              "payload": 0,
+              "haiku_task": 0,
+              "jev_body": 0
+            },
+            "header_numeric_fields_leaked": false,
+            "payload_shape_errors": [],
+            "jev_state_shape_errors": [],
+            "jev_top_level_keys": [
+              "model",
+              "questions",
+              "state"
+            ],
+            "own_spec_keys_clean": true,
+            "implementation_forbidden_words_cover_spec": true,
+            "implementation_allowlist_clean": true,
+            "payload_bytes": 50388,
+            "jev_body_bytes": 179298
+          }
+        },
+        {
+          "check": "baseline_doc_matches_report",
+          "status": "PASS",
+          "values": {
+            "status": "PASS",
+            "passed": 38,
+            "total": 38,
+            "checks_with_expected_equal_observed": 38,
+            "doc_fingerprints": 6,
+            "json_fingerprints": 6,
+            "doc_equals_json_fingerprints": true,
+            "doc_pass_claim_matches": true,
+            "doc_counts_missing": []
+          }
+        },
+        {
+          "check": "no_execution_freeze_or_validation_claims",
+          "status": "PASS",
+          "values": {
+            "docs_scanned": 8,
+            "affirmative_claim_lines": {},
+            "final_status_values": {}
+          }
+        },
+        {
+          "check": "fabrication_paraphrase_robustness",
+          "status": "PASS",
+          "values": {
+            "paraphrases": 10,
+            "caught": 10,
+            "missed_indices": [],
+            "note": "advisory: regex heuristic in contract._FABRICATION"
+          },
+          "advisory": true
+        },
+        {
+          "check": "design_payload_assumptions_cover_measured_sizes",
+          "status": "PASS",
+          "values": {
+            "measured_jev_body_bytes_max_over_kinds": {
+              "mean": 23825.7,
+              "p90": 32924,
+              "max": 57238
+            },
+            "design_assumed_bytes": {
+              "mean": 23826,
+              "p90": 32924,
+              "max": 57238
+            },
+            "assumption_covers_measurement": {
+              "mean": true,
+              "p90": true,
+              "max": true
+            },
+            "note": "advisory: the design proposal's ASSUMED_PRE_PILOT sizes predate the measurement"
+          },
+          "advisory": true
+        }
+      ]
+    },
+    "restricted": {
+      "status": "PASS",
+      "passed": 5,
+      "total": 5,
+      "advisory_failed": [],
+      "checks": [
+        {
+          "check": "restricted_store_digest_and_counts",
+          "status": "PASS",
+          "values": {
+            "events": 535638,
+            "students": 1815,
+            "quarantined_events": 12904,
+            "usable_error_events": 134980,
+            "usable_correct_events": 387754,
+            "unique_patterns": 29513,
+            "unique_error_patterns": 22079,
+            "unique_correct_patterns": 7434,
+            "store_digest_matches": true,
+            "unreconciled_events": 0,
+            "fingerprint_mask_inconsistency": 0
+          }
+        },
+        {
+          "check": "restricted_correct_population_fingerprint_and_strata",
+          "status": "PASS",
+          "values": {
+            "fingerprint_recomputed": "da6029cdbbd356bc67429d7545139ba77e02b79e5686a20eb82befb999d760c3",
+            "fingerprint_matches": true,
+            "strata_match": true,
+            "strata_count": 6
+          }
+        },
+        {
+          "check": "restricted_subject_decisions_and_classes_recomputed",
+          "status": "PASS",
+          "values": {
+            "subjects_with_table_mismatch": {
+              "correct": [],
+              "error": []
+            },
+            "subjects_with_incidence_mismatch": {
+              "correct": [],
+              "error": []
+            },
+            "event_classes_match": true,
+            "recomputed_event_classes": {
+              "PARTIALLY_CANDIDATE": {
+                "patterns": 5619,
+                "events": 239149
+              },
+              "ALL_SUBJECTS_CANDIDATE": {
+                "patterns": 1462,
+                "events": 88030
+              },
+              "NO_DEFENSIBLE_SUBJECT": {
+                "patterns": 252,
+                "events": 33690
+              },
+              "NO_SOURCE_SUBJECTS": {
+                "patterns": 101,
+                "events": 26885
+              }
+            },
+            "partial_prior_match": true,
+            "workload_match": true
+          }
+        },
+        {
+          "check": "restricted_all_payloads_minimized_and_id_free",
+          "status": "PASS",
+          "values": {
+            "patterns": 29513,
+            "built": 29513,
+            "violations_or_failures": {}
+          }
+        },
+        {
+          "check": "restricted_docs_reports_exact_value_scan",
+          "status": "PASS",
+          "values": {
+            "texts_scanned": 26,
+            "hits": {
+              "student_ref": 0,
+              "event_id": 0,
+              "reference_sentence": 0,
+              "source_prompt_advisory": 0
+            },
+            "reference_sentence_hit_lengths": []
+          }
+        },
+        {
+          "check": "restricted_source_prompt_scan_advisory",
+          "status": "PASS",
+          "values": {
+            "hits": 0,
+            "hit_lengths": [],
+            "note": "advisory: Spanish source prompts quoted in docs (CC BY-NC text)"
+          },
+          "advisory": true
+        }
+      ]
+    }
+  },
+  "note": "aggregate values only; restricted group run by the orchestrator"
+}

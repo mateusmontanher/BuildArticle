@@ -1,0 +1,263 @@
+{
+  "fingerprint": "a8b12778b782d3ed84494cc778e73e6a82554e7994f2391f71f36a975ee9b113",
+  "protocol": {
+    "protocol_id": "g6.3-pilot-protocol-v1",
+    "status": "PROPOSED_AWAITING_GATE_A",
+    "baseline": {
+      "phase1_commit": "e81026a",
+      "baseline_integrity": "PASS 38/38",
+      "bundle_v3_sha256": "3534fbe35bf50690fe8f939826f0cd93952a53313c98870d2fea52b978c2b202",
+      "store_logical_sha256": "6ed4f9b25f4ba3a4deb0f828fd908ee8f29d27624962d3d9e640bb9946b52938",
+      "annotation_store_physical_sha256": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303",
+      "population_fingerprint": "1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1",
+      "eligibility_fingerprint": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+      "taxonomy_sha256_lf": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081"
+    },
+    "populations": {
+      "error_patterns": {
+        "fingerprint": "1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1",
+        "patterns": 22079,
+        "events": 134980,
+        "probability_strata": 18,
+        "directed_strata": 9
+      },
+      "correct_patterns": {
+        "fingerprint": "da6029cdbbd356bc67429d7545139ba77e02b79e5686a20eb82befb999d760c3",
+        "patterns": 7434,
+        "events": 387754,
+        "probability_strata": [
+          "reverse_tap|labels=0",
+          "reverse_tap|labels=1",
+          "reverse_tap|labels=2+",
+          "reverse_translate|labels=0",
+          "reverse_translate|labels=1",
+          "reverse_translate|labels=2+"
+        ]
+      }
+    },
+    "sampling": {
+      "seed": "g6.3-pilot-seed-31ace6106f4f166bb5458b1698da9ab1",
+      "seed_origin": "secrets.token_hex(16), generated 2026-11-26 before any inference",
+      "split": "hash split by pattern fingerprint (pilot.sample), audit fraction 1/2, development and audit disjoint by construction",
+      "allocation_rule": "n_h proportional to sqrt(events_h); floor min(minimum, N_h); cap N_h; largest remainder, ties by stratum name",
+      "probability_sizes": {
+        "audit|correct|reverse_tap|labels=0": 6,
+        "audit|correct|reverse_tap|labels=1": 11,
+        "audit|correct|reverse_tap|labels=2+": 16,
+        "audit|correct|reverse_translate|labels=0": 4,
+        "audit|correct|reverse_translate|labels=1": 7,
+        "audit|correct|reverse_translate|labels=2+": 16,
+        "audit|error|reverse_tap|labels=0|errors=1": 5,
+        "audit|error|reverse_tap|labels=0|errors=2": 4,
+        "audit|error|reverse_tap|labels=0|errors=3+": 2,
+        "audit|error|reverse_tap|labels=1|errors=1": 12,
+        "audit|error|reverse_tap|labels=1|errors=2": 4,
+        "audit|error|reverse_tap|labels=1|errors=3+": 4,
+        "audit|error|reverse_tap|labels=2+|errors=1": 20,
+        "audit|error|reverse_tap|labels=2+|errors=2": 6,
+        "audit|error|reverse_tap|labels=2+|errors=3+": 4,
+        "audit|error|reverse_translate|labels=0|errors=1": 10,
+        "audit|error|reverse_translate|labels=0|errors=2": 5,
+        "audit|error|reverse_translate|labels=0|errors=3+": 4,
+        "audit|error|reverse_translate|labels=1|errors=1": 16,
+        "audit|error|reverse_translate|labels=1|errors=2": 7,
+        "audit|error|reverse_translate|labels=1|errors=3+": 4,
+        "audit|error|reverse_translate|labels=2+|errors=1": 39,
+        "audit|error|reverse_translate|labels=2+|errors=2": 21,
+        "audit|error|reverse_translate|labels=2+|errors=3+": 13,
+        "development|correct|reverse_tap|labels=0": 2,
+        "development|correct|reverse_tap|labels=1": 4,
+        "development|correct|reverse_tap|labels=2+": 5,
+        "development|correct|reverse_translate|labels=0": 2,
+        "development|correct|reverse_translate|labels=1": 2,
+        "development|correct|reverse_translate|labels=2+": 5,
+        "development|error|reverse_tap|labels=0|errors=1": 2,
+        "development|error|reverse_tap|labels=0|errors=2": 2,
+        "development|error|reverse_tap|labels=0|errors=3+": 2,
+        "development|error|reverse_tap|labels=1|errors=1": 3,
+        "development|error|reverse_tap|labels=1|errors=2": 2,
+        "development|error|reverse_tap|labels=1|errors=3+": 2,
+        "development|error|reverse_tap|labels=2+|errors=1": 6,
+        "development|error|reverse_tap|labels=2+|errors=2": 2,
+        "development|error|reverse_tap|labels=2+|errors=3+": 2,
+        "development|error|reverse_translate|labels=0|errors=1": 3,
+        "development|error|reverse_translate|labels=0|errors=2": 2,
+        "development|error|reverse_translate|labels=0|errors=3+": 2,
+        "development|error|reverse_translate|labels=1|errors=1": 5,
+        "development|error|reverse_translate|labels=1|errors=2": 2,
+        "development|error|reverse_translate|labels=1|errors=3+": 2,
+        "development|error|reverse_translate|labels=2+|errors=1": 11,
+        "development|error|reverse_translate|labels=2+|errors=2": 6,
+        "development|error|reverse_translate|labels=2+|errors=3+": 4
+      },
+      "small_stratum_rule": "requested n_h is capped at the stratum population present in the split (take-all); a stratum absent from a split contributes nothing and is reported; development takes 0 when audit already exhausts the stratum",
+      "directed": {
+        "audit_per_tag": 5,
+        "development_per_tag": 3,
+        "tags": "9 Phase I directed tags; post hoc diagnostic categories from review: cross_language_phenomenon, lexical_or_orthographic_ambiguity, insufficient_evidence",
+        "inclusion_probability": null
+      },
+      "overlap_diagnosis": "exact pattern overlap impossible across splits; overlap by canonical exercise / source prompt reported between development and audit",
+      "repeat_inference": "20 error + 20 correct audit probability patterns, one repeat per model (repeat_index=1)",
+      "human_review_subset": "60 audit probability patterns (40 error + 20 correct) if the researcher can review; otherwise evaluation labelled AI_ADJUDICATED_ONLY"
+    },
+    "classifiers": {
+      "haiku": {
+        "channel_options": {
+          "H-API": "Anthropic Messages API, model claude-haiku-5-5 (identity verifiable from response.model), commercial terms; RECOMMENDED",
+          "H-SUB": "Claude Code Agent tool alias 'haiku' on the subscription; BLOCKED until account type and automated-use terms are confirmed"
+        },
+        "prompt_version": "g6.3-haiku-attribution-prompt-v1",
+        "inference_configuration": "default effort; no temperature/top_p (rejected by API); max_tokens 8192; one JSON object"
+      },
+      "jev": {
+        "provider": "TypeSafe System One",
+        "model": "PIN AT APPROVAL: jev-1.13.0 (production) or jev-1.14.0 (preview; historical project pin); never jev-latest",
+        "prompt_version": "g6.3-jev-attribution-choice-noul-v1",
+        "ambiguity_floor": 0.5,
+        "positive_threshold": 0.7
+      },
+      "matched_design": "both classifiers receive byte-identical payloads for the same patterns; Jev interface differences documented in docs/g6_phase2_classifier_io_spec.md",
+      "retry_policy": "max 2 attempts per (pattern, model, repeat): 1 primary + 1 retry for invalid output or technical failure; then quarantine"
+    },
+    "contracts": {
+      "input_schema": "g6-attribution-input-v1",
+      "output_schema": "g6-attribution-output-v1",
+      "attribution_protocol": "g6.3-attribution-protocol-v1-PROPOSED",
+      "assessability_protocol": "g6-assessability-protocol-v1-PROPOSED",
+      "s0_reconciliation": "g6-s0-reconciliation-v1-PROPOSED",
+      "taxonomy": {
+        "version": "c064-shared-es-en-v2.1",
+        "sha256_lf": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081"
+      },
+      "payload_fields_allowed": [
+        "candidate_subjects",
+        "correspondence_prior",
+        "definition",
+        "dependents",
+        "detector_positions",
+        "english_criteria",
+        "equivalence_status",
+        "error_mask",
+        "exercise_format",
+        "form",
+        "governor",
+        "head",
+        "i",
+        "incorrect",
+        "incorrect_positions",
+        "limitations",
+        "morph",
+        "name",
+        "neighbourhoods",
+        "pos",
+        "protocol_version",
+        "reference_language",
+        "reference_tokens",
+        "rel",
+        "schema",
+        "siblings",
+        "source_language",
+        "source_prompt",
+        "spanish_criteria",
+        "subject_id",
+        "task",
+        "taxonomy_sha256",
+        "taxonomy_version"
+      ],
+      "payload_key_words_forbidden": [
+        "client",
+        "count",
+        "countries",
+        "country",
+        "date",
+        "day",
+        "days",
+        "event",
+        "frequency",
+        "historical",
+        "history",
+        "learner",
+        "multiplicity",
+        "partition",
+        "prob",
+        "probability",
+        "rank",
+        "ranking",
+        "s0",
+        "s1",
+        "session",
+        "split",
+        "student",
+        "students",
+        "test",
+        "time",
+        "timestamp",
+        "user",
+        "validation"
+      ],
+      "excluded": [
+        "student identifiers",
+        "student history",
+        "S0/S1 rankings",
+        "timestamps/days",
+        "session/client/country",
+        "event frequency and pattern multiplicity",
+        "future observations",
+        "project validation/test data",
+        "Population B"
+      ]
+    },
+    "independent_review": {
+      "role": "Agent D: blinded AI adjudicator, NOT a third production classifier",
+      "model": "claude-opus-5-5 via API (requires approval of processing and cost); max_tokens 8192 per adjudication; at most 1 retry, counted against the cap",
+      "procedure": "1) adjudicator sees only the payload and writes its own evidence judgement; 2) then sees the two candidate outputs as A/B in seed-randomized order without provider names and rates each subject decision: supported / unsupported attribution, unsupported correctness, missed evidence-supported attribution, incorrect cross-language projection, fabricated explanation, unrecognized ambiguity",
+      "scope": "all audit probability patterns (240) + audit directed patterns (<=44) + targeted sample of S0-changed rows (<=40)",
+      "labels": "AI_ADJUDICATED; HUMAN_REVIEWED only where the researcher reviews; agreement with AI is never reported as accuracy"
+    },
+    "quality_criteria_preregistered": {
+      "structural": {
+        "schema_valid_after_retry_min": 0.95,
+        "invalid_subject_ids_accepted": 0,
+        "technical_failure_rate_max": 0.05,
+        "jev_downgrade_rate": "reported, no threshold"
+      },
+      "semantic_evidence_quality_audit_probability_sample": {
+        "unsupported_error_attribution_rate_max": 0.1,
+        "unsupported_correctness_rate_max": 0.1,
+        "fabricated_explanation_in_accepted_outputs": 0,
+        "incorrect_cross_language_projection_max": 0.05,
+        "upper_95_bound_rule": "a classifier passes a rate criterion only if the design-based upper 95% bound is <= 2x the threshold"
+      },
+      "consistency": {
+        "repeat_exact_set_agreement_min": 0.8,
+        "empty_set_rule": "both empty = agreement 1; jointly-empty share and agreement excluding jointly-empty reported"
+      },
+      "assessability_rule_validation": "a subject's CORRECT_SUPPORTED_CANDIDATE rule is validated only with >= 10 adjudicated correct-event cases and adjudicated precision >= 0.90 (lower 95% Wilson bound >= 0.75); otherwise it stays semantic-only",
+      "selection_rule": "classifier chosen by review-based evidence quality on the audit probability sample (unsupported + missed + fabricated), NOT by coverage, number of errors or inter-model agreement; if the paired difference is within its 95% CI and < 5 points, prefer verifiable identity, then lower cost; if neither passes, G6.4 returns INCONCLUSIVE"
+    },
+    "budget_and_halts": {
+      "incremental_budget_before_approval_usd": 0,
+      "proposed_caps_usd": {
+        "jev": 2.0,
+        "haiku_api": 3.0,
+        "adjudicator_opus_api": 70.0,
+        "total_hard_ceiling": 75.0
+      },
+      "cost_basis": "measured local payload sizes (data/reports/c064_g6_phase2_payload_sizes.json, all 29,513 patterns); tokens/byte 0.25 expected, 0.35 worst; prices: Jev US$42/B input; claude-haiku-5-5 US$0.10/0.50 per MTok; claude-opus-5-5 US$4/20 per MTok (re-verify at approval)",
+      "max_unique_patterns": 391,
+      "max_attempts_per_model": 475,
+      "halts": [
+        "budget: reservation would exceed a provider cap",
+        "unauthorized transmission: any payload failing minimization -> immediate halt",
+        "schema violations > 20% after >= 30 requests of a model",
+        "technical failures > 20% after >= 30 requests of a model",
+        "fabricated explanations > 5% of a model's outputs",
+        "model identity mismatch (response model != pinned model)",
+        "HTTP 429 / quota exhaustion: pause, never circumvent",
+        "unexpected provider behaviour or protocol violation: halt and report"
+      ]
+    },
+    "development_audit_rule": "prompts, schema and decision rules may be refined only on development results; any change creates protocol v2 with a new fingerprint and preserves v1 results; audit results are never used for refinement"
+  }
+}

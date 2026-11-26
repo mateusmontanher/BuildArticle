@@ -1,0 +1,694 @@
+{
+  "schema": "c064-g6-phase2-assessability-local-v1",
+  "status": "CANDIDATE_RULE_NOT_VALIDATED",
+  "protocol_version": "g6-assessability-protocol-v1-PROPOSED",
+  "priors": {
+    "clause_structure.connectors": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "connectors mostly preserved; boundary with complementizers"
+    },
+    "clause_structure.existential_constructions": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "hay <-> there is/are"
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "infinitive complements mostly preserved; periphrases excluded"
+    },
+    "clause_structure.passive_voice": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "se-passive usually rendered active in en"
+    },
+    "clause_structure.relative_clauses": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "en zero relatives lose the marker"
+    },
+    "determiners.articles": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "es articles often absent in en (generic plurals, zero article)"
+    },
+    "determiners.demonstratives": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "three-way vs two-way, same label"
+    },
+    "determiners.possessives": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "possessive determiners preserved"
+    },
+    "determiners.quantity_expressions": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "quantifiers preserved"
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "prior": "REQUIRES_SEMANTIC",
+      "rationale": "formula identity needs a lexical judgement"
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "numerals, dates and clock times preserved"
+    },
+    "modality_mood.conditional_hypothetical": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "conditional form <-> would; podr\u00edas vs could asymmetry documented"
+    },
+    "modality_mood.imperative": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "command function is preserved"
+    },
+    "modality_mood.modal_verbs": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "poder/deber <-> can/must/should; tener que and conditional modals are asymmetric"
+    },
+    "modality_mood.subjunctive": {
+      "prior": "NOT_PRESERVED",
+      "rationale": "Spanish-only label; English reference has no corresponding category"
+    },
+    "negation.negative_polarity_words": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "nadie/nunca <-> nobody/anybody/never; double negation is es-only"
+    },
+    "negation.sentential_negation": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "no <-> not/n't"
+    },
+    "noun_phrase.attributive_adjective": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "presence usually preserved; placement difficulty not observable"
+    },
+    "noun_phrase.comparison_degree": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "m\u00e1s/menos/-\u00edsimo <-> -er/-est/more/most"
+    },
+    "noun_phrase.gender_number_agreement": {
+      "prior": "NOT_PRESERVED",
+      "rationale": "Spanish-only concord; en has no gender concord"
+    },
+    "noun_phrase.plural_formation": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "plural nouns usually preserved (mass-noun exceptions)"
+    },
+    "prepositions.place_time_direction": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "spatial/temporal prepositions usually preserved (choice differs)"
+    },
+    "prepositions.preposition_article_contraction": {
+      "prior": "NOT_PRESERVED",
+      "rationale": "al/del contraction has no en counterpart"
+    },
+    "prepositions.verb_governed": {
+      "prior": "REQUIRES_SEMANTIC",
+      "rationale": "governed vs spatial preposition needs a lexical judgement"
+    },
+    "pronouns.formal_informal_address": {
+      "prior": "NOT_PRESERVED",
+      "rationale": "t\u00fa/usted collapses into you"
+    },
+    "pronouns.object_pronouns": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "clitic <-> object pronoun; le\u00edsmo/duplication asymmetric"
+    },
+    "pronouns.reflexive_constructions": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "many pronominal verbs lose the reflexive in en (me llamo -> my name is)"
+    },
+    "pronouns.subject_pronouns": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "en subject pronoun is obligatory; es overt pronoun is marked: presence differs"
+    },
+    "questions.wh_questions": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "interrogative word preserved"
+    },
+    "questions.yes_no_questions": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "en inversion is overt; es marking weak without punctuation"
+    },
+    "tense_aspect.future_reference": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "ir a / futuro <-> will / going to; es present-for-future may be rendered otherwise"
+    },
+    "tense_aspect.past_imperfective": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "imperfecto is usually rendered as simple past (distinction lost); assessable only with was/were+V-ing or used to"
+    },
+    "tense_aspect.past_simple": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "indefinido <-> simple past, but en simple past also renders imperfecto"
+    },
+    "tense_aspect.present_perfect": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "haber+participio <-> have+participle (variety differences documented)"
+    },
+    "tense_aspect.present_progressive": {
+      "prior": "PRESERVED_CANDIDATE",
+      "rationale": "estar+gerundio <-> be+V-ing"
+    },
+    "tense_aspect.present_simple": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "es present often maps to en present, but also to progressive/future readings"
+    },
+    "verb_forms.copula_selection": {
+      "prior": "NOT_PRESERVED",
+      "rationale": "ser/estar contrast collapses into be"
+    },
+    "verb_forms.person_number_agreement": {
+      "prior": "PARTIAL_CANDIDATE",
+      "rationale": "near-universal in es; overt in en only for -s, be, have"
+    }
+  },
+  "detector_subjects": [
+    "clause_structure.connectors",
+    "clause_structure.existential_constructions",
+    "clause_structure.infinitive_gerund_complements",
+    "clause_structure.passive_voice",
+    "clause_structure.relative_clauses",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.conditional_hypothetical",
+    "modality_mood.imperative",
+    "modality_mood.modal_verbs",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.attributive_adjective",
+    "noun_phrase.comparison_degree",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "pronouns.object_pronouns",
+    "pronouns.reflexive_constructions",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.future_reference",
+    "tense_aspect.past_imperfective",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_perfect",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "correct_population_fingerprint": "da6029cdbbd356bc67429d7545139ba77e02b79e5686a20eb82befb999d760c3",
+  "correct_event_classes": {
+    "ALL_SUBJECTS_CANDIDATE": {
+      "patterns": 1462,
+      "events": 88030
+    },
+    "NO_DEFENSIBLE_SUBJECT": {
+      "patterns": 252,
+      "events": 33690
+    },
+    "NO_SOURCE_SUBJECTS": {
+      "patterns": 101,
+      "events": 26885
+    },
+    "PARTIALLY_CANDIDATE": {
+      "patterns": 5619,
+      "events": 239149
+    }
+  },
+  "correct_patterns_with_partial_prior_candidate": {
+    "patterns": 6603,
+    "events": 288983
+  },
+  "correct_semantic_workload": {
+    "patterns_with_requires_semantic_subject": 314,
+    "events_with_requires_semantic_subject": 25098,
+    "patterns_needing_semantic_or_validation": 6747,
+    "events_needing_semantic_or_validation": 310044
+  },
+  "subject_decisions_correct": {
+    "clause_structure.connectors": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 395,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 309,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 38,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 17
+    },
+    "clause_structure.existential_constructions": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 67,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 7,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 30,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 4
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 523,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 273,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 117,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 19
+    },
+    "clause_structure.relative_clauses": {
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 2,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 1
+    },
+    "determiners.articles": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 130972,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 18893,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 3276,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 375
+    },
+    "determiners.demonstratives": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 1242,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 810,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 141,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 13
+    },
+    "determiners.possessives": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 43312,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1126,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 1152,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 21
+    },
+    "determiners.quantity_expressions": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 1807,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 3258,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 66,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 27
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "events:REQUIRES_SEMANTIC": 22933,
+      "patterns:REQUIRES_SEMANTIC": 185
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 4008,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 7071,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 183,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 109
+    },
+    "modality_mood.conditional_hypothetical": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 11,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1642,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 4,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 9
+    },
+    "modality_mood.imperative": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 6700,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 5527,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 100,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 52
+    },
+    "modality_mood.modal_verbs": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 1364,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 204,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 132,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 55
+    },
+    "modality_mood.subjunctive": {
+      "events:NOT_PRESERVED": 34,
+      "patterns:NOT_PRESERVED": 15
+    },
+    "negation.negative_polarity_words": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 2212,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 54
+    },
+    "negation.sentential_negation": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 5035,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 62,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 450,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 21
+    },
+    "noun_phrase.attributive_adjective": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 11657,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1518,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 385,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 36
+    },
+    "noun_phrase.comparison_degree": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 124,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 30,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 29,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 12
+    },
+    "noun_phrase.gender_number_agreement": {
+      "events:NOT_PRESERVED": 57234,
+      "patterns:NOT_PRESERVED": 1312
+    },
+    "noun_phrase.plural_formation": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 52714,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 3718,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 1130,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 88
+    },
+    "prepositions.place_time_direction": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 14625,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1092,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 541,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 74
+    },
+    "prepositions.preposition_article_contraction": {
+      "events:NOT_PRESERVED": 2277,
+      "patterns:NOT_PRESERVED": 94
+    },
+    "prepositions.verb_governed": {
+      "events:REQUIRES_SEMANTIC": 2355,
+      "patterns:REQUIRES_SEMANTIC": 139
+    },
+    "pronouns.formal_informal_address": {
+      "events:NOT_PRESERVED": 23706,
+      "patterns:NOT_PRESERVED": 824
+    },
+    "pronouns.object_pronouns": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 5079,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 10891,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 331,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 213
+    },
+    "pronouns.reflexive_constructions": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 7,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 3521,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 5,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 108
+    },
+    "pronouns.subject_pronouns": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 124485,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 3245,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 2432,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 32
+    },
+    "questions.wh_questions": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 20876,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1846,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 414,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 12
+    },
+    "questions.yes_no_questions": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 3164,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1305,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 257,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 86
+    },
+    "tense_aspect.future_reference": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 403,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 3,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 147,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 3
+    },
+    "tense_aspect.past_imperfective": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 53,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 319,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 13,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 35
+    },
+    "tense_aspect.past_simple": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 3992,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 922,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 256,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 97
+    },
+    "tense_aspect.present_perfect": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 638,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 68,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 97,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 12
+    },
+    "tense_aspect.present_progressive": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 3889,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 116,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 159,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 21
+    },
+    "tense_aspect.present_simple": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 186621,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 24431,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 4151,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 808
+    },
+    "verb_forms.copula_selection": {
+      "events:NOT_PRESERVED": 98788,
+      "patterns:NOT_PRESERVED": 2378
+    },
+    "verb_forms.person_number_agreement": {
+      "events:CORRECT_SUPPORTED_CANDIDATE": 116597,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 106958,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 3439,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 2654
+    }
+  },
+  "subject_decisions_error": {
+    "clause_structure.connectors": {
+      "events:CONSTRUCTION_HAS_ERROR": 99,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 318,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 237,
+      "patterns:CONSTRUCTION_HAS_ERROR": 56,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 135,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 109
+    },
+    "clause_structure.existential_constructions": {
+      "events:CONSTRUCTION_HAS_ERROR": 31,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 61,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 15,
+      "patterns:CONSTRUCTION_HAS_ERROR": 30,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 48,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 12
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "events:CONSTRUCTION_HAS_ERROR": 472,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 614,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 197,
+      "patterns:CONSTRUCTION_HAS_ERROR": 169,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 239,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 91
+    },
+    "clause_structure.relative_clauses": {
+      "events:CONSTRUCTION_HAS_ERROR": 2,
+      "patterns:CONSTRUCTION_HAS_ERROR": 2
+    },
+    "determiners.articles": {
+      "events:CONSTRUCTION_HAS_ERROR": 10490,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 36695,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 6249,
+      "patterns:CONSTRUCTION_HAS_ERROR": 3267,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 6225,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 1076
+    },
+    "determiners.demonstratives": {
+      "events:CONSTRUCTION_HAS_ERROR": 363,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 327,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 663,
+      "patterns:CONSTRUCTION_HAS_ERROR": 120,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 162,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 41
+    },
+    "determiners.possessives": {
+      "events:CONSTRUCTION_HAS_ERROR": 6329,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 14873,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 581,
+      "patterns:CONSTRUCTION_HAS_ERROR": 1491,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 2448,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 83
+    },
+    "determiners.quantity_expressions": {
+      "events:CONSTRUCTION_HAS_ERROR": 795,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 786,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 852,
+      "patterns:CONSTRUCTION_HAS_ERROR": 148,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 150,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 143
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "events:REQUIRES_SEMANTIC": 7300,
+      "patterns:REQUIRES_SEMANTIC": 566
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "events:CONSTRUCTION_HAS_ERROR": 716,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 1908,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 2118,
+      "patterns:CONSTRUCTION_HAS_ERROR": 262,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 425,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 394
+    },
+    "modality_mood.conditional_hypothetical": {
+      "events:CONSTRUCTION_HAS_ERROR": 13,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 15,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 509,
+      "patterns:CONSTRUCTION_HAS_ERROR": 10,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 15,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 31
+    },
+    "modality_mood.imperative": {
+      "events:CONSTRUCTION_HAS_ERROR": 1135,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 1564,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1310,
+      "patterns:CONSTRUCTION_HAS_ERROR": 163,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 159,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 147
+    },
+    "modality_mood.modal_verbs": {
+      "events:CONSTRUCTION_HAS_ERROR": 107,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 466,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 325,
+      "patterns:CONSTRUCTION_HAS_ERROR": 75,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 210,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 158
+    },
+    "modality_mood.subjunctive": {
+      "events:NOT_PRESERVED": 126,
+      "patterns:NOT_PRESERVED": 69
+    },
+    "negation.negative_polarity_words": {
+      "events:CONSTRUCTION_HAS_ERROR": 194,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 352,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 2,
+      "patterns:CONSTRUCTION_HAS_ERROR": 45,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 81,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 2
+    },
+    "negation.sentential_negation": {
+      "events:CONSTRUCTION_HAS_ERROR": 1282,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 2699,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 15,
+      "patterns:CONSTRUCTION_HAS_ERROR": 640,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 1007,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 12
+    },
+    "noun_phrase.attributive_adjective": {
+      "events:CONSTRUCTION_HAS_ERROR": 1492,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 2897,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 893,
+      "patterns:CONSTRUCTION_HAS_ERROR": 465,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 607,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 115
+    },
+    "noun_phrase.comparison_degree": {
+      "events:CONSTRUCTION_HAS_ERROR": 20,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 56,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 51,
+      "patterns:CONSTRUCTION_HAS_ERROR": 17,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 30,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 42
+    },
+    "noun_phrase.gender_number_agreement": {
+      "events:NOT_PRESERVED": 25121,
+      "patterns:NOT_PRESERVED": 3938
+    },
+    "noun_phrase.plural_formation": {
+      "events:CONSTRUCTION_HAS_ERROR": 10186,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 10264,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 2575,
+      "patterns:CONSTRUCTION_HAS_ERROR": 1627,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 1676,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 288
+    },
+    "prepositions.place_time_direction": {
+      "events:CONSTRUCTION_HAS_ERROR": 3073,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 3735,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 930,
+      "patterns:CONSTRUCTION_HAS_ERROR": 965,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 1081,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 255
+    },
+    "prepositions.preposition_article_contraction": {
+      "events:NOT_PRESERVED": 693,
+      "patterns:NOT_PRESERVED": 316
+    },
+    "prepositions.verb_governed": {
+      "events:REQUIRES_SEMANTIC": 1180,
+      "patterns:REQUIRES_SEMANTIC": 407
+    },
+    "pronouns.formal_informal_address": {
+      "events:NOT_PRESERVED": 12599,
+      "patterns:NOT_PRESERVED": 2749
+    },
+    "pronouns.object_pronouns": {
+      "events:CONSTRUCTION_HAS_ERROR": 2652,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 1211,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 3973,
+      "patterns:CONSTRUCTION_HAS_ERROR": 577,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 390,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 695
+    },
+    "pronouns.reflexive_constructions": {
+      "events:CONSTRUCTION_HAS_ERROR": 11,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 4,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1450,
+      "patterns:CONSTRUCTION_HAS_ERROR": 8,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 4,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 293
+    },
+    "pronouns.subject_pronouns": {
+      "events:CONSTRUCTION_HAS_ERROR": 5715,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 39578,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 965,
+      "patterns:CONSTRUCTION_HAS_ERROR": 1827,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 5358,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 89
+    },
+    "questions.wh_questions": {
+      "events:CONSTRUCTION_HAS_ERROR": 2211,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 3807,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 565,
+      "patterns:CONSTRUCTION_HAS_ERROR": 402,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 855,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 42
+    },
+    "questions.yes_no_questions": {
+      "events:CONSTRUCTION_HAS_ERROR": 3100,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 1455,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 1234,
+      "patterns:CONSTRUCTION_HAS_ERROR": 564,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 471,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 241
+    },
+    "tense_aspect.future_reference": {
+      "events:CONSTRUCTION_HAS_ERROR": 70,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 105,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 2,
+      "patterns:CONSTRUCTION_HAS_ERROR": 56,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 92,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 2
+    },
+    "tense_aspect.past_imperfective": {
+      "events:CONSTRUCTION_HAS_ERROR": 61,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 6,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 161,
+      "patterns:CONSTRUCTION_HAS_ERROR": 34,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 6,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 88
+    },
+    "tense_aspect.past_simple": {
+      "events:CONSTRUCTION_HAS_ERROR": 901,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 755,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 575,
+      "patterns:CONSTRUCTION_HAS_ERROR": 296,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 315,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 239
+    },
+    "tense_aspect.present_perfect": {
+      "events:CONSTRUCTION_HAS_ERROR": 228,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 73,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 66,
+      "patterns:CONSTRUCTION_HAS_ERROR": 141,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 44,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 26
+    },
+    "tense_aspect.present_progressive": {
+      "events:CONSTRUCTION_HAS_ERROR": 2268,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 730,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 119,
+      "patterns:CONSTRUCTION_HAS_ERROR": 524,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 187,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 63
+    },
+    "tense_aspect.present_simple": {
+      "events:CONSTRUCTION_HAS_ERROR": 24822,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 52458,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 12195,
+      "patterns:CONSTRUCTION_HAS_ERROR": 5464,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 7870,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 2767
+    },
+    "verb_forms.copula_selection": {
+      "events:NOT_PRESERVED": 46893,
+      "patterns:NOT_PRESERVED": 8004
+    },
+    "verb_forms.person_number_agreement": {
+      "events:CONSTRUCTION_HAS_ERROR": 18414,
+      "events:CORRECT_SUPPORTED_CANDIDATE": 39292,
+      "events:NO_CONSTRUCTION_IN_REFERENCE": 39160,
+      "patterns:CONSTRUCTION_HAS_ERROR": 4786,
+      "patterns:CORRECT_SUPPORTED_CANDIDATE": 6220,
+      "patterns:NO_CONSTRUCTION_IN_REFERENCE": 7852
+    }
+  },
+  "interpretation": "CORRECT_SUPPORTED_CANDIDATE means a corresponding English construction was detected and all its tokens are correct; it is NOT CORRECT_SUPPORTED until the detector and prior are validated per subject against blinded semantic review in G6.3. Detection is construction-level, not a token alignment with the source instance."
+}
