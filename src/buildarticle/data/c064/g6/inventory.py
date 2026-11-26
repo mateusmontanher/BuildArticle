@@ -17,7 +17,7 @@ from buildarticle.data.c064.g5 import access, common
 from buildarticle.data.c064.g6.evidence import AttributionInput, Token, extract
 from buildarticle.data.c064.g6.graph_audit import graph_status
 from buildarticle.data.c064.g6.patterns import Pattern, PatternIndex
-from buildarticle.data.c064.g6.store import STORE
+from buildarticle.data.c064.g6.store import STORE, STORE_FINGERPRINT, VerifiedRows
 from buildarticle.data.c064.g52r.eligibility import semantic_fingerprint
 
 
@@ -196,13 +196,14 @@ def summarize(
     }
 
 
-def run() -> dict[str, object]:
-    """Read restricted train data locally and return no row-level fields."""
-    metadata = {e.event_id: (e.prompt_key, e.item) for e in access.iter_train_events()}
-    annotations = _load_annotations()
+ELIGIBILITY_FINGERPRINT = "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1"
+
+
+def load_eligible() -> frozenset[str]:
+    """Preliminary G5.2-R candidates; used only for strata, never to filter L_e."""
     policy_path = Path("data/manifests/c064_g52r_preliminary_eligibility_policy_v1.json")
     policy = json.loads(policy_path.read_text(encoding="utf-8"))
-    expected = "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1"
+    expected = ELIGIBILITY_FINGERPRINT
     if (
         policy.get("status") != "PRELIMINARY_FROZEN"
         or semantic_fingerprint(policy) != expected
@@ -216,10 +217,27 @@ def run() -> dict[str, object]:
     )
     if len(eligible) != 27:
         raise ValueError("unexpected preliminary candidate count")
+    return eligible
+
+
+def load_inputs() -> tuple[
+    dict[str, tuple[str, str]], dict[str, SourceAnnotation], frozenset[str]
+]:
+    """Approved event metadata, effective source-only annotations and candidates."""
+    metadata = {e.event_id: (e.prompt_key, e.item) for e in access.iter_train_events()}
+    return metadata, _load_annotations(), load_eligible()
+
+
+def run() -> dict[str, object]:
+    """Read restricted train data locally and return no row-level fields."""
+    metadata, annotations, eligible = load_inputs()
     with outcome_guard.outcome_audit(), outcome_guard._g6_store_connection(STORE) as cx:
-        rows = cx.execute("SELECT event_id,student_ref,provider,payload FROM events ORDER BY rowid")
+        verified = VerifiedRows(cx)
+        rows = ((e, s, p, raw) for e, s, p, _, raw in verified)
         report = summarize(rows, metadata, annotations, eligible)
-    report["preliminary_eligibility_fingerprint"] = expected
+        verified.check()
+    report["preliminary_eligibility_fingerprint"] = ELIGIBILITY_FINGERPRINT
+    report["store_content_fingerprint"] = STORE_FINGERPRINT
     counts = report["counts"]
     if not isinstance(counts, dict) or counts.get("events") != len(metadata):
         raise ValueError("training event reconciliation failure")

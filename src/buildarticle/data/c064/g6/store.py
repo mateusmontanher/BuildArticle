@@ -15,6 +15,46 @@ from buildarticle.data.c064.g6.reader import Event
 from buildarticle.data.c064.g6.source import _iter_authorized, load_membership
 
 STORE = outcome_guard.ROOT / "data/processed/m1_1_c064_g6/restricted/train_tokens_v1.sqlite3"
+# Logical content fingerprint of the materialized Phase I projection (see checkpoint).
+STORE_FINGERPRINT = "6ed4f9b25f4ba3a4deb0f828fd908ee8f29d27624962d3d9e640bb9946b52938"
+ROW_QUERY = "SELECT event_id, student_ref, provider, replay_order, payload FROM events ORDER BY rowid"
+
+
+class VerifiedRows:
+    """Stream store rows while recomputing the logical content fingerprint.
+
+    Call :meth:`check` after exhausting the iterator and before releasing any result:
+    results derived from unverified content must be discarded on mismatch.
+    """
+
+    def __init__(self, conn: sqlite3.Connection, expected: str = STORE_FINGERPRINT) -> None:
+        meta = dict(conn.execute("SELECT key, value FROM metadata"))
+        if meta.get("schema") != "c064-g6-training-token-store-v1":
+            raise ValueError("unexpected restricted store schema")
+        if meta.get("content_sha256") != expected:
+            raise ValueError("store metadata fingerprint mismatch")
+        self._expected = expected
+        self._rows = conn.execute(ROW_QUERY)
+        self._digest = hashlib.sha256()
+        self._exhausted = False
+        self.count = 0
+
+    def __iter__(self) -> "VerifiedRows":
+        return self
+
+    def __next__(self) -> tuple[str, str, str, int, str]:
+        row = self._rows.fetchone()
+        if row is None:
+            self._exhausted = True
+            raise StopIteration
+        canonical = json.dumps(tuple(row), ensure_ascii=False, separators=(",", ":")) + "\n"
+        self._digest.update(canonical.encode("utf-8"))
+        self.count += 1
+        return row[0], row[1], row[2], row[3], row[4]
+
+    def check(self) -> None:
+        if not self._exhausted or self._digest.hexdigest() != self._expected:
+            raise ValueError("store content fingerprint mismatch")
 
 
 def _write_transaction(

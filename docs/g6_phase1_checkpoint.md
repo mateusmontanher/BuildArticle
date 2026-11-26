@@ -29,3 +29,7 @@ A convenção de posição do ID foi verificada em todos os eventos; a reconcili
 ## Checkpoint de execução final
 
 Commit local de implementação: a60f722. Gates após as alterações: pytest 1.635 aprovados, Ruff aprovado, mypy strict 444 arquivos aprovado, uv lock --check aprovado. Um agente atingiu limite de uso durante a etapa do bundle. A varredura local foi iniciada mas interrompida antes de terminar; não há bundle verificado nem se deve alegar scan aprovado. Retomar com `uv run python scripts/g6_sanitized_bundle.py` e concluir os requisitos restantes; manter G6 Phase I PARCIAL. Estratificação final em `data/reports/c064_g6_event_strata_aggregate.json`. Sem push.
+
+## Encerramento independente (2026-11-26)
+
+Revisão independente em `docs/g6_phase1_independent_closure_review.md`. Deficiências específicas D1–D10 corrigidas localmente: cenários de roteamento, população de padrões do piloto (fingerprint `1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1`), auditoria agregada da extração de evidências (179.739 vizinhanças), ligação atribuição→agregação com flags de evento, comparação agregada de políticas, verificação independente de estratos/população/evidência (21/21) e do restante dos diagnósticos S0/S1 (19/19), leitura vinculada ao fingerprint da projeção e bundle V3 reproduzível. **Estado da Fase I: COMPLETE.** G6.3 não autorizada; sem chamadas externas, treino, Population B ou push. Gates e fingerprints finais registrados no relatório pt-BR.

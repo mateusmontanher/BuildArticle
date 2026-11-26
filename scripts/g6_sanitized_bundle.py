@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -21,6 +22,8 @@ from buildarticle.data.c064.g6.store import STORE
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "data/reports/m1_1_c064_G6_PHASE1_FOUNDATION_BUNDLE.zip"
+# Closure bundle (V3); V1/V2 are preserved unchanged. Override with a CLI argument.
+CLOSURE_TARGET = ROOT / "data/reports/m1_1_c064_G6_PHASE1_FOUNDATION_BUNDLE_V3.zip"
 DOCS = (
     "docs/g6_phase1_checkpoint.md",
     "docs/m1_1_c064_g6_baseline_checkpoint.md",
@@ -37,6 +40,8 @@ DOCS = (
     "docs/g6_phase1_final_report_ptbr.md",
     "docs/g6_phase1_independent_qa.md",
     "docs/g6_phase1_pattern_independent_qa.md",
+    "docs/g6_phase1_closure_reconciliation.md",
+    "docs/g6_phase1_independent_closure_review.md",
 )
 REPORTS = (
     "data/reports/m1_1_c064_g6_token_audit.json",
@@ -47,6 +52,10 @@ REPORTS = (
     "data/reports/c064_g6_comparison_complete_diagnostics.json",
     "data/processed/m1_1_c064_g6/sanitized/pattern_inventory_provisional.json",
     "data/processed/m1_1_c064_g6/sanitized/independent_patterns.json",
+    "data/reports/c064_g6_pilot_population_aggregate.json",
+    "data/reports/c064_g6_evidence_extraction_aggregate.json",
+    "data/processed/m1_1_c064_g6/sanitized/independent_closure_check.json",
+    "data/processed/m1_1_c064_g6/sanitized/independent_replay_full_check.json",
 )
 SCRIPTS = (
     "scripts/g6_independent_replay_check.py",
@@ -55,6 +64,9 @@ SCRIPTS = (
     "scripts/g6_independent_bootstrap.py",
     "scripts/g6_independent_pattern_check.py",
     "scripts/g6_sanitized_bundle.py",
+    "scripts/g6_phase1_closure_reports.py",
+    "scripts/g6_independent_closure_check.py",
+    "scripts/g6_independent_replay_full_check.py",
 )
 CONFIG = (
     "pyproject.toml",
@@ -79,7 +91,7 @@ def files() -> list[Path]:
     return result
 
 
-def build() -> tuple[str, int]:
+def build(target: Path = CLOSURE_TARGET) -> tuple[str, int]:
     blobs: dict[str, bytes] = {}
     for path in files():
         name = path.relative_to(ROOT).as_posix()
@@ -105,8 +117,8 @@ def build() -> tuple[str, int]:
         "files_sha256": {k: hashlib.sha256(v).hexdigest() for k, v in sorted(blobs.items())},
     }
     blobs["bundle_manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    fd, temp_name = tempfile.mkstemp(prefix=".g6-bundle-", suffix=".tmp", dir=TARGET.parent)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=".g6-bundle-", suffix=".tmp", dir=target.parent)
     os.close(fd)
     temporary = Path(temp_name)
     try:
@@ -115,18 +127,18 @@ def build() -> tuple[str, int]:
                 info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_DEFLATED
                 archive.writestr(info, content)
-        if TARGET.exists():
-            if hashlib.sha256(TARGET.read_bytes()).digest() != hashlib.sha256(
+        if target.exists():
+            if hashlib.sha256(target.read_bytes()).digest() != hashlib.sha256(
                 temporary.read_bytes()
             ).digest():
                 raise FileExistsError("existing bundle differs; preserve it")
         else:
-            temporary.replace(TARGET)
+            temporary.replace(target)
     finally:
         temporary.unlink(missing_ok=True)
-    return hashlib.sha256(TARGET.read_bytes()).hexdigest(), checked
+    return hashlib.sha256(target.read_bytes()).hexdigest(), checked
 
 
 if __name__ == "__main__":
-    fingerprint, events = build()
+    fingerprint, events = build(ROOT / sys.argv[1] if len(sys.argv) > 1 else CLOSURE_TARGET)
     print(json.dumps({"sha256": fingerprint, "scanned_training_events": events}))

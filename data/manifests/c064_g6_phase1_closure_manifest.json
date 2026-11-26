@@ -1,0 +1,58 @@
+{
+  "schema": "c064-g6-phase1-closure-manifest-v1",
+  "date": "2026-11-26",
+  "status": {
+    "G6_phase1": "COMPLETE",
+    "G6.0": "COMPLETE",
+    "G6.1": "COMPLETE",
+    "G6.1-S": "COMPLETE (S0 approved primary; S1 experimental control)",
+    "G6.2_foundation": "COMPLETE (no policy, token-to-subject rule or imputation approved)",
+    "G6.3": "NOT_AUTHORIZED_NOT_EXECUTED"
+  },
+  "review": "docs/g6_phase1_independent_closure_review.md",
+  "baseline_commit": "930fdfa",
+  "inputs": {
+    "restricted_training_projection_logical_sha256": "6ed4f9b25f4ba3a4deb0f828fd908ee8f29d27624962d3d9e640bb9946b52938",
+    "preliminary_eligibility_semantic_fingerprint": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+    "g52r_store_physical_sha256": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303"
+  },
+  "results": {
+    "training_events": 535638,
+    "students": 1815,
+    "token_observations": 1699654,
+    "quarantined_graph_events": 12904,
+    "unique_patterns": 29513,
+    "unique_error_patterns": 22079,
+    "potential_error_cache_reuse": 112901,
+    "pattern_grouping_fingerprint": "daf80f01a7109e5cf2188b3416cad407e8e94bedcf3396121d3bdb8d28e52653",
+    "pilot_population_fingerprint": "1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1",
+    "evidence_neighborhoods": 179739,
+    "routing_calls": {"R0": 134980, "R1": 22079, "R2": 21748, "R3_sensitivity_only": 21744}
+  },
+  "artifacts_sha256": {
+    "data/reports/c064_g6_pilot_population_aggregate.json": "fb1c75cfd2c932c6e9559678b36aa6272ded03c8e01f8a429d4306b76dc5eb7f",
+    "data/reports/c064_g6_evidence_extraction_aggregate.json": "d190d76bdb6ddd1b2f51554b2b890f61f35fa24e0db6d87a2dce0f078d2c758e",
+    "data/processed/m1_1_c064_g6/sanitized/independent_closure_check.json": "612cd88a9d61dea77ff5dad7e0b1eda039f5e8c19ea709a09492e3e0aef33e08",
+    "data/processed/m1_1_c064_g6/sanitized/independent_replay_full_check.json": "1a06cfbc1b4654de2e75d486da14e3220d3ababa2c89158f74942b742f470492",
+    "data/reports/m1_1_c064_G6_PHASE1_FOUNDATION_BUNDLE_V2.zip": "de9b4ed948569dcbbf42d4b62fecf7547ca8f6846c05bdd9633a74c6cffd1f70",
+    "data/reports/m1_1_c064_G6_PHASE1_FOUNDATION_BUNDLE_V3.zip": "3534fbe35bf50690fe8f939826f0cd93952a53313c98870d2fea52b978c2b202"
+  },
+  "bundle_v3": {
+    "files": 77,
+    "scanned_training_events": 535638,
+    "restricted_value_matches": 0,
+    "crc_ok": true,
+    "internal_hashes_ok": true,
+    "working_tree_drift": 0,
+    "limitation": "exact-value scan; not proof of absence of every indirect disclosure"
+  },
+  "quality_gates": {
+    "pytest": "1643 passed",
+    "ruff": "passed",
+    "mypy_strict": "passed (450 files)",
+    "uv_lock_check": "passed",
+    "independent_closure_check": "21/21",
+    "independent_replay_full_check": "19/19"
+  },
+  "boundaries": "training outcomes only; no validation/test outcomes; no Population B; no external classification or transmission; no model training; frozen annotations, taxonomy and partitions unmodified; incremental cost US$0; not pushed"
+}

@@ -33,3 +33,7 @@ tratamento diagnóstico explícito, nunca acerto automático.
 ## Decisões posteriores
 
 G6.4 deve avaliar validade semântica, vieses e comparação das cinco políticas e do auxílio estatístico, sem tratar desempenho de token como validação de subject. A seleção da política, a eventual agregação token→subject e imputação experimental não foram congeladas. G6.5 deve estimar o volume real, tokens, custos, falhas e limites após o piloto, e solicitar decisão para qualquer escala. G6.6–G6.8, G7 e treinamento permanecem fora da autorização atual.
+
+## Atualização de encerramento da Fase I
+
+Volumes por cenário (sem custo monetário, que depende de tokens e preço medidos no piloto): R0 134.980 chamadas sem cache; R1 22.079 com cache exato; R2 21.748 restringindo a padrões com labels (331 sem label vão para abstenção/diagnóstico); R3 21.744 restringindo a candidatos preliminares — apenas sensibilidade, não recomendado. 387.754 eventos corretos utilizáveis (7.434 padrões) não exigem classificador de erro, mas exigem regra validada de avaliabilidade. A infraestrutura técnica local da Fase I está completa; continuam pendentes exclusivamente as decisões do pesquisador listadas acima (autorização de envio, provedor/condições, amostra e semente, limiares de aceite, orçamento e teto).

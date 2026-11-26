@@ -28,3 +28,7 @@ para referências e máscaras, estabelecer condições dos provedores e retenç�
 critério de interrupção e revisão independente. Definir critérios de avaliação e separar decisões
 de política antes do piloto; o método de reconciliação estatística e a seleção de política
 permanecem para avaliação posterior.
+
+## População candidata materializada (agregada)
+
+`g6.population` aplica este desenho à projeção autorizada: 22.079 padrões de erro utilizáveis (134.980 eventos) em 18 estratos probabilísticos mutuamente exclusivos (formato × labels 0/1/2+ × tokens incorretos 1/2/3+) e 9 estratos dirigidos sobrepostos; tradução/alinhamento, ambiguidade lexical/ortográfica e evidência insuficiente são declarados não deriváveis localmente. Limiares de raridade e alta multiplicidade são propostos, não aprovados. Apenas contagens e o fingerprint da população (`1842ab89…`) são publicados em `data/reports/c064_g6_pilot_population_aggregate.json`; a lista de padrões permanece em memória/restrita. Nenhuma semente, fração, tamanho ou amostra foi fixado.

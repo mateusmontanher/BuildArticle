@@ -1,0 +1,233 @@
+{
+  "counts": {
+    "events": 535638,
+    "quarantined_error_events": 3918,
+    "quarantined_events": 12904,
+    "usable_correct_events": 387754,
+    "usable_error_events": 134980
+  },
+  "directed_strata": {
+    "dependency_interaction": {
+      "events": 22795,
+      "patterns": 7042
+    },
+    "high_multiplicity": {
+      "events": 91220,
+      "patterns": 2383
+    },
+    "multilabel": {
+      "events": 109437,
+      "patterns": 20362
+    },
+    "multiple_errors": {
+      "events": 32529,
+      "patterns": 10851
+    },
+    "no_labels": {
+      "events": 6761,
+      "patterns": 331
+    },
+    "only_non_candidates": {
+      "events": 7,
+      "patterns": 4
+    },
+    "rare_subject": {
+      "events": 2745,
+      "patterns": 1143
+    },
+    "single_label": {
+      "events": 18782,
+      "patterns": 1386
+    },
+    "singleton": {
+      "events": 11222,
+      "patterns": 11222
+    }
+  },
+  "directed_strata_not_locally_derivable": {
+    "cross_language_phenomenon": "requires verified es-en alignment evidence; absent from corpus",
+    "insufficient_evidence": "a semantic judgement produced by attribution, not a structure",
+    "lexical_or_orthographic_ambiguity": "requires the student's actual production; not released"
+  },
+  "error_events_per_student_quantiles": {
+    "0.0": 7,
+    "0.25": 40,
+    "0.5": 61,
+    "0.75": 95,
+    "0.9": 142,
+    "0.99": 273,
+    "1.0": 602
+  },
+  "error_pattern_multiplicity_quantiles": {
+    "0.0": 1,
+    "0.25": 1,
+    "0.5": 1,
+    "0.75": 4,
+    "0.9": 11,
+    "0.99": 84,
+    "1.0": 617
+  },
+  "events_per_student_quantiles": {
+    "0.0": 37,
+    "0.25": 194,
+    "0.5": 252,
+    "0.75": 346,
+    "0.9": 497,
+    "0.99": 853,
+    "1.0": 1818
+  },
+  "not_chosen_here": [
+    "seed",
+    "audit fraction",
+    "sample sizes",
+    "model",
+    "provider",
+    "budget",
+    "acceptance thresholds",
+    "transmission authorization"
+  ],
+  "population_fingerprint": "1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1",
+  "preliminary_eligibility_fingerprint": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+  "probability_strata": {
+    "reverse_tap|labels=0|errors=1": {
+      "events": 1000,
+      "patterns": 77
+    },
+    "reverse_tap|labels=0|errors=2": {
+      "events": 201,
+      "patterns": 26
+    },
+    "reverse_tap|labels=0|errors=3+": {
+      "events": 7,
+      "patterns": 2
+    },
+    "reverse_tap|labels=1|errors=1": {
+      "events": 5894,
+      "patterns": 410
+    },
+    "reverse_tap|labels=1|errors=2": {
+      "events": 345,
+      "patterns": 67
+    },
+    "reverse_tap|labels=1|errors=3+": {
+      "events": 50,
+      "patterns": 20
+    },
+    "reverse_tap|labels=2+|errors=1": {
+      "events": 16423,
+      "patterns": 2609
+    },
+    "reverse_tap|labels=2+|errors=2": {
+      "events": 1792,
+      "patterns": 864
+    },
+    "reverse_tap|labels=2+|errors=3+": {
+      "events": 268,
+      "patterns": 222
+    },
+    "reverse_translate|labels=0|errors=1": {
+      "events": 4319,
+      "patterns": 116
+    },
+    "reverse_translate|labels=0|errors=2": {
+      "events": 942,
+      "patterns": 82
+    },
+    "reverse_translate|labels=0|errors=3+": {
+      "events": 292,
+      "patterns": 28
+    },
+    "reverse_translate|labels=1|errors=1": {
+      "events": 10208,
+      "patterns": 552
+    },
+    "reverse_translate|labels=1|errors=2": {
+      "events": 1859,
+      "patterns": 256
+    },
+    "reverse_translate|labels=1|errors=3+": {
+      "events": 426,
+      "patterns": 81
+    },
+    "reverse_translate|labels=2+|errors=1": {
+      "events": 64607,
+      "patterns": 7464
+    },
+    "reverse_translate|labels=2+|errors=2": {
+      "events": 19194,
+      "patterns": 5666
+    },
+    "reverse_translate|labels=2+|errors=3+": {
+      "events": 7153,
+      "patterns": 3537
+    }
+  },
+  "proposed_thresholds": {
+    "high_multiplicity_rule": "multiplicity >= max(2, quantile 0.9)",
+    "high_multiplicity_threshold": 11,
+    "rare_subject_rule": "error-event incidence <= quantile 0.25",
+    "rare_subjects": [
+      "clause_structure.connectors",
+      "clause_structure.existential_constructions",
+      "clause_structure.relative_clauses",
+      "modality_mood.conditional_hypothetical",
+      "modality_mood.subjunctive",
+      "negation.negative_polarity_words",
+      "noun_phrase.comparison_degree",
+      "tense_aspect.future_reference",
+      "tense_aspect.past_imperfective",
+      "tense_aspect.present_perfect"
+    ],
+    "status": "PROPOSED_NOT_APPROVED"
+  },
+  "reconciliation": {
+    "error_patterns": 22079,
+    "probability_strata_events_sum": 134980,
+    "probability_strata_patterns_sum": 22079,
+    "usable_error_events": 134980
+  },
+  "routing_scenarios": {
+    "R0_no_cache_one_call_per_usable_error_event": {
+      "calls": 134980,
+      "events_covered": 134980,
+      "note": "upper bound without deduplication"
+    },
+    "R1_exact_pattern_cache": {
+      "calls": 22079,
+      "events_covered": 134980,
+      "note": "one call per exact semantic input; reuse is not validated routing"
+    },
+    "R2_exact_cache_labelled_patterns_only": {
+      "calls": 21748,
+      "events_covered": 128219,
+      "note": "unlabelled patterns routed to deterministic abstention/diagnostics, not to success"
+    },
+    "R3_exact_cache_preliminary_candidates_only": {
+      "calls": 21744,
+      "events_covered": 128212,
+      "note": "SENSITIVITY ONLY, NOT RECOMMENDED: filtering by eligibility before attribution can redirect errors of excluded subjects"
+    },
+    "correct_events_assessability": {
+      "exact_correct_patterns": 7434,
+      "note": "no error classifier needed, but C_e assessability still requires a validated rule or evaluation before CORRECT_SUPPORTED can be asserted",
+      "usable_correct_events": 387754
+    },
+    "excluded_quarantined_error_events": 3918
+  },
+  "schema": "g6-pilot-population-v1",
+  "status": "CANDIDATE_FRAMEWORK_NO_SAMPLE_FROZEN",
+  "store_content_fingerprint": "6ed4f9b25f4ba3a4deb0f828fd908ee8f29d27624962d3d9e640bb9946b52938",
+  "students_per_error_pattern_quantiles": {
+    "0.0": 1,
+    "0.25": 1,
+    "0.5": 1,
+    "0.75": 4,
+    "0.9": 11,
+    "0.99": 81,
+    "1.0": 554
+  },
+  "unique_correct_patterns": 7434,
+  "unique_error_patterns": 22079,
+  "unique_patterns": 29513,
+  "unit": "exact error pattern (usable dependency graph)"
+}

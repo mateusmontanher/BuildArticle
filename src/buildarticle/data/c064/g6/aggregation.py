@@ -7,6 +7,12 @@ An event is one attempt regardless of how many subject observations it produces.
 from dataclasses import dataclass
 from typing import Literal
 
+from buildarticle.data.c064.g6.evidence import (
+    AttributionInput,
+    AttributionResult,
+    Outcome,
+    validate_result,
+)
 from buildarticle.data.c064.g6.policies import Observation, Policy, State, project
 
 AGGREGATION_VERSION = "g6-event-subject-error-precedence-candidate-v1"
@@ -103,6 +109,82 @@ def aggregate(
             )
         )
     return tuple(output)
+
+
+@dataclass(frozen=True)
+class EventAttribution:
+    """Raw event-level record: subject rows plus event-level flags and provenance.
+
+    The pattern fingerprint links the event to a student-independent semantic result;
+    applying one cached result to many events never merges the events themselves.
+    """
+
+    event_id: str
+    pattern_fingerprint: str
+    subjects: tuple[EventSubject, ...]
+    competing_interpretations: tuple[str, ...]
+    insufficient_evidence: bool
+    outside_taxonomy: bool
+    unattributable_errors: bool
+    possible_annotation_defect: bool
+    model_provenance: str
+    protocol_version: str
+    aggregation_version: str = AGGREGATION_VERSION
+
+
+def occurrences_from_result(result: AttributionResult) -> tuple[Occurrence, ...]:
+    """Map validated per-subject evidence to aggregation occurrences without loss."""
+    if result.outcome is not Outcome.SUCCESS:
+        raise ValueError("technical failure cannot become a semantic observation")
+    provenance = f"{result.model_provenance}|{result.protocol_version}"
+    return tuple(
+        Occurrence(
+            e.subject_id,
+            e.state,
+            e.assessable is True,
+            e.direct_positions,
+            e.relational_positions,
+            e.interpretation,
+            provenance,
+        )
+        for e in result.evidence
+    )
+
+
+def attribute_event(
+    event_id: str,
+    pattern_fingerprint: str,
+    request: AttributionInput,
+    result: AttributionResult,
+) -> EventAttribution:
+    """Validate a (possibly cached) pattern result and aggregate it for one event.
+
+    Candidates are the complete source-only labels L_e, before any eligibility filter.
+    A technical failure raises and must be retried or quarantined by the caller.
+    """
+    if not pattern_fingerprint:
+        raise ValueError("pattern fingerprint required")
+    if result.outcome is not Outcome.SUCCESS:
+        raise ValueError("technical failure cannot become a semantic observation")
+    validate_result(request, result)
+    subjects = aggregate(
+        event_id,
+        request.candidate_subjects,
+        occurrences_from_result(result),
+        token_count=len(request.tokens),
+    )
+    return EventAttribution(
+        event_id,
+        pattern_fingerprint,
+        subjects,
+        result.competing_interpretations,
+        result.insufficient_evidence,
+        result.outside_taxonomy,
+        result.unattributable_errors,
+        result.possible_annotation_defect,
+        result.model_provenance,
+        result.protocol_version,
+    )
 
 
 def project_event(

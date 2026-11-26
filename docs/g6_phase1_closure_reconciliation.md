@@ -1,6 +1,6 @@
 # G6 Phase I — reconciliação do checkpoint final
 
-Estado: **PARTIAL**. O pesquisador aprovou S0 como representação principal; S1 permanece controle. Esta aprovação não seleciona política de atribuição nem autoriza imputação.
+Estado original deste registro: **PARTIAL**. Substituído em 2026-11-26 por `docs/g6_phase1_independent_closure_review.md`, que identifica e corrige as pendências específicas e declara a Fase I **COMPLETE**. O pesquisador aprovou S0 como representação principal; S1 permanece controle. Esta aprovação não seleciona política de atribuição nem autoriza imputação.
 
 | Critério | Evidência e estado |
 | --- | --- |
