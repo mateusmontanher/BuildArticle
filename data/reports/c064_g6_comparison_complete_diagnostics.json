@@ -1,0 +1,357 @@
+{
+  "arms": {
+    "S0": {
+      "accuracy_micro": 0.8832997774841232,
+      "brier_micro": 0.15895109721396572,
+      "brier_student_macro": 0.16379714826251468,
+      "calibration": {
+        "0": {
+          "correct_rate": 0.2714285714285714,
+          "mean_prediction": 0.07246240366495926,
+          "n": 70
+        },
+        "1": {
+          "correct_rate": 0.33738938053097345,
+          "mean_prediction": 0.15204148894582875,
+          "n": 904
+        },
+        "2": {
+          "correct_rate": 0.5166715413863703,
+          "mean_prediction": 0.24338793558514085,
+          "n": 6838
+        },
+        "3": {
+          "correct_rate": 0.6769811068829695,
+          "mean_prediction": 0.33416136736121854,
+          "n": 29958
+        },
+        "4": {
+          "correct_rate": 0.6619671587327915,
+          "mean_prediction": 0.4145594693251729,
+          "n": 6029
+        },
+        "5": {
+          "correct_rate": 0.8515454188184631,
+          "mean_prediction": 0.5004797476401521,
+          "n": 722652
+        },
+        "6": {
+          "correct_rate": 0.8928516003879728,
+          "mean_prediction": 0.6613403652992828,
+          "n": 206200
+        },
+        "7": {
+          "correct_rate": 0.9122202227377519,
+          "mean_prediction": 0.7491778329015543,
+          "n": 138369
+        },
+        "8": {
+          "correct_rate": 0.9373133885486868,
+          "mean_prediction": 0.843936048920128,
+          "n": 269611
+        },
+        "9": {
+          "correct_rate": 0.9630152058002087,
+          "mean_prediction": 0.9421445745635743,
+          "n": 319023
+        }
+      },
+      "cold_start_rate": 0.40802951659573067,
+      "keys_per_student_quantiles": {
+        "0.0": 63,
+        "0.25": 249,
+        "0.5": 300,
+        "0.75": 392,
+        "0.9": 514,
+        "1.0": 1242
+      },
+      "log_loss_micro": 0.4808597100624466,
+      "log_loss_student_macro": 0.4930018001195836,
+      "median_support": 1,
+      "observations": 1699654,
+      "stored_keys": 612694,
+      "support_at_least": {
+        "1": 0.5919704834042694,
+        "10": 0.2364004673892451,
+        "20": 0.15146376850817872,
+        "3": 0.4070299013799279,
+        "5": 0.33146746337784044
+      },
+      "support_mean": 9.870094148573768,
+      "support_quantiles": {
+        "0.0": 0,
+        "0.25": 0,
+        "0.5": 1,
+        "0.75": 9,
+        "0.9": 31,
+        "0.99": 105,
+        "1.0": 408
+      }
+    },
+    "S1": {
+      "accuracy_micro": 0.8833497876626655,
+      "brier_micro": 0.1608064561712431,
+      "brier_student_macro": 0.1655556974282507,
+      "calibration": {
+        "0": {
+          "correct_rate": 0.25287356321839083,
+          "mean_prediction": 0.07243421948117851,
+          "n": 87
+        },
+        "1": {
+          "correct_rate": 0.34835566382460414,
+          "mean_prediction": 0.15285552985443315,
+          "n": 821
+        },
+        "2": {
+          "correct_rate": 0.5115291262135923,
+          "mean_prediction": 0.2431471851696946,
+          "n": 6592
+        },
+        "3": {
+          "correct_rate": 0.6759131922315769,
+          "mean_prediction": 0.33408903718337046,
+          "n": 29813
+        },
+        "4": {
+          "correct_rate": 0.6778499912172844,
+          "mean_prediction": 0.41442073387132294,
+          "n": 5693
+        },
+        "5": {
+          "correct_rate": 0.8521568653690458,
+          "mean_prediction": 0.5004403161254954,
+          "n": 747265
+        },
+        "6": {
+          "correct_rate": 0.8943033426666998,
+          "mean_prediction": 0.6615111771280786,
+          "n": 201785
+        },
+        "7": {
+          "correct_rate": 0.9137423350130532,
+          "mean_prediction": 0.749192697809597,
+          "n": 131768
+        },
+        "8": {
+          "correct_rate": 0.93875603952657,
+          "mean_prediction": 0.8440217896655438,
+          "n": 260989
+        },
+        "9": {
+          "correct_rate": 0.9637308990887464,
+          "mean_prediction": 0.942358832618775,
+          "n": 314841
+        }
+      },
+      "cold_start_rate": 0.4233632256918173,
+      "keys_per_student_quantiles": {
+        "0.0": 66,
+        "0.25": 259,
+        "0.5": 314,
+        "0.75": 414,
+        "0.9": 542,
+        "1.0": 1354
+      },
+      "log_loss_micro": 0.484962709831381,
+      "log_loss_student_macro": 0.49688383466156927,
+      "median_support": 1,
+      "observations": 1699654,
+      "stored_keys": 642941,
+      "support_at_least": {
+        "1": 0.5766367743081827,
+        "10": 0.23043690068684566,
+        "20": 0.14766946684442833,
+        "3": 0.396300070484934,
+        "5": 0.32332168782587517
+      },
+      "support_mean": 9.57858717127133,
+      "support_quantiles": {
+        "0.0": 0,
+        "0.25": 0,
+        "0.5": 1,
+        "0.75": 8,
+        "0.9": 30,
+        "0.99": 104,
+        "1.0": 408
+      }
+    }
+  },
+  "bootstrap_replicates": 1000,
+  "elapsed_seconds": 64.15102570000454,
+  "paired_s1_minus_s0_cluster_bootstrap_95": {
+    "brier": [
+      0.0017978487275049349,
+      0.0019109514787368327
+    ],
+    "log_loss": [
+      0.0039721774926305565,
+      0.004251887658663319
+    ]
+  },
+  "peak_process_working_set_bytes": 839925760,
+  "replay_tokens_per_second_including_validation": 26494.572478829123,
+  "seed": 6201,
+  "store_size_bytes": 507678720,
+  "stored_key_fragmentation": 30247,
+  "strata": {
+    "different_predictions": {
+      "S0": {
+        "brier": 0.08554916317443942,
+        "log_loss": 0.3067603255804752,
+        "observations": 156752
+      },
+      "S1": {
+        "brier": 0.10566672641556027,
+        "log_loss": 0.3512489443492455,
+        "observations": 156752
+      }
+    },
+    "multiple_pos": {
+      "S0": {
+        "brier": 0.16093575909395855,
+        "log_loss": 0.48853846322830624,
+        "observations": 618163
+      },
+      "S1": {
+        "brier": 0.16603711306236393,
+        "log_loss": 0.49981975953558694,
+        "observations": 618163
+      }
+    },
+    "same_predictions": {
+      "S0": {
+        "brier": 0.16640840815490507,
+        "log_loss": 0.4985474353516617,
+        "observations": 1542902
+      },
+      "S1": {
+        "brier": 0.16640840815490507,
+        "log_loss": 0.4985474353516617,
+        "observations": 1542902
+      }
+    },
+    "single_pos": {
+      "S0": {
+        "brier": 0.1578166961494235,
+        "log_loss": 0.47647065726836624,
+        "observations": 1081491
+      },
+      "S1": {
+        "brier": 0.1578166961494235,
+        "log_loss": 0.47647065726836624,
+        "observations": 1081491
+      }
+    },
+    "support_0": {
+      "S0": {
+        "brier": 0.25,
+        "log_loss": 0.6931471805557115,
+        "observations": 693509
+      },
+      "S1": {
+        "brier": 0.25,
+        "log_loss": 0.693147180555278,
+        "observations": 719571
+      }
+    },
+    "support_1-2": {
+      "S0": {
+        "brier": 0.1572455209670865,
+        "log_loss": 0.4979623674515406,
+        "observations": 314335
+      },
+      "S1": {
+        "brier": 0.15739415335324863,
+        "log_loss": 0.4983265172255677,
+        "observations": 306510
+      }
+    },
+    "support_10-19": {
+      "S0": {
+        "brier": 0.061942863663293345,
+        "log_loss": 0.24284865973071199,
+        "observations": 144363
+      },
+      "S1": {
+        "brier": 0.060382817412543296,
+        "log_loss": 0.23847068716800723,
+        "observations": 140676
+      }
+    },
+    "support_20+": {
+      "S0": {
+        "brier": 0.04603633533270665,
+        "log_loss": 0.18944084431804217,
+        "observations": 257436
+      },
+      "S1": {
+        "brier": 0.04473210455197216,
+        "log_loss": 0.18545152074052898,
+        "observations": 250987
+      }
+    },
+    "support_3-4": {
+      "S0": {
+        "brier": 0.10605491101947608,
+        "log_loss": 0.37247164371502645,
+        "observations": 128430
+      },
+      "S1": {
+        "brier": 0.10526769574204826,
+        "log_loss": 0.37065671088178326,
+        "observations": 124038
+      }
+    },
+    "support_5-9": {
+      "S0": {
+        "brier": 0.08009943915943543,
+        "log_loss": 0.29954346962850126,
+        "observations": 161581
+      },
+      "S1": {
+        "brier": 0.07855047203355192,
+        "log_loss": 0.2957433783695834,
+        "observations": 157872
+      }
+    }
+  },
+  "student_paired_differences": {
+    "brier": {
+      "definition": "per-student average loss S1 minus S0; lower loss wins",
+      "fraction_equal": 0.001652892561983471,
+      "fraction_s0_better": 0.9355371900826446,
+      "fraction_s1_better": 0.0628099173553719,
+      "quantiles": {
+        "0.0": -0.005735129068462401,
+        "0.1": 0.00038403028575192055,
+        "0.25": 0.001153254819647624,
+        "0.5": 0.0018155295646523416,
+        "0.75": 0.0025120800677028814,
+        "0.9": 0.003064008823194951,
+        "1.0": 0.0049012171708499004
+      }
+    },
+    "log_loss": {
+      "definition": "per-student average loss S1 minus S0; lower loss wins",
+      "fraction_equal": 0.001652892561983471,
+      "fraction_s0_better": 0.9195592286501377,
+      "fraction_s1_better": 0.07878787878787878,
+      "quantiles": {
+        "0.0": -0.013351069090730394,
+        "0.1": 0.0004652961722655996,
+        "0.25": 0.0024439796623809905,
+        "0.5": 0.00414236911067966,
+        "0.75": 0.005698196019401751,
+        "0.9": 0.007020419654035779,
+        "1.0": 0.011402157773970224
+      }
+    }
+  },
+  "students": 1815,
+  "surface_pos_ambiguity": {
+    "definition": "POS categories across entire authorized training corpus; descriptive subgroup, not causal input",
+    "distinct_surfaces": 2151,
+    "surfaces_with_multiple_pos": 343
+  }
+}

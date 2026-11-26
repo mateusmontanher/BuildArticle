@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "cycle_events": 1699,
+    "error_events": 138898,
+    "events": 535638,
+    "fully_correct_events": 396740,
+    "incorrect_tokens": 185891,
+    "out_of_range_head_events": 11310,
+    "self_head_events": 1699,
+    "tokens": 1699654,
+    "valid_tree_events": 522734
+  },
+  "errors_per_event": {
+    "0": 396740,
+    "1": 105141,
+    "2": 25172,
+    "3": 5829,
+    "4": 1887,
+    "5": 466,
+    "6": 180,
+    "7": 65,
+    "8": 43,
+    "9": 43,
+    "10": 49,
+    "11": 8,
+    "12": 6,
+    "13": 1,
+    "14": 8
+  },
+  "head_convention": "provider token ID final two digits; 0 is root",
+  "schema": "c064-g6-token-aggregate-audit-v1",
+  "sentence_length": {
+    "1": 25750,
+    "2": 146784,
+    "3": 154276,
+    "4": 154480,
+    "5": 35220,
+    "6": 13623,
+    "7": 3954,
+    "8": 659,
+    "9": 487,
+    "10": 278,
+    "11": 46,
+    "13": 3,
+    "14": 78
+  }
+}

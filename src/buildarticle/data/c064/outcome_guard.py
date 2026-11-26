@@ -98,6 +98,11 @@ class OutcomeSource:
 
 REGISTRY: tuple[OutcomeSource, ...] = (
     OutcomeSource(
+        "g6_restricted", "tree", "data/processed/m1_1_c064_g6/restricted",
+        ("token labels", "reference", "student identifier"), "row_level",
+        "G6 project-training outcomes only",
+    ),
+    OutcomeSource(
         "m1_exercises_tree", "tree", M1_OUTCOME_TREES[0], ("y_exercise", "token labels"),
         "row_level", "all project splits x all provider partitions, all tracks (E1)",
     ),
@@ -409,12 +414,68 @@ def _audit_hook(event: str, args: tuple[Any, ...]) -> None:
     text = _path_arg(event, args)
     if text is None:
         return
+    if event == "open" and getattr(_G6_OPEN, "path", None) == normalise(text):
+        # Single, read-only, exact-path G6 opener below. Other threads and paths remain guarded.
+        mode = args[1] if len(args) > 1 else None
+        if mode == "r":
+            return
+    if event == "sqlite3.connect" and getattr(_G6_OPEN, "store", None) == normalise(text):
+        return
     reason = violation_of(text, Path(os.getcwd()))
     if reason is not None:
         _STATE.refused.append(f"{event}:{Path(text).name}")
         raise OutcomeAccessViolation(
             f"outcome audit hook refused {event} of {Path(text).name}: {reason}"
         )
+
+
+_G6_OPEN = threading.local()
+
+
+@contextlib.contextmanager
+def _g6_source_open(path: Path) -> Iterator[Any]:
+    """G6-only read of a fixed provider file; application-level, not OS isolation.
+
+    The caller must enforce event/student authorization before decoding outcomes. This
+    private grant is thread-local, limited to the open operation, and does not modify
+    normal guard decisions or the audit policy for any other file.
+    """
+    allowed = {
+        (ROOT / "datasets" / f"en_es.slam.20190204.{part}{suffix}").resolve()
+        for part in ("train", "dev", "test")
+        for suffix in (("",) if part == "train" else ("", ".key"))
+    }
+    resolved = path.resolve()
+    if resolved not in allowed:
+        raise OutcomeAccessViolation("G6 source is not an approved provider file")
+    if getattr(_G6_OPEN, "path", None) is not None:
+        raise OutcomeAccessViolation("nested G6 source grant")
+    _G6_OPEN.path = normalise(resolved)
+    try:
+        handle = resolved.open("rb")
+    finally:
+        _G6_OPEN.path = None
+    try:
+        yield handle
+    finally:
+        handle.close()
+
+
+@contextlib.contextmanager
+def _g6_store_connection(path: Path) -> Iterator[sqlite3.Connection]:
+    """Open only the G6 training projection in SQLite read-only mode."""
+    expected = (ROOT / "data/processed/m1_1_c064_g6/restricted/train_tokens_v1.sqlite3").resolve()
+    if path.resolve() != expected or getattr(_G6_OPEN, "store", None) is not None:
+        raise OutcomeAccessViolation("G6 store is not the approved training projection")
+    _G6_OPEN.store = normalise(expected)
+    try:
+        cx = sqlite3.connect(expected.as_uri() + "?mode=ro", uri=True)
+    finally:
+        _G6_OPEN.store = None
+    try:
+        yield cx
+    finally:
+        cx.close()
 
 
 def install_audit_hook() -> None:

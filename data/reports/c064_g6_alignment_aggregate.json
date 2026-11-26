@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "different_whitespace_normalized": 535638,
+    "distinct_prompt_reference_pairs": 6167,
+    "events": 535638,
+    "prompts": 5098,
+    "prompts_with_multiple_reference_sequences": 769
+  },
+  "interpretation": "Whitespace comparison is not linguistic alignment; reference is selected after response."
+}
