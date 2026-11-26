@@ -1,0 +1,15 @@
+{
+  "schema": "c064-g6-phase2-researcher-attestations-v1",
+  "note": "Account settings reported by the researcher from the TypeSafe dashboard; not observable by the API. Evidence record only; does not change any protocol fingerprint.",
+  "attestations": [
+    {
+      "date": "2026-11-26",
+      "provider": "TypeSafe",
+      "source": "researcher, dashboard inspection",
+      "query_sharing_for_model_improvement": "OFF (default; the only data-use setting in the platform)",
+      "zero_data_retention": "no dashboard setting found; retention follows TypeSafe default terms; researcher accepts this as sufficient",
+      "automatic_recharge": "not reported",
+      "jev_1_14_0_addressable": "not resolved (GET /v1/models lists only jev-latest, jev-preview)"
+    }
+  ]
+}

@@ -54,6 +54,15 @@ O projeto **não** é caracterizado como destilação. Nenhuma autorização exp
 
 A opção de dados do provedor como OFF segue a confirmação registrada no C0.6.4 Scale. Não foi reverificada hoje.
 
+**Atualização BLK-2 (pesquisador, 2026-11-26):**
+- No painel da TypeSafe, o compartilhamento de dados para melhoria de modelos está **desligado por padrão** e é a única configuração de uso de dados da plataforma.
+- Não existe opção de ZDR no painel. O pesquisador aceita a retenção padrão da TypeSafe como suficiente.
+- Registro: `data/manifests/c064_g6_phase2_researcher_attestations.json`.
+- Seguem pendentes:
+  - o modelo `jev-1.14.0` (parada pré-registrada);
+  - a aprovação do uso de créditos;
+  - a recarga automática, ainda não informada.
+
 ## 3. Amostra congelada (G6.3)
 
 - **Populações verificadas** contra o protocolo: erro `1842ab89…` (22.079 padrões); correto `da6029cd…` (7.434).
