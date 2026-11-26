@@ -25,3 +25,7 @@ Latest validation: full pytest 1626 passed (before two sampling tests were added
 ## Fechamento adicional
 
 A convenção de posição do ID foi verificada em todos os eventos; a reconciliação fonte/projeção não encontrou divergências em IDs, heads ou relações. Foram confirmados 11.310 eventos com alvo ausente e 1.699 com autociclo, sobrepostos em 105. O agrupamento independente reproduziu o inventário e o digest dos pares ordenados (hash de payload, multiplicidade): `daf80f01a7109e5cf2188b3416cad407e8e94bedcf3396121d3bdb8d28e52653`. O contrato atual mantém evidência de alinhamento ausente; futura evidência pode alterar as chaves. S0 teve menor Brier em 93,55% dos alunos e S1 em 6,28%; empates 0,17%. Documentos de relatório, QA, grafos, contratos e prontidão foram adicionados. O estado geral permanece PARCIAL enquanto todos os critérios originais não forem demonstrados.
+
+## Checkpoint de execução final
+
+Commit local de implementação: a60f722. Gates após as alterações: pytest 1.635 aprovados, Ruff aprovado, mypy strict 444 arquivos aprovado, uv lock --check aprovado. Um agente atingiu limite de uso durante a etapa do bundle. A varredura local foi iniciada mas interrompida antes de terminar; não há bundle verificado nem se deve alegar scan aprovado. Retomar com `uv run python scripts/g6_sanitized_bundle.py` e concluir os requisitos restantes; manter G6 Phase I PARCIAL. Estratificação final em `data/reports/c064_g6_event_strata_aggregate.json`. Sem push.
