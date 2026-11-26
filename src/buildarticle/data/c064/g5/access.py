@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from buildarticle.data.c064 import outcome_guard
 from buildarticle.data.c064.g5 import common as c
 
 EVENT_ALLOWLIST = (
@@ -45,6 +46,12 @@ def guard_path(path: Path) -> Path:
     s = str(path).replace("\\", "/").lower()
     if any(m in s for m in FORBIDDEN_FILES):
         raise BoundaryViolation(f"G5 may not open {path.name}")
+    # G5.2-R (researcher Gate 1): also refuse the M1 row-level outcome trees for every stage that
+    # uses this access layer (G5, G5.1-R, G5.1-R.1, G5.2-R). Additive: allowed paths are unchanged.
+    try:
+        outcome_guard.guard_c064_path(path)
+    except outcome_guard.OutcomeAccessViolation as exc:
+        raise BoundaryViolation(str(exc)) from exc
     return path
 
 

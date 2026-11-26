@@ -1,0 +1,259 @@
+{
+ "contract": {
+  "claims": {
+   "allowed": [
+    "custom SLAM-derived (SLAM 2018 en_es, es->en) student-disjoint longitudinal benchmark",
+    "prequential generalisation to previously unseen students over complete trajectories",
+    "no model was trained, tuned or selected on outcomes of project validation/test students"
+   ],
+   "not_allowed": [
+    "reproduction of, or numerical comparability with, the SLAM 2018 shared task",
+    "provider dev/test outcomes were never decoded by the project (M1 decoded all of them; G1 decoded those of project-train students)",
+    "the earlier decoding/storage of outcomes implies the protocol is leakage-free"
+   ]
+  },
+  "decision": {
+   "adr": "docs/adr/ADR-0022-c064-student-disjoint-longitudinal-benchmark.md",
+   "agent_recommendation": "C (B + provider strata + provider-train-only sensitivity run)",
+   "chosen": "B",
+   "date": "2026-11-26",
+   "gate": "Researcher Gate 1 (G5.2-R)",
+   "not_adopted_from_C": [
+    "mandatory provider-stratified reporting of validation/test metrics",
+    "pre-registered provider-train-only training-sensitivity run"
+   ],
+   "options_presented": [
+    "C (agent-recommended)",
+    "B",
+    "A1",
+    "Defer"
+   ],
+   "record": "data/processed/m1_1_c064_g52r/phase1/researcher_gate1_answer.txt"
+  },
+  "event_assignment_rule": "project_split(event) = split-v1 split of the event's student; every eligible event of a project-train student is a training event whatever its provider file",
+  "invariants": {
+   "I1_student_isolation": "every student and every person (group_key) belongs to exactly one project split; no project validation/test student becomes a training student; no student moves",
+   "I2_assignment_inputs": "the assignment depends only on IDs and strata (student_ref, track, group_key) and on (seed, fractions, tracks); it re-uses split-v1 and can be recomputed from its CSV",
+   "I3_temporal_causality": "within-student replay order = original_event_order (ascending); days must be non-decreasing along it; equal-days ties are flagged (days_tie_with_previous), never re-ordered; the provider order train -> dev -> test is respected",
+   "I4_stage_isolation_binding_rule": "binding for every future stage: global model training, preprocessing and normalisation statistics, vocabularies and any fitted transform use project-train students only; hyperparameter and model selection use project-validation students only; final evaluation uses project-test students only, after an authorised evaluation phase; no statistic computed on validation/test students feeds back into training, preprocessing or selection",
+   "I5_heldout_outcomes": "no outcome of project validation/test students is opened, decoded, counted or used before an authorised evaluation phase (G1 heldout_outcome_policy unchanged); no C0.6.4 stage reads the M1 row-level outcome trees (code guard buildarticle.data.c064.outcome_guard); no outcome processing beyond the G5.2-R scope is authorised",
+   "I6_population_b": "DEFERRED (no held-out-only prompt is annotated or processed)"
+  },
+  "outcome_access_audit": {
+   "artefact": "data/processed/m1_1_c064_g52r/phase1/sanitized/outcome_access_audit.json",
+   "requirement": "distinguish mere decoding/storage of outcomes from use in training, feature construction, eligibility decisions or model selection"
+  },
+  "partition_of_record": {
+   "adr": "ADR-0014",
+   "algorithm": "hash-largest-remainder v1",
+   "assignment_table_sha256": "c22f75dc82414032e8a4b5fce8bc5a465e43bac0f20df1d081a5e6e2261eecd5",
+   "csv_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+   "fractions": {
+    "test": 0.1,
+    "train": 0.7,
+    "validation": 0.2
+   },
+   "json_sha256": "429e318e6055a747625ed610e6f0462554257473971223412a5bda5d1f270388",
+   "name": "split-v1",
+   "parameters_sha256": "a23b66a4de2d929879765eeb1181dbc27a205989491f165e83ede2330763f15b",
+   "reuse": "the protocol re-uses split-v1 unchanged; no resplit, no student moved",
+   "seed": 20261119,
+   "track": "en_es",
+   "track_students_by_split": {
+    "test": 259,
+    "train": 1815,
+    "validation": 519
+   }
+  },
+  "policy": "B",
+  "policy_name": "Project-defined student-disjoint longitudinal benchmark",
+  "protocol_version": "c064-partition-protocol-v1",
+  "provider_partition": {
+   "field": "original_split",
+   "mandatory_stratified_reporting": false,
+   "may_be_reported_descriptively": true,
+   "provider_train_only_sensitivity_run": false,
+   "role": "provenance metadata",
+   "used_for_assignment": false,
+   "used_for_model_or_threshold_selection": false,
+   "values": [
+    "train",
+    "dev",
+    "test"
+   ]
+  },
+  "relation_to_prior_contracts": {
+   "ADR-0014": "unchanged; decision 1 ('all official partitions of a student follow the student; the official partition stays event metadata') is the rule this protocol implements",
+   "G1_section_9_3": {
+    "amendment_pt_BR": "Emenda G5.2-R (ADR-0022, 2026-11-26): \"Partições reservadas do provedor\" refere-se a estudantes cuja única presença está em arquivos reservados do provedor; no SLAM 2018 `en_es` não há tais estudantes (todos aparecem no arquivo `train` do provedor). A proibição aplica-se a estudantes: nenhum estudante de validação/teste do projeto pode ser reclassificado como treino e nenhum estudante muda de split. Os eventos dos arquivos `dev`/`test` do provedor de estudantes do treino do projeto são eventos de treino do `split-v1` (ADR-0014, decisão 1) e mantêm `original_split` como metadado de proveniência. Não se alega comparabilidade com o benchmark da competição SLAM 2018. Outcomes de validação/teste do projeto continuam inacessíveis fora de fase de avaliação autorizada.",
+    "kind": "amendment (interpretation), original text kept",
+    "original_sentence": "Não reclassificar como treino alunos de partições reservadas do provedor. Se conflito entre partições ou labels de treino indisponíveis, reportar bloqueio em vez de mover alunos ou preencher;"
+   },
+   "G2_section_11_1": "researcher decision (split-v1 effective protocol) formalised here",
+   "G5_section_20_1": "partition BLOCKED flag resolved by this protocol (Policy B)"
+  },
+  "rollback": "additive layer: rollback = record the v1 manifest as SUPERSEDED (sibling supersession record or a new protocol version; the write-once v1 file stays as history); no data restore is needed because split-v1 and the G1 artefacts are never modified",
+  "unit": "student (person = split-v1 group_key; all rows of one group in ONE split)"
+ },
+ "counts": {
+  "events_by_project_split": {
+   "test": 73921,
+   "train": 535638,
+   "validation": 147804
+  },
+  "provider_x_project": {
+   "cells": [
+    {
+     "events": 420950,
+     "match": true,
+     "project_split": "train",
+     "provider_split": "train",
+     "row_level_reverified": 420950,
+     "status": "OBSERVED_ROW_LEVEL_REVERIFIED"
+    },
+    {
+     "events": 58134,
+     "match": true,
+     "project_split": "train",
+     "provider_split": "dev",
+     "row_level_reverified": 58134,
+     "status": "OBSERVED_ROW_LEVEL_REVERIFIED"
+    },
+    {
+     "events": 56554,
+     "match": true,
+     "project_split": "train",
+     "provider_split": "test",
+     "row_level_reverified": 56554,
+     "status": "OBSERVED_ROW_LEVEL_REVERIFIED"
+    },
+    {
+     "events": 115925,
+     "project_split": "validation",
+     "provider_split": "train",
+     "status": "G1_MANIFEST_AGGREGATE"
+    },
+    {
+     "events": 15880,
+     "project_split": "validation",
+     "provider_split": "dev",
+     "status": "G1_MANIFEST_AGGREGATE"
+    },
+    {
+     "events": 15999,
+     "project_split": "validation",
+     "provider_split": "test",
+     "status": "G1_MANIFEST_AGGREGATE"
+    },
+    {
+     "events": 58225,
+     "project_split": "test",
+     "provider_split": "train",
+     "status": "G1_MANIFEST_AGGREGATE"
+    },
+    {
+     "events": 7809,
+     "project_split": "test",
+     "provider_split": "dev",
+     "status": "G1_MANIFEST_AGGREGATE"
+    },
+    {
+     "events": 7887,
+     "project_split": "test",
+     "provider_split": "test",
+     "status": "G1_MANIFEST_AGGREGATE"
+    }
+   ],
+   "events_by_project_split": {
+    "test": 73921,
+    "train": 535638,
+    "validation": 147804
+   },
+   "events_by_provider_split": {
+    "dev": 81823,
+    "test": 80440,
+    "train": 595100
+   },
+   "events_total": 757363
+  },
+  "sources": {
+   "events": "G1 manifest aggregates; project-train cells re-verified row-level",
+   "students": "split-v1.csv (en_es rows)"
+  },
+  "students_by_project_split": {
+   "test": 259,
+   "train": 1815,
+   "validation": 519
+  }
+ },
+ "operational": {
+  "generator": "buildarticle.data.c064.g52r.partition",
+  "git_head_at_build": "7f19ddbb101a6b6ccb7db4546ad0aa517adb8c0d"
+ },
+ "privacy": "no student_ref, group_key, student_id or event_id in this manifest",
+ "protocol_version": "c064-partition-protocol-v1",
+ "references": {
+  "adr": [
+   "ADR-0014",
+   "ADR-0022"
+  ],
+  "g1_manifest": {
+   "file_sha256": "8a6057825d4f3c2c0da9f445918ff22fca6de6cdf7607d856a785e4e866fff87",
+   "path": "data/manifests/c064_g1_selection_manifest.json",
+   "semantic_fingerprint": "5942a942bd78fc4e3c40ec4e2f26089ad8d44af7fe197bf97c6b5723cd15ead3",
+   "semantic_fingerprint_recomputed": "5942a942bd78fc4e3c40ec4e2f26089ad8d44af7fe197bf97c6b5723cd15ead3",
+   "split_contract_version": "split-v1"
+  },
+  "split_v1": {
+   "assignment_table_sha256": "c22f75dc82414032e8a4b5fce8bc5a465e43bac0f20df1d081a5e6e2261eecd5",
+   "csv_path": "data/manifests/split-v1.csv",
+   "csv_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+   "fractions": {
+    "test": 0.1,
+    "train": 0.7,
+    "validation": 0.2
+   },
+   "json_path": "data/manifests/split-v1.json",
+   "json_sha256": "429e318e6055a747625ed610e6f0462554257473971223412a5bda5d1f270388",
+   "parameters_sha256": "a23b66a4de2d929879765eeb1181dbc27a205989491f165e83ede2330763f15b",
+   "seed": 20261119
+  }
+ },
+ "researcher_decision": {
+  "date": "2026-11-26",
+  "gate": "Researcher Gate 1 (G5.2-R)",
+  "path": "data/processed/m1_1_c064_g52r/phase1/researcher_gate1_answer.txt",
+  "policy": "B",
+  "sha256": "d2624463b147a52b223b2492e8e3b3735fad95fadfa905595fddaaaa05b3e287",
+  "verification": "subject to independent verification of the invariants (G5.2-R QA)"
+ },
+ "restricted_table": {
+  "columns": [
+   "event_id",
+   "student_ref",
+   "project_split",
+   "provider_split",
+   "replay_order"
+  ],
+  "git_tracked": false,
+  "gzip": {
+   "compresslevel": 9,
+   "filename": "",
+   "mtime": 0
+  },
+  "path": "data/processed/m1_1_c064_g52r/phase2/restricted/training_event_partition_v1.csv.gz",
+  "replay_order": "1-based rank within student by original_event_order",
+  "rows": 535638,
+  "scope": "project-train students only (held-out rows are not materialised)",
+  "sha256": "84f383e59b2d8b5ae7ecd472a18a00a31a4061d80e44af78eddcaac123280b90",
+  "student_ref": "split-v1 student_ref = sha256('buildarticle.split.student.v1|' + student_id)[:32] (as carried by the G1 events file); no raw student_id",
+  "uncompressed_sha256": "655e9e0f92f0268d196c03394409bfb510df793d8112c6887b68b640dc165e47"
+ },
+ "schema": "c064-g52r-partition-protocol-manifest-v1",
+ "semantic_fingerprint": {
+  "algorithm": "sha256",
+  "value": "82fa25f58cdb7f76ed4d20d878e050544813ac57f4e867551fdbacab52aa8e7d"
+ },
+ "semantic_fingerprint_serialization": "sha256 over UTF-8 json.dumps(manifest without ['semantic_fingerprint', 'operational'], sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)",
+ "status": "APPROVED_POLICY_B"
+}

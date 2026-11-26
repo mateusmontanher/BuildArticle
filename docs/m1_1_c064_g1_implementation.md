@@ -47,3 +47,31 @@ python -m buildarticle.data.c064.g1.bundle --root . --final-commit <hash>
   qualquer artefato (teste dedicado).
 * O commit de implementação é registrado no manifesto (campo operacional, fora do fingerprint); o commit final do pacote vai no
   `manifest.json` do ZIP (metadado pós-commit).
+
+## Emenda G5.2-R (ADR-0022)
+
+Decisão do pesquisador no Gate 1 do G5.2-R (2026-11-26): **Política B**, benchmark longitudinal disjunto por estudante definido
+pelo projeto ([ADR-0022](adr/ADR-0022-c064-student-disjoint-longitudinal-benchmark.md); registro literal em
+`data/processed/m1_1_c064_g52r/phase1/researcher_gate1_answer.txt`). Nada do G1 foi alterado: manifesto `g1-selection-v1`
+(fingerprint semântico `5942a942…`), `split-v1` e artefatos continuam byte a byte idênticos.
+
+Frase original da seção 9.3 do contrato G1 (mantida; **superada em interpretação em 2026-11-26**):
+
+> Não reclassificar como treino alunos de partições reservadas do provedor. Se conflito entre partições ou labels de treino
+> indisponíveis, reportar bloqueio em vez de mover alunos ou preencher;
+
+Texto da emenda:
+
+> **Emenda G5.2-R (ADR-0022, 2026-11-26):** "Partições reservadas do provedor" refere-se a estudantes cuja única presença está
+> em arquivos reservados do provedor; no SLAM 2018 `en_es` não há tais estudantes (todos aparecem no arquivo `train` do
+> provedor). A proibição aplica-se a estudantes: nenhum estudante de validação/teste do projeto pode ser reclassificado como
+> treino e nenhum estudante muda de split. Os eventos dos arquivos `dev`/`test` do provedor de estudantes do treino do projeto
+> são eventos de treino do `split-v1` (ADR-0014, decisão 1) e mantêm `original_split` como metadado de proveniência. Não se
+> alega comparabilidade com o benchmark da competição SLAM 2018. Outcomes de validação/teste do projeto continuam
+> inacessíveis fora de fase de avaliação autorizada.
+
+Implementação: protocolo `c064-partition-protocol-v1` (`src/buildarticle/data/c064/g52r/partition.py`, manifesto
+`data/manifests/c064_g52r_partition_protocol_v1.json`, status `APPROVED_POLICY_B`). A partição do provedor não define
+estratos obrigatórios nem rodada de sensibilidade (a Política C, recomendada pelo agente, não foi adotada). A guarda
+`buildarticle.data.c064.outcome_guard` impede qualquer etapa C0.6.4 posterior ao G1 de ler os arquivos de outcome do M1
+(`data/interim/slam/exercises`, `data/processed/slam/events`).

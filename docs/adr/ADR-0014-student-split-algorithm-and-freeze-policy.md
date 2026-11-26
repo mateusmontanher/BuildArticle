@@ -75,3 +75,14 @@ re-encoding of the raw pseudonymous user id (ADR-0011).
 
 Spec 6, 11.2; roadmap M1 deliverable 4 and DoD; `docs/assumptions.md` A-20; ADR-0008, ADR-0009,
 ADR-0011.
+
+## Amendments
+
+- 2026-11-26 (C0.6.4 G5.2-R, researcher Gate 1): clarified for C0.6.4 by
+  [ADR-0022](ADR-0022-c064-student-disjoint-longitudinal-benchmark.md). `split-v1` is unchanged and
+  is the primary and only experimental partition of C0.6.4 (Policy B); decision 1 is confirmed: the
+  provider `dev`/`test` events of project-train students are training events and the provider
+  partition (`original_split`) is provenance metadata, never used for assignment, with no mandatory
+  stratified reporting or sensitivity run. ADR-0022 also amends the interpretation of G1 contract
+  section 9.3 and records protocol `c064-partition-protocol-v1`
+  (`data/manifests/c064_g52r_partition_protocol_v1.json`).

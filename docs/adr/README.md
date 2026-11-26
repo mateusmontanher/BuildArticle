@@ -30,6 +30,7 @@ during M0, not research findings. See `docs/assumptions.md`.
 | [ADR-0018](ADR-0018-c06-direct-llm-labeling.md) | C0.6 direct LLM labeling (Haiku under Sonnet), independent of Jev | Provisional candidate (M1.1 C0.6), no human gold |
 | [ADR-0019](ADR-0019-c061-hybrid-labeling.md) | C0.6.1 hybrid labeling: Haiku + Jev V3 verifier + Sonnet adjudication | Provisional candidate (M1.1 C0.6.1), no human gold, paid Jev pending |
 | [ADR-0020](ADR-0020-c062-jev-census-and-ensemble-benchmark.md) | C0.6.2 authorized Jev V3 census and offline Haiku + Jev ensemble benchmark | Provisional candidate (M1.1 C0.6.2), inconclusive, no human gold |
+| [ADR-0022](ADR-0022-c064-student-disjoint-longitudinal-benchmark.md) | C0.6.4 student-disjoint longitudinal benchmark; provider partitions as provenance metadata (amends G1 section 9.3, clarifies ADR-0014) | Accepted (G5.2-R, researcher Gate 1, 2026-11-26) |
 
 Statuses in use: Proposed, Accepted (M0), Superseded. Keep the Decision and Consequences sections
 aligned with `docs/schemas.md` and `configs/default.toml`.

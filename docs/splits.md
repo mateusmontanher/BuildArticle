@@ -163,6 +163,9 @@ tracks have incomplete histories.
   SLAM results needs the official protocol, not this split.
 - Small strata (under about 10 groups) can leave a split empty; the real strata have more than a
   thousand groups.
+- C0.6.4 (2026-11-26): [ADR-0022](adr/ADR-0022-c064-student-disjoint-longitudinal-benchmark.md)
+  keeps `split-v1` unchanged as the only partition of the C0.6.4 benchmark (Policy B); the provider
+  partition stays provenance metadata (protocol `c064-partition-protocol-v1`).
 
 ## 8. Commands and the real run (frozen `v1`)
 
