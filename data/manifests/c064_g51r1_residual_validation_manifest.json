@@ -1,0 +1,437 @@
+{
+ "adjudication": {
+  "adjudication_fingerprint": "f4e236e456e229cbfb96e89f2413a9d6e26fd83f4a097e1a6b5fcc0e2c2592fa",
+  "calibration": {
+   "SLAM": {
+    "by_kind": {
+     "ambiguous": {
+      "decisions": {
+       "AMBIGUOUS": 3
+      },
+      "failures": 0,
+      "lenient_pass": 3,
+      "n": 3,
+      "strict_pass": 3
+     },
+     "hard_negative": {
+      "decisions": {
+       "NOT_SUPPORTED": 4
+      },
+      "failures": 0,
+      "lenient_pass": 4,
+      "n": 4,
+      "strict_pass": 4
+     },
+     "hard_positive": {
+      "decisions": {
+       "SUPPORTED": 3
+      },
+      "failures": 0,
+      "lenient_pass": 3,
+      "n": 3,
+      "strict_pass": 3
+     }
+    },
+    "calibration_gate": "PASS"
+   },
+   "STAPLE": {
+    "by_kind": {
+     "ambiguous": {
+      "decisions": {
+       "AMBIGUOUS": 1,
+       "NOT_SUPPORTED": 2
+      },
+      "failures": 0,
+      "lenient_pass": 3,
+      "n": 3,
+      "strict_pass": 1
+     },
+     "hard_negative": {
+      "decisions": {
+       "NOT_SUPPORTED": 4
+      },
+      "failures": 0,
+      "lenient_pass": 4,
+      "n": 4,
+      "strict_pass": 4
+     },
+     "hard_positive": {
+      "decisions": {
+       "SUPPORTED": 3
+      },
+      "failures": 0,
+      "lenient_pass": 3,
+      "n": 3,
+      "strict_pass": 3
+     }
+    },
+    "calibration_gate": "PASS"
+   }
+  },
+  "group_a_approved": {
+   "SLAM": 7,
+   "STAPLE": 1
+  },
+  "group_a_counts": {
+   "SLAM": {
+    "ALREADY_CORRECT": 8,
+    "AMBIGUOUS": 1,
+    "CONFIRMED_OMISSION": 7
+   },
+   "STAPLE": {
+    "ALREADY_CORRECT": 2,
+    "CONFIRMED_OMISSION": 1
+   }
+  },
+  "group_b": {
+   "SLAM": {
+    "agreement": 1.0,
+    "disputed": 0,
+    "n": 15,
+    "supported": 15,
+    "systematic_disagreement": false,
+    "unresolved": 0
+   },
+   "STAPLE": {
+    "agreement": 1.0,
+    "disputed": 0,
+    "n": 15,
+    "supported": 15,
+    "systematic_disagreement": false,
+    "unresolved": 0
+   }
+  },
+  "methodological_warnings": {
+   "SLAM": [],
+   "STAPLE": []
+  },
+  "rules_fingerprint": "117d59eb8a52a3abb7b09dd86c8c39bcb9457780bb0a9174b7a5c1a7231b3b35",
+  "rules_version": "c064-g51r1-adjudication-rules-v1"
+ },
+ "authorisations": {
+  "promotion_authorisation_record": {
+   "recorded_at": "2026-11-26T00:27:54+00:00",
+   "source": "Researcher answer in the G5.1-R.1 execution conversation (2026-11-25) to explicit AskUserQuestion authorisation questions asked after the case manifest was frozen (958d5ca6); G5.1-R authorisations were not treated as covering this gate",
+   "status": "RECORDED"
+  },
+  "review_authorisation_record": {
+   "recorded_at": "2026-11-26T00:27:54+00:00",
+   "source": "Researcher answer in the G5.1-R.1 execution conversation (2026-11-25) to explicit AskUserQuestion authorisation questions asked after the case manifest was frozen (958d5ca6); G5.1-R authorisations were not treated as covering this gate",
+   "status": "RECORDED"
+  }
+ },
+ "case_manifest": {
+  "candidate_manifest_fingerprint": "2061b222fff262a36e929c8da0e430f040ac624a938c741fce74c53d580a578c",
+  "fingerprint": "958d5ca62d55137614fb74edf728561000bb5c4c8c00171e9e2d71864e7f8108",
+  "group_b": {
+   "population": {
+    "SLAM": 28,
+    "STAPLE": 108
+   },
+   "procedure": "per corpus sorted by correction_id; one random.Random(seed): sample(STAPLE,15) then sample(SLAM,15)",
+   "sample_fingerprint": "0db2b8f9622e3be91cbcac71ee43411fbc24a62d61a197683238286ec9d727d3",
+   "seed": 20261125
+  },
+  "group_c": {
+   "by_stratum_kind": {
+    "SLAM": {
+     "ambiguous": 3,
+     "hard_negative": 4,
+     "hard_positive": 3
+    },
+    "STAPLE": {
+     "ambiguous": 3,
+     "hard_negative": 4,
+     "hard_positive": 3
+    }
+   },
+   "controls_fingerprint": "d313759a99fbc5071b10e14c65da41be9717220ab7c2f30f1d6ee86a87203e60",
+   "provenance": "constructed by the executing agent (Claude) from the frozen v2.1 definitions; expected interpretations recorded before review; not human-validated ground truth"
+  },
+  "reproduction": {
+   "D1": {
+    "added_since_g51r": 0,
+    "by_kind": {
+     "vbz_3sg_present": 3
+    },
+    "current_state_flagged": 3,
+    "dropped_explained_by_g51r_correction": 0,
+    "dropped_since_g51r": 0,
+    "pre_g51r_pool_key_hash_matches_g51r": true,
+    "pre_g51r_state_flagged": 3,
+    "reported_by_g51r": 3,
+    "reproduces_reported_count": true
+   },
+   "D2": {
+    "added_since_g51r": 0,
+    "by_kind": {
+     "verb_2sg": 16
+    },
+    "current_state_flagged": 16,
+    "dropped_explained_by_g51r_correction": 1,
+    "dropped_since_g51r": 1,
+    "pre_g51r_pool_key_hash_matches_g51r": true,
+    "pre_g51r_state_flagged": 17,
+    "reported_by_g51r": 17,
+    "reproduces_reported_count": false
+   }
+  },
+  "unique_cases": 69
+ },
+ "correction_manifest_fingerprint": "083c2ac50bf73914d5452b6c91f7dc1859f989e503c7b4e869127f28c4a6d0d6",
+ "cross_family_validation": false,
+ "dry_run": {
+  "checks": {
+   "changed_prompts_equal_manifest_prompts": true,
+   "every_change_equals_manifest": true,
+   "idempotent_second_apply": true,
+   "only_investigated_subject_added": true,
+   "rollback_to_pre_g51r1_equals_production": true,
+   "rollback_to_pre_g51r_still_valid": true,
+   "store_reconcile_A1": true,
+   "store_reconcile_A2": true,
+   "unchanged_records_identical": true,
+   "unrelated_subject_evidence_preserved": true,
+   "validation_after_apply_all_already_applied": true,
+   "validation_before_apply_all_pending": true
+  },
+  "diff_fingerprint": "571240909b4582c9226c37a8556526b07e1f7a9bf65cb3f36a83150e6534fbd8"
+ },
+ "independent_qa": {
+  "dry_run": {
+   "checks": 16,
+   "failed": [],
+   "result": "PASS"
+  },
+  "post_promotion": {
+   "checks": 17,
+   "failed": [],
+   "result": "PASS"
+  }
+ },
+ "post_audit": {
+  "annotation_state": {
+   "after": {
+    "A1": {
+     "prompts": 5098,
+     "record_fingerprint": "ae0485ab0bdb2ae2a1e9068886617a1e1a422cab400baa80d4c66e184dcd073e",
+     "subject_set_fingerprint": "a204078ca849d3ccff75edc94deb73fbc72f50c42be33807ce3df80627cd1a85"
+    },
+    "A2": {
+     "prompts": 5000,
+     "record_fingerprint": "0fb13b65eff83958beadd3a5f0951270b8f851bb62432a70a5e57b0a0284272c",
+     "subject_set_fingerprint": "69e7e47c08b1fb550f96231e3370b7517eb947e350c8fa50487edc7d4238c59a"
+    },
+    "record_revisions": 145
+   },
+   "before": {
+    "A1": {
+     "prompts": 5098,
+     "record_fingerprint": "4c0e2df221f866f7c0a08a8e8c9e6777149ff40ef86e20b08c863aef4e4672aa",
+     "subject_set_fingerprint": "da8a07c0ecd9b39ccad4b80221ad562422f657c08318111cafa82b4e8142dabe"
+    },
+    "A2": {
+     "prompts": 5000,
+     "record_fingerprint": "e3f50461359186d2e99ceccecc46b0d6a34437a47882464628b044703c87cf14",
+     "subject_set_fingerprint": "7b9620b5e8301cc1bd01ff9e62c011e063c675cfb3185bbc876e09ec4089da73"
+    },
+    "record_revisions": 137
+   }
+  },
+  "changed_subjects": [
+   {
+    "corpus": "SLAM",
+    "events_after": 37267,
+    "events_before": 37180,
+    "events_delta": 87,
+    "items_after": 1091,
+    "items_before": 1075,
+    "items_delta": 16,
+    "prompts_after": 597,
+    "prompts_before": 590,
+    "prompts_delta": 7,
+    "students_after": 1814,
+    "students_before": 1814,
+    "students_delta": 0,
+    "subject_id": "pronouns.formal_informal_address"
+   },
+   {
+    "corpus": "STAPLE",
+    "items_after": 2350,
+    "items_before": 2349,
+    "items_delta": 1,
+    "prompts_after": 2350,
+    "prompts_before": 2349,
+    "prompts_delta": 1,
+    "subject_id": "verb_forms.person_number_agreement"
+   }
+  ],
+  "semantic_status": {
+   "pronouns.formal_informal_address@SLAM": {
+    "basis": {
+     "calibration_gate": "PASS",
+     "control_failures": 0,
+     "methodological_warnings": [],
+     "residual_applied": 7,
+     "residual_candidates": 16,
+     "residual_confirmed_omissions": 7,
+     "residual_unresolved": 1,
+     "sampled_corrections_upheld": "15/15"
+    },
+    "limitations": [
+     "reviewer is the same model (Sonnet) as the G5.1-R reviewer: Group-B agreement measures same-model consistency, not independent cross-model or human validation",
+     "residual discovery used one spaCy-sm morphological heuristic; prompts that neither the G5/G5.1-R regex nor this heuristic retrieve were never reviewed, so corpus-wide omission rates are unknown",
+     "controls were constructed by the executing agent and are not human-validated ground truth",
+     "Group-B agreement estimates agreement within the corrected population only"
+    ],
+    "operational_eligibility_status_changed": false,
+    "previous_flag": "SEMANTIC_REVIEW_REQUIRED (G5)",
+    "recommendation": "TARGETED_REMEDIATION_VERIFIED_WITH_RESIDUAL_LIMITATIONS; RESEARCHER_ADJUDICATION_REQUIRED for 1 unresolved residual case(s)"
+   },
+   "verb_forms.person_number_agreement@STAPLE": {
+    "basis": {
+     "calibration_gate": "PASS",
+     "control_failures": 0,
+     "methodological_warnings": [],
+     "residual_applied": 1,
+     "residual_candidates": 3,
+     "residual_confirmed_omissions": 1,
+     "residual_unresolved": 0,
+     "sampled_corrections_upheld": "15/15"
+    },
+    "limitations": [
+     "reviewer is the same model (Sonnet) as the G5.1-R reviewer: Group-B agreement measures same-model consistency, not independent cross-model or human validation",
+     "residual discovery used one spaCy-sm morphological heuristic; prompts that neither the G5/G5.1-R regex nor this heuristic retrieve were never reviewed, so corpus-wide omission rates are unknown",
+     "controls were constructed by the executing agent and are not human-validated ground truth",
+     "Group-B agreement estimates agreement within the corrected population only"
+    ],
+    "operational_eligibility_status_changed": false,
+    "previous_flag": "SEMANTIC_REVIEW_REQUIRED (G5)",
+    "recommendation": "TARGETED_REMEDIATION_VERIFIED_WITH_RESIDUAL_LIMITATIONS"
+   }
+  },
+  "stale_register": {
+   "added_by_g51r1": 9,
+   "rows": 55,
+   "stale": 41
+  },
+  "statistics_fingerprint": "f33a72bfa9400cc9d890e7f522bcd7742cd8fee6e5844ee76608cf8b27ce2e67"
+ },
+ "promotion": {
+  "apply": {
+   "outcomes": {
+    "applied": 8
+   },
+   "prompts": 8
+  },
+  "checks": {
+   "production_equal_to_snapshot_before_promotion": true,
+   "production_records_equal_dry_run_records": true,
+   "promotion_diff_equals_dry_run_diff": true,
+   "rollback_to_pre_g51r1_equals_snapshot": true,
+   "unchanged_records_identical": true,
+   "validation_all_pending_before_promotion": true
+  },
+  "diff_fingerprint": "571240909b4582c9226c37a8556526b07e1f7a9bf65cb3f36a83150e6534fbd8",
+  "promoted_at": "2026-11-26T00:37:18+00:00",
+  "status": "PROMOTED"
+ },
+ "protocol_version": "c064-g51r1-residual-protocol-v1",
+ "quality_gates": {
+  "mypy": {
+   "exit": 0,
+   "summary": "Success: no issues found in 393 source files"
+  },
+  "pytest": {
+   "exit": 0,
+   "summary": "1448 passed in 89.01s (0:01:29)"
+  },
+  "ruff": {
+   "exit": 0,
+   "summary": "All checks passed!"
+  },
+  "uv_lock": {
+   "exit": 0,
+   "summary": "Resolved 60 packages in 521ms"
+  }
+ },
+ "remaining": {
+  "G1_partition_conflict": "UNRESOLVED",
+  "G5.2-R": "NOT_STARTED",
+  "G6": "NOT_STARTED",
+  "eligibility_policy": "PROPOSED_NOT_FROZEN",
+  "population_B": "DEFERRED"
+ },
+ "review": {
+  "batches": [
+   "G51R1-EN-P01",
+   "G51R1-EN-P02",
+   "G51R1-ES-P01",
+   "G51R1-ES-P02"
+  ],
+  "outputs": 69,
+  "paid_api_usd": 0.0,
+  "retries": 0
+ },
+ "reviewer": "sonnet (native Claude Code Agent tool, model=sonnet; same model as the G5.1-R reviewer)",
+ "schema": "c064-g51r1-residual-validation-manifest-v1",
+ "sqlite": {
+  "final_physical_sha256": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303",
+  "historical": [
+   {
+    "label": "pre-G5.1-R production (G5 reference)",
+    "meaning": "whole-file hash after a checkpoint, before G5.1-R promotion",
+    "sha256": "4b996cbb0023aa309f8983a01620523d58fa4a924bddf7b390cf927392ec132d",
+    "source": "data/processed/m1_1_c064_g51r/sanitized/promotion_report.json:store_sha256_before"
+   },
+   {
+    "label": "G5.1-R promotion time",
+    "meaning": "whole-file hash taken inside the promote command right after apply + checkpoint",
+    "sha256": "b65a32a108c133cbf6b9d497275f15c43b6d6af2c2e9bad72e8e0c76c5639f4c",
+    "source": "data/processed/m1_1_c064_g51r/sanitized/promotion_report.json:store_sha256_after"
+   },
+   {
+    "label": "G5.1-R post-audit",
+    "meaning": "whole-file hash after a later checkpoint in the post-audit command",
+    "sha256": "69b1de2b7c5b95c6b7ccc97a18165e5bfc1062915f289e2d891d6cff9dfb38c6",
+    "source": "data/processed/m1_1_c064_g51r/sanitized/post_remediation_audit.json:store_file.production_store_file_sha256_checkpointed"
+   }
+  ],
+  "logical": {
+   "A1": {
+    "prompts": 5098,
+    "record_fingerprint": "ae0485ab0bdb2ae2a1e9068886617a1e1a422cab400baa80d4c66e184dcd073e",
+    "subject_set_fingerprint": "a204078ca849d3ccff75edc94deb73fbc72f50c42be33807ce3df80627cd1a85"
+   },
+   "A2": {
+    "prompts": 5000,
+    "record_fingerprint": "0fb13b65eff83958beadd3a5f0951270b8f851bb62432a70a5e57b0a0284272c",
+    "subject_set_fingerprint": "69e7e47c08b1fb550f96231e3370b7517eb947e350c8fa50487edc7d4238c59a"
+   },
+   "database_logical_fingerprint": "38bc173b3b537be87708935cdd08c03d044118ced6adff39f1d615f3b4d2e928",
+   "record_revisions": 145
+  },
+  "pre_g51r1_snapshot_sha256": "062b3cfa7ba559182ce2ef188897f15251b8eca1df13c767027d177ab93384a1",
+  "reconciliation_conclusion": "The difference is physical, not logical: whole-file SQLite hashes depend on page layout, header counters and WAL checkpoint timing, so a committed write that leaves the annotation content unchanged (or frames checkpointed after the hash) yields a new file hash. The exact write between 23:38:48Z and 23:39:05Z cannot be reconstructed because that file state no longer exists; b65a32a1 and 69b1de2b are kept as historical values of their moments and are not verification references. The references are the logical fingerprints plus the final whole-file hash taken after a verified stable checkpoint (busy=0, log fully checkpointed, WAL truncated to 0 bytes, identical hash on two reads).",
+  "stable_checkpoint": {
+   "checkpoint": {
+    "busy": 0,
+    "checkpointed": 0,
+    "log": 0
+   },
+   "journal_mode": "wal",
+   "sha256": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303",
+   "sha256_read_1": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303",
+   "sha256_read_2": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303",
+   "stable": true,
+   "wal_bytes_after": null,
+   "wal_bytes_before": 0
+  }
+ },
+ "status": "COMPLETE",
+ "taxonomy": {
+  "sha256": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081",
+  "unchanged": true,
+  "version": "c064-shared-es-en-v2.1"
+ }
+}
