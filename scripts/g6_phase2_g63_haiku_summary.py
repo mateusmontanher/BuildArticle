@@ -12,7 +12,6 @@ import json
 import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 RESTRICTED = ROOT / "data/processed/m1_1_c064_g6/restricted/g63"
