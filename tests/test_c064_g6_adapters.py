@@ -439,6 +439,20 @@ def test_jev_decode_argmax_to_error_supported() -> None:
     assert to_attribution_result(request, output, model_provenance="jev")
 
 
+def test_jev_alias_accepts_only_listed_echoes() -> None:
+    request = make_request()
+    body = ad.jev_request(make_payload(request), salt="s", model="jev-latest")
+    accepted = frozenset({"jev-latest", "jev-1.14.0"})
+    for echo in accepted:
+        raw = jev_reply(body, model=echo)
+        ad.decode_jev(raw, body, request=request, accepted_reply_models=accepted)
+    with pytest.raises(ad.AdapterFailure, match="model_mismatch"):
+        ad.decode_jev(jev_reply(body, model="jev-1.15.0"), body, request=request,
+                      accepted_reply_models=accepted)
+    with pytest.raises(ad.AdapterFailure, match="model_mismatch"):
+        ad.decode_jev(jev_reply(body, model="jev-1.14.0"), body, request=request)
+
+
 def test_jev_ambiguity_floor_and_forced_insufficient_evidence() -> None:
     request = make_request()
     body = ad.jev_request(make_payload(request), salt="s")

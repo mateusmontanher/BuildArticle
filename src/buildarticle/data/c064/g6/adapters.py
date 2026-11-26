@@ -483,12 +483,17 @@ class _Reply(BaseModel):
 _REPLY = TypeAdapter(_Reply)
 
 
-def _parse_reply(reply_body: bytes, questions: Mapping[str, Any], model: str) -> _Reply:
+def _parse_reply(
+    reply_body: bytes,
+    questions: Mapping[str, Any],
+    model: str,
+    accepted_models: frozenset[str] | None = None,
+) -> _Reply:
     try:
         reply = _REPLY.validate_json(reply_body)
     except ValidationError:
         raise AdapterFailure("invalid_response") from None
-    if reply.model != model:
+    if reply.model not in (accepted_models or frozenset({model})):
         raise AdapterFailure("model_mismatch", reply.model)
     if set(reply.answers) != set(questions):
         raise AdapterFailure("unexpected_question_ids")
@@ -624,8 +629,13 @@ def decode_jev(
     *,
     request: AttributionInput,
     ambiguity_floor: float = JEV_DEFAULT_AMBIGUITY_FLOOR,
+    accepted_reply_models: frozenset[str] | None = None,
 ) -> ClassifierOutput:
-    """Normalize a System One reply into the common contract (validated before return)."""
+    """Normalize a System One reply into the common contract (validated before return).
+
+    ``accepted_reply_models`` (protocol V3.2) lists the model strings a reply may echo when the
+    request names an alias; by default the reply must echo the requested model exactly.
+    """
     if not 0 <= ambiguity_floor <= 1:
         raise ValueError("ambiguity floor must be a probability")
     try:
@@ -646,7 +656,7 @@ def decode_jev(
     }
     if set(questions) != expected:
         raise AdapterFailure("request_mismatch", "request body does not match the request")
-    reply = _parse_reply(reply_body, questions, model)
+    reply = _parse_reply(reply_body, questions, model, accepted_reply_models)
     detectors = {
         str(s["subject_id"]): tuple(int(p) for p in s.get("detector_positions", ()))
         for s in state.get("candidate_subjects", ())

@@ -8,8 +8,8 @@
       "source": "researcher, dashboard inspection",
       "query_sharing_for_model_improvement": "OFF (default; the only data-use setting in the platform)",
       "zero_data_retention": "no dashboard setting found; retention follows TypeSafe default terms; researcher accepts this as sufficient",
-      "automatic_recharge": "not reported",
-      "jev_1_14_0_addressable": "not resolved (GET /v1/models lists only jev-latest, jev-preview)"
+      "automatic_recharge": "OFF (researcher, 2026-11-26)",
+      "jev_1_14_0_addressable": "not used: researcher approved option B (alias jev-latest + echo check); TypeSafe credit use approved"
     }
   ]
 }
