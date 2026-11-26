@@ -1,0 +1,488 @@
+{
+  "fingerprint": "e754b3b41a36e8f2d9fef551dc1d59093dad2d073677b4e8fdb3651da7229f39",
+  "protocol": {
+    "protocol_id": "g6.3-pilot-protocol-v3-execution",
+    "status": "METHODOLOGY_APPROVED_AS_V2; EXECUTION_CONDITIONS_V3 per researcher decision 2026-11-26; Jev arm HALTED_PRECONDITION; adjudication waits for both arms",
+    "baseline": {
+      "phase1_commit": "e81026a",
+      "baseline_integrity": "PASS 38/38",
+      "bundle_v3_sha256": "3534fbe35bf50690fe8f939826f0cd93952a53313c98870d2fea52b978c2b202",
+      "store_logical_sha256": "6ed4f9b25f4ba3a4deb0f828fd908ee8f29d27624962d3d9e640bb9946b52938",
+      "annotation_store_physical_sha256": "c9af18ea61b90636ade58c65c527ffdf222f2586ba052b2b9848a405cf044303",
+      "population_fingerprint": "1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1",
+      "eligibility_fingerprint": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+      "taxonomy_sha256_lf": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081"
+    },
+    "populations": {
+      "error_patterns": {
+        "fingerprint": "1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1",
+        "patterns": 22079,
+        "events": 134980,
+        "probability_strata": 18,
+        "directed_strata": 9
+      },
+      "correct_patterns": {
+        "fingerprint": "da6029cdbbd356bc67429d7545139ba77e02b79e5686a20eb82befb999d760c3",
+        "patterns": 7434,
+        "events": 387754,
+        "probability_strata": [
+          "reverse_tap|labels=0",
+          "reverse_tap|labels=1",
+          "reverse_tap|labels=2+",
+          "reverse_translate|labels=0",
+          "reverse_translate|labels=1",
+          "reverse_translate|labels=2+"
+        ]
+      }
+    },
+    "sampling": {
+      "seed": "g6.3-pilot-seed-31ace6106f4f166bb5458b1698da9ab1",
+      "seed_origin": "secrets.token_hex(16), generated 2026-11-26 before any inference",
+      "split": "hash split by pattern fingerprint (pilot.sample), audit fraction 1/2, development and audit disjoint by construction",
+      "allocation_rule": "n_h proportional to sqrt(events_h); floor min(minimum, N_h); cap N_h; largest remainder, ties by stratum name",
+      "probability_sizes": {
+        "audit|correct|reverse_tap|labels=0": 6,
+        "audit|correct|reverse_tap|labels=1": 11,
+        "audit|correct|reverse_tap|labels=2+": 16,
+        "audit|correct|reverse_translate|labels=0": 4,
+        "audit|correct|reverse_translate|labels=1": 7,
+        "audit|correct|reverse_translate|labels=2+": 16,
+        "audit|error|reverse_tap|labels=0|errors=1": 5,
+        "audit|error|reverse_tap|labels=0|errors=2": 4,
+        "audit|error|reverse_tap|labels=0|errors=3+": 2,
+        "audit|error|reverse_tap|labels=1|errors=1": 12,
+        "audit|error|reverse_tap|labels=1|errors=2": 4,
+        "audit|error|reverse_tap|labels=1|errors=3+": 4,
+        "audit|error|reverse_tap|labels=2+|errors=1": 20,
+        "audit|error|reverse_tap|labels=2+|errors=2": 6,
+        "audit|error|reverse_tap|labels=2+|errors=3+": 4,
+        "audit|error|reverse_translate|labels=0|errors=1": 10,
+        "audit|error|reverse_translate|labels=0|errors=2": 5,
+        "audit|error|reverse_translate|labels=0|errors=3+": 4,
+        "audit|error|reverse_translate|labels=1|errors=1": 16,
+        "audit|error|reverse_translate|labels=1|errors=2": 7,
+        "audit|error|reverse_translate|labels=1|errors=3+": 4,
+        "audit|error|reverse_translate|labels=2+|errors=1": 39,
+        "audit|error|reverse_translate|labels=2+|errors=2": 21,
+        "audit|error|reverse_translate|labels=2+|errors=3+": 13,
+        "development|correct|reverse_tap|labels=0": 2,
+        "development|correct|reverse_tap|labels=1": 4,
+        "development|correct|reverse_tap|labels=2+": 5,
+        "development|correct|reverse_translate|labels=0": 2,
+        "development|correct|reverse_translate|labels=1": 2,
+        "development|correct|reverse_translate|labels=2+": 5,
+        "development|error|reverse_tap|labels=0|errors=1": 2,
+        "development|error|reverse_tap|labels=0|errors=2": 2,
+        "development|error|reverse_tap|labels=0|errors=3+": 2,
+        "development|error|reverse_tap|labels=1|errors=1": 3,
+        "development|error|reverse_tap|labels=1|errors=2": 2,
+        "development|error|reverse_tap|labels=1|errors=3+": 2,
+        "development|error|reverse_tap|labels=2+|errors=1": 6,
+        "development|error|reverse_tap|labels=2+|errors=2": 2,
+        "development|error|reverse_tap|labels=2+|errors=3+": 2,
+        "development|error|reverse_translate|labels=0|errors=1": 3,
+        "development|error|reverse_translate|labels=0|errors=2": 2,
+        "development|error|reverse_translate|labels=0|errors=3+": 2,
+        "development|error|reverse_translate|labels=1|errors=1": 5,
+        "development|error|reverse_translate|labels=1|errors=2": 2,
+        "development|error|reverse_translate|labels=1|errors=3+": 2,
+        "development|error|reverse_translate|labels=2+|errors=1": 11,
+        "development|error|reverse_translate|labels=2+|errors=2": 6,
+        "development|error|reverse_translate|labels=2+|errors=3+": 4
+      },
+      "small_stratum_rule": "requested n_h is capped at the stratum population present in the split (take-all); a stratum absent from a split contributes nothing and is reported; development takes 0 when audit already exhausts the stratum",
+      "directed": {
+        "audit_per_tag": 5,
+        "development_per_tag": 3,
+        "tags": "9 Phase I directed tags; post hoc diagnostic categories from review: cross_language_phenomenon, lexical_or_orthographic_ambiguity, insufficient_evidence",
+        "inclusion_probability": null
+      },
+      "overlap_diagnosis": "exact pattern overlap impossible across splits; overlap by canonical exercise / source prompt reported between development and audit",
+      "repeat_inference": "20 error + 20 correct audit probability patterns, one repeat per model (repeat_index=1)",
+      "human_review_subset": "60 audit probability patterns (40 error + 20 correct) if the researcher can review; otherwise evaluation labelled AI_ADJUDICATED_ONLY"
+    },
+    "classifiers": {
+      "haiku": {
+        "channel_options": {
+          "H-SUB": "USED: native Claude Code Agent tool (subagent_type general-purpose, model=haiku, effort=medium) inside the researcher-directed session of the unmodified Claude Code binary, signed in through Anthropic's own flow with the researcher's own subscription; one pattern per subagent (independent context per inference and per repeat); identity = requested alias + model id recorded in the harness transcript; billing subscription (US$0 recorded), harness-reported tokens recorded",
+          "H-API": "NOT USED: paid API inference not authorized"
+        },
+        "prompt_version": "g6.3-haiku-attribution-prompt-v1",
+        "inference_configuration": "Agent tool effort=medium; sampling parameters are those of the Claude Code harness (not controllable); the worker reads one task file and writes one JSON reply; any contract violation is an invalid output (one retry, then quarantine)",
+        "channel_difference_from_v2": "the classifier is 'Haiku via Claude Code subagent', not a bare API call: harness system context and sampling are uncontrolled and identical across patterns; documented as a limitation of identity verification and reproducibility"
+      },
+      "jev": {
+        "provider": "TypeSafe System One",
+        "model": "jev-1.14.0 pinned (docs.typesafe.ai/models lists it as Current; jev-latest and jev-preview are aliases of it and are never used); halt if GET /v1/models for the account does not list jev-1.14.0 or if a response echoes another model",
+        "prompt_version": "g6.3-jev-attribution-choice-noul-v1",
+        "ambiguity_floor": 0.5,
+        "positive_threshold": 0.7,
+        "endpoint": "POST https://api.typesafe.ai/v1/systemone (models: GET /v1/models)",
+        "precondition_check_2026_11_26": {
+          "evidence": "GET /v1/models with the project's TypeSafe key returned HTTP 200 listing only jev-latest (release 2026-10-22) and jev-preview (2026-10-14); jev-1.14.0 is not listed",
+          "preregistered_rule": "halt if GET /v1/models for the account does not list jev-1.14.0",
+          "status": "HALTED_PRECONDITION: Jev arm not executed",
+          "resolution_options": [
+            "TypeSafe confirms that model 'jev-1.14.0' is addressable explicitly by this account (then one approved request must echo jev-1.14.0 before the arm proceeds)",
+            "researcher approves a protocol amendment pinning by alias with response-echo check (material change: new fingerprint and explicit approval)"
+          ]
+        }
+      },
+      "matched_design": "both classifiers receive byte-identical payloads for the same patterns; Jev interface differences documented in docs/g6_phase2_classifier_io_spec.md",
+      "retry_policy": "max 2 attempts per (pattern, model, repeat): 1 primary + 1 retry for invalid output or technical failure; then quarantine"
+    },
+    "contracts": {
+      "input_schema": "g6-attribution-input-v1",
+      "output_schema": "g6-attribution-output-v1",
+      "attribution_protocol": "g6.3-attribution-protocol-v1-PROPOSED",
+      "assessability_protocol": "g6-assessability-protocol-v1-PROPOSED",
+      "s0_reconciliation": "g6-s0-reconciliation-v1-PROPOSED",
+      "taxonomy": {
+        "version": "c064-shared-es-en-v2.1",
+        "sha256_lf": "0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081"
+      },
+      "payload_fields_allowed": [
+        "candidate_subjects",
+        "correspondence_prior",
+        "definition",
+        "dependents",
+        "detector_positions",
+        "english_criteria",
+        "equivalence_status",
+        "error_mask",
+        "exercise_format",
+        "form",
+        "governor",
+        "head",
+        "i",
+        "incorrect",
+        "incorrect_positions",
+        "limitations",
+        "morph",
+        "name",
+        "neighbourhoods",
+        "pos",
+        "protocol_version",
+        "reference_language",
+        "reference_tokens",
+        "rel",
+        "schema",
+        "siblings",
+        "source_language",
+        "source_prompt",
+        "spanish_criteria",
+        "subject_id",
+        "task",
+        "taxonomy_sha256",
+        "taxonomy_version"
+      ],
+      "payload_key_words_forbidden": [
+        "client",
+        "count",
+        "countries",
+        "country",
+        "date",
+        "day",
+        "days",
+        "event",
+        "frequency",
+        "historical",
+        "history",
+        "learner",
+        "multiplicity",
+        "partition",
+        "prob",
+        "probability",
+        "rank",
+        "ranking",
+        "s0",
+        "s1",
+        "session",
+        "split",
+        "student",
+        "students",
+        "test",
+        "time",
+        "timestamp",
+        "user",
+        "validation"
+      ],
+      "excluded": [
+        "student identifiers",
+        "student history",
+        "S0/S1 rankings",
+        "timestamps/days",
+        "session/client/country",
+        "event frequency and pattern multiplicity",
+        "future observations",
+        "project validation/test data",
+        "Population B"
+      ]
+    },
+    "independent_review": {
+      "protocol": "g6.3-adjudication-protocol-v2-PROPOSED",
+      "role": "Agent D: blinded AI adjudicator, NOT a third production classifier",
+      "model": "claude-opus-5-5",
+      "routes": {
+        "PLAN": "USED when both classifier arms exist: native Agent tool, model=opus, effort low (medium only on preregistered escalation), on the researcher's own subscription; identity = alias + transcript-recorded model id; consumes subscription quota; harness overhead measured in S-CAL",
+        "API": "DISABLED: paid API inference not authorized; never a fallback"
+      },
+      "effort": {
+        "default": "low",
+        "medium": "only when stage 1 (blind to classifier outputs) sets escalate=true with a reason from competing_construction_correspondence, lexical_or_orthographic_ambiguity, multi_error_interaction, definition_boundary_case; the unit is re-run at medium from stage 1, the low record is kept, the medium result is final",
+        "never": "high, xhigh, max",
+        "escalation_cap": "15% of units; exceeding it halts and is reported (low effort insufficient -> protocol change)",
+        "max_tokens": {
+          "low": 4096,
+          "medium": 8192
+        }
+      },
+      "procedure": "stage 1: payload only -> structured own judgement per candidate subject (assessability, supported state, positions) + escalate flag; stage 2 (same conversation): A/B outputs in seed-randomized order without provider names -> rating per subject decision: supported, unsupported attribution, unsupported correctness, missed supported attribution, incorrect cross-language projection, fabricated explanation, unrecognized ambiguity",
+      "output": "JSON schema via structured outputs; enums only plus one note <= 200 chars; frozen cacheable instructions; no repeated evidence; no server-side fallbacks; a refusal is recorded and retried once on the same model",
+      "segments": [
+        "S-CAL: 20 development probability units (15 error + 5 correct, seeded) + 5 blind test-retest units; measures schema validity, escalation rate, test-retest agreement and observed usage per unit; results never enter audit estimates",
+        "S-AUD-P: 240 audit probability units (design-based, semantic-only)",
+        "S-S0: <= 40 S0-changed rows (statistical-assisted family, reported separately)",
+        "S-AUD-D: <= 44 audit directed units (diagnostic, no inclusion probability)"
+      ],
+      "quota_rule": "before each segment: projected use (from S-CAL per-unit usage) must fit remaining allowance minus a reserve of 25% (band 20-30%, researcher confirms); otherwise stop and propose a reduction; never circumvent limits; resuming after a weekly reset needs researcher consent",
+      "reduction_order": "1) directed to 2 per tag; 2) S0-changed to 20; 3) audit probability by the two-phase rule (disagreement cells first, agreement cells at a common rate, >= 2 per non-empty cell, floor 146 units)",
+      "checkpointing": "idempotency key sha256(protocol fp | unit | stage | effort | attempt) in the restricted ledger; completed keys never resent; a unit with stage 1 done resumes at stage 2 with the stored stage-1 turn",
+      "labels": "AI_ADJUDICATED; HUMAN_REVIEWED only where the researcher reviews; agreement with AI is never reported as accuracy",
+      "observation_families": "semantic-only and statistical-assisted adjudications are stored, estimated and reported separately; soft labels are never promoted",
+      "quota_observability": "per-request tokens and model id are read from the harness transcripts; the weekly allowance percentage is visible only in the researcher's /usage screen, so the 25% reserve check needs the researcher's reading before and after S-CAL"
+    },
+    "quality_criteria_preregistered": {
+      "structural": {
+        "schema_valid_after_retry_min": 0.95,
+        "invalid_subject_ids_accepted": 0,
+        "technical_failure_rate_max": 0.05,
+        "jev_downgrade_rate": "reported, no threshold"
+      },
+      "semantic_evidence_quality_audit_probability_sample": {
+        "unsupported_error_attribution_rate_max": 0.1,
+        "unsupported_correctness_rate_max": 0.1,
+        "fabricated_explanation_in_accepted_outputs": 0,
+        "incorrect_cross_language_projection_max": 0.05,
+        "upper_95_bound_rule": "a classifier passes a rate criterion only if the design-based upper 95% bound is <= 2x the threshold"
+      },
+      "consistency": {
+        "repeat_exact_set_agreement_min": 0.8,
+        "empty_set_rule": "both empty = agreement 1; jointly-empty share and agreement excluding jointly-empty reported"
+      },
+      "assessability_rule_validation": "a subject's CORRECT_SUPPORTED_CANDIDATE rule is validated only with >= 10 adjudicated correct-event cases and adjudicated precision >= 0.90 (lower 95% Wilson bound >= 0.75); otherwise it stays semantic-only",
+      "selection_rule": "classifier chosen by review-based evidence quality on the audit probability sample (unsupported + missed + fabricated), NOT by coverage, number of errors or inter-model agreement; if the paired difference is within its 95% CI and < 5 points, prefer verifiable identity, then lower cost; if neither passes, G6.4 returns INCONCLUSIVE"
+    },
+    "budget_and_halts": {
+      "incremental_budget_before_approval_usd": 0,
+      "cost_basis": "measured payload sizes; adjudicator tokens ASSUMED_PRE_CALIBRATION (replaced by S-CAL measurements); prices: Jev US$42/B input, output free; claude-haiku-5-5 US$0.10/0.50 per MTok; claude-opus-5-5 US$4/20 per MTok (re-verify at approval)",
+      "max_unique_patterns": 391,
+      "max_attempts_per_model": 475,
+      "halts": [
+        "budget: reservation would exceed a provider cap",
+        "unauthorized transmission: any payload failing minimization -> immediate halt",
+        "schema violations > 20% after >= 30 requests of a model",
+        "technical failures > 20% after >= 30 requests of a model",
+        "fabricated explanations > 5% of a model's outputs",
+        "model identity mismatch (response model != pinned model)",
+        "HTTP 429 / quota exhaustion: pause, never circumvent",
+        "unexpected provider behaviour or protocol violation: halt and report",
+        "adjudicator escalation share > 15%",
+        "adjudicator refusals > 5% of requests",
+        "quota projection breaches the reserve",
+        "TypeSafe account no longer lists jev-1.14.0 or deprecation notice received",
+        "HTTP 429 / 5-hour or weekly subscription limit: stop dispatch, keep in-flight units, resume after reset; never switch channel or account"
+      ],
+      "expenditure_projection_usd": {
+        "jev": {
+          "expected": 0.11,
+          "worst": 0.4
+        },
+        "haiku_api": {
+          "expected": 0.86,
+          "worst": 2.39
+        },
+        "adjudicator_api_route": {
+          "expected": 26.57,
+          "worst_uncapped": 129.99
+        },
+        "adjudicator_plan_route": "US$0 incremental; quota tokens expected 19,374,550, worst 32,775,426 (assumed harness overhead)",
+        "note": "worst_uncapped assumes every request hits max_tokens; the ledger reserves the worst case before each request, so spend can never exceed the caps"
+      },
+      "max_adjudication_requests": 874,
+      "authorized_caps_usd": {
+        "anthropic_api": 0.0,
+        "haiku_subscription": 0.0,
+        "opus_subscription": 0.0,
+        "jev_typesafe_credits": "0 until the researcher explicitly approves use of TypeSafe credits (V2 projection: expected US$0.11, worst US$0.40)"
+      },
+      "proposed_caps_usd_v2_not_approved": {
+        "jev": 2.0,
+        "haiku_api": 3.0,
+        "adjudicator_opus_api_if_authorized": 45.0,
+        "total_hard_ceiling": 50.0
+      }
+    },
+    "development_audit_rule": "prompts, schema and decision rules may be refined only on development results; any change creates protocol v2 with a new fingerprint and preserves v1 results; audit results are never used for refinement",
+    "supersedes": {
+      "protocol_id": "g6.3-pilot-protocol-v2",
+      "fingerprint": "2a86f9d1e4530319da6e7dce6bf46919c414dc585c42d298c323791301a77982",
+      "file": "data/manifests/c064_g6_phase2_protocol_proposed_v2.json (kept unchanged)",
+      "methodology_unchanged": [
+        "baseline",
+        "populations",
+        "sampling (seed, split, allocation, sizes, directed, 40 repeats)",
+        "contracts",
+        "quality_criteria_preregistered",
+        "development_audit_rule",
+        "request_accounting (counts)",
+        "independent_review procedure, effort rules, segments, quota rule, reduction order, checkpointing",
+        "assessability_supervision_policy",
+        "S0 hypothesis"
+      ],
+      "execution_conditions_changed": [
+        "classifiers.haiku channel H-API -> H-SUB (native Agent tool on the researcher's own subscription)",
+        "independent_review route -> PLAN on the researcher's own subscription; API route disabled",
+        "budget_and_halts: monetary authorization US$0 for Anthropic; Jev credits require explicit approval",
+        "provider_conditions: account evidence observed on 2026-11-26",
+        "contractual_assessment: researcher counterarguments and remaining uncertainty",
+        "experimental_output_separation (new)"
+      ]
+    },
+    "provider_conditions": {
+      "checked_on": "2026-11-26",
+      "public_sources_verified": {
+        "typesafe_endpoint": "api.typesafe.ai/openapi.json: POST /v1/systemone, GET /v1/models",
+        "jev_1_14_0": "docs.typesafe.ai/models: Current, US$42 per billion input tokens, output free; deprecation notice promised 30 days for 1.14.0 (blog)",
+        "typesafe_zdr_public_statement": "help.typesafe.ai/articles/5974925716 (updated about 2026-11-03): 'turn on zero data retention ... free for every organization'; docs.typesafe.ai/models refers ZDR details 'for enterprise customers' to the Legal page: wording inconsistent; MCA does not mention ZDR",
+        "typesafe_auto_recharge": "MCA 8.2(a): automatic Purchased Credit refills are opt-in",
+        "typesafe_query_sharing": "opt-in program (blog jev-1-14); not in the MCA",
+        "anthropic_api_terms": "Commercial Terms (eff. 2025-06-17) govern API keys; Anthropic may not train on Customer Content",
+        "claude_plans": "code.claude.com legal-and-compliance: Free/Pro/Max/Ultra under Consumer Terms, Team/Enterprise under Commercial Terms; plan limits 'assume ordinary, individual usage of Claude Code and the Agent SDK'"
+      },
+      "account_evidence_required_not_verified": [
+        "TypeSafe: ZDR active for the actual organization",
+        "TypeSafe: voluntary query sharing disabled",
+        "TypeSafe: automatic recharge disabled; prepaid balance and spend limit",
+        "TypeSafe: GET /v1/models for the account lists jev-1.14.0",
+        "Anthropic: API organization eligible (Console account under Commercial Terms), key scoped to this project, monthly spend limit set at or below the cap",
+        "Anthropic: Claude plan type (consumer vs Team/Enterprise) if the plan route is proposed for adjudication"
+      ],
+      "status": "Anthropic subscription channel ESTABLISHED for the researcher's own use of Claude Code (see contractual_assessment.BLK-3); TypeSafe account conditions NOT VERIFIED",
+      "account_evidence_observed_2026_11_26": {
+        "anthropic_plan": "local Claude Code credentials: subscriptionType=pro, subscriptionTypeSource=sign_in (OAuth through Anthropic's flow); no API key in the environment",
+        "anthropic_host": "Claude Code harness hosted by T3 Code through the Agent SDK (CLAUDE_CODE_ENTRYPOINT=t3-code); credentials held by Claude Code itself",
+        "anthropic_data_option": "researcher confirmation recorded in C0.6.4 Scale: provider data option OFF, 30-day retention accepted (not re-verified today)",
+        "typesafe_models": "GET /v1/models: jev-latest, jev-preview only",
+        "typesafe_dashboard_settings": "NOT VERIFIABLE BY API (OpenAPI exposes only GET /v1/models and POST /v1/systemone): ZDR, query sharing, auto-recharge, balance"
+      }
+    },
+    "contractual_assessment": {
+      "nature": "reading of public terms, not legal advice",
+      "anthropic_commercial_terms_D4": "prohibits accessing the Services to build a competing product or service, including to train competing AI models; Customer owns Outputs (B). Using Haiku/Opus outputs as weak-supervision labels for a non-competing educational prediction model is not prohibited on the text. Status: COMPATIBLE_ON_TEXT, researcher confirms the non-competing purpose",
+      "anthropic_consumer_terms_3": "item 7 bars automated or scripted access except via an API key or explicit permission; item 2 bars using the Services to develop competing products 'including to develop or train any AI or ML algorithms or models'. Status: consumer plans BLOCKED for classification and for adjudication",
+      "typesafe_mca_2_3_b": "bars using the Services or any Output to perform model distillation, to train a model to imitate the output of the Services, or to develop a similar or competing product. A downstream model trained on Jev attribution labels may be read as 'trained to imitate the output'. Status: BLOCKER_UNRESOLVED until TypeSafe confirms in writing, or Jev outputs are restricted to evaluation only",
+      "typesafe_mca_other": "2.3(j) usage limits; 2.3(m) no use violating third-party rights; 4.1 TypeSafe may derive Telemetry from Customer Data in perpetuity; 4.2 Output assigned to Customer; MCA appears to govern self-serve checkout Orders",
+      "slam_licence": "Harvard Dataverse doi:10.7910/DVN/8SWHNO v4 (released 2019-02-13), re-verified 2026-11-26: CC BY-NC 4.0; attribution Settles, Brust, Gustafson, Hagiwara, Madnani (2018), indicate changes; noncommercial research purpose to be confirmed by the researcher; CC BY-NC does not address third-party processing: processing by a provider for the licensee's noncommercial purpose is not prohibited on the text, provider retention/telemetry is a residual risk (ZDR mitigates)",
+      "blockers": [
+        "BLK-1 TypeSafe MCA 2.3(b) vs weak-supervision use of Jev outputs",
+        "BLK-2 TypeSafe account evidence (ZDR, query sharing off, auto-recharge off)",
+        "BLK-3 Anthropic API account eligibility and spend limit evidence",
+        "BLK-4 adjudication route: Claude plan route needs a Team/Enterprise plan and confirmation that batch adjudication through Claude Code subagents is ordinary permitted use; otherwise only the API route (explicit paid authorization) remains",
+        "BLK-5 researcher confirmation of noncommercial research purpose (CC BY-NC)"
+      ],
+      "researcher_counterarguments": [
+        "data are independently licensed (SLAM, STAPLE), not provider data; classifiers annotate existing records and generate no synthetic student data",
+        "operations are linguistic classification, subject identification, error attribution, assessability and statistical reconciliation with explicit provenance",
+        "downstream models (logistic regression, Transformer) predict student performance; they do not reproduce provider responses, imitate their classification capability, distil them, generate open-ended language or compete with the providers",
+        "the TypeSafe MCA imitation/distillation restriction does not clearly describe the downstream educational prediction task; a categorical prohibition reading of BLK-1 is excessively conservative"
+      ],
+      "resolution_2026_11_26": {
+        "BLK-1": "INTERPRETIVE_UNCERTAINTY (not a demonstrated prohibition, not an authorization): G6 Phase II is experimental annotation and does not train any downstream model; Jev stays a candidate classifier; Jev outputs remain experimental artifacts and are not promoted to training data while the question is open; if a restriction is confirmed, Jev stays an experimental comparator",
+        "BLK-2": "OPEN: dashboard settings must be checked by the researcher; jev-1.14.0 not listed (preregistered halt)",
+        "BLK-3": "RESOLVED for this workload: the code.claude.com legal page states that the restrictions on OAuth use do not prevent 'an end user from signing in to the unmodified Claude Code binary with their own Claude subscription, including where a platform hosts Claude Code'; demonstrated restrictions honoured: no token extraction, no scripted calls outside Claude Code, no routing for third parties, quotas respected; remaining uncertainty: whether a bounded research batch counts as the 'ordinary, individual usage' that plan limits assume (handled by stopping at limits, never circumventing)",
+        "BLK-4": "Opus 5.5 approved as candidate adjudicator through the PLAN route",
+        "BLK-5": "RESOLVED: non-commercial academic research; CC BY-NC attribution kept"
+      }
+    },
+    "request_accounting": {
+      "classifiers": {
+        "unique_patterns_upper_bound": 391,
+        "probability_patterns": 320,
+        "directed_patterns_upper_bound": 71,
+        "per_model": {
+          "primary_inferences": 391,
+          "repeat_inferences": 40,
+          "nominal_inferences": 431,
+          "retry_allowance": 44,
+          "attempt_cap": 475,
+          "max_attempts_per_key": 2
+        },
+        "nominal_inferences_total": 862,
+        "attempt_cap_total": 950,
+        "binding_rule": "the cap is per model (431 nominal + 44 retries = 475); 950 = 2 x 475. The design report's global figure 949 = 862 + ceil(10% x 862) is a rounding artefact of the same allowance and is not a separate limit",
+        "haiku_http_requests": "1 Messages API request per attempt (thinking is internal, not a request)",
+        "jev_http_requests": "1 POST /v1/systemone per attempt; questions inside it are not requests",
+        "jev_questions_per_request": {
+          "error_pattern": "3 x subjects + 4",
+          "correct_pattern": "2 x subjects + 2",
+          "error_mean_subjects_4_2": 16.6,
+          "correct_mean_subjects_4_0": 10,
+          "max_error_10_subjects": 34
+        },
+        "adjudication": "counted separately (adjudication_accounting); never part of the 950"
+      },
+      "adjudication": {
+        "units": {
+          "calibration_development": 20,
+          "calibration_test_retest": 5,
+          "audit_probability": 240,
+          "audit_directed": 44,
+          "s0_changed_statistical_assisted": 40
+        },
+        "observation_family": {
+          "calibration_development": "adjudicator_calibration_only",
+          "calibration_test_retest": "adjudicator_calibration_only",
+          "audit_probability": "semantic_only_design_based",
+          "audit_directed": "semantic_only_directed_no_inclusion_probability",
+          "s0_changed_statistical_assisted": "statistical_assisted_separate"
+        },
+        "total_units": 349,
+        "primary_requests": 698,
+        "request_types": {
+          "stage1_blind_payload_only": 349,
+          "stage2_ab_rating": 349,
+          "medium_escalation_requests_cap": 106,
+          "retry_allowance": 70
+        },
+        "request_upper_bound": 874
+      },
+      "inclusion_probabilities": "classifier sample probabilities unchanged; repeats and escalations do not alter them; directed units have none; a reduced adjudication sample is a seeded phase-2 subsample with known n/N per (stratum x agreement) cell",
+      "non_inference_calls": "GET /v1/models (account check, no cost) is not an inference"
+    },
+    "assessability_supervision_policy": {
+      "policy": "ABSTAIN when a subject has no defensible corresponding English construction: exposure and source-only presence labels preserved, supervised outcome absent",
+      "affected_preliminary_candidates": [
+        "copula_selection",
+        "gender_number_agreement",
+        "formal_informal_address",
+        "preposition_article_contraction"
+      ],
+      "visibility": "the four candidates stay listed, with counts, in every coverage and eligibility diagnostic",
+      "unchanged": "frozen taxonomy v2.1, definitive training eligibility, source-only labels",
+      "pilot_validation": "the adjudicator's stage-1 assessability judgement is compared with each abstention / NOT_PRESERVED decision; reported per subject with Wilson 95% CI; a decision is confirmed only with >= 10 adjudicated cases and agreement >= 0.90, otherwise it stays PROPOSED"
+    },
+    "researcher_decision": {
+      "date": "2026-11-26",
+      "approved": "methodological and technical components of protocol V2 (2a86f9d1e4530319da6e7dce6bf46919c414dc585c42d298c323791301a77982)",
+      "not_approved": "US$50 API budget; no automatic switch to paid API inference",
+      "scope": "non-commercial academic research; no commercial deployment",
+      "authorized": "G6.3-G6.5 through providers and channels whose processing conditions are established; G6.6 NOT authorized; no git push"
+    },
+    "experimental_output_separation": {
+      "rule": "every G6.3-G6.5 classifier/adjudicator output is an EXPERIMENTAL artifact with provenance (provider, channel, model id, protocol fingerprint, attempt id); none is promoted to the definitive training dataset by this phase",
+      "promotion": "requires a separate researcher decision that also settles the downstream-use conditions of the selected provider (and of previous milestones' annotations, which keep their own provenance)",
+      "soft_labels": "never promoted to confirmed outcomes"
+    }
+  }
+}

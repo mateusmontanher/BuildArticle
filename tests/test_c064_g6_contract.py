@@ -85,6 +85,31 @@ def test_statements_of_unobservability_are_allowed(text: str) -> None:
     assert not fabricated_submission(text)
 
 
+@pytest.mark.parametrize(
+    "text",
+    [  # G6.3 development false positives of filter v1 (paraphrased)
+        "The mask only marks divergence; it does not identify what the learner actually produced.",
+        "It shows where the submission diverged, not what the learner produced.",
+        "The mask does not show whether the learner produced this pronoun.",
+        "It does not show what the learner wrote, so the error may concern the noun phrase.",
+    ],
+)
+def test_negated_statements_about_the_production_are_allowed(text: str) -> None:
+    assert not fabricated_submission(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The student did not write the article.",
+        "We cannot see the answer. The learner wrote 'gato'.",
+        "It is unknown; the student typed has.",
+    ],
+)
+def test_negation_outside_the_clause_does_not_exempt(text: str) -> None:
+    assert fabricated_submission(text)
+
+
 def test_correctness_cannot_rest_relationally_on_an_incorrect_token() -> None:
     bad = judgement(relational_positions=(3,), evidence_kind=EvidenceKind.RELATIONAL)
     with pytest.raises(ContractViolation) as error:

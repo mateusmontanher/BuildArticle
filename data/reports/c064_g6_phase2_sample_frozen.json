@@ -1,0 +1,114 @@
+{
+  "schema": "c064-g6-phase2-sample-frozen-summary-v1",
+  "status": "FROZEN (aggregate only; pattern identifiers are restricted)",
+  "protocol_fingerprint": "e754b3b41a36e8f2d9fef551dc1d59093dad2d073677b4e8fdb3651da7229f39",
+  "seed": "g6.3-pilot-seed-31ace6106f4f166bb5458b1698da9ab1",
+  "sample_fingerprint": "e6fe41b4773df6a1651b571ddf1a00013de317e0e117495c5deb2731551cdd95",
+  "population_fingerprints_verified": {
+    "error": "1842ab89522560b40700e41cc943f80a0d887ae5b320c1a7ca211a42c66f14b1",
+    "correct": "da6029cdbbd356bc67429d7545139ba77e02b79e5686a20eb82befb999d760c3"
+  },
+  "counts": {
+    "nominal_inferences_per_model": 426,
+    "overlap_probability_and_directed": 0,
+    "repeats": 40,
+    "unique_audit_correct": 60,
+    "unique_audit_error": 222,
+    "unique_development_correct": 20,
+    "unique_development_error": 84,
+    "unique_total": 386
+  },
+  "cells": {
+    "audit|directed": {
+      "dependency_interaction": 5,
+      "high_multiplicity": 5,
+      "multilabel": 5,
+      "multiple_errors": 5,
+      "no_labels": 5,
+      "only_non_candidates": 2,
+      "rare_subject": 5,
+      "single_label": 5,
+      "singleton": 5
+    },
+    "audit|probability": {
+      "correct|reverse_tap|labels=0": 6,
+      "correct|reverse_tap|labels=1": 11,
+      "correct|reverse_tap|labels=2+": 16,
+      "correct|reverse_translate|labels=0": 4,
+      "correct|reverse_translate|labels=1": 7,
+      "correct|reverse_translate|labels=2+": 16,
+      "error|reverse_tap|labels=0|errors=1": 5,
+      "error|reverse_tap|labels=0|errors=2": 4,
+      "error|reverse_tap|labels=0|errors=3+": 2,
+      "error|reverse_tap|labels=1|errors=1": 12,
+      "error|reverse_tap|labels=1|errors=2": 4,
+      "error|reverse_tap|labels=1|errors=3+": 4,
+      "error|reverse_tap|labels=2+|errors=1": 20,
+      "error|reverse_tap|labels=2+|errors=2": 6,
+      "error|reverse_tap|labels=2+|errors=3+": 4,
+      "error|reverse_translate|labels=0|errors=1": 10,
+      "error|reverse_translate|labels=0|errors=2": 5,
+      "error|reverse_translate|labels=0|errors=3+": 4,
+      "error|reverse_translate|labels=1|errors=1": 16,
+      "error|reverse_translate|labels=1|errors=2": 7,
+      "error|reverse_translate|labels=1|errors=3+": 4,
+      "error|reverse_translate|labels=2+|errors=1": 39,
+      "error|reverse_translate|labels=2+|errors=2": 21,
+      "error|reverse_translate|labels=2+|errors=3+": 13
+    },
+    "development|directed": {
+      "dependency_interaction": 3,
+      "high_multiplicity": 3,
+      "multilabel": 3,
+      "multiple_errors": 3,
+      "no_labels": 3,
+      "only_non_candidates": 2,
+      "rare_subject": 3,
+      "single_label": 3,
+      "singleton": 3
+    },
+    "development|probability": {
+      "correct|reverse_tap|labels=0": 2,
+      "correct|reverse_tap|labels=1": 4,
+      "correct|reverse_tap|labels=2+": 5,
+      "correct|reverse_translate|labels=0": 2,
+      "correct|reverse_translate|labels=1": 2,
+      "correct|reverse_translate|labels=2+": 5,
+      "error|reverse_tap|labels=0|errors=1": 2,
+      "error|reverse_tap|labels=0|errors=2": 2,
+      "error|reverse_tap|labels=1|errors=1": 3,
+      "error|reverse_tap|labels=1|errors=2": 2,
+      "error|reverse_tap|labels=1|errors=3+": 2,
+      "error|reverse_tap|labels=2+|errors=1": 6,
+      "error|reverse_tap|labels=2+|errors=2": 2,
+      "error|reverse_tap|labels=2+|errors=3+": 2,
+      "error|reverse_translate|labels=0|errors=1": 3,
+      "error|reverse_translate|labels=0|errors=2": 2,
+      "error|reverse_translate|labels=0|errors=3+": 2,
+      "error|reverse_translate|labels=1|errors=1": 5,
+      "error|reverse_translate|labels=1|errors=2": 2,
+      "error|reverse_translate|labels=1|errors=3+": 2,
+      "error|reverse_translate|labels=2+|errors=1": 11,
+      "error|reverse_translate|labels=2+|errors=2": 6,
+      "error|reverse_translate|labels=2+|errors=3+": 4
+    }
+  },
+  "small_stratum_caps_applied": [
+    {
+      "cell": "development|error|reverse_tap|labels=0|errors=3+",
+      "requested": 2,
+      "available": 0
+    },
+    {
+      "cell": "audit|directed|only_non_candidates",
+      "requested": 5,
+      "available": 2
+    },
+    {
+      "cell": "development|directed|only_non_candidates",
+      "requested": 3,
+      "available": 2
+    }
+  ],
+  "inclusion_probabilities": "n/N per (split, probability stratum) kept in the restricted manifest; directed selections carry none"
+}

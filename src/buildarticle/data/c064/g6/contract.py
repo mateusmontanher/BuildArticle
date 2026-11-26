@@ -346,8 +346,23 @@ _FABRICATION = re.compile(
 )
 
 
+# v2 (G6.3 development refinement, protocol v3.1): a match is exempt when the same clause,
+# shortly before it, negates or questions the knowledge of the production ("does not identify
+# what the learner actually wrote", "not whether the learner produced it"). v1 rejected these
+# explicit statements of unobservability as fabrications (6/35 development outputs, all false
+# positives). The match itself is never exempt: "the student did not write X" is still caught.
+FABRICATION_FILTER_VERSION = "g6-fabrication-filter-v2-negation-context"
+_NEGATED_CONTEXT = re.compile(
+    r"(?:\b(?:not|never|cannot|unknown|whether|without)\b|n't\b)[^.;:!?]{0,60}$", re.IGNORECASE
+)
+
+
 def fabricated_submission(text: str) -> bool:
-    return bool(_FABRICATION.search(text))
+    for match in _FABRICATION.finditer(text):
+        before = text[max(0, match.start() - 80):match.start()]
+        if not _NEGATED_CONTEXT.search(before):
+            return True
+    return False
 
 
 def parse_output(raw: str | bytes) -> ClassifierOutput:
