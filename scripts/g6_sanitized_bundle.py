@@ -33,10 +33,10 @@ DOCS = (
     "docs/g6_phase1_reproducibility.md",
     "docs/g6_phase1_attribution_contract.md",
     "docs/g6_phase1_s0_s1_diagnostics.md",
+    "docs/g6_phase1_s0_decision.md",
     "docs/g6_phase1_final_report_ptbr.md",
     "docs/g6_phase1_independent_qa.md",
     "docs/g6_phase1_pattern_independent_qa.md",
-    "docs/g6_phase1_s0_s1_report.md",
 )
 REPORTS = (
     "data/reports/m1_1_c064_g6_token_audit.json",
@@ -59,6 +59,7 @@ SCRIPTS = (
 CONFIG = (
     "pyproject.toml",
     "uv.lock",
+    "src/buildarticle/data/c064/outcome_guard.py",
     "data/manifests/c064_g1_selection_manifest.json",
     "data/manifests/c064_g51r1_residual_validation_manifest.json",
     "data/manifests/c064_g52r_partition_protocol_v1.json",
@@ -68,6 +69,8 @@ CONFIG = (
 
 def files() -> list[Path]:
     candidates = [ROOT / p for p in DOCS + REPORTS + SCRIPTS + CONFIG]
+    if any(not p.is_file() for p in candidates):
+        raise FileNotFoundError("a required bundle artifact is missing")
     candidates.extend((ROOT / "src/buildarticle/data/c064/g6").glob("*.py"))
     candidates.extend((ROOT / "tests").glob("test_c064_g6_*.py"))
     result = sorted({p for p in candidates if p.is_file()})

@@ -10,6 +10,20 @@ A proposta de amostragem em `docs/g6_phase1_pilot_sampling.md` separa desenvolvi
 
 ## Condições anteriores a qualquer piloto
 
+A resposta incorreta efetivamente produzida pelo estudante não está disponível; a
+referência correta mais próxima é selecionada depois da submissão. Não existe no
+corpus um alinhamento verificado entre os tokens do enunciado espanhol e os da
+referência inglesa. Os labels source-only indicam presença no enunciado, sem provar
+que o mesmo fenômeno é avaliável na referência ou que causou o erro.
+
+São candidatos locais ao planejamento os padrões de treino com referência, máscara
+binária e estrutura íntegra, incluindo casos dirigidos de ausência de labels ou
+insuficiência de evidência para avaliar abstenção. A inclusão no piloto não significa
+que o erro seja atribuível. Grafos em quarentena não podem alimentar extração de
+dependências como se fossem válidos; erros sem evidência suficiente, fenômenos
+interlínguas não alinhados, fora da taxonomia e falhas técnicas exigem abstenção ou
+tratamento diagnóstico explícito, nunca acerto automático.
+
 1. Autorização específica do pesquisador para envio externo das referências pós-resposta e máscaras de erro; aprovações source-only e a leitura local de treino não autorizam esse envio.
 2. Confirmar identidade e disponibilidade dos modelos, provedores, região, licença, retenção/reuso, minimização, processamento de dados, limites de requisições e custo, além de um teto financeiro e critérios de parada. O orçamento incremental atual permanece US$ 0. Não enviar identificadores de aluno, datas ou históricos.
 3. Fechar e validar o schema efetivo e o alinhamento fonte→referência; registrar critérios para evidência insuficiente, erro fora da taxonomia, possível defeito de anotação e falha técnica. Referência é selecionada após a resposta e não prova o erro produzido pelo aluno nem serve como feature pré-resposta.
