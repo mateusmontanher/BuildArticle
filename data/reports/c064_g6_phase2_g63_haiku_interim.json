@@ -1,0 +1,422 @@
+{
+  "schema": "c064-g6-phase2-g63-haiku-interim-v1",
+  "status": "INTERIM_DESCRIPTIVE_EXPERIMENTAL (classifier outputs; not adjudicated; never labels)",
+  "protocol_fingerprint": "d9ae0ed3fdf1dbcca9014a990f45712d3a096d8ec2765ca0db3970b500dc5b57",
+  "sample_fingerprint": "e6fe41b4773df6a1651b571ddf1a00013de317e0e117495c5deb2731551cdd95",
+  "ledger_status": {
+    "invalid_output": 13,
+    "quarantined": 1,
+    "reserved": 6,
+    "success": 216
+  },
+  "failure_codes": {
+    "fabricated_submission": 2,
+    "invalid_schema": 10,
+    "invalid_subject_id": 2
+  },
+  "by_split_kind_primary_success": {
+    "audit|correct": {
+      "assessability:ASSESSABLE": 56,
+      "assessability:NOT_PRESERVED": 19,
+      "assessability:PARTIAL": 6,
+      "event_flag:error_outside_taxonomy": 0,
+      "event_flag:insufficient_evidence": 0,
+      "event_flag:possible_annotation_defect": 0,
+      "event_flag:unattributable_error": 0,
+      "events": 27,
+      "events_with_error_supported": 0,
+      "events_without_candidates": 4,
+      "state:CORRECT_SUPPORTED": 62,
+      "state:UNOBSERVED": 19,
+      "subject_judgements": 81
+    },
+    "audit|error": {
+      "assessability:ASSESSABLE": 159,
+      "assessability:INSUFFICIENT_EVIDENCE": 1,
+      "assessability:NOT_PRESERVED": 60,
+      "assessability:PARTIAL": 17,
+      "event_flag:error_outside_taxonomy": 48,
+      "event_flag:insufficient_evidence": 7,
+      "event_flag:possible_annotation_defect": 10,
+      "event_flag:unattributable_error": 33,
+      "events": 86,
+      "events_with_error_supported": 48,
+      "events_without_candidates": 15,
+      "state:AMBIGUOUS": 9,
+      "state:CORRECT_SUPPORTED": 90,
+      "state:ERROR_SUPPORTED": 77,
+      "state:UNOBSERVED": 61,
+      "subject_judgements": 237
+    },
+    "development|correct": {
+      "assessability:ASSESSABLE": 29,
+      "assessability:NOT_PRESERVED": 13,
+      "assessability:PARTIAL": 3,
+      "event_flag:error_outside_taxonomy": 0,
+      "event_flag:insufficient_evidence": 0,
+      "event_flag:possible_annotation_defect": 0,
+      "event_flag:unattributable_error": 0,
+      "events": 20,
+      "events_with_error_supported": 0,
+      "events_without_candidates": 4,
+      "state:CORRECT_SUPPORTED": 32,
+      "state:UNOBSERVED": 13,
+      "subject_judgements": 45
+    },
+    "development|error": {
+      "assessability:ASSESSABLE": 162,
+      "assessability:NOT_PRESERVED": 62,
+      "assessability:PARTIAL": 17,
+      "event_flag:error_outside_taxonomy": 57,
+      "event_flag:insufficient_evidence": 14,
+      "event_flag:possible_annotation_defect": 7,
+      "event_flag:unattributable_error": 30,
+      "events": 83,
+      "events_with_error_supported": 44,
+      "events_without_candidates": 14,
+      "state:AMBIGUOUS": 15,
+      "state:CORRECT_SUPPORTED": 88,
+      "state:ERROR_SUPPORTED": 76,
+      "state:UNOBSERVED": 62,
+      "subject_judgements": 241
+    }
+  },
+  "by_correspondence_prior": {
+    "correct|prior=NOT_PRESERVED: Spanish-only concord; en has no gender concord": {
+      "assessability:NOT_PRESERVED": 4,
+      "judgements": 4,
+      "state:UNOBSERVED": 4
+    },
+    "correct|prior=NOT_PRESERVED: ser/estar contrast collapses into be": {
+      "assessability:NOT_PRESERVED": 12,
+      "judgements": 12,
+      "state:UNOBSERVED": 12
+    },
+    "correct|prior=NOT_PRESERVED: t\u00fa/usted collapses into you": {
+      "assessability:NOT_PRESERVED": 2,
+      "judgements": 2,
+      "state:UNOBSERVED": 2
+    },
+    "correct|prior=PARTIAL_CANDIDATE: clitic <-> object pronoun; le\u00edsmo/duplication asymmetric": {
+      "assessability:NOT_PRESERVED": 1,
+      "assessability:PARTIAL": 1,
+      "judgements": 2,
+      "state:CORRECT_SUPPORTED": 1,
+      "state:UNOBSERVED": 1
+    },
+    "correct|prior=PARTIAL_CANDIDATE: en subject pronoun is obligatory; es overt pronoun is marked: presence differs": {
+      "assessability:ASSESSABLE": 7,
+      "assessability:PARTIAL": 1,
+      "judgements": 8,
+      "state:CORRECT_SUPPORTED": 8
+    },
+    "correct|prior=PARTIAL_CANDIDATE: es articles often absent in en (generic plurals, zero article)": {
+      "assessability:ASSESSABLE": 21,
+      "assessability:NOT_PRESERVED": 3,
+      "assessability:PARTIAL": 1,
+      "judgements": 25,
+      "state:CORRECT_SUPPORTED": 22,
+      "state:UNOBSERVED": 3
+    },
+    "correct|prior=PARTIAL_CANDIDATE: es present often maps to en present, but also to progressive/future readings": {
+      "assessability:ASSESSABLE": 20,
+      "judgements": 20,
+      "state:CORRECT_SUPPORTED": 20
+    },
+    "correct|prior=PARTIAL_CANDIDATE: imperfecto is usually rendered as simple past (distinction lost); assessable only with was/were+V-ing or used to": {
+      "assessability:NOT_PRESERVED": 1,
+      "judgements": 1,
+      "state:UNOBSERVED": 1
+    },
+    "correct|prior=PARTIAL_CANDIDATE: indefinido <-> simple past, but en simple past also renders imperfecto": {
+      "assessability:ASSESSABLE": 1,
+      "judgements": 1,
+      "state:CORRECT_SUPPORTED": 1
+    },
+    "correct|prior=PARTIAL_CANDIDATE: near-universal in es; overt in en only for -s, be, have": {
+      "assessability:ASSESSABLE": 11,
+      "assessability:NOT_PRESERVED": 9,
+      "assessability:PARTIAL": 5,
+      "judgements": 25,
+      "state:CORRECT_SUPPORTED": 16,
+      "state:UNOBSERVED": 9
+    },
+    "correct|prior=PARTIAL_CANDIDATE: poder/deber <-> can/must/should; tener que and conditional modals are asymmetric": {
+      "assessability:ASSESSABLE": 1,
+      "judgements": 1,
+      "state:CORRECT_SUPPORTED": 1
+    },
+    "correct|prior=PARTIAL_CANDIDATE: presence usually preserved; placement difficulty not observable": {
+      "assessability:ASSESSABLE": 3,
+      "judgements": 3,
+      "state:CORRECT_SUPPORTED": 3
+    },
+    "correct|prior=PRESERVED_CANDIDATE: command function is preserved": {
+      "assessability:ASSESSABLE": 1,
+      "judgements": 1,
+      "state:CORRECT_SUPPORTED": 1
+    },
+    "correct|prior=PRESERVED_CANDIDATE: haber+participio <-> have+participle (variety differences documented)": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:CORRECT_SUPPORTED": 2
+    },
+    "correct|prior=PRESERVED_CANDIDATE: interrogative word preserved": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:CORRECT_SUPPORTED": 2
+    },
+    "correct|prior=PRESERVED_CANDIDATE: no <-> not/n't": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:CORRECT_SUPPORTED": 2
+    },
+    "correct|prior=PRESERVED_CANDIDATE: numerals, dates and clock times preserved": {
+      "assessability:ASSESSABLE": 1,
+      "judgements": 1,
+      "state:CORRECT_SUPPORTED": 1
+    },
+    "correct|prior=PRESERVED_CANDIDATE: plural nouns usually preserved (mass-noun exceptions)": {
+      "assessability:ASSESSABLE": 6,
+      "judgements": 6,
+      "state:CORRECT_SUPPORTED": 6
+    },
+    "correct|prior=PRESERVED_CANDIDATE: possessive determiners preserved": {
+      "assessability:ASSESSABLE": 3,
+      "judgements": 3,
+      "state:CORRECT_SUPPORTED": 3
+    },
+    "correct|prior=PRESERVED_CANDIDATE: spatial/temporal prepositions usually preserved (choice differs)": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:CORRECT_SUPPORTED": 2
+    },
+    "correct|prior=REQUIRES_SEMANTIC: formula identity needs a lexical judgement": {
+      "assessability:ASSESSABLE": 2,
+      "assessability:PARTIAL": 1,
+      "judgements": 3,
+      "state:CORRECT_SUPPORTED": 3
+    },
+    "error|prior=NOT_PRESERVED: Spanish-only concord; en has no gender concord": {
+      "assessability:NOT_PRESERVED": 22,
+      "judgements": 22,
+      "state:UNOBSERVED": 22
+    },
+    "error|prior=NOT_PRESERVED: Spanish-only label; English reference has no corresponding category": {
+      "assessability:NOT_PRESERVED": 1,
+      "judgements": 1,
+      "state:UNOBSERVED": 1
+    },
+    "error|prior=NOT_PRESERVED: al/del contraction has no en counterpart": {
+      "assessability:NOT_PRESERVED": 1,
+      "judgements": 1,
+      "state:UNOBSERVED": 1
+    },
+    "error|prior=NOT_PRESERVED: ser/estar contrast collapses into be": {
+      "assessability:NOT_PRESERVED": 43,
+      "judgements": 43,
+      "state:UNOBSERVED": 43
+    },
+    "error|prior=NOT_PRESERVED: t\u00fa/usted collapses into you": {
+      "assessability:NOT_PRESERVED": 14,
+      "judgements": 14,
+      "state:UNOBSERVED": 14
+    },
+    "error|prior=PARTIAL_CANDIDATE: clitic <-> object pronoun; le\u00edsmo/duplication asymmetric": {
+      "assessability:ASSESSABLE": 3,
+      "assessability:NOT_PRESERVED": 4,
+      "assessability:PARTIAL": 1,
+      "judgements": 8,
+      "state:CORRECT_SUPPORTED": 2,
+      "state:ERROR_SUPPORTED": 2,
+      "state:UNOBSERVED": 4
+    },
+    "error|prior=PARTIAL_CANDIDATE: connectors mostly preserved; boundary with complementizers": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:CORRECT_SUPPORTED": 1,
+      "state:ERROR_SUPPORTED": 1
+    },
+    "error|prior=PARTIAL_CANDIDATE: en inversion is overt; es marking weak without punctuation": {
+      "assessability:ASSESSABLE": 4,
+      "judgements": 4,
+      "state:ERROR_SUPPORTED": 4
+    },
+    "error|prior=PARTIAL_CANDIDATE: en subject pronoun is obligatory; es overt pronoun is marked: presence differs": {
+      "assessability:ASSESSABLE": 26,
+      "assessability:INSUFFICIENT_EVIDENCE": 1,
+      "assessability:PARTIAL": 8,
+      "judgements": 35,
+      "state:AMBIGUOUS": 2,
+      "state:CORRECT_SUPPORTED": 24,
+      "state:ERROR_SUPPORTED": 8,
+      "state:UNOBSERVED": 1
+    },
+    "error|prior=PARTIAL_CANDIDATE: es articles often absent in en (generic plurals, zero article)": {
+      "assessability:ASSESSABLE": 67,
+      "assessability:NOT_PRESERVED": 2,
+      "assessability:PARTIAL": 1,
+      "judgements": 70,
+      "state:CORRECT_SUPPORTED": 47,
+      "state:ERROR_SUPPORTED": 21,
+      "state:UNOBSERVED": 2
+    },
+    "error|prior=PARTIAL_CANDIDATE: es present often maps to en present, but also to progressive/future readings": {
+      "assessability:ASSESSABLE": 70,
+      "assessability:NOT_PRESERVED": 2,
+      "assessability:PARTIAL": 3,
+      "judgements": 75,
+      "state:AMBIGUOUS": 2,
+      "state:CORRECT_SUPPORTED": 36,
+      "state:ERROR_SUPPORTED": 35,
+      "state:UNOBSERVED": 2
+    },
+    "error|prior=PARTIAL_CANDIDATE: indefinido <-> simple past, but en simple past also renders imperfecto": {
+      "assessability:ASSESSABLE": 3,
+      "judgements": 3,
+      "state:ERROR_SUPPORTED": 3
+    },
+    "error|prior=PARTIAL_CANDIDATE: infinitive complements mostly preserved; periphrases excluded": {
+      "assessability:ASSESSABLE": 1,
+      "judgements": 1,
+      "state:ERROR_SUPPORTED": 1
+    },
+    "error|prior=PARTIAL_CANDIDATE: ir a / futuro <-> will / going to; es present-for-future may be rendered otherwise": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:AMBIGUOUS": 1,
+      "state:ERROR_SUPPORTED": 1
+    },
+    "error|prior=PARTIAL_CANDIDATE: many pronominal verbs lose the reflexive in en (me llamo -> my name is)": {
+      "assessability:NOT_PRESERVED": 1,
+      "judgements": 1,
+      "state:UNOBSERVED": 1
+    },
+    "error|prior=PARTIAL_CANDIDATE: near-universal in es; overt in en only for -s, be, have": {
+      "assessability:ASSESSABLE": 46,
+      "assessability:NOT_PRESERVED": 26,
+      "assessability:PARTIAL": 14,
+      "judgements": 86,
+      "state:AMBIGUOUS": 6,
+      "state:CORRECT_SUPPORTED": 22,
+      "state:ERROR_SUPPORTED": 32,
+      "state:UNOBSERVED": 26
+    },
+    "error|prior=PARTIAL_CANDIDATE: presence usually preserved; placement difficulty not observable": {
+      "assessability:ASSESSABLE": 7,
+      "judgements": 7,
+      "state:CORRECT_SUPPORTED": 4,
+      "state:ERROR_SUPPORTED": 3
+    },
+    "error|prior=PRESERVED_CANDIDATE: command function is preserved": {
+      "assessability:ASSESSABLE": 3,
+      "judgements": 3,
+      "state:CORRECT_SUPPORTED": 1,
+      "state:ERROR_SUPPORTED": 2
+    },
+    "error|prior=PRESERVED_CANDIDATE: estar+gerundio <-> be+V-ing": {
+      "assessability:ASSESSABLE": 1,
+      "assessability:NOT_PRESERVED": 2,
+      "assessability:PARTIAL": 1,
+      "judgements": 4,
+      "state:AMBIGUOUS": 2,
+      "state:UNOBSERVED": 2
+    },
+    "error|prior=PRESERVED_CANDIDATE: hay <-> there is/are": {
+      "assessability:ASSESSABLE": 4,
+      "judgements": 4,
+      "state:AMBIGUOUS": 2,
+      "state:ERROR_SUPPORTED": 2
+    },
+    "error|prior=PRESERVED_CANDIDATE: interrogative word preserved": {
+      "assessability:ASSESSABLE": 8,
+      "judgements": 8,
+      "state:CORRECT_SUPPORTED": 4,
+      "state:ERROR_SUPPORTED": 4
+    },
+    "error|prior=PRESERVED_CANDIDATE: m\u00e1s/menos/-\u00edsimo <-> -er/-est/more/most": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:CORRECT_SUPPORTED": 1,
+      "state:ERROR_SUPPORTED": 1
+    },
+    "error|prior=PRESERVED_CANDIDATE: no <-> not/n't": {
+      "assessability:ASSESSABLE": 8,
+      "assessability:NOT_PRESERVED": 1,
+      "judgements": 9,
+      "state:AMBIGUOUS": 1,
+      "state:CORRECT_SUPPORTED": 7,
+      "state:UNOBSERVED": 1
+    },
+    "error|prior=PRESERVED_CANDIDATE: numerals, dates and clock times preserved": {
+      "assessability:ASSESSABLE": 6,
+      "judgements": 6,
+      "state:CORRECT_SUPPORTED": 5,
+      "state:ERROR_SUPPORTED": 1
+    },
+    "error|prior=PRESERVED_CANDIDATE: plural nouns usually preserved (mass-noun exceptions)": {
+      "assessability:ASSESSABLE": 15,
+      "assessability:NOT_PRESERVED": 1,
+      "judgements": 16,
+      "state:AMBIGUOUS": 1,
+      "state:CORRECT_SUPPORTED": 4,
+      "state:ERROR_SUPPORTED": 10,
+      "state:UNOBSERVED": 1
+    },
+    "error|prior=PRESERVED_CANDIDATE: possessive determiners preserved": {
+      "assessability:ASSESSABLE": 16,
+      "judgements": 16,
+      "state:CORRECT_SUPPORTED": 10,
+      "state:ERROR_SUPPORTED": 6
+    },
+    "error|prior=PRESERVED_CANDIDATE: quantifiers preserved": {
+      "assessability:ASSESSABLE": 2,
+      "assessability:PARTIAL": 3,
+      "judgements": 5,
+      "state:AMBIGUOUS": 1,
+      "state:ERROR_SUPPORTED": 4
+    },
+    "error|prior=PRESERVED_CANDIDATE: spatial/temporal prepositions usually preserved (choice differs)": {
+      "assessability:ASSESSABLE": 14,
+      "assessability:NOT_PRESERVED": 1,
+      "assessability:PARTIAL": 1,
+      "judgements": 16,
+      "state:AMBIGUOUS": 2,
+      "state:CORRECT_SUPPORTED": 9,
+      "state:ERROR_SUPPORTED": 4,
+      "state:UNOBSERVED": 1
+    },
+    "error|prior=PRESERVED_CANDIDATE: three-way vs two-way, same label": {
+      "assessability:ASSESSABLE": 2,
+      "judgements": 2,
+      "state:ERROR_SUPPORTED": 2
+    },
+    "error|prior=REQUIRES_SEMANTIC: formula identity needs a lexical judgement": {
+      "assessability:ASSESSABLE": 9,
+      "assessability:PARTIAL": 1,
+      "judgements": 10,
+      "state:AMBIGUOUS": 4,
+      "state:CORRECT_SUPPORTED": 1,
+      "state:ERROR_SUPPORTED": 5
+    },
+    "error|prior=REQUIRES_SEMANTIC: governed vs spatial preposition needs a lexical judgement": {
+      "assessability:NOT_PRESERVED": 1,
+      "assessability:PARTIAL": 1,
+      "judgements": 2,
+      "state:ERROR_SUPPORTED": 1,
+      "state:UNOBSERVED": 1
+    }
+  },
+  "correct_events_local_detector_vs_haiku_state": {
+    "detector=no|haiku=CORRECT_SUPPORTED": 3,
+    "detector=no|haiku=UNOBSERVED": 32,
+    "detector=yes|haiku=CORRECT_SUPPORTED": 91
+  },
+  "observed_usage_per_request": {
+    "requests_with_transcript": 230,
+    "mean_cache_creation_tokens": 34535,
+    "mean_cache_read_tokens": 130430,
+    "mean_output_tokens": 3699,
+    "mean_assistant_turns": 3.03
+  }
+}

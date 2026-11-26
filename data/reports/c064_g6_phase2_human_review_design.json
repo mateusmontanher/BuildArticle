@@ -1,0 +1,25 @@
+{
+  "schema": "c064-g6-phase2-human-review-design-v1",
+  "version": "g6.3-human-review-v1",
+  "status": "INTERFACE_READY_REVIEWS_PENDING (no human review result exists)",
+  "selection_rule": "second phase of the frozen audit probability sample: SHA-256 rank (seed | human-review | kind | pattern) within kind; first 40 error, 20 correct",
+  "sizes": {
+    "error": 40,
+    "correct": 20
+  },
+  "population_per_kind": {
+    "error": 180,
+    "correct": 60
+  },
+  "selection_fingerprint": "80766bec6b6b18c287ffba8e198921c151033455fd973ff6a8a89a90d32ff33e",
+  "blinding": "reviewer sees the minimized payload only; no classifier/adjudicator output",
+  "criteria": [
+    "Judge each candidate subject from the payload only: the Spanish source prompt, the English reference tokens (with POS/morph/dependency), the binary error mask and the frozen definition. The learner's actual answer is NOT available; never reconstruct it.",
+    "Assessability: ASSESSABLE if the subject's construction is verifiably present in the English reference; PARTIAL if present but the correspondence is lossy/ambiguous; NOT_PRESERVED if the source property has no English counterpart (e.g. tu/usted -> you); INSUFFICIENT_EVIDENCE if the correspondence cannot be established.",
+    "State: ERROR_SUPPORTED only when an incorrect token (mask 1) realises the construction (direct) or sits in its dependency neighbourhood (relational); CORRECT_SUPPORTED only when the realising tokens are all mask 0; AMBIGUOUS when present but the mask cannot decide; UNOBSERVED when not realised or not assessable.",
+    "A correct token does not prove mastery; an incorrect token marks divergence from the reference, not the cause. Prefer AMBIGUOUS/UNOBSERVED over a forced attribution.",
+    "Positions: list the token indices (i) used as evidence. Confidence: high / medium / low.",
+    "Event flags: mark if an incorrect token is outside every candidate subject or cannot be attributed; note suspected annotation defects (missing or wrong candidate subject)."
+  ],
+  "labels": "HUMAN_REVIEWED only for patterns the researcher marks complete and exports"
+}

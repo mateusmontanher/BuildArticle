@@ -1,0 +1,207 @@
+# G6 Phase II — Pacote do Researcher Gate B (relatório experimental, 2026-11-26)
+
+**Estado: Fase II PARCIAL — não pronta para decisão de seleção de classificador.**
+
+O que avançou:
+- G6.3: braço Haiku executado em todo o desenvolvimento e em 40% da auditoria.
+
+O que está bloqueado ou interrompido:
+- Braço Jev: BLOQUEADO pela regra pré-registrada.
+- Adjudicação Opus e G6.4 (comparação pareada, políticas, S0): BLOQUEADOS porque dependem dos dois braços.
+- G6.5: parcial (recursos medidos; metodologia candidata ainda inconclusiva).
+- Execução Haiku: interrompida pelo limite de 5 horas da assinatura (HTTP 429, sem contornar).
+
+Limites respeitados:
+- Gasto monetário US$ 0.
+- Sem acesso a validação/teste do projeto nem à Population B.
+- Sem modificação de anotações ou partições congeladas.
+- Sem G6.6, sem push.
+
+## 1. Decisão do pesquisador e protocolos
+
+| Versão | Fingerprint | Papel |
+| --- | --- | --- |
+| V1 | `a8b12778…` | histórico (inalterado) |
+| V2 | `2a86f9d1e4530319da6e7dce6bf46919c414dc585c42d298c323791301a77982` | **metodologia aprovada** |
+| V3 | `e754b3b41a36e8f2d9fef551dc1d59093dad2d073677b4e8fdb3651da7229f39` | condições de execução (canal por assinatura, US$ 0) |
+| V3.1 | `d9ae0ed3fdf1dbcca9014a990f45712d3a096d8ec2765ca0db3970b500dc5b57` | refinamento de desenvolvimento DR-1 (filtro de fabricação v2) |
+
+**Execução:**
+- V3: Haiku por subagente nativo; Opus pela rota do plano; API desativada.
+- V3.1: ledger da auditoria.
+
+**V3 — mudança de condição, não de método.** O pesquisador rejeitou o orçamento de API de US$ 50 e pediu a assinatura. A metodologia é cópia literal da V2.
+
+**V3.1 — refinamento permitido pela regra dev/audit.** No desenvolvimento sob V3, 6/35 saídas foram rejeitadas como "fabricação". Todas eram negações explícitas de observabilidade, como "does not identify what the learner actually produced". O filtro v2 isenta coincidências dentro de oração negada. Sob ele, as 35 saídas são válidas. O ledger V3 está preservado como evidência.
+
+**Contra-argumentos do pesquisador (registrados):**
+- Os dados são de licença independente (SLAM e STAPLE).
+- A operação é anotação de registros existentes, sem dados sintéticos.
+- Os preditores a jusante não imitam, não destilam e não concorrem com os provedores.
+- A restrição do MCA da TypeSafe não descreve claramente essa tarefa.
+
+O projeto **não** é caracterizado como destilação. Nenhuma autorização expressa de provedor foi obtida.
+
+## 2. Resolução dos bloqueadores
+
+| ID | Resolução real | Natureza |
+| --- | --- | --- |
+| BLK-1 (TypeSafe MCA §2.3(b)) | **Incerteza interpretativa** (não é proibição demonstrada nem autorização). Jev segue candidato. Saídas Jev seriam artefatos experimentais, não promovidos a treino enquanto a questão estiver aberta. | interpretativa |
+| BLK-2 (conta TypeSafe) | **ABERTO.** `GET /v1/models` com a chave do projeto (HTTP 200) lista só `jev-latest` (2026-10-22) e `jev-preview`. **`jev-1.14.0` não aparece**, o que aciona a parada pré-registrada. A API pública só tem `GET /v1/models` e `POST /v1/systemone`, então ZDR, compartilhamento de consultas, recarga automática e saldo não são verificáveis por API. | restrição operacional demonstrada |
+| BLK-3 (canal Anthropic) | **RESOLVIDO para esta carga.** Credencial local: `subscriptionType=pro`, login pelo fluxo da Anthropic, Claude Code hospedado pelo T3 Code, sem chave de API. A página legal do Claude Code diz que as restrições de OAuth não impedem "an end user from signing in to the unmodified Claude Code binary with their own Claude subscription, including where a platform hosts Claude Code". Restrições respeitadas: sem extração de token, sem script fora do Claude Code, sem roteamento para terceiros, cota respeitada. Incerteza remanescente: se um lote de pesquisa conta como "ordinary, individual usage". | permissão documentada + incerteza |
+| BLK-4 (adjudicação) | Opus 5.5 aprovado como adjudicador candidato pela rota do plano. **Limitação operacional medida (§9): inviável no plano Pro na escala do protocolo.** | operacional |
+| BLK-5 (finalidade) | **RESOLVIDO.** Pesquisa acadêmica não comercial; atribuição CC BY-NC preservada. | — |
+
+A opção de dados do provedor como OFF segue a confirmação registrada no C0.6.4 Scale. Não foi reverificada hoje.
+
+## 3. Amostra congelada (G6.3)
+
+- **Populações verificadas** contra o protocolo: erro `1842ab89…` (22.079 padrões); correto `da6029cd…` (7.434).
+- **Semente** `g6.3-pilot-seed-31ace6106f4f166bb5458b1698da9ab1`; split por hash 1/2.
+- **Fingerprint da amostra** `e6fe41b4773df6a1651b571ddf1a00013de317e0e117495c5deb2731551cdd95`.
+- **Tamanho realizado:** 386 padrões únicos e 426 inferências nominais por modelo.
+  - Auditoria: 240 probabilísticos + 42 direcionados = 282.
+  - Desenvolvimento: 78 + 26 = 104.
+  - Repetições: 40 (20 com erro + 20 corretos).
+- **Diferença do teto 391/431:** vem de três células com população menor no split, sob a regra take-all pré-registrada:
+  - estrato de desenvolvimento `reverse_tap|labels=0|errors=3+` vazio;
+  - `only_non_candidates` com 2 de 5 na auditoria e 2 de 3 no desenvolvimento.
+- **Probabilidades de inclusão:** n/N por célula, no manifesto restrito.
+- **Resumo público:** `data/reports/c064_g6_phase2_sample_frozen.json`.
+
+## 4. Braço Haiku — execução (V3.1, ledger restrito)
+
+| Medida | Desenvolvimento | Auditoria (parcial) |
+| --- | --- | --- |
+| Padrões concluídos | 103/104 (1 quarentena) | 113/282 primárias; 0/40 repetições |
+| Requisições | 111 | 125 (6 reservadas aguardando a renovação do limite) |
+| Inválidas (schema/contrato) | 8 (7,2%) | 6 |
+| Falhas técnicas | 0 | 0 (429 ≠ falha: reserva mantida) |
+| Validade após retry | 99,0% (critério ≥ 95%) | em curso |
+| Identidade | `claude-haiku-5-5` em todos os transcripts | idem |
+
+**Inválidos** (total 14, sem sobreposição):
+- 10 chaves extras no schema;
+- 2 trocas de ID de assunto (`tense_aspect.present_simple` virou `verb_forms.present_simple`), na mesma chave, que foi para quarentena;
+- 2 `fabricated_submission`. Um deles é falso positivo residual ("No student answer is reconstructed") e entra como limitação, sem nova versão.
+
+**Proveniência:** alguns workers editaram a própria resposta depois do Write (autocorreção de schema). Fica registrado como desvio de instrução; o validado é o arquivo final.
+
+**Uso observado por requisição** (230 transcripts):
+- ~34,5 mil tokens de criação de cache;
+- ~130 mil de leitura de cache;
+- ~3,7 mil de saída;
+- ~3 turnos.
+
+Quase tudo é sobrecarga do harness (system prompt e ferramentas do agente `general-purpose`), não o payload (~2 mil tokens).
+
+## 5. Resultados descritivos do Haiku (EXPERIMENTAIS, não adjudicados, nunca rótulos)
+
+Fonte: `data/reports/c064_g6_phase2_g63_haiku_interim.json`. Contagem só de inferências primárias com sucesso.
+
+| Célula | Eventos | Com ERROR_SUPPORTED | Fora da taxonomia | Não atribuível | Defeito de anotação |
+| --- | --- | --- | --- | --- | --- |
+| dev / erro | 83 | 44 (53%) | 57 | 30 | 7 |
+| auditoria / erro | 86 | 48 (56%) | 48 | 33 | 10 |
+| dev / correto | 20 | — | 0 | 0 | 0 |
+| auditoria / correto | 27 | — | 0 | 0 | 0 |
+
+**Avaliabilidade interlínguas.**
+- Os sujeitos com prior NOT_PRESERVED (ser/estar, tú/usted, concordância de gênero, al/del, rótulo só em espanhol) receberam NOT_PRESERVED/UNOBSERVED em **81/81** julgamentos. A abstenção é sustentada e nada foi forçado.
+- Os 4 candidatos preliminares só em espanhol continuam visíveis nos diagnósticos.
+- **Ressalva:** o prior está no payload, então isso mostra conformidade do classificador, não validação independente.
+
+**Avaliabilidade de eventos corretos:**
+
+| Detector local | Haiku CORRECT_SUPPORTED | Haiku UNOBSERVED |
+| --- | --- | --- |
+| encontrou a construção | 91 | 0 |
+| não encontrou | 3 | 32 |
+
+O detector também está no payload. A validação por sujeito (≥ 10 casos adjudicados, precisão ≥ 0,90) **não** pode ser feita sem a adjudicação.
+
+**Não estimado** (exige adjudicação cega ou revisão humana):
+- atribuição sem suporte;
+- correção sem suporte;
+- omissões;
+- explicações fabricadas;
+- projeção interlínguas incorreta.
+
+## 6. Comparação Haiku × Jev, políticas e S0 (G6.4)
+
+**Bloqueado.** O braço Jev parou pela regra pré-registrada (§2, BLK-2). Por isso também não rodaram:
+- a adjudicação, porque o estágio 2 compara as saídas A e B;
+- a comparação das cinco políticas;
+- a reconciliação S0.
+
+A hipótese S0 não mudou e S0 × S1 não foi reaberto. Não há rótulo suave promovido. Nenhum classificador foi trocado silenciosamente.
+
+## 7. Revisão humana (60 padrões)
+
+**Interface pronta; revisões PENDENTES.** Nenhum resultado humano existe e a adjudicação por IA não foi apresentada como validação humana.
+
+- **Seleção:** segunda fase da amostra probabilística de auditoria (40 com erro e 20 corretos), com ranking SHA-256 por semente. Fingerprint `80766bec…`.
+- **Cegamento:** o revisor vê só o payload, sem saída de modelo.
+- **Critérios:** explícitos, em `data/reports/c064_g6_phase2_human_review_design.json`.
+- **Arquivo:** `data/processed/m1_1_c064_g6/restricted/g63/human_review/review.html` (local e restrito; abrir no navegador; rascunho salvo no navegador).
+- **Exportação:** salvar o JSON exportado na mesma pasta.
+
+## 8. Separação experimental × treino
+
+Todas as saídas são artefatos EXPERIMENTAIS com proveniência:
+- provedor e canal;
+- id do modelo;
+- fingerprint do protocolo;
+- tentativa.
+
+Nenhuma foi promovida ao conjunto definitivo de treino. A promoção exige decisão separada que também resolva as condições de uso a jusante do provedor escolhido. As anotações de marcos anteriores mantêm a própria proveniência.
+
+## 9. Cota e finanças
+
+- **Monetário:** US$ 0. Nenhuma API paga; crédito TypeSafe não usado.
+- **Cota Pro:**
+  - A janela de 5 h se esgotou após ~236 subagentes Haiku mais a orquestração Sonnet.
+  - O consumo de Haiku, em equivalente API, foi ≈ US$ 1,7: 7,9 milhões de tokens de criação de cache, 30 milhões de leitura e 0,85 milhão de saída.
+  - O percentual semanal só aparece no `/usage` do pesquisador.
+- **Projeção para o Opus (estimativa):**
+  - O preço de entrada do Opus é 40× o do Haiku.
+  - Com a mesma sobrecarga por subagente, 698 requisições primárias equivalem a mais de 25 mil chamadas Haiku.
+  - Mesmo o piso de 146 unidades (292 requisições) excederia em muito a janela observada.
+  - **Conclusão: a adjudicação no plano Pro é inviável na escala pré-registrada**, ainda que a reserva de 25% fosse apenas nominal. A calibração S-CAL não rodou, porque exige os dois braços.
+
+## 10. Limitações genuínas
+
+- O canal Haiku por subagente tem amostragem e contexto do harness não controláveis, e a identidade vem do transcript.
+- O filtro de fabricação é heurístico, com falso positivo residual "No …".
+- Conformidade com o prior ou o detector do payload não é validação.
+- Os direcionados não têm probabilidade de inclusão.
+- A amostra realizada é menor que o teto (§3).
+- BLK-1 é incerteza interpretativa.
+- As configurações de conta da TypeSafe não foram verificadas.
+
+## 11. Ações mínimas do pesquisador
+
+1. **TypeSafe (BLK-2):** no painel, confirmar ZDR ativo, compartilhamento de consultas desligado e recarga automática desligada (com saldo e limite).
+2. **TypeSafe — modelo:** escolher entre (a) obter da TypeSafe a confirmação de que `jev-1.14.0` é endereçável por esta conta, ou (b) aprovar uma emenda que fixe o alias com checagem do modelo ecoado na resposta (novo fingerprint).
+3. **TypeSafe — gasto:** aprovar o uso de créditos (esperado US$ 0,11; teto sugerido US$ 1).
+4. **Adjudicação (BLK-4), escolher uma:**
+   - (a) API Opus com orçamento explícito (V2: esperado US$ 26,57; teto sugerido US$ 45);
+   - (b) plano Max/Team mais agente de adjudicação sem ferramentas (reduz a sobrecarga);
+   - (c) amostra reduzida (piso de 146) mais revisão humana dos 60;
+   - (d) adiar.
+5. **Retomar o Haiku depois da renovação da janela.** São 6 reservas pendentes e ~205 inferências de auditoria e repetição. É só dizer "continuar".
+6. **Revisão humana:** preencher `review.html` se houver disponibilidade.
+
+## 12. Reprodução
+
+```
+.venv\Scripts\python.exe scripts\g6_phase2_protocol_v3.py      # e754b3b4…
+.venv\Scripts\python.exe scripts\g6_phase2_protocol_v3_1.py    # d9ae0ed3…
+.venv\Scripts\python.exe scripts\g6_phase2_g63.py status|prepare N --split audit|ingest IDs
+.venv\Scripts\python.exe scripts\g6_phase2_g63_haiku_summary.py
+.venv\Scripts\python.exe scripts\g6_phase2_human_review.py
+```
+
+Dados restritos ficam em `data/processed/m1_1_c064_g6/restricted/g63/`, não rastreado:
+- ledgers V3 e V3.1;
+- payloads, execuções e transcripts referenciados.
