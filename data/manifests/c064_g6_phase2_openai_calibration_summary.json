@@ -1,0 +1,165 @@
+{
+  "protocol_fingerprint": "b8bd6d65c522a4e2300b1e006db88e08c7a058aff7fdfeb142be62c9dbdad961",
+  "status": "CALIBRACAO_CONCLUIDA_AUDITORIA_PENDENTE",
+  "adjudicator": "gpt-6.2-sol",
+  "channel": "Codex App Server local, sess?es ef?meras sem ambiente; acesso ChatGPT Plus",
+  "effort": "LOW",
+  "historical_checkpoint_counts": [
+    [
+      "S-AUD-D",
+      "no_subjects",
+      5
+    ],
+    [
+      "S-AUD-D",
+      "pending",
+      37
+    ],
+    [
+      "S-AUD-P",
+      "done",
+      55
+    ],
+    [
+      "S-AUD-P",
+      "needs_medium",
+      1
+    ],
+    [
+      "S-AUD-P",
+      "no_subjects",
+      40
+    ],
+    [
+      "S-AUD-P",
+      "pending",
+      144
+    ],
+    [
+      "S-CAL",
+      "done",
+      20
+    ],
+    [
+      "S-RETEST",
+      "done",
+      5
+    ]
+  ],
+  "calibration": {
+    "comparison": {
+      "units": 20,
+      "subjects": 79,
+      "supported_set_matches": 18,
+      "jointly_empty_judgments": 7,
+      "nonempty_supported_set_matches": 11,
+      "assessability_matches": 73,
+      "state_matches": 76,
+      "position_set_matches": 75,
+      "ratings": 158,
+      "rating_matches": 145
+    },
+    "by_adjudicator": {
+      "gpt": {
+        "not_preserved": 24,
+        "unobserved": 24,
+        "ambiguous": 2,
+        "SUPPORTED": 129,
+        "OTHER_UNSUPPORTED": 18,
+        "UNRECOGNIZED_AMBIGUITY": 1,
+        "MISSED_SUPPORTED_ATTRIBUTION": 7,
+        "INCORRECT_CROSS_LANGUAGE_PROJECTION": 3
+      },
+      "opus": {
+        "not_preserved": 22,
+        "unobserved": 22,
+        "ambiguous": 1,
+        "SUPPORTED": 135,
+        "OTHER_UNSUPPORTED": 10,
+        "UNRECOGNIZED_AMBIGUITY": 1,
+        "MISSED_SUPPORTED_ATTRIBUTION": 10,
+        "INCORRECT_CROSS_LANGUAGE_PROJECTION": 2
+      }
+    },
+    "ratings_by_classifier": {
+      "haiku": {
+        "gpt": {
+          "SUPPORTED": 72,
+          "OTHER_UNSUPPORTED": 7
+        },
+        "opus": {
+          "SUPPORTED": 77,
+          "MISSED_SUPPORTED_ATTRIBUTION": 2
+        }
+      },
+      "jev": {
+        "gpt": {
+          "SUPPORTED": 57,
+          "OTHER_UNSUPPORTED": 11,
+          "UNRECOGNIZED_AMBIGUITY": 1,
+          "MISSED_SUPPORTED_ATTRIBUTION": 7,
+          "INCORRECT_CROSS_LANGUAGE_PROJECTION": 3
+        },
+        "opus": {
+          "SUPPORTED": 58,
+          "OTHER_UNSUPPORTED": 10,
+          "UNRECOGNIZED_AMBIGUITY": 1,
+          "MISSED_SUPPORTED_ATTRIBUTION": 8,
+          "INCORRECT_CROSS_LANGUAGE_PROJECTION": 2
+        }
+      }
+    },
+    "by_calibration_group": {
+      "disagreement": {
+        "units": 4,
+        "supported_set_matches": 4
+      },
+      "jointly_empty": {
+        "units": 4,
+        "supported_set_matches": 4
+      },
+      "ambiguity": {
+        "units": 3,
+        "supported_set_matches": 2
+      },
+      "difficult_grammar": {
+        "units": 3,
+        "supported_set_matches": 2
+      },
+      "agreement_nonempty": {
+        "units": 3,
+        "supported_set_matches": 3
+      },
+      "cross_language": {
+        "units": 3,
+        "supported_set_matches": 3
+      }
+    },
+    "turn_token_usage": {
+      "totalTokens": 1085561,
+      "inputTokens": 1075905,
+      "cachedInputTokens": 521984,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 9656,
+      "reasoningOutputTokens": 550
+    },
+    "verified_isolation_subset": {
+      "units": 5,
+      "supported_set_matches": 5
+    }
+  },
+  "quota": {
+    "start_used_percent_5h": 11,
+    "end_used_percent_5h": 36,
+    "start_weekly": 6,
+    "end_weekly": 10,
+    "reserve_percent": 25,
+    "available_in_5h_while_preserving_reserve_percent": 39,
+    "available_weekly_while_preserving_reserve_percent": 65,
+    "linear_projection_remaining_5h_percentage_points": 227.5,
+    "linear_projection_remaining_weekly_percentage_points": 36.4,
+    "limitation": "Estimativa por diferen?a no contador da conta; arredondamento, tr?fego concorrente e composi??o da amostra limitam a proje??o."
+  },
+  "interpretation": "Compara??o explorat?ria. As diferen?as de rating se concentram nas decis?es do Haiku. O efeito sobre a compara??o entre classificadores exige an?lise por adjudicador e sensibilidade. Os dados iniciais foram preservados e a checagem refor?ada de aus?ncia de MCP foi aplicada ? retomada.",
+  "gate_b": "PENDENTE. Auditoria sem?ntica principal, assessabilidade, pol?ticas de atribui??o, S0, incerteza, carga de produ??o e QA cient?fica independente ainda n?o conclu?dos."
+}

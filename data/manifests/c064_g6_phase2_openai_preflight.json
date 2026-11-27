@@ -1,7 +1,7 @@
 {
   "data": "2026-11-27",
   "protocolo": "b8bd6d65c522a4e2300b1e006db88e08c7a058aff7fdfeb142be62c9dbdad961",
-  "estado": "PRE_FLIGHT_INCOMPLETO",
+  "estado": "APTO_PARA_CALIBRACAO",
   "avaliacao_contratual": {
     "conclusao": "A restrição publicada abrange material e sinais para concorrentes, alternativas ou substitutos de modelos ou serviços OpenAI. No escopo acadêmico não comercial descrito pelo pesquisador, preditores especializados de desempenho estudantil não têm essa finalidade. Não foi identificada exigência geral de autorização prévia para essa metodologia. Esta é a avaliação do projeto sobre os textos publicados.",
     "limites": "Preservar condições e proveniência Anthropic e TypeSafe. Excluir destilação, desenvolvimento de substituto, treinamento nesta fase e usos fora da pesquisa autorizada.",
@@ -26,9 +26,10 @@
     ]
   },
   "privacidade": {
-    "treinamento": "Confirmação específica solicitada ao titular.",
-    "compartilhamento": "Confirmação específica solicitada ao titular.",
-    "retencao": "A documentação de conversas Codex prevê retenção até exclusão para conversas mantidas na conta e eliminação programada em até 30 dias após exclusão, com exceções. Não se presume retenção zero ou prazo menor para a rota não interativa. Aceite da retenção padrão solicitado.",
+    "evidencia": "Atestação do pesquisador na sessão de trabalho.",
+    "treinamento": "Melhorar o modelo para todos desligado.",
+    "compartilhamento": "Sem compartilhamento de ambiente ou sessão para este trabalho.",
+    "retencao": "O pesquisador aceita a retenção padrão aplicável. A documentação prevê retenção até exclusão para conversas mantidas na conta e eliminação em até 30 dias após exclusão, com exceções. Sem Zero Data Retention.",
     "fontes": [
       "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
       "https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app"
@@ -40,13 +41,13 @@
     "processamento": "Pesquisa não comercial. Somente evidência semântica minimizada e decisões estruturadas A/B. Excluir dados reservados, identificadores, histórico, métricas longitudinais, S0 e resultados de avaliação."
   },
   "isolamento": {
-    "estado": "BLOQUEADO_NESTE_EXECUTOR",
-    "teste_sintetico": "O sandbox Windows unelevated recusou iniciar a sessão porque não consegue impor a restrição de leitura do perfil. O teste oficial de compatibilidade MXC também informou que MXC nativo está indisponível. Nenhum caso restrito foi usado no teste.",
-    "fonte": "https://learn.chatgpt.com/docs/windows/windows-sandbox"
+    "estado": "VALIDADO_SEM_AMBIENTE",
+    "teste_sintetico": "O App Server local iniciou uma sessão efêmera GPT-6.2 Sol com environments vazio, sem arquivos de instruções. A tentativa sintética terminou sem execução de ferramenta de sistema de arquivos. Em uma verificação adicional, detectou-se anúncio de ferramentas MCP herdadas. A fila foi interrompida após 14 casos completos. O coletor não observou uso de ferramentas nesses casos. A nova rota usa desativação explícita e verifica a ausência de ferramentas MCP anunciadas antes de enviar evidência. Os cinco últimos casos têm ambas as etapas sob a checagem reforçada. A rota Windows com sandbox de arquivos continua indisponível.",
+    "fonte": "https://learn.chatgpt.com/docs/app-server"
   },
   "calibracao": {
     "casos_congelados": 20,
-    "casos_restritos_executados": 0,
+    "casos_restritos_executados": 20,
     "adjudicacoes_pendentes": 182
   }
 }
