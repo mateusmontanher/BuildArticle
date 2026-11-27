@@ -21,7 +21,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "data/processed/m1_1_c064_g6/restricted/g63"
 ADJ = R / "adjudication"
-REPORT = ROOT / "data/reports/c064_g6_phase2_g64_g65_analysis.json"
+FINAL = ROOT / "data/reports/c064_g6_phase2_g64_g65_analysis.json"
+PARTIAL = ROOT / "data/reports/c064_g6_phase2_g64_g65_partial_analysis.json"
+PARTIAL_PREFIX = "partial:"
 APPROVED = "b8bd6d65c522a4e2300b1e006db88e08c7a058aff7fdfeb142be62c9dbdad961"
 S0_SHA = "eec5834a5ebe9b8ef6eb49d4d420a1b7fc76bf5cea36e2b3e67dd68a615fac7a"
 
@@ -41,13 +43,15 @@ def classifier(name: str) -> set[str]:
 
 
 def main() -> int:
-    report: dict[str, Any] = json.loads(REPORT.read_text(encoding="utf-8"))
+    partial = "--partial" in sys.argv[1:]
+    path = PARTIAL if partial else FINAL
+    report: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
     checks: list[tuple[str, bool]] = []
+    expected = "PARTIAL_AUDIT_NOT_FINAL" if partial else "COMPLETE_AI_ADJUDICATED"
     checks.append(
         (
-            "report_complete_and_bound_to_v3_5",
-            report["status"] == "COMPLETE_AI_ADJUDICATED"
-            and report["protocol_fingerprint"] == APPROVED,
+            "report_status_and_protocol",
+            report["status"] == expected and report["protocol_fingerprint"] == APPROVED,
         )
     )
     with ro(ADJ / "adjudication.sqlite3") as db:
@@ -69,9 +73,14 @@ def main() -> int:
                 checks.append(("gpt_model_identity", False))
             answers[uid, effort, stage] = json.loads(answer)
     pending = [u for u in units if u[4] in ("pending", "needs_medium")]
-    checks.append(
-        ("every_remaining_unit_done_by_gpt", all(outcomes.get(u[0]) == "done" for u in pending))
-    )
+    if not partial:
+        checks.append(
+            (
+                "every_remaining_unit_done_by_gpt",
+                all(outcomes.get(u[0]) == "done" for u in pending),
+            )
+        )
+    checks.append(("no_gpt_quarantine", all(s == "done" for s in outcomes.values())))
     checks.append(
         ("no_gpt_outcome_outside_remaining_roster", set(outcomes) <= {u[0] for u in pending})
     )
@@ -86,6 +95,9 @@ def main() -> int:
             continue
         if status == "done":
             adjudicator, second = "opus", json.loads(stage2)
+        elif outcomes.get(uid) != "done":
+            provenance[f"{segment}:pending"] += 1
+            continue
         else:
             effort = "medium" if (uid, "medium", 2) in answers else "low"
             adjudicator, second = "gpt", answers[uid, effort, 2]
@@ -98,7 +110,8 @@ def main() -> int:
             if segment == "S-AUD-P":
                 ratings[f"{adjudicator}:{arm}"].update(values)
             all_supported[f"{adjudicator}:{segment}:{arm}"] += all(v == "SUPPORTED" for v in values)
-    checks.append(("provenance_counts_match", dict(provenance) == report["provenance"]))
+    published = {k: v for k, v in report["provenance"].items() if not k.startswith(PARTIAL_PREFIX)}
+    checks.append(("provenance_counts_match", dict(provenance) == published))
     metrics = report["arm_metrics"]
     for key, counter in ratings.items():
         adjudicator, arm = key.split(":")
@@ -126,7 +139,7 @@ def main() -> int:
     )
     snapshot = (R / "g64/s0_pre_event_snapshots.json").read_bytes()
     checks.append(("s0_snapshot_fingerprint", hashlib.sha256(snapshot).hexdigest() == S0_SHA))
-    text = REPORT.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8")
     identifiers = {u[0] for u in units} | {u[2] for u in units}
     manifest = json.loads((R / "sample_manifest.json").read_text(encoding="utf-8"))
     identifiers |= {e["pattern_id"] for e in manifest["entries"]}

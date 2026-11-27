@@ -91,9 +91,9 @@ def files() -> list[Path]:
     return result
 
 
-def build(target: Path = CLOSURE_TARGET, paths: list[Path] | None = None) -> tuple[str, int]:
+def build(target: Path = CLOSURE_TARGET) -> tuple[str, int]:
     blobs: dict[str, bytes] = {}
-    for path in files() if paths is None else paths:
+    for path in files():
         name = path.relative_to(ROOT).as_posix()
         if "/restricted/" in name.lower():
             raise ValueError("restricted path on allowlist")

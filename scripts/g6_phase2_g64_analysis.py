@@ -9,6 +9,7 @@ contains counts, rates and intervals keyed by segment, stratum and taxonomy subj
 
     python scripts/g6_phase2_g64_analysis.py            # refuses unless the audit is complete
     python scripts/g6_phase2_g64_analysis.py --interim  # print-only smoke run, never saved
+    python scripts/g6_phase2_g64_analysis.py --partial  # non-final report over adjudicated units
 """
 
 from __future__ import annotations
@@ -46,6 +47,7 @@ from buildarticle.data.c064.g6.reconciliation import (
 )
 
 OUTPUT = ROOT / "data/reports/c064_g6_phase2_g64_g65_analysis.json"
+PARTIAL_OUTPUT = ROOT / "data/reports/c064_g6_phase2_g64_g65_partial_analysis.json"
 SNAPSHOTS = R / "g64" / "s0_pre_event_snapshots.json"
 SCHEMA = "c064-g6-phase2-g64-g65-analysis-v1"
 ARMS = ("haiku", "jev")
@@ -213,7 +215,43 @@ def load(
             )
         )
         counts[f"{segment}:{adjudicator}:{effort}"] += 1
+    if missing:
+        counts.update(_reweight_partial(units, entries))
     return units, {"haiku": haiku, "jev": jev}, snapshots, dict(counts), usage
+
+
+def _reweight_partial(units: list[Unit], entries: dict[str, Any]) -> dict[str, Any]:
+    """Partial audit: let adjudicated domain units represent their stratum's domain units.
+
+    Within a stratum the adjudicated units are a hash-ordered prefix of the frozen sample,
+    so the factor (domain units sampled / domain units adjudicated) keeps the stratum's
+    domain total. Strata with domain units but no adjudication stay uncovered and are
+    reported; estimates are then conditional on the covered strata.
+    """
+    domain: Counter[str] = Counter()
+    population: dict[str, float] = {}
+    for entry in entries.values():
+        for selection in entry["selections"]:
+            if selection["selection"] != "probability":
+                continue
+            payload = read(R / "payloads" / f"{entry['payload_fp']}.json")
+            stratum = selection["stratum"]
+            population[stratum] = selection["N"] / selection["n"]
+            domain[stratum] += bool(payload["candidate_subjects"])
+    adjudicated = Counter(u.stratum for u in units if u.probability)
+    for u in units:
+        if u.probability and u.stratum is not None:
+            u.weight = population[u.stratum] * domain[u.stratum] / adjudicated[u.stratum]
+    uncovered = {s for s, n in domain.items() if n and not adjudicated[s]}
+    total = sum(population[s] * domain[s] for s in domain)
+    return {
+        "partial:probability_strata_with_domain_units": sum(1 for n in domain.values() if n),
+        "partial:probability_strata_covered": len(adjudicated),
+        "partial:uncovered_domain_population_share": sum(
+            population[s] * domain[s] for s in uncovered
+        )
+        / total,
+    }
 
 
 # ------------------------------------------------------------------------- estimators
@@ -391,6 +429,8 @@ def other_unsupported(units: list[Unit], outputs: dict[str, Any]) -> dict[str, A
         for arm in ARMS:
             by_assess: dict[str, Counter[str]] = defaultdict(Counter)
             relation: Counter[str] = Counter()
+            transitions: Counter[str] = Counter()
+            neutral: Counter[str] = Counter()
             for u in units:
                 if u.adjudicator != adjudicator:
                     continue
@@ -402,6 +442,19 @@ def other_unsupported(units: list[Unit], outputs: dict[str, Any]) -> dict[str, A
                     cell["other_unsupported"] += rating == "OTHER_UNSUPPORTED"
                     if rating == "OTHER_UNSUPPORTED":
                         ref = u.stage1[sid]
+                        transitions[
+                            f"{raw['assessability']}->{ref['assessability']}"
+                            f"|{raw['state']}->{ref['state']}"
+                        ] += 1
+                        neutral[
+                            "projection_neutral"
+                            if all(
+                                project(_observation(raw), p, event_has_errors=u.kind == "error")
+                                == project(_observation(ref), p, event_has_errors=u.kind == "error")
+                                for p in Policy
+                            )
+                            else "projection_changing"
+                        ] += 1
                         relation[
                             "assessability_"
                             + (
@@ -418,7 +471,25 @@ def other_unsupported(units: list[Unit], outputs: dict[str, Any]) -> dict[str, A
                     for k, v in sorted(by_assess.items())
                 },
                 "relation_to_adjudicator_stage1": dict(sorted(relation.items())),
+                "classifier_to_adjudicator_stage1_transitions": dict(sorted(transitions.items())),
+                "same_projection_under_all_five_policies": dict(sorted(neutral.items())),
+                "classifier_assessability_usage": dict(
+                    Counter(
+                        raw["assessability"]
+                        for u in units
+                        if u.adjudicator == adjudicator
+                        for raw in outputs[arm][u.payload_fp]["subjects"]
+                    )
+                ),
             }
+        block["stage1_assessability_usage"] = dict(
+            Counter(
+                r["assessability"]
+                for u in units
+                if u.adjudicator == adjudicator
+                for r in u.stage1.values()
+            )
+        )
         out[adjudicator] = block
     return out
 
@@ -720,10 +791,14 @@ def _quota_per_unit(progress_quota: dict[str, Any]) -> dict[str, Any]:
     first_session = progress_quota.get("latest_used_percent_5h", 0) - progress_quota.get(
         "start_used_percent_5h", 0
     )
+    first_weekly = progress_quota.get("latest_used_percent_weekly", 0) - progress_quota.get(
+        "start_used_percent_weekly", 0
+    )
     return {
         "logged_batches_units": units,
-        "short_window_points_per_unit": short / units if units else None,
-        "weekly_points_per_unit": weekly / units if units else None,
+        "short_window_points_per_unit": short / units if units else first_session / 26,
+        "weekly_points_per_unit": weekly / units if units else first_weekly / 26,
+        "source": "logged batches" if units else "first audit session (26 units)",
         "first_session_short_window_points": first_session,
         "first_session_units": 26,
         "note": "Integer percentages reported by the account; per-unit values are coarse.",
@@ -798,9 +873,11 @@ def workload(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--interim", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--interim", action="store_true")
+    mode.add_argument("--partial", action="store_true")
     args = parser.parse_args()
-    units, outputs, snapshots, counts, usage = load(args.interim)
+    units, outputs, snapshots, counts, usage = load(args.interim or args.partial)
     buffer = io.StringIO()
     with contextlib.redirect_stdout(buffer):
         calibration_summary.main()
@@ -813,7 +890,11 @@ def main() -> None:
                 raise ValueError("Ratings do not cover every candidate subject")
     report = {
         "schema": SCHEMA,
-        "status": "INTERIM_NOT_FOR_REPORTING" if args.interim else "COMPLETE_AI_ADJUDICATED",
+        "status": "INTERIM_NOT_FOR_REPORTING"
+        if args.interim
+        else "PARTIAL_AUDIT_NOT_FINAL"
+        if args.partial
+        else "COMPLETE_AI_ADJUDICATED",
         "protocol_fingerprint": APPROVED,
         "ratings_vocabulary": list(RATINGS),
         "human_validation": "NONE: every reference here is an AI adjudication; agreement with "
@@ -835,8 +916,9 @@ def main() -> None:
     if args.interim:
         print(text)
         return
-    OUTPUT.write_text(text + "\n", encoding="utf-8")
-    print(json.dumps({"written": OUTPUT.relative_to(ROOT).as_posix(), "units": len(units)}))
+    target = PARTIAL_OUTPUT if args.partial else OUTPUT
+    target.write_text(text + "\n", encoding="utf-8")
+    print(json.dumps({"written": target.relative_to(ROOT).as_posix(), "units": len(units)}))
 
 
 if __name__ == "__main__":

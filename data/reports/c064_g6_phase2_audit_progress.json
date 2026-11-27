@@ -17,7 +17,7 @@
     "reasoningOutputTokens": 371
   },
   "integrity_checks": "PASS",
-  "status": "PAUSED_SHORT_WINDOW_RESERVE",
+  "status": "PAUSED_RESEARCHER_DIRECTED_CLOSURE_WITHOUT_WAITING_FOR_GPT_WINDOW",
   "remaining": 156,
   "quota": {
     "start_used_percent_5h": 40,
@@ -48,18 +48,31 @@
       "SUPPORTED|OTHER_UNSUPPORTED|ASSESSABLE|ERROR_SUPPORTED": 1
     }
   },
-  "qa": {
-    "g6_tests_passed": 169,
+  "gate_b": "PACKAGE_DELIVERED_WITH_PARTIAL_AUDIT_RESEARCHER_DECISION_REQUIRED",
+  "closure": {
+    "date_utc": "2026-11-27",
+    "directive": "Researcher asked to finish the session without waiting for the GPT usage window.",
+    "batch_loop": "Stopped while waiting for the short-window reset; no adjudication in flight.",
+    "ledger_integrity_after_stop": "PASS (52 attempts, 52 validated stages)",
+    "remaining_gpt_units": {
+      "S-AUD-P": 119,
+      "S-AUD-D": 37
+    },
+    "partial_analysis": "data/reports/c064_g6_phase2_g64_g65_partial_analysis.json",
+    "final_analysis": "NOT WRITTEN: requires the complete audit",
+    "independent_g64_check_partial": "18/18 PASS",
+    "repository_tests": "1774 passed",
     "ruff_repository": "PASS",
-    "mypy_source_files_passed": 491,
-    "synthetic_retry_and_idempotency": "PASS",
-    "public_preregistration_checks_passed": 18,
-    "public_preregistration_checks_no_longer_applicable": [
-      "no_tracked_file_modified_or_staged",
-      "no_g6_attribution_ledger_file",
-      "no_network_code_in_phase2",
-      "no_execution_freeze_or_validation_claims"
-    ]
-  },
-  "gate_b": "PENDING_INCOMPLETE_SEMANTIC_AUDIT"
+    "mypy_source_files": 496,
+    "public_preregistration_checks": {
+      "passed": 17,
+      "total": 20,
+      "no_longer_applicable_after_execution": [
+        "no_tracked_file_modified_or_staged (fails only while closure edits are uncommitted)",
+        "no_g6_attribution_ledger_file",
+        "no_network_code_in_phase2"
+      ],
+      "phase1_files_byte_identical_to_e81026a": "PASS"
+    }
+  }
 }

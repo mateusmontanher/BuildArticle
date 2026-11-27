@@ -1,4 +1,60 @@
-# G6 Fase II — estado do Gate B após a calibração V3.5
+# G6 Fase II — pacote do Researcher Gate B (fechamento de 2026-11-27)
+
+**Estado: G6.3 PARCIAL. G6.4 e G6.5 concluídos sobre a auditoria parcial, com métricas NÃO FINAIS.**
+
+O pesquisador pediu o fechamento nesta sessão sem esperar a renovação da janela de uso do GPT. O laço de lotes foi encerrado durante a espera, sem chamada em voo. A verificação de integridade do ledger passou.
+
+- **Adjudicadas:** 81 de 200 unidades probabilísticas de domínio (55 Opus e 26 GPT‑6.2 Sol) e 0 de 37 dirigidas.
+- **Restam:** 156 unidades GPT, retomáveis pelo checkpoint sob o mesmo protocolo V3.5.
+
+Relatório experimental completo: [g6_phase2_final_report_ptbr.md](g6_phase2_final_report_ptbr.md). Agregado: [c064_g6_phase2_g64_g65_partial_analysis.json](../data/reports/c064_g6_phase2_g64_g65_partial_analysis.json).
+
+## Evidência para a decisão (parcial, julgada por IA, sem validação humana)
+
+| Pergunta | Resposta atual |
+| --- | --- |
+| Qual classificador? | Haiku. "Todas as decisões SUPPORTED": 0,806 contra 0,397 no Jev, diferença +0,41 [0,24; 0,57]. Direção estável entre Opus e GPT, entre ponderação por padrão e por evento e na sensibilidade a OTHER_UNSUPPORTED. |
+| Atribuição sem suporte? | 0 nos dois braços, pelos dois adjudicadores. |
+| OTHER_UNSUPPORTED assimétrico? | É diferença de rubrica. O GPT penaliza divergência só de avaliabilidade (`PARTIAL`↔`ASSESSABLE`), e só o Haiku emite `PARTIAL`. 7 dos 9 casos do GPT no Haiku são neutros nas cinco políticas. Nenhum julgamento foi ajustado. |
+| Política? | ABSTAIN: concordância 0,995 com a referência de IA e cobertura 0,69. ABSTAIN_PARTIAL: 1,000 e 0,42. |
+| Translinguístico? | Subjects com prior NOT_PRESERVED: 42/42 julgados NOT_PRESERVED pelos adjudicadores. O Haiku seguiu em 42/42 e o Jev em 41/42. |
+| S0? | Manter descritivo. Ganho de cobertura +0,0006. Contradições não concentram erros julgados (2/34 e 0/37). |
+| Produção? | Adjudicar por discordância exigiria ~296 janelas GPT de 5 h, o que é inviável na assinatura. |
+
+## Decisões pedidas ao pesquisador
+
+1. **Completar o G6.3?** Faltam 156 unidades GPT, incluindo todas as 37 dirigidas.
+   - Custo: ~3 janelas curtas (10 a 15 h) e ~30 pontos semanais (16% → ~46%), sem gasto monetário.
+   - Retomada:
+
+     ```
+     $env:PYTHONPATH="scripts;src"
+     .venv\Scripts\python.exe scripts\g6_phase2_codex_audit.py --batch 20     # repetir até zerar
+     .venv\Scripts\python.exe scripts\g6_phase2_audit_checkpoint.py
+     .venv\Scripts\python.exe scripts\g6_phase2_g64_analysis.py               # só escreve com a auditoria completa
+     .venv\Scripts\python.exe scripts\g6_phase2_g64_independent_check.py
+     ```
+
+2. **Aceitar a evidência parcial para a escolha provisória do classificador?** Ou exigir a auditoria completa e a revisão humana dos 60 padrões (`review.html`), ainda não preenchida.
+3. **Rubrica de OTHER_UNSUPPORTED:** definir se divergência só de avaliabilidade, sem efeito de projeção, deve contar como defeito. Afeta a comparação entre adjudicadores, não a projeção.
+4. **S0:** confirmar que fica apenas descritivo.
+5. **Jev:** BLK‑1 (licença) continua aberto. As saídas Jev permanecem artefatos experimentais.
+
+**Excluídos:** G6.6, treino a jusante, dados reservados, Population B, API paga e push.
+
+## Reprodutibilidade e QA
+
+- Scripts:
+  - `scripts/g6_phase2_g64_s0_replay.py`: snapshots S0 restritos, sha `eec5834a…`, 282 padrões e 10.571 eventos.
+  - `scripts/g6_phase2_g64_analysis.py`: `--partial` gera o relatório não final; sem flag, recusa escrever até a auditoria completar.
+  - `scripts/g6_phase2_g64_independent_check.py`: re-derivação independente, 18/18.
+  - `scripts/g6_phase2_bundle.py`: bundle sanitizado.
+- Pacote sanitizado: `data/reports/m1_1_c064_G6_PHASE2_REPRODUCIBILITY_BUNDLE.zip`, não rastreado. O hash está na mensagem do commit de fechamento, porque o próprio bundle contém esta documentação. A varredura excluiu, por precaução, 5 arquivos rastreados de fases anteriores (4 testes sintéticos e o check independente da Fase II). Cada um contém uma frase igual a um prompt-fonte do corpus, texto público de exercício e não dado de aluno. Eles continuam no repositório e estão listados no manifesto do bundle.
+- Os checks públicos de pré-registro que deixaram de se aplicar após a execução estão listados no [progresso](../data/reports/c064_g6_phase2_audit_progress.json).
+
+## Registro histórico anterior
+
+## G6 Fase II — estado do Gate B após a calibração V3.5
 
 **Gate B pendente.** Os braços Haiku e Jev terminaram. A auditoria semântica com GPT‑6.2 Sol avançou 26 unidades e pausou na margem conservadora da janela curta. Restam 119 unidades probabilísticas e 37 dirigidas. Os resultados Opus e a calibração GPT permanecem em registros separados. O [checkpoint sanitizado](../data/reports/c064_g6_phase2_audit_progress.json) registra a cota, o horário de renovação e o estado da QA.
 
