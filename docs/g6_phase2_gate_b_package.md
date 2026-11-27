@@ -1,4 +1,36 @@
-# G6 Fase II — pacote do Researcher Gate B (fechamento de 2026-11-27)
+# G6 Fase II — pacote final do Researcher Gate B (2026-11-27)
+
+**Estado: G6.3, G6.4 e G6.5 COMPLETOS.** G6.6 está pronto para execução, mas BLOQUEADO até a aprovação deste Gate B. Os resultados estão no [relatório final](g6_phase2_final_report_ptbr.md) e na [análise agregada](../data/reports/c064_g6_phase2_g64_g65_analysis.json). A QA independente passou 21/21. Toda a referência é IA; não há validação humana.
+
+## Evidência
+
+| Questão | Resultado |
+| --- | --- |
+| Classificador | **Haiku.** "Todas SUPPORTED": 0,734 contra 0,391 no Jev; diferença +0,343 [0,239; 0,437]. Vantagem estável com Opus e com GPT, por padrão e por evento, e com OTHER_UNSUPPORTED tratado como apoiado. |
+| Política | **ABSTAIN** primária: concordância 0,998, cobertura 0,731 (referência 0,750). **ABSTAIN_PARTIAL** como sensibilidade: 1,000 / 0,409. |
+| OTHER_UNSUPPORTED assimétrico | Diferença de rubrica do GPT sobre `PARTIAL`: 46/52 casos neutros nas cinco políticas. Não é defeito material do Haiku. |
+| Translinguístico | `NOT_PRESERVED` confirmado em 120/120 decisões. Haiku 120/120; Jev 99/120. |
+| S0 | Apenas descritivo: ganho de cobertura de 0,0005 e nenhuma discriminação de erro no Haiku. |
+| G6.6 | 26.472 padrões exigem classificador (21.492 de erro e 4.980 corretos). R2 é proposta; sem R2, são 28.759. |
+
+## Decisões pedidas
+
+1. **Aprovar Haiku + ABSTAIN** (ABSTAIN_PARTIAL como sensibilidade) e **S0 descritivo** para G6.6–G6.8.
+2. **Rota G6.6** — recomendada: Haiku 5.5 pela Batch API da Anthropic sobre a população de treino completa. Requer:
+   - (a) credencial de API, já que hoje só existe assinatura;
+   - (b) teto de gasto (proposto US$ 50, com halt; estimativa de US$ 10–35);
+   - (c) emenda de protocolo para o canal API com validação-ponte em ~40 padrões já adjudicados (< US$ 0,10);
+   - (d) confirmação do uso a jusante dos rótulos.
+
+   Alternativas: Jev (~US$ 5, qualidade inferior, BLK‑1 aberto) ou Haiku na assinatura (inviável em prazo). Reduzir a população é contingência e exige aprovação explícita.
+3. **Rota determinística R2** (padrões corretos, 4 subjects, precisão 120/120 contra IA): aprovar ou rejeitar. Se rejeitada, 2.287 padrões a mais vão para o classificador.
+4. **Compatibilidade offline/online** (C0.6.4 §21.11; [proposta](offline_online_compatibility_proposal_ptbr.md)): decidir antes do treino. Não bloqueia G6.6.
+
+**Autorização G6.6:** criar `data/manifests/c064_g66_execution_authorization.json` com `researcher_authorization`, `provider`, `spending_cap_usd` e `downstream_use`. Sem esse arquivo, `scripts/g6_g66_production.py` recusa o envio.
+
+## Registro histórico anterior
+
+## G6 Fase II — pacote do Researcher Gate B (fechamento de 2026-11-27)
 
 **Estado: G6.3 PARCIAL. G6.4 e G6.5 concluídos sobre a auditoria parcial, com métricas NÃO FINAIS.**
 

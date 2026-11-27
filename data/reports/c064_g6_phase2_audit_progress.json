@@ -2,12 +2,11 @@
   "protocol_fingerprint": "b8bd6d65c522a4e2300b1e006db88e08c7a058aff7fdfeb142be62c9dbdad961",
   "historical_opus_probability_completed": 55,
   "gpt_audit_counts": {
-    "S-AUD-D:pending": 37,
-    "S-AUD-P:done": 26,
-    "S-AUD-P:pending": 119
+    "S-AUD-D:done": 37,
+    "S-AUD-P:done": 145
   },
-  "attempts_recorded": 52,
-  "validated_stages": 52,
+  "attempts_recorded": 365,
+  "validated_stages": 365,
   "recorded_turn_tokens": {
     "totalTokens": 1329594,
     "inputTokens": 1318545,
@@ -17,8 +16,8 @@
     "reasoningOutputTokens": 371
   },
   "integrity_checks": "PASS",
-  "status": "PAUSED_RESEARCHER_DIRECTED_CLOSURE_WITHOUT_WAITING_FOR_GPT_WINDOW",
-  "remaining": 156,
+  "status": "COMPLETE",
+  "remaining": 0,
   "quota": {
     "start_used_percent_5h": 40,
     "latest_used_percent_5h": 72,
@@ -48,31 +47,11 @@
       "SUPPORTED|OTHER_UNSUPPORTED|ASSESSABLE|ERROR_SUPPORTED": 1
     }
   },
-  "gate_b": "PACKAGE_DELIVERED_WITH_PARTIAL_AUDIT_RESEARCHER_DECISION_REQUIRED",
+  "gate_b": "FINAL_PACKAGE_DELIVERED_RESEARCHER_DECISION_REQUIRED",
   "closure": {
     "date_utc": "2026-11-27",
-    "directive": "Researcher asked to finish the session without waiting for the GPT usage window.",
-    "batch_loop": "Stopped while waiting for the short-window reset; no adjudication in flight.",
-    "ledger_integrity_after_stop": "PASS (52 attempts, 52 validated stages)",
-    "remaining_gpt_units": {
-      "S-AUD-P": 119,
-      "S-AUD-D": 37
-    },
-    "partial_analysis": "data/reports/c064_g6_phase2_g64_g65_partial_analysis.json",
-    "final_analysis": "NOT WRITTEN: requires the complete audit",
-    "independent_g64_check_partial": "18/18 PASS",
-    "repository_tests": "1774 passed",
-    "ruff_repository": "PASS",
-    "mypy_source_files": 496,
-    "public_preregistration_checks": {
-      "passed": 17,
-      "total": 20,
-      "no_longer_applicable_after_execution": [
-        "no_tracked_file_modified_or_staged (fails only while closure edits are uncommitted)",
-        "no_g6_attribution_ledger_file",
-        "no_network_code_in_phase2"
-      ],
-      "phase1_files_byte_identical_to_e81026a": "PASS"
-    }
+    "final_analysis": "data/reports/c064_g6_phase2_g64_g65_analysis.json",
+    "independent_g64_check": "21/21 PASS",
+    "routing_validation": "data/reports/c064_g66_routing_validation.json"
   }
 }

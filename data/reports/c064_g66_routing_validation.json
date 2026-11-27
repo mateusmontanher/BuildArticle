@@ -1,0 +1,113 @@
+{
+  "schema": "c064-g66-routing-validation-v1",
+  "reference": "AI adjudication (Opus 55 / GPT-6.2 Sol 182 audit units); not human-validated",
+  "not_preserved_prior_vs_adjudicator": {
+    "correct:NOT_PRESERVED|UNOBSERVED": 23,
+    "error:NOT_PRESERVED|UNOBSERVED": 97
+  },
+  "r2_correct_detector_overall": {
+    "tp": 120,
+    "tn": 33,
+    "fn": 7
+  },
+  "r2_precision_overall": 1.0,
+  "r2_recall_overall": 0.9448818897637795,
+  "r2_per_subject": {
+    "determiners.articles": {
+      "tp": 32,
+      "tn": 1
+    },
+    "determiners.possessives": {
+      "tp": 8
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "fn": 4
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "tp": 1
+    },
+    "modality_mood.imperative": {
+      "tp": 1
+    },
+    "modality_mood.modal_verbs": {
+      "tp": 1
+    },
+    "negation.sentential_negation": {
+      "tp": 4
+    },
+    "noun_phrase.attributive_adjective": {
+      "tp": 4
+    },
+    "noun_phrase.gender_number_agreement": {
+      "tn": 7
+    },
+    "noun_phrase.plural_formation": {
+      "tp": 5
+    },
+    "prepositions.place_time_direction": {
+      "tp": 4
+    },
+    "pronouns.formal_informal_address": {
+      "tn": 2
+    },
+    "pronouns.object_pronouns": {
+      "tp": 3
+    },
+    "pronouns.subject_pronouns": {
+      "tp": 11
+    },
+    "questions.wh_questions": {
+      "tp": 2
+    },
+    "questions.yes_no_questions": {
+      "tp": 1
+    },
+    "tense_aspect.past_imperfective": {
+      "tn": 1
+    },
+    "tense_aspect.past_simple": {
+      "fn": 1,
+      "tp": 1
+    },
+    "tense_aspect.present_perfect": {
+      "tp": 2
+    },
+    "tense_aspect.present_simple": {
+      "fn": 1,
+      "tp": 21
+    },
+    "verb_forms.copula_selection": {
+      "tn": 14
+    },
+    "verb_forms.person_number_agreement": {
+      "tn": 8,
+      "fn": 1,
+      "tp": 19
+    }
+  },
+  "r2_subjects_meeting_criterion": [
+    "determiners.articles",
+    "pronouns.subject_pronouns",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "routes_patterns": {
+    "correct:R0_no_candidates": 87,
+    "correct:R2_detector_route_if_approved": 2287,
+    "correct:already_classified": 80,
+    "correct:needs_classifier": 4980,
+    "error:R0_no_candidates": 282,
+    "error:already_classified": 305,
+    "error:needs_classifier": 21492
+  },
+  "routes_events": {
+    "correct:R0_no_candidates": 21205,
+    "correct:R2_detector_route_if_approved": 162528,
+    "correct:already_classified": 12266,
+    "correct:needs_classifier": 191755,
+    "error:R0_no_candidates": 5887,
+    "error:already_classified": 2975,
+    "error:needs_classifier": 126118
+  },
+  "status": "PROPOSED_ROUTES_REQUIRE_RESEARCHER_APPROVAL"
+}

@@ -20,13 +20,17 @@ from buildarticle.data.c064.g6.bundle_scan import ROW_VALUES, SECRET, scan_value
 from buildarticle.data.c064.g6.store import STORE
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "data/reports/m1_1_c064_G6_PHASE2_REPRODUCIBILITY_BUNDLE.zip"
+TARGET = ROOT / "data/reports/m1_1_c064_G6_PHASE2_FINAL_BUNDLE.zip"
 TRAINING_EVENTS = 535638
 PATTERNS = (
     "docs/g6_phase2_*.md",
     "data/reports/c064_g6_phase2_*.json",
     "data/manifests/c064_g6_phase2_*.json",
     "scripts/g6_phase2_*.py",
+    "scripts/g6_g66_*.py",
+    "data/reports/c064_g66_*.json",
+    "data/manifests/c064_g66_*.json",
+    "docs/offline_online_compatibility_proposal_ptbr.md",
     "src/buildarticle/data/c064/g6/*.py",
     "tests/test_c064_g6_*.py",
 )
