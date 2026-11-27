@@ -1,0 +1,52 @@
+{
+  "data": "2026-11-27",
+  "protocolo": "b8bd6d65c522a4e2300b1e006db88e08c7a058aff7fdfeb142be62c9dbdad961",
+  "estado": "PRE_FLIGHT_INCOMPLETO",
+  "avaliacao_contratual": {
+    "conclusao": "A restrição publicada abrange material e sinais para concorrentes, alternativas ou substitutos de modelos ou serviços OpenAI. No escopo acadêmico não comercial descrito pelo pesquisador, preditores especializados de desempenho estudantil não têm essa finalidade. Não foi identificada exigência geral de autorização prévia para essa metodologia. Esta é a avaliação do projeto sobre os textos publicados.",
+    "limites": "Preservar condições e proveniência Anthropic e TypeSafe. Excluir destilação, desenvolvimento de substituto, treinamento nesta fase e usos fora da pesquisa autorizada.",
+    "fontes": [
+      "https://openai.com/policies/usage-policies/",
+      "https://openai.com/pt-BR/policies/terms-of-use/"
+    ]
+  },
+  "conta_verificada": {
+    "rota": "Login ChatGPT no Codex local, confirmado por codex login status e account/read",
+    "plano": "ChatGPT Plus",
+    "modelo_listado": "gpt-6.2-sol",
+    "uso_ordinario_permitido": true,
+    "uso_percentual_5h_na_consulta": 4,
+    "uso_percentual_semanal_na_consulta": 5,
+    "creditos_pagos_disponiveis": false,
+    "fontes": [
+      "https://learn.chatgpt.com/docs/app-server",
+      "https://learn.chatgpt.com/docs/auth",
+      "https://learn.chatgpt.com/docs/non-interactive-mode",
+      "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+    ]
+  },
+  "privacidade": {
+    "treinamento": "Confirmação específica solicitada ao titular.",
+    "compartilhamento": "Confirmação específica solicitada ao titular.",
+    "retencao": "A documentação de conversas Codex prevê retenção até exclusão para conversas mantidas na conta e eliminação programada em até 30 dias após exclusão, com exceções. Não se presume retenção zero ou prazo menor para a rota não interativa. Aceite da retenção padrão solicitado.",
+    "fontes": [
+      "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+      "https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app"
+    ]
+  },
+  "dados": {
+    "fonte": "SLAM 2018, DOI 10.7910/DVN/8SWHNO, Harvard Dataverse v4",
+    "licenca": "CC BY-NC 4.0, confirmada pela licença do corpus em datasets/LICENSE.md. Preservar atribuição e identificar alterações. A consulta atual ao Dataverse retornou HTTP 403.",
+    "processamento": "Pesquisa não comercial. Somente evidência semântica minimizada e decisões estruturadas A/B. Excluir dados reservados, identificadores, histórico, métricas longitudinais, S0 e resultados de avaliação."
+  },
+  "isolamento": {
+    "estado": "BLOQUEADO_NESTE_EXECUTOR",
+    "teste_sintetico": "O sandbox Windows unelevated recusou iniciar a sessão porque não consegue impor a restrição de leitura do perfil. O teste oficial de compatibilidade MXC também informou que MXC nativo está indisponível. Nenhum caso restrito foi usado no teste.",
+    "fonte": "https://learn.chatgpt.com/docs/windows/windows-sandbox"
+  },
+  "calibracao": {
+    "casos_congelados": 20,
+    "casos_restritos_executados": 0,
+    "adjudicacoes_pendentes": 182
+  }
+}

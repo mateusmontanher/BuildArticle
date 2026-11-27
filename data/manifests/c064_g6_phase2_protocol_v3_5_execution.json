@@ -1,0 +1,38 @@
+{
+  "fingerprint": "b8bd6d65c522a4e2300b1e006db88e08c7a058aff7fdfeb142be62c9dbdad961",
+  "protocol": {
+    "protocol_id": "g6.3-pilot-protocol-v3.5-execution",
+    "supersedes_adjudication_implementation": {
+      "fingerprint": "b0fa1f926f5bd22a4b8c5121bf769ab271a13aedbd800f8246fc3817e8598209"
+    },
+    "scope": "Amendment only. Inherit V3.4 except for the changes stated here.",
+    "researcher_approval": "2026-11-27, conditional on verified account and data processing.",
+    "previous_adjudicator": {
+      "model": "claude-opus-5-5",
+      "channel": "Native Claude Code Agent via researcher subscription",
+      "effort": "LOW by default; MEDIUM on documented escalation"
+    },
+    "replacement": {
+      "model": "gpt-6.2-sol",
+      "channel": "Official local Codex with ChatGPT Plus sign-in",
+      "effort": "LOW by default; MEDIUM only under the inherited escalation criteria",
+      "preflight": "Account, model availability and allowance verified. Restricted dispatch requires documented training opt-out, sharing controls, acceptance of standard retention and a synthetic isolation check."
+    },
+    "data_processing": "Only contract.assert_minimized stage-1 payload and inherited anonymous stage-2 structured fields. No expansion, credentials, learner/event identities, histories, timestamps, rankings, reserved data, full ledgers or repository access. Validate isolation and tool denial before restricted dispatch. Standard subscription retention applies.",
+    "calibration": {
+      "units": 20,
+      "selection": "Seeded hash ranking without replacement, by recorded selection group. Difficulty proxy is at least two marked positions and two candidate subjects. Agreement uses ERROR_SUPPORTED sets. Only completed Opus probability units qualify. No Opus judgment used to select cases.",
+      "blinding": "Freeze stage 1 before releasing A/B. Keep Opus labels, group, roster metadata and historical conclusions out of both stages. Compare only after GPT outputs are frozen.",
+      "comparison": "Report supported error sets, assessability, evidence positions and quality, abstention, unsupported attribution, and ambiguity as exploratory agreement. Require intact phase ordering, valid schema and evidence references, and qualitative review for material systematic differences before audit dispatch. Preserve all method-specific results."
+    },
+    "remaining_by_segment": {
+      "S-AUD-D": 37,
+      "S-AUD-P": 145
+    },
+    "initial_medium_units": 1,
+    "restricted_roster_sha256": "4ea20e939858029b80e3b95c52fc3cb65294bae1754eafdb0f4cf622046f9a93",
+    "checkpointing": "Separate GPT ledger keyed by protocol, unit, stage, effort and attempt. Keep historical Opus results and partial outputs; GPT starts its own stage 1. Record provider, model, provenance, usage and validation. At most one technical retry; quarantine failures.",
+    "quota": "Observe both account windows before and after calibration and each batch. Preserve the inherited 25% reserve, stop on quota exhaustion, and use only included ChatGPT usage. No fallback, paid API, purchased credits, or manual reset.",
+    "reporting": "Separate Opus, GPT and combined sensitivity analysis. Gate B requires complete scientific evaluation; G6.6, training, Population B and git push are excluded."
+  }
+}
