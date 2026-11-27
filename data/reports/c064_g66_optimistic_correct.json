@@ -1,0 +1,556 @@
+{
+  "schema": "c064-g66-optimistic-correct-v1",
+  "policy_version": "g6.6-hybrid-attribution-v1-optimistic-correct",
+  "status": "LOCAL_DRY_RUN_NO_INFERENCE_NO_DATASET",
+  "a3_sample": {
+    "segment": "S-AUD-P fully correct probability patterns (G6 Phase II audit)",
+    "patterns": 50,
+    "adjudicators": {
+      "opus": 12,
+      "gpt": 38
+    },
+    "reference": "AI adjudicator stage-1 (Opus or GPT-6.2 Sol); not human ground truth",
+    "implementation_defects": [],
+    "patterns_absent_from_training_census": 0,
+    "subject_rows": 160,
+    "counts": {
+      "detector_not_found": 40,
+      "haiku_abstain_partial_y0": 127,
+      "haiku_abstain_y0": 127,
+      "jev_abstain_y0": 120,
+      "new_vs_haiku_abstain": 33,
+      "new_vs_ref_abstain": 33,
+      "optimistic_y0": 160,
+      "prior_not_preserved": 23,
+      "prior_partial": 106,
+      "ref_abstain_partial_y0": 127,
+      "ref_abstain_y0": 127,
+      "ref_not_preserved": 33,
+      "ref_partial": 8,
+      "ref_unobserved": 33,
+      "subject_rows": 160
+    },
+    "coverage_unweighted": {
+      "ref_abstain_y0": 0.7937,
+      "ref_abstain_partial_y0": 0.7937,
+      "haiku_abstain_y0": 0.7937,
+      "haiku_abstain_partial_y0": 0.7937,
+      "jev_abstain_y0": 0.75,
+      "optimistic_y0": 1.0
+    },
+    "coverage_pattern_weighted": {
+      "ref_abstain_y0": 0.7718,
+      "ref_abstain_partial_y0": 0.7718,
+      "haiku_abstain_y0": 0.7718,
+      "haiku_abstain_partial_y0": 0.7718,
+      "jev_abstain_y0": 0.7396,
+      "optimistic_y0": 1.0
+    },
+    "coverage_event_weighted": {
+      "ref_abstain_y0": 0.8022,
+      "ref_abstain_partial_y0": 0.8022,
+      "haiku_abstain_y0": 0.8022,
+      "haiku_abstain_partial_y0": 0.8022,
+      "jev_abstain_y0": 0.7518,
+      "optimistic_y0": 1.0
+    },
+    "newly_assigned_vs_reference_abstain": 33,
+    "newly_assigned_vs_haiku_abstain": 33,
+    "newly_assigned_by_reference_state": {
+      "NOT_PRESERVED|UNOBSERVED": 33
+    },
+    "assignments_involving": {
+      "partially_assessable_reference": 8,
+      "partial_prior": 106,
+      "unobservable_reference": 33,
+      "ambiguous_reference": 0,
+      "not_preserved_reference": 33,
+      "not_preserved_prior": 23,
+      "construction_not_detected_locally": 40
+    },
+    "event_weighted_share_newly_assigned": 0.1978,
+    "pattern_weighted_share_newly_assigned": 0.2282,
+    "by_adjudicator": {
+      "gpt": {
+        "rows": 115,
+        "ref_abstain_y0": 90,
+        "ref_abstain_partial_y0": 90,
+        "haiku_abstain_y0": 90,
+        "haiku_abstain_partial_y0": 90,
+        "jev_abstain_y0": 86,
+        "optimistic_y0": 115,
+        "prior_partial": 78,
+        "detector_not_found": 29,
+        "new_vs_ref_abstain": 25,
+        "new_vs_haiku_abstain": 25,
+        "ref_unobserved": 25,
+        "ref_not_preserved": 25,
+        "prior_not_preserved": 16,
+        "ref_partial": 7
+      },
+      "opus": {
+        "rows": 45,
+        "ref_abstain_y0": 37,
+        "ref_abstain_partial_y0": 37,
+        "haiku_abstain_y0": 37,
+        "haiku_abstain_partial_y0": 37,
+        "jev_abstain_y0": 34,
+        "optimistic_y0": 45,
+        "prior_partial": 28,
+        "new_vs_ref_abstain": 8,
+        "new_vs_haiku_abstain": 8,
+        "ref_unobserved": 8,
+        "ref_not_preserved": 8,
+        "prior_not_preserved": 7,
+        "detector_not_found": 11,
+        "ref_partial": 1
+      }
+    },
+    "by_subject": {
+      "determiners.articles": {
+        "rows": 33,
+        "ref_abstain_y0": 32,
+        "optimistic_y0": 33,
+        "newly_assigned": 1,
+        "ref_not_preserved": 1,
+        "ref_unobserved": 1
+      },
+      "determiners.possessives": {
+        "rows": 8,
+        "ref_abstain_y0": 8,
+        "optimistic_y0": 8,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "lexical_phraseology.formulaic_expressions": {
+        "rows": 4,
+        "ref_abstain_y0": 4,
+        "optimistic_y0": 4,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "lexical_phraseology.numbers_dates_time": {
+        "rows": 1,
+        "ref_abstain_y0": 1,
+        "optimistic_y0": 1,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "modality_mood.imperative": {
+        "rows": 1,
+        "ref_abstain_y0": 1,
+        "optimistic_y0": 1,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "modality_mood.modal_verbs": {
+        "rows": 1,
+        "ref_abstain_y0": 1,
+        "optimistic_y0": 1,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "negation.sentential_negation": {
+        "rows": 4,
+        "ref_abstain_y0": 4,
+        "optimistic_y0": 4,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "noun_phrase.attributive_adjective": {
+        "rows": 4,
+        "ref_abstain_y0": 4,
+        "optimistic_y0": 4,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "noun_phrase.gender_number_agreement": {
+        "rows": 7,
+        "ref_abstain_y0": 0,
+        "optimistic_y0": 7,
+        "newly_assigned": 7,
+        "ref_not_preserved": 7,
+        "ref_unobserved": 7
+      },
+      "noun_phrase.plural_formation": {
+        "rows": 5,
+        "ref_abstain_y0": 5,
+        "optimistic_y0": 5,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "prepositions.place_time_direction": {
+        "rows": 4,
+        "ref_abstain_y0": 4,
+        "optimistic_y0": 4,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "pronouns.formal_informal_address": {
+        "rows": 2,
+        "ref_abstain_y0": 0,
+        "optimistic_y0": 2,
+        "newly_assigned": 2,
+        "ref_not_preserved": 2,
+        "ref_unobserved": 2
+      },
+      "pronouns.object_pronouns": {
+        "rows": 3,
+        "ref_abstain_y0": 3,
+        "optimistic_y0": 3,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "pronouns.subject_pronouns": {
+        "rows": 11,
+        "ref_abstain_y0": 11,
+        "optimistic_y0": 11,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "questions.wh_questions": {
+        "rows": 2,
+        "ref_abstain_y0": 2,
+        "optimistic_y0": 2,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "questions.yes_no_questions": {
+        "rows": 1,
+        "ref_abstain_y0": 1,
+        "optimistic_y0": 1,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "tense_aspect.past_imperfective": {
+        "rows": 1,
+        "ref_abstain_y0": 0,
+        "optimistic_y0": 1,
+        "newly_assigned": 1,
+        "ref_not_preserved": 1,
+        "ref_unobserved": 1
+      },
+      "tense_aspect.past_simple": {
+        "rows": 2,
+        "ref_abstain_y0": 2,
+        "optimistic_y0": 2,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "tense_aspect.present_perfect": {
+        "rows": 2,
+        "ref_abstain_y0": 2,
+        "optimistic_y0": 2,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "tense_aspect.present_simple": {
+        "rows": 22,
+        "ref_abstain_y0": 22,
+        "optimistic_y0": 22,
+        "newly_assigned": 0,
+        "ref_not_preserved": 0,
+        "ref_unobserved": 0
+      },
+      "verb_forms.copula_selection": {
+        "rows": 14,
+        "ref_abstain_y0": 0,
+        "optimistic_y0": 14,
+        "newly_assigned": 14,
+        "ref_not_preserved": 14,
+        "ref_unobserved": 14
+      },
+      "verb_forms.person_number_agreement": {
+        "rows": 28,
+        "ref_abstain_y0": 20,
+        "optimistic_y0": 28,
+        "newly_assigned": 8,
+        "ref_not_preserved": 8,
+        "ref_unobserved": 8
+      }
+    },
+    "interpretation": "Coverage gain is the intended consequence of the researcher-approved optimistic hypothesis; disagreement with the conservative AI reference is reported, not treated as a defect. Blocking defects are implementation, provenance or erroneous-event inclusion defects only."
+  },
+  "a4_population_dry_run": {
+    "scope": "project-train students only; outcome-blind except the training error mask already used by the approved census; validation/test outcomes not accessed",
+    "reconciliation": {
+      "unique_patterns": 29513,
+      "correct_patterns": 7434,
+      "error_patterns": 22079,
+      "eliminated": 7267,
+      "error_remaining": 21492
+    },
+    "expected_inventory": {
+      "unique_patterns": 29513,
+      "correct_patterns": 7434,
+      "error_patterns": 22079,
+      "eliminated": 7267,
+      "error_remaining": 21492
+    },
+    "reconciles_with_expected": true,
+    "implementation_defects": [],
+    "routes_patterns": {
+      "correct:FULLY_CORRECT_DETERMINISTIC": 7333,
+      "correct:NO_CANDIDATES": 101,
+      "error:ERROR_SEMANTIC": 21748,
+      "error:NO_CANDIDATES": 331
+    },
+    "routes_events": {
+      "ERROR_SEMANTIC": 128219,
+      "FULLY_CORRECT_DETERMINISTIC": 360869,
+      "NO_CANDIDATES": 33646,
+      "QUARANTINED_PATTERN_BUILD": 12904
+    },
+    "pilot_cache_patterns": 385,
+    "affected_historical_events": 360869,
+    "projected_subject_level_correct_observations": 1149066,
+    "pending_semantic_subject_rows_error_events": 486255,
+    "deterministic_share_of_subject_rows": 0.7027,
+    "deterministic_rows_by_caveat": {
+      "CONSTRUCTION_NOT_DETECTED": 406494,
+      "NONE": 155037,
+      "PRIOR_NOT_PRESERVED": 182039,
+      "PRIOR_PARTIAL": 761971
+    },
+    "coverage_per_subject": {
+      "clause_structure.connectors": {
+        "deterministic_y0_rows": 704,
+        "error_event_rows_pending_semantic": 654,
+        "deterministic_share": 0.5184
+      },
+      "clause_structure.existential_constructions": {
+        "deterministic_y0_rows": 74,
+        "error_event_rows_pending_semantic": 107,
+        "deterministic_share": 0.4088
+      },
+      "clause_structure.infinitive_gerund_complements": {
+        "deterministic_y0_rows": 796,
+        "error_event_rows_pending_semantic": 1283,
+        "deterministic_share": 0.3829
+      },
+      "clause_structure.relative_clauses": {
+        "deterministic_y0_rows": 2,
+        "error_event_rows_pending_semantic": 2,
+        "deterministic_share": 0.5
+      },
+      "determiners.articles": {
+        "deterministic_y0_rows": 149865,
+        "error_event_rows_pending_semantic": 53434,
+        "deterministic_share": 0.7372
+      },
+      "determiners.demonstratives": {
+        "deterministic_y0_rows": 2052,
+        "error_event_rows_pending_semantic": 1353,
+        "deterministic_share": 0.6026
+      },
+      "determiners.possessives": {
+        "deterministic_y0_rows": 44438,
+        "error_event_rows_pending_semantic": 21783,
+        "deterministic_share": 0.6711
+      },
+      "determiners.quantity_expressions": {
+        "deterministic_y0_rows": 5065,
+        "error_event_rows_pending_semantic": 2433,
+        "deterministic_share": 0.6755
+      },
+      "lexical_phraseology.formulaic_expressions": {
+        "deterministic_y0_rows": 22933,
+        "error_event_rows_pending_semantic": 7300,
+        "deterministic_share": 0.7585
+      },
+      "lexical_phraseology.numbers_dates_time": {
+        "deterministic_y0_rows": 11079,
+        "error_event_rows_pending_semantic": 4742,
+        "deterministic_share": 0.7003
+      },
+      "modality_mood.conditional_hypothetical": {
+        "deterministic_y0_rows": 1653,
+        "error_event_rows_pending_semantic": 537,
+        "deterministic_share": 0.7548
+      },
+      "modality_mood.imperative": {
+        "deterministic_y0_rows": 12227,
+        "error_event_rows_pending_semantic": 4009,
+        "deterministic_share": 0.7531
+      },
+      "modality_mood.modal_verbs": {
+        "deterministic_y0_rows": 1568,
+        "error_event_rows_pending_semantic": 898,
+        "deterministic_share": 0.6358
+      },
+      "modality_mood.subjunctive": {
+        "deterministic_y0_rows": 34,
+        "error_event_rows_pending_semantic": 126,
+        "deterministic_share": 0.2125
+      },
+      "negation.negative_polarity_words": {
+        "deterministic_y0_rows": 2212,
+        "error_event_rows_pending_semantic": 548,
+        "deterministic_share": 0.8014
+      },
+      "negation.sentential_negation": {
+        "deterministic_y0_rows": 5097,
+        "error_event_rows_pending_semantic": 3996,
+        "deterministic_share": 0.5605
+      },
+      "noun_phrase.attributive_adjective": {
+        "deterministic_y0_rows": 13175,
+        "error_event_rows_pending_semantic": 5282,
+        "deterministic_share": 0.7138
+      },
+      "noun_phrase.comparison_degree": {
+        "deterministic_y0_rows": 154,
+        "error_event_rows_pending_semantic": 127,
+        "deterministic_share": 0.548
+      },
+      "noun_phrase.gender_number_agreement": {
+        "deterministic_y0_rows": 57234,
+        "error_event_rows_pending_semantic": 25121,
+        "deterministic_share": 0.695
+      },
+      "noun_phrase.plural_formation": {
+        "deterministic_y0_rows": 56432,
+        "error_event_rows_pending_semantic": 23025,
+        "deterministic_share": 0.7102
+      },
+      "prepositions.place_time_direction": {
+        "deterministic_y0_rows": 15717,
+        "error_event_rows_pending_semantic": 7738,
+        "deterministic_share": 0.6701
+      },
+      "prepositions.preposition_article_contraction": {
+        "deterministic_y0_rows": 2277,
+        "error_event_rows_pending_semantic": 693,
+        "deterministic_share": 0.7667
+      },
+      "prepositions.verb_governed": {
+        "deterministic_y0_rows": 2355,
+        "error_event_rows_pending_semantic": 1180,
+        "deterministic_share": 0.6662
+      },
+      "pronouns.formal_informal_address": {
+        "deterministic_y0_rows": 23706,
+        "error_event_rows_pending_semantic": 12599,
+        "deterministic_share": 0.653
+      },
+      "pronouns.object_pronouns": {
+        "deterministic_y0_rows": 15970,
+        "error_event_rows_pending_semantic": 7836,
+        "deterministic_share": 0.6708
+      },
+      "pronouns.reflexive_constructions": {
+        "deterministic_y0_rows": 3528,
+        "error_event_rows_pending_semantic": 1465,
+        "deterministic_share": 0.7066
+      },
+      "pronouns.subject_pronouns": {
+        "deterministic_y0_rows": 127730,
+        "error_event_rows_pending_semantic": 46258,
+        "deterministic_share": 0.7341
+      },
+      "questions.wh_questions": {
+        "deterministic_y0_rows": 22722,
+        "error_event_rows_pending_semantic": 6583,
+        "deterministic_share": 0.7754
+      },
+      "questions.yes_no_questions": {
+        "deterministic_y0_rows": 4469,
+        "error_event_rows_pending_semantic": 5789,
+        "deterministic_share": 0.4357
+      },
+      "tense_aspect.future_reference": {
+        "deterministic_y0_rows": 406,
+        "error_event_rows_pending_semantic": 177,
+        "deterministic_share": 0.6964
+      },
+      "tense_aspect.past_imperfective": {
+        "deterministic_y0_rows": 372,
+        "error_event_rows_pending_semantic": 228,
+        "deterministic_share": 0.62
+      },
+      "tense_aspect.past_simple": {
+        "deterministic_y0_rows": 4914,
+        "error_event_rows_pending_semantic": 2231,
+        "deterministic_share": 0.6878
+      },
+      "tense_aspect.present_perfect": {
+        "deterministic_y0_rows": 706,
+        "error_event_rows_pending_semantic": 367,
+        "deterministic_share": 0.658
+      },
+      "tense_aspect.present_progressive": {
+        "deterministic_y0_rows": 4005,
+        "error_event_rows_pending_semantic": 3117,
+        "deterministic_share": 0.5623
+      },
+      "tense_aspect.present_simple": {
+        "deterministic_y0_rows": 211052,
+        "error_event_rows_pending_semantic": 89475,
+        "deterministic_share": 0.7023
+      },
+      "verb_forms.copula_selection": {
+        "deterministic_y0_rows": 98788,
+        "error_event_rows_pending_semantic": 46893,
+        "deterministic_share": 0.6781
+      },
+      "verb_forms.person_number_agreement": {
+        "deterministic_y0_rows": 223555,
+        "error_event_rows_pending_semantic": 96866,
+        "deterministic_share": 0.6977
+      }
+    },
+    "coverage_per_student": {
+      "students": 1815,
+      "students_with_deterministic_rows": 1815,
+      "deterministic_rows_per_student": {
+        "min": 57,
+        "p05": 257.8,
+        "p25": 399.0,
+        "median": 535,
+        "p75": 749.0,
+        "p95": 1370.6,
+        "max": 5387
+      },
+      "semantic_pending_rows_per_student": {
+        "min": 12,
+        "p05": 71.0,
+        "p25": 134.0,
+        "median": 211,
+        "p75": 333.0,
+        "p95": 676.2,
+        "max": 2107
+      },
+      "deterministic_share_per_student": {
+        "min": 0.2469,
+        "p05": 0.5148,
+        "p25": 0.6403,
+        "median": 0.7195,
+        "p75": 0.7862,
+        "p95": 0.8718,
+        "max": 0.9785
+      }
+    },
+    "excluded": {
+      "quarantined_events_pattern_build": 12904,
+      "no_candidate_events_preserved_without_observation": 33646,
+      "invalid_label_patterns": 0
+    },
+    "restricted_route_table_sha256": "26f7dc582297717ab2b8cc20106e5872f7208170738ab249de88360c1a33bbab",
+    "materialized_dataset": false
+  }
+}

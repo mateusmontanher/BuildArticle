@@ -1,0 +1,40 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "fingerprint": "9466f6f0a15cb5386ff05e1d128c187dc598d33014a29703518cf33b6b530ffb",
+  "protocol": {
+    "name": "G6.6 production attribution, hybrid optimistic-correct policy",
+    "version": "g6.6-production-protocol-v2-PROPOSED",
+    "population": "full_training_hybrid_v1 (project-train students only; 1,815)",
+    "attribution_policy": "g6.6-hybrid-attribution-v1-optimistic-correct",
+    "route_table_sha256": "26f7dc582297717ab2b8cc20106e5872f7208170738ab249de88360c1a33bbab",
+    "routes": {
+      "fully_correct_with_candidates": "deterministic y=0, provenance OPTIMISTIC_DETERMINISTIC_CORRECT, raw semantic context and caveats preserved; no external call",
+      "erroneous_with_candidates": "semantic classifier, ABSTAIN projection (ABSTAIN_PARTIAL sensitivity); 385 pilot outputs reused",
+      "no_candidates": "event preserved, no subject observation",
+      "invalid_or_unbuildable": "quarantined, nothing inferred"
+    },
+    "external_classifications": 21492,
+    "eliminated_classifications": 7267,
+    "recommended_classifier": {
+      "model": "claude-haiku-5-5",
+      "channel": "Anthropic Message Batches API (requires API credential and an amended channel; not yet authorized)",
+      "prompt": "g6.3-haiku-attribution-prompt-v1 (task.md V3.1), contract g6-attribution-output-v1, fabrication filter v2, 1 retry then quarantine",
+      "bridge_validation": "~40 already adjudicated audit patterns via the API channel before the full batch; compare with pilot Haiku outputs and AI reference"
+    },
+    "rejected_alternative": {
+      "classifier": "Jev specialized contract g6.6-jev-specialized-evidence-v1",
+      "micropilot_eval_fingerprint": "e797d0214aa82e090a86f1fe814ff1aa3e1c5af948be0262b01ecdf04723e413",
+      "verdict": "UNFAVORABLE under frozen screening criteria (error F1/recall -5.71 pp vs Haiku); BLK-1 downstream-use reservation remains open"
+    },
+    "spend_cap_usd_proposed": 30.0,
+    "halts": [
+      "budget reservation would exceed the cap",
+      "schema/contract violations > 20% after >= 30 requests",
+      "technical failures > 20% after >= 30 requests",
+      "model identity mismatch",
+      "any payload failing minimization",
+      "any fully correct pattern reaching the classifier scope"
+    ],
+    "outputs": "experimental semantic records with provenance; promotion to training labels requires the researcher's downstream-use confirmation (G6.7)"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "c064-g66-jev-micropilot-protocol-v1",
+  "status": "EVAL_PROTOCOL_FROZEN",
+  "seed": "g6.6-jev-micropilot-20261127",
+  "selection": "pool = adjudicated erroneous G6 Phase II audit patterns (probability + directed) with at least one non-NOT_PRESERVED candidate; ranked by sha256(seed|rank|unit); greedy quota fill (>= 4 per feature, fixed order) then rank fill to 40; split by sha256(seed|split|unit): first 10 development, 30 evaluation. Enriched: not a population estimate.",
+  "pool_size": 187,
+  "sample_sha256": "64f95c9ea1c9b0c53d0de623939522c75767d13215d5c80471ce5ebd534f6ef8",
+  "features_by_split": {
+    "dev": {
+      "multi_error": 6,
+      "single_error": 4,
+      "dependency_linked": 5,
+      "single_candidate": 3,
+      "multi_candidate": 7,
+      "ref_multilabel": 2,
+      "ref_single": 5,
+      "ref_empty": 3,
+      "ref_ambiguous": 1,
+      "cross_language": 3,
+      "haiku_jev_disagree": 1,
+      "haiku_jev_agree": 9,
+      "long_reference": 5,
+      "directed": 1,
+      "patterns": 10
+    },
+    "eval": {
+      "multi_error": 12,
+      "single_error": 18,
+      "dependency_linked": 5,
+      "single_candidate": 9,
+      "multi_candidate": 21,
+      "ref_multilabel": 8,
+      "ref_single": 14,
+      "ref_empty": 8,
+      "ref_ambiguous": 3,
+      "cross_language": 12,
+      "haiku_jev_disagree": 5,
+      "haiku_jev_agree": 25,
+      "long_reference": 8,
+      "directed": 7,
+      "patterns": 30
+    }
+  },
+  "adjudicators_by_split": {
+    "dev": {
+      "gpt": 8,
+      "opus": 2
+    },
+    "eval": {
+      "gpt": 23,
+      "opus": 7
+    }
+  },
+  "eval_protocol_fingerprint": "e797d0214aa82e090a86f1fe814ff1aa3e1c5af948be0262b01ecdf04723e413",
+  "eval_protocol": {
+    "contract": "g6.6-jev-specialized-evidence-v1",
+    "input": "g6.6-jev-specialized-input-v1",
+    "code_sha256_lf": "de63e05853e240057382df3470a7bcfbc7544913915f5a3e02b92b513ecc0736",
+    "thresholds": {
+      "positive": 0.7,
+      "negative": 0.3
+    },
+    "request_model": "jev-latest",
+    "accepted_reply_models": [
+      "jev-1.14.0",
+      "jev-latest"
+    ],
+    "option_order_salt": "g6.6-jev-micropilot-20261127|option-order",
+    "sample_sha256": "7f8ccf68d2da35e8279eb56d717f3954989edded2c24953ab26d9e26a1282e11",
+    "split": "eval",
+    "caps_nano_usd": {
+      "micropilot": 200000000,
+      "cumulative": 1000000000
+    },
+    "acceptance": {
+      "valid_response_rate_after_retry_min": 0.95,
+      "decoded_contract_violations_max": 0,
+      "abstain_agreement_min": 0.95,
+      "error_f1_max_drop_vs_haiku_pp": 5.0,
+      "error_recall_max_drop_vs_haiku_pp": 5.0,
+      "abstain_coverage_max_drop_vs_haiku_pp": 5.0,
+      "unsupported_correct_vs_reference_error_max_rows": 1,
+      "cross_language_projection_defects_max": 0,
+      "note": "Provisional engineering screening criteria on 30 enriched patterns; not statistically established non-inferiority margins. Reference is AI adjudication.",
+      "decision": "FAVORABLE if every criterion holds and cost/throughput give a substantial advantage; CONDITIONAL only if a pre-identifiable subset (defined by payload features alone) meets every criterion; otherwise UNFAVORABLE."
+    }
+  },
+  "frozen_at_utc": "2026-11-27T18:49:06Z"
+}

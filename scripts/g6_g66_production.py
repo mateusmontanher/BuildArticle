@@ -240,14 +240,40 @@ def dispatch_check() -> None:
     print(json.dumps({"dispatch": "AUTHORIZED", **{k: doc[k] for k in required}}))
 
 
+ROUTES = OUT / "routes_optimistic_v1.json"
+ROUTES_REPORT = ROOT / "data/reports/c064_g66_optimistic_correct.json"
+POPULATIONS = ("preliminary_tranche_v1", "full_training_hybrid_v1")
+
+
+def dispatch_scope(authorization: dict[str, Any]) -> list[str]:
+    """Pattern ids the authorized run may classify.
+
+    ``full_training_hybrid_v1`` (G6.6 micropilot): every training pattern routed to semantic
+    error attribution by the optimistic-correct policy and not already classified in the pilot;
+    fully correct patterns never reach a classifier. The restricted route table must match the
+    sha recorded in the public dry-run report. Default: the preliminary tranche.
+    """
+    population = authorization.get("population", "preliminary_tranche_v1")
+    if population not in POPULATIONS:
+        raise SystemExit(f"REFUSED: unknown population {population!r}")
+    if population == "full_training_hybrid_v1":
+        text = ROUTES.read_text(encoding="utf-8")
+        report = json.loads(ROUTES_REPORT.read_text(encoding="utf-8"))
+        expected = report["a4_population_dry_run"]["restricted_route_table_sha256"]
+        if hashlib.sha256(text.encode()).hexdigest() != expected:
+            raise SystemExit("REFUSED: route table does not match the dry-run report")
+        return sorted(json.loads(text)["semantic_classifications_remaining"])
+    chosen = json.loads((OUT / "tranche_v1.json").read_text(encoding="utf-8"))
+    return sorted(set(chosen["patterns"]) - _pilot_cache())
+
+
 def _production_ledger() -> tuple[sqlite3.Connection, dict[str, Any], list[str]]:
     from buildarticle.data.c064.g6 import ledger
 
     dispatch_check()
     authorization = json.loads(EXECUTION.read_text(encoding="utf-8"))
     fingerprint = hashlib.sha256(json.dumps(authorization, sort_keys=True).encode()).hexdigest()
-    chosen = json.loads((OUT / "tranche_v1.json").read_text(encoding="utf-8"))
-    todo = sorted(set(chosen["patterns"]) - _pilot_cache())
+    todo = dispatch_scope(authorization)
     db = ledger.open_ledger(OUT / "ledger_haiku.sqlite3")
     db.execute("CREATE TABLE IF NOT EXISTS g66_runs (attempt_id INTEGER PRIMARY KEY, run_dir TEXT)")
     ledger.bind_protocol(db, fingerprint, set(todo))

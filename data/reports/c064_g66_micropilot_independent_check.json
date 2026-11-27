@@ -1,0 +1,119 @@
+{
+  "schema": "c064-g66-micropilot-independent-check-v1",
+  "passed": 28,
+  "total": 28,
+  "checks": [
+    {
+      "name": "A4 unique patterns",
+      "pass": true
+    },
+    {
+      "name": "A4 eliminated = fully correct with candidates, uncached",
+      "pass": true
+    },
+    {
+      "name": "A4 remaining erroneous classifications",
+      "pass": true
+    },
+    {
+      "name": "A4 no erroneous event routed deterministically",
+      "pass": true
+    },
+    {
+      "name": "A4 affected events",
+      "pass": true
+    },
+    {
+      "name": "A4 projected subject observations",
+      "pass": true
+    },
+    {
+      "name": "A4 NOT_PRESERVED-prior deterministic rows",
+      "pass": true
+    },
+    {
+      "name": "A4 quarantined events preserved and excluded",
+      "pass": true
+    },
+    {
+      "name": "G6.6 hybrid dispatch scope = remaining erroneous patterns",
+      "pass": true
+    },
+    {
+      "name": "A3 50 patterns / subject rows",
+      "pass": true
+    },
+    {
+      "name": "A3 reference ABSTAIN y=0 rows",
+      "pass": true
+    },
+    {
+      "name": "A3 newly assigned = rows - reference correct",
+      "pass": true
+    },
+    {
+      "name": "A3 every sample event fully correct",
+      "pass": true
+    },
+    {
+      "name": "A3 no implementation defect",
+      "pass": true
+    },
+    {
+      "name": "B sample 10 dev / 30 eval",
+      "pass": true
+    },
+    {
+      "name": "B eval protocol fingerprint published",
+      "pass": true
+    },
+    {
+      "name": "B frozen code hash = current contract code",
+      "pass": true
+    },
+    {
+      "name": "B protocol frozen before first evaluation request",
+      "pass": true
+    },
+    {
+      "name": "B 30 eval requests, all valid, no retry",
+      "pass": true
+    },
+    {
+      "name": "B every reply echoes an accepted model",
+      "pass": true
+    },
+    {
+      "name": "B cost = 42 nano-USD x input tokens",
+      "pass": true
+    },
+    {
+      "name": "B eval spend matches report",
+      "pass": true
+    },
+    {
+      "name": "B cumulative TypeSafe spend within US$1 cap",
+      "pass": true
+    },
+    {
+      "name": "B no adjudication/classifier/student content in any request",
+      "pass": true
+    },
+    {
+      "name": "B specialized error F1",
+      "pass": true
+    },
+    {
+      "name": "B Haiku error F1",
+      "pass": true
+    },
+    {
+      "name": "B specialized ABSTAIN agreement",
+      "pass": true
+    },
+    {
+      "name": "B acceptance: F1 criterion fails as reported",
+      "pass": true
+    }
+  ]
+}
