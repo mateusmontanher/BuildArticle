@@ -1,0 +1,763 @@
+"""G6.4/G6.5 analysis over the completed G6.3 semantic audit (aggregate output only).
+
+Reads the historical Opus ledger, the GPT V3.5 ledger, both classifier ledgers, the frozen
+sample manifest and the restricted causal S0 snapshots. Adjudicator provenance is kept for
+every unit: Opus and GPT results are reported separately and the combined audit is always
+labelled with its composition. All adjudicator judgments are AI judgments; none is a
+human-validated label. No model is called and nothing individual is written: the report
+contains counts, rates and intervals keyed by segment, stratum and taxonomy subject only.
+
+    python scripts/g6_phase2_g64_analysis.py            # refuses unless the audit is complete
+    python scripts/g6_phase2_g64_analysis.py --interim  # print-only smoke run, never saved
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import io
+import json
+import sqlite3
+from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass, field
+from functools import partial
+from typing import Any
+
+import g6_phase2_codex_calibration_summary as calibration_summary
+from g6_phase2_codex_audit import APPROVED, read
+from g6_phase2_g63_adjudication import ADJ, DB, RATINGS, ROOT, R, _outputs
+from g6_phase2_protocol_v3_4 import canonical_fp
+
+from buildarticle.data.c064.g6.aggregation import EventSubject, Occurrence
+from buildarticle.data.c064.g6.estimation import (
+    cluster_bootstrap,
+    mcnemar_exact,
+    wilson_interval,
+)
+from buildarticle.data.c064.g6.evidence import HistoricalProbability
+from buildarticle.data.c064.g6.policies import Observation, Policy, State, project
+from buildarticle.data.c064.g6.ranking import NORMALIZATION_VERSION
+from buildarticle.data.c064.g6.reconciliation import (
+    EventInput,
+    compare_conditions,
+    condition_rows,
+    sensitivity_analysis,
+)
+
+OUTPUT = ROOT / "data/reports/c064_g6_phase2_g64_g65_analysis.json"
+SNAPSHOTS = R / "g64" / "s0_pre_event_snapshots.json"
+SCHEMA = "c064-g6-phase2-g64-g65-analysis-v1"
+ARMS = ("haiku", "jev")
+ADJUDICATORS = ("opus", "gpt")
+SEED = 6401
+REPLICATES = 2000
+AFFECTED_CANDIDATES = (
+    "verb_forms.copula_selection",
+    "noun_phrase.gender_number_agreement",
+    "pronouns.formal_informal_address",
+    "prepositions.preposition_article_contraction",
+)
+INDICATORS: dict[str, Callable[[Iterable[str]], bool]] = {
+    "all_supported": lambda r: all(x == "SUPPORTED" for x in r),
+    "all_supported_other_as_supported": lambda r: all(
+        x in ("SUPPORTED", "OTHER_UNSUPPORTED") for x in r
+    ),
+    "any_unsupported_attribution": lambda r: "UNSUPPORTED_ATTRIBUTION" in r,
+    "any_unsupported_correctness": lambda r: "UNSUPPORTED_CORRECTNESS" in r,
+    "any_missed_supported_attribution": lambda r: "MISSED_SUPPORTED_ATTRIBUTION" in r,
+    "any_incorrect_cross_language_projection": lambda r: "INCORRECT_CROSS_LANGUAGE_PROJECTION" in r,
+    "any_unrecognized_ambiguity": lambda r: "UNRECOGNIZED_AMBIGUITY" in r,
+    "any_other_unsupported": lambda r: "OTHER_UNSUPPORTED" in r,
+}
+
+
+@dataclass
+class Unit:
+    uid: str
+    segment: str
+    pattern_id: str
+    payload_fp: str
+    kind: str
+    stratum: str | None
+    weight: float | None  # N_h / n_h for probability patterns
+    events: int
+    adjudicator: str
+    effort: str
+    escalated: bool
+    stage1: dict[str, dict[str, Any]]
+    ratings: dict[str, dict[str, str]] = field(default_factory=dict)
+
+    @property
+    def probability(self) -> bool:
+        return self.weight is not None
+
+
+def _ratings(stage2: dict[str, Any], a_is: str) -> dict[str, dict[str, str]]:
+    b_is = "jev" if a_is == "haiku" else "haiku"
+    return {
+        arm: {item["subject_id"]: item["rating"] for item in stage2[side]}
+        for side, arm in (("A", a_is), ("B", b_is))
+    }
+
+
+def _gpt_results() -> dict[str, tuple[str, bool, dict[str, Any], dict[str, Any], Counter[str]]]:
+    """Final validated GPT stages per completed unit: effort, escalated, stage1, stage2."""
+    db = sqlite3.connect((ADJ / "v3_5_audit.sqlite3").resolve().as_uri() + "?mode=ro", uri=True)
+    done = {
+        uid
+        for uid, status in db.execute(
+            "SELECT unit, status FROM outcomes WHERE protocol=?", (APPROVED,)
+        )
+        if status == "done"
+    }
+    stages: dict[tuple[str, str, int], dict[str, Any]] = {}
+    usage: dict[str, Counter[str]] = defaultdict(Counter)
+    for uid, effort, stage, answer, raw_usage in db.execute(
+        "SELECT unit, effort, stage, answer, usage FROM attempts WHERE protocol=? "
+        "AND answer IS NOT NULL",
+        (APPROVED,),
+    ):
+        stages[uid, effort, stage] = json.loads(answer)
+        if raw_usage and (meter := json.loads(raw_usage)):
+            usage[uid].update({k: v for k, v in meter["last"].items() if isinstance(v, int)})
+    result = {}
+    for uid in done:
+        effort = "medium" if (uid, "medium", 2) in stages else "low"
+        escalated = effort == "medium" and bool(stages.get((uid, "low", 1), {}).get("escalate"))
+        result[uid] = (
+            effort,
+            escalated,
+            stages[uid, effort, 1],
+            stages[uid, effort, 2],
+            usage[uid],
+        )
+    return result
+
+
+def load(
+    interim: bool,
+) -> tuple[list[Unit], dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
+    protocol = read(ROOT / "data/manifests/c064_g6_phase2_protocol_v3_5_execution.json")
+    roster = read(ADJ / "v3_5_roster.json")
+    if canonical_fp(protocol["protocol"]) != APPROVED:
+        raise ValueError("Invalid frozen protocol")
+    if canonical_fp(roster) != protocol["protocol"]["restricted_roster_sha256"]:
+        raise ValueError("Invalid frozen roster")
+    manifest, haiku, jev = _outputs()
+    entries = {e["payload_fp"]: e for e in manifest["entries"] if e["split"] == "audit"}
+    snapshots = json.loads(SNAPSHOTS.read_text(encoding="utf-8"))
+    if snapshots["sample_fingerprint"] != manifest["sample_fingerprint"]:
+        raise ValueError("S0 snapshots do not belong to the frozen sample")
+    gpt = _gpt_results()
+    remaining = {row[0] for row in roster["remaining"]}
+    missing = remaining - gpt.keys()
+    if missing and not interim:
+        raise SystemExit(f"Semantic audit incomplete: {len(missing)} GPT units pending")
+    history = sqlite3.connect(DB.resolve().as_uri() + "?mode=ro", uri=True)
+    units: list[Unit] = []
+    counts: Counter[str] = Counter()
+    usage: dict[str, Counter[str]] = {name: Counter() for name in ADJUDICATORS}
+    for row in history.execute(
+        "SELECT unit_id, segment, payload_fp, kind, a_is, effort, status, stage1, stage2, "
+        "escalate, cache_creation, cache_read, input_uncached, output_tokens FROM units "
+        "WHERE segment IN ('S-AUD-P','S-AUD-D') ORDER BY unit_id"
+    ):
+        uid, segment, pfp, kind, a_is, effort, status, s1, s2, esc, cc, cr, inp, out = row
+        if status == "no_subjects":
+            counts[f"{segment}:no_candidate_subjects"] += 1
+            continue
+        if status == "done":
+            adjudicator, stage1, stage2, escalated = (
+                "opus",
+                json.loads(s1),
+                json.loads(s2),
+                bool(esc),
+            )
+            usage["opus"].update(
+                units=1,
+                cache_creation=cc or 0,
+                cache_read=cr or 0,
+                input=inp or 0,
+                output=out or 0,
+            )
+        elif uid in gpt:
+            effort, escalated, stage1, stage2, meter = gpt[uid]
+            adjudicator = "gpt"
+            usage["gpt"].update(meter)
+            usage["gpt"]["units"] += 1
+        else:
+            counts[f"{segment}:pending"] += 1
+            continue
+        if uid in remaining and adjudicator != "gpt":
+            raise ValueError("Roster unit adjudicated outside the GPT ledger")
+        entry = entries[pfp]
+        probability = [s for s in entry["selections"] if s["selection"] == "probability"]
+        if (segment == "S-AUD-P") != bool(probability):
+            raise ValueError("Segment and selection disagree")
+        units.append(
+            Unit(
+                uid,
+                segment,
+                entry["pattern_id"],
+                pfp,
+                kind,
+                probability[0]["stratum"] if probability else None,
+                probability[0]["N"] / probability[0]["n"] if probability else None,
+                len(snapshots["patterns"][entry["pattern_id"]]),
+                adjudicator,
+                effort,
+                escalated,
+                {item["subject_id"]: item for item in stage1["subjects"]},
+                _ratings(stage2, a_is),
+            )
+        )
+        counts[f"{segment}:{adjudicator}:{effort}"] += 1
+    return units, {"haiku": haiku, "jev": jev}, snapshots, dict(counts), usage
+
+
+# ------------------------------------------------------------------------- estimators
+
+
+def _proportion(k: int, n: int) -> dict[str, Any]:
+    lo, hi = wilson_interval(k, n) if n else (None, None)
+    return {"k": k, "n": n, "rate": k / n if n else None, "wilson95": [lo, hi]}
+
+
+def _ht_ratio(
+    units: Sequence[Unit], value: Callable[[Unit], float], by_events: bool
+) -> dict[str, Any] | None:
+    """Design-weighted ratio over probability patterns with stratified bootstrap (no FPC)."""
+    sample = [u for u in units if u.probability]
+    if not sample:
+        return None
+
+    def statistic(items: Sequence[Unit]) -> float | None:
+        mass = [(u.weight or 0.0) * (u.events if by_events else 1) for u in items]
+        den = sum(mass)
+        num = sum(m * value(u) for m, u in zip(mass, items, strict=True))
+        return num / den if den else None
+
+    result = cluster_bootstrap(
+        sample,
+        cluster=lambda u: u.uid,
+        stratum=lambda u: str(u.stratum),
+        statistic=statistic,
+        seed=SEED,
+        replicates=REPLICATES,
+    )
+    return {
+        "estimate": result.estimate,
+        "bootstrap95": [result.lower, result.upper],
+        "patterns": len(sample),
+        "strata": result.strata,
+        "weighting": "events" if by_events else "patterns",
+    }
+
+
+def _indicator(unit: Unit, arm: str, name: str) -> int:
+    if name == "any_non_supported":
+        return 1 - _indicator(unit, arm, "all_supported")
+    return int(INDICATORS[name](unit.ratings[arm].values()))
+
+
+def _value(arm: str, name: str, unit: Unit) -> float:
+    return float(_indicator(unit, arm, name))
+
+
+def _difference(name: str, unit: Unit) -> float:
+    return float(_indicator(unit, "haiku", name) - _indicator(unit, "jev", name))
+
+
+def arm_metrics(units: list[Unit]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    subsets = {
+        "opus": [u for u in units if u.adjudicator == "opus"],
+        "gpt": [u for u in units if u.adjudicator == "gpt"],
+        "combined_with_provenance": units,
+    }
+    for name, subset in subsets.items():
+        block: dict[str, Any] = {}
+        for segment in ("S-AUD-P", "S-AUD-D"):
+            seg = [u for u in subset if u.segment == segment]
+            block[segment] = {
+                arm: {
+                    "subject_ratings": dict(
+                        Counter(r for u in seg for r in u.ratings[arm].values())
+                    ),
+                    "pattern_indicators_unweighted": {
+                        ind: _proportion(sum(_indicator(u, arm, ind) for u in seg), len(seg))
+                        for ind in INDICATORS
+                    },
+                }
+                for arm in ARMS
+            }
+        out[name] = block
+    probability = [u for u in units if u.probability]
+    out["combined_design_weighted_probability"] = {
+        arm: {
+            ind: {
+                weighting: _ht_ratio(probability, partial(_value, arm, ind), weighting == "events")
+                for weighting in ("patterns", "events")
+            }
+            for ind in INDICATORS
+        }
+        for arm in ARMS
+    }
+    return out
+
+
+def paired(units: list[Unit]) -> dict[str, Any]:
+    """Haiku vs Jev on the same patterns; McNemar per adjudicator, design difference combined."""
+    out: dict[str, Any] = {}
+    for ind in (
+        "all_supported",
+        "all_supported_other_as_supported",
+        "any_unsupported_attribution",
+        "any_missed_supported_attribution",
+        "any_other_unsupported",
+    ):
+        block: dict[str, Any] = {}
+        for name, subset in (
+            ("opus", [u for u in units if u.adjudicator == "opus" and u.probability]),
+            ("gpt", [u for u in units if u.adjudicator == "gpt" and u.probability]),
+            ("combined_with_provenance", [u for u in units if u.probability]),
+        ):
+            pairs = [(_indicator(u, "haiku", ind), _indicator(u, "jev", ind)) for u in subset]
+            haiku_only = sum(a > b for a, b in pairs)
+            jev_only = sum(b > a for a, b in pairs)
+            block[name] = {
+                "patterns": len(pairs),
+                "both": sum(a and b for a, b in pairs),
+                "haiku_only": haiku_only,
+                "jev_only": jev_only,
+                "neither": sum(not a and not b for a, b in pairs),
+                "mcnemar_exact_p_unweighted": mcnemar_exact(haiku_only, jev_only),
+            }
+        block["combined_design_weighted_difference_haiku_minus_jev"] = _ht_ratio(
+            units,
+            partial(_difference, ind),
+            False,
+        )
+        out[ind] = block
+    return out
+
+
+def composition(units: list[Unit]) -> dict[str, Any]:
+    """Sample composition by adjudicator and a direct standardization over shared strata."""
+    strata: dict[str, Counter[str]] = defaultdict(Counter)
+    for u in units:
+        strata[u.adjudicator][u.stratum or f"directed|{u.kind}"] += 1
+    shared = sorted(
+        s for s in strata["opus"].keys() & strata["gpt"].keys() if not s.startswith("directed")
+    )
+    weights = {
+        s: next(
+            u.weight * strata["opus"][s] + u.weight * strata["gpt"][s]  # type: ignore[operator]
+            for u in units
+            if u.stratum == s
+        )
+        for s in shared
+    }
+    standardized: dict[str, dict[str, Any]] = {}
+    for adjudicator in ADJUDICATORS:
+        standardized[adjudicator] = {}
+        for arm in ARMS:
+            for ind in ("all_supported", "any_other_unsupported"):
+                num = den = 0.0
+                for s in shared:
+                    cell = [u for u in units if u.adjudicator == adjudicator and u.stratum == s]
+                    num += weights[s] * sum(_indicator(u, arm, ind) for u in cell) / len(cell)
+                    den += weights[s]
+                standardized[adjudicator][f"{arm}:{ind}"] = num / den if den else None
+    return {
+        "by_adjudicator_stratum": {k: dict(sorted(v.items())) for k, v in strata.items()},
+        "kinds": {
+            a: dict(Counter(u.kind for u in units if u.adjudicator == a)) for a in ADJUDICATORS
+        },
+        "shared_probability_strata": len(shared),
+        "standardized_over_shared_strata": standardized,
+        "note": "Opus adjudicated the first units of the seeded order; GPT the rest. Order is "
+        "hash-based, so composition differences are chance-driven but not stratified; "
+        "adjudicator identity remains confounded with the units each adjudicated.",
+    }
+
+
+def other_unsupported(units: list[Unit], outputs: dict[str, Any]) -> dict[str, Any]:
+    """Where OTHER_UNSUPPORTED falls, by classifier decision and adjudicator stage-1 judgment."""
+    out: dict[str, Any] = {}
+    for adjudicator in ADJUDICATORS:
+        block: dict[str, Any] = {}
+        for arm in ARMS:
+            by_assess: dict[str, Counter[str]] = defaultdict(Counter)
+            relation: Counter[str] = Counter()
+            for u in units:
+                if u.adjudicator != adjudicator:
+                    continue
+                for raw in outputs[arm][u.payload_fp]["subjects"]:
+                    sid = raw["subject_id"]
+                    rating = u.ratings[arm][sid]
+                    cell = by_assess[f"{raw['assessability']}|{raw['state']}"]
+                    cell["decisions"] += 1
+                    cell["other_unsupported"] += rating == "OTHER_UNSUPPORTED"
+                    if rating == "OTHER_UNSUPPORTED":
+                        ref = u.stage1[sid]
+                        relation[
+                            "assessability_"
+                            + (
+                                "same"
+                                if ref["assessability"] == raw["assessability"]
+                                else "differs"
+                            )
+                            + "|state_"
+                            + ("same" if ref["state"] == raw["state"] else "differs")
+                        ] += 1
+            block[arm] = {
+                "by_classifier_assessability_state": {
+                    k: {**dict(v), "rate": v["other_unsupported"] / v["decisions"]}
+                    for k, v in sorted(by_assess.items())
+                },
+                "relation_to_adjudicator_stage1": dict(sorted(relation.items())),
+            }
+        out[adjudicator] = block
+    return out
+
+
+def cross_language(units: list[Unit], outputs: dict[str, Any]) -> dict[str, Any]:
+    prior: dict[str, dict[str, Counter[str]]] = defaultdict(lambda: defaultdict(Counter))
+    affected: dict[str, dict[str, Counter[str]]] = defaultdict(lambda: defaultdict(Counter))
+    for u in units:
+        payload = read(R / "payloads" / f"{u.payload_fp}.json")
+        priors = {
+            s["subject_id"]: s["correspondence_prior"].split(":", 1)[0]
+            for s in payload["candidate_subjects"]
+        }
+        for sid, ref in u.stage1.items():
+            klass = priors[sid]
+            groups = [prior[klass]] + ([affected[sid]] if sid in AFFECTED_CANDIDATES else [])
+            for group in groups:
+                group[f"{u.adjudicator}:stage1_assessability"][ref["assessability"]] += 1
+                group[f"{u.adjudicator}:stage1_state"][ref["state"]] += 1
+                for arm in ARMS:
+                    raw = next(
+                        s for s in outputs[arm][u.payload_fp]["subjects"] if s["subject_id"] == sid
+                    )
+                    group[f"{arm}:assessability"][raw["assessability"]] += 1
+                    group[f"{arm}:{u.adjudicator}:rating"][u.ratings[arm][sid]] += 1
+
+    def plain(d: dict[str, dict[str, Counter[str]]]) -> dict[str, Any]:
+        return {k: {kk: dict(vv) for kk, vv in sorted(v.items())} for k, v in sorted(d.items())}
+
+    return {
+        "by_correspondence_prior_class": plain(prior),
+        "affected_spanish_only_candidates": plain(affected),
+        "caveat": "The prior is part of every payload; conformity with it is not independent "
+        "validation of assessability.",
+    }
+
+
+def _observation(item: dict[str, Any]) -> Observation:
+    return Observation(
+        item["subject_id"], State(item["state"]), item["assessability"] in ("ASSESSABLE", "PARTIAL")
+    )
+
+
+def policies(units: list[Unit], outputs: dict[str, Any]) -> dict[str, Any]:
+    """Each policy applied to classifier and to adjudicator stage-1 states (AI reference)."""
+    out: dict[str, Any] = {}
+    for segment in ("S-AUD-P", "S-AUD-D"):
+        seg_block: dict[str, Any] = {}
+        for arm in ARMS:
+            arm_block: dict[str, Any] = {}
+            for policy in Policy:
+                cells: dict[str, Counter[str]] = defaultdict(Counter)
+                weighted: Counter[str] = Counter()
+                for u in units:
+                    if u.segment != segment:
+                        continue
+                    errors = u.kind == "error"
+                    for raw in outputs[arm][u.payload_fp]["subjects"]:
+                        mine = project(_observation(raw), policy, event_has_errors=errors)
+                        ref = project(
+                            _observation(u.stage1[raw["subject_id"]]),
+                            policy,
+                            event_has_errors=errors,
+                        )
+                        key = (
+                            "both"
+                            if mine is not None and ref is not None
+                            else "classifier_only"
+                            if mine is not None
+                            else "reference_only"
+                            if ref is not None
+                            else "neither"
+                        )
+                        for name in (u.adjudicator, "combined"):
+                            c = cells[name]
+                            c["rows"] += 1
+                            c[key] += 1
+                            c["classifier_errors"] += mine == 1
+                            c["reference_errors"] += ref == 1
+                            c["agree_when_both"] += key == "both" and mine == ref
+                        if u.probability:
+                            w = u.weight or 0.0
+                            weighted["rows"] += w  # type: ignore[assignment]
+                            weighted[key] += w  # type: ignore[assignment]
+                            weighted["agree_when_both"] += w * (key == "both" and mine == ref)  # type: ignore[assignment]
+                arm_block[policy.value] = {
+                    name: {
+                        **dict(c),
+                        "classifier_coverage": (c["both"] + c["classifier_only"]) / c["rows"],
+                        "reference_coverage": (c["both"] + c["reference_only"]) / c["rows"],
+                        "agreement_when_both": c["agree_when_both"] / c["both"]
+                        if c["both"]
+                        else None,
+                    }
+                    for name, c in sorted(cells.items())
+                    if c["rows"]
+                }
+                if weighted["rows"]:
+                    arm_block[policy.value]["combined_design_weighted"] = {
+                        "classifier_coverage": (weighted["both"] + weighted["classifier_only"])
+                        / weighted["rows"],
+                        "reference_coverage": (weighted["both"] + weighted["reference_only"])
+                        / weighted["rows"],
+                        "agreement_when_both": weighted["agree_when_both"] / weighted["both"]
+                        if weighted["both"]
+                        else None,
+                    }
+            seg_block[arm] = arm_block
+        out[segment] = seg_block
+    return out
+
+
+def classifier_agreement(units: list[Unit], outputs: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for segment in ("S-AUD-P", "S-AUD-D"):
+        c: Counter[str] = Counter()
+        for u in units:
+            if u.segment != segment:
+                continue
+            h = {s["subject_id"]: s for s in outputs["haiku"][u.payload_fp]["subjects"]}
+            j = {s["subject_id"]: s for s in outputs["jev"][u.payload_fp]["subjects"]}
+            c["patterns"] += 1
+            c["error_set_match"] += {
+                k for k, v in h.items() if v["state"] == "ERROR_SUPPORTED"
+            } == {k for k, v in j.items() if v["state"] == "ERROR_SUPPORTED"}
+            c["all_states_and_assessability_match"] += all(
+                (h[k]["state"], h[k]["assessability"]) == (j[k]["state"], j[k]["assessability"])
+                for k in h
+            )
+            for k in h:
+                c["subjects"] += 1
+                c["state_match"] += h[k]["state"] == j[k]["state"]
+                c["assessability_match"] += h[k]["assessability"] == j[k]["assessability"]
+        out[segment] = dict(c)
+    return out
+
+
+# ------------------------------------------------------------------------------ S0 (G6.4)
+
+
+def _event_subjects(event_id: str, subjects: list[dict[str, Any]]) -> tuple[EventSubject, ...]:
+    result = []
+    for s in subjects:
+        state = State(s["state"])
+        assessable = s["assessability"] in ("ASSESSABLE", "PARTIAL")
+        occurrence = Occurrence(
+            s["subject_id"],
+            state,
+            assessable,
+            tuple(s["direct_positions"]),
+            tuple(s["relational_positions"]),
+        )
+        result.append(
+            EventSubject(event_id, s["subject_id"], True, state, assessable, (occurrence,), False)
+        )
+    return tuple(result)
+
+
+def s0(units: list[Unit], outputs: dict[str, Any], snapshots: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for segment in ("S-AUD-P", "S-AUD-D"):
+        seg: dict[str, Any] = {}
+        for arm in ARMS:
+            events: list[EventInput] = []
+            owner: dict[str, Unit] = {}
+            for u in units:
+                if u.segment != segment:
+                    continue
+                subjects = outputs[arm][u.payload_fp]["subjects"]
+                for k, snap in enumerate(snapshots["patterns"][u.pattern_id]):
+                    event_id = f"{u.uid}#{k}"
+                    owner[event_id] = u
+                    history = tuple(
+                        HistoricalProbability(
+                            i,
+                            c,
+                            f,
+                            (c + 1) / (c + f + 2),
+                            "S0",
+                            NORMALIZATION_VERSION,
+                            f"pre_event:{event_id}",
+                        )
+                        for i, (c, f) in enumerate(snap["support"])
+                    )
+                    events.append(
+                        EventInput(
+                            _event_subjects(event_id, subjects), history, snap["event_has_errors"]
+                        )
+                    )
+            rows = condition_rows(events)
+            summary = compare_conditions(rows)
+            # AI-reference check: soft labels and contradictions against the adjudicator.
+            soft: dict[str, list[float]] = defaultdict(list)
+            contradictions: Counter[str] = Counter()
+            baseline: Counter[str] = Counter()
+            for row in rows:
+                u = owner[row.subject.event_id]
+                sid = row.subject.subject_id
+                aux = row.auxiliary
+                reference = u.stage1[sid]["state"]
+                if aux.experimental_soft_label is not None:
+                    soft[f"{u.adjudicator}:{reference}"].append(aux.experimental_soft_label)
+                    soft[f"combined:{reference}"].append(aux.experimental_soft_label)
+                if row.subject.state in (State.ERROR_SUPPORTED, State.CORRECT_SUPPORTED):
+                    supported = u.ratings[arm][sid] == "SUPPORTED"
+                    target = contradictions if aux.contradiction else baseline
+                    target[f"{u.adjudicator}:{'supported' if supported else 'not_supported'}"] += 1
+                    target[f"combined:{'supported' if supported else 'not_supported'}"] += 1
+            seg[arm] = {
+                "events": len(events),
+                "overall": summary["overall"],
+                "contradiction_kinds": summary["contradiction_kinds"],
+                "by_support_band": summary["by_support_band"],
+                "sensitivity_k_min": {
+                    k: v["overall"] for k, v in sensitivity_analysis(events)["grid"].items()
+                },
+                "soft_label_by_adjudicator_stage1_state": {
+                    k: {"event_rows": len(v), "mean": sum(v) / len(v)}
+                    for k, v in sorted(soft.items())
+                },
+                "contradiction_rows_by_adjudicator_rating": dict(sorted(contradictions.items())),
+                "non_contradiction_supported_rows_by_adjudicator_rating": dict(
+                    sorted(baseline.items())
+                ),
+            }
+        out[segment] = seg
+    out["unit_of_analysis"] = (
+        "event-subject rows; all events of an exact pattern share the "
+        "classifier state and differ only in their causal S0 snapshot"
+    )
+    return out
+
+
+# ---------------------------------------------------------------------- workload (G6.5)
+
+
+def _disagree(outputs: dict[str, Any], payload_fp: str) -> float:
+    haiku, jev = (
+        sorted(outputs[arm][payload_fp]["subjects"], key=lambda s: s["subject_id"]) for arm in ARMS
+    )
+    return float(
+        any(
+            (h["state"], h["assessability"]) != (j["state"], j["assessability"])
+            for h, j in zip(haiku, jev, strict=True)
+        )
+    )
+
+
+def workload(
+    units: list[Unit],
+    outputs: dict[str, Any],
+    counts: dict[str, Any],
+    usage: dict[str, Counter[str]],
+    preparation: dict[str, Any],
+    quota: dict[str, Any],
+) -> dict[str, Any]:
+    aggregate = read(ROOT / "data/reports/c064_g6_pilot_population_aggregate.json")
+    review = {
+        arm: _ht_ratio(units, partial(_value, arm, "any_non_supported"), False) for arm in ARMS
+    }
+    disagreement = _ht_ratio(units, lambda u: _disagree(outputs, u.payload_fp), False)
+    error_patterns = aggregate["unique_error_patterns"]
+    per_unit = {
+        name: {k: v / meter["units"] for k, v in meter.items() if k != "units"}
+        for name, meter in usage.items()
+        if meter["units"]
+    }
+    escalations = Counter((u.adjudicator, u.escalated) for u in units)
+    return {
+        "status": "MEASURED_PILOT_RATES_WITH_PLANNING_EXTRAPOLATION",
+        "population": {
+            "error_patterns": error_patterns,
+            "usable_error_events": aggregate["counts"]["usable_error_events"],
+            "correct_patterns": aggregate["unique_correct_patterns"],
+        },
+        "no_candidate_subject_patterns_in_audit": counts,
+        "review_share_any_non_supported_decision": review,
+        "classifier_disagreement_share": disagreement,
+        "projected_error_patterns_routed": {
+            "review_haiku": None
+            if review["haiku"] is None
+            else round(review["haiku"]["estimate"] * error_patterns),
+            "review_jev": None
+            if review["jev"] is None
+            else round(review["jev"]["estimate"] * error_patterns),
+            "classifier_disagreement": None
+            if disagreement is None
+            else round(disagreement["estimate"] * error_patterns),
+            "note": "Error-pattern projections apply design-weighted pilot rates that include "
+            "correct strata; treat as planning orders of magnitude, not production estimates.",
+        },
+        "adjudicator_tokens_per_unit": per_unit,
+        "adjudicator_escalations": {f"{a}:{e}": n for (a, e), n in sorted(escalations.items())},
+        "gpt_quota_observations": quota,
+        "planning_projection": preparation.get("production_projection_planning_only"),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--interim", action="store_true")
+    args = parser.parse_args()
+    units, outputs, snapshots, counts, usage = load(args.interim)
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        calibration_summary.main()
+    calibration = json.loads(buffer.getvalue())
+    preparation = read(ROOT / "data/reports/c064_g6_phase2_audit_preparation.json")
+    progress = read(ROOT / "data/reports/c064_g6_phase2_audit_progress.json")
+    for u in units:
+        for arm in ARMS:
+            if set(u.ratings[arm]) != set(u.stage1):
+                raise ValueError("Ratings do not cover every candidate subject")
+    report = {
+        "schema": SCHEMA,
+        "status": "INTERIM_NOT_FOR_REPORTING" if args.interim else "COMPLETE_AI_ADJUDICATED",
+        "protocol_fingerprint": APPROVED,
+        "ratings_vocabulary": list(RATINGS),
+        "human_validation": "NONE: every reference here is an AI adjudication; agreement with "
+        "it is AI agreement, not human-validated accuracy.",
+        "provenance": counts,
+        "composition": composition(units),
+        "arm_metrics": arm_metrics(units),
+        "paired_haiku_vs_jev": paired(units),
+        "other_unsupported_investigation": other_unsupported(units, outputs),
+        "calibration_gpt_vs_opus_exploratory": calibration,
+        "cross_language_assessability": cross_language(units, outputs),
+        "classifier_agreement": classifier_agreement(units, outputs),
+        "policies": policies(units, outputs),
+        "s0_reconciliation": s0(units, outputs, snapshots),
+        "workload": workload(units, outputs, counts, usage, preparation, progress.get("quota", {})),
+    }
+    text = json.dumps(report, ensure_ascii=False, indent=1, sort_keys=True, default=str)
+    if args.interim:
+        print(text)
+        return
+    OUTPUT.write_text(text + "\n", encoding="utf-8")
+    print(json.dumps({"written": OUTPUT.relative_to(ROOT).as_posix(), "units": len(units)}))
+
+
+if __name__ == "__main__":
+    main()
