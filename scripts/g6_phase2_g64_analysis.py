@@ -667,6 +667,39 @@ def _disagree(outputs: dict[str, Any], payload_fp: str) -> float:
     )
 
 
+def opus_retest() -> dict[str, Any]:
+    """Opus test-retest on the five development units adjudicated twice (exploratory)."""
+    db = sqlite3.connect(DB.resolve().as_uri() + "?mode=ro", uri=True)
+    rows = {
+        uid: (pfp, json.loads(s1), json.loads(s2), a_is)
+        for uid, pfp, s1, s2, a_is in db.execute(
+            "SELECT unit_id, payload_fp, stage1, stage2, a_is FROM units "
+            "WHERE segment IN ('S-CAL','S-RETEST') AND status='done'"
+        )
+    }
+    result: Counter[str] = Counter()
+    for k in range(1, 6):
+        first, second = rows[f"C{k:02d}"], rows[f"R{k:02d}"]
+        if first[0] != second[0]:
+            raise ValueError("Retest unit does not repeat its calibration payload")
+        a = {s["subject_id"]: s for s in first[1]["subjects"]}
+        b = {s["subject_id"]: s for s in second[1]["subjects"]}
+        result["pairs"] += 1
+        result["supported_error_set_matches"] += {
+            k for k, v in a.items() if v["state"] == "ERROR_SUPPORTED"
+        } == {k for k, v in b.items() if v["state"] == "ERROR_SUPPORTED"}
+        for sid in a:
+            result["subjects"] += 1
+            result["state_matches"] += a[sid]["state"] == b[sid]["state"]
+            result["assessability_matches"] += a[sid]["assessability"] == b[sid]["assessability"]
+        ra, rb = _ratings(first[2], first[3]), _ratings(second[2], second[3])
+        for arm in ARMS:
+            for sid, rating in ra[arm].items():
+                result["ratings"] += 1
+                result["rating_matches"] += rating == rb[arm][sid]
+    return {**dict(result), "note": "Five development pairs; exploratory reliability only."}
+
+
 def _quota_per_unit(progress_quota: dict[str, Any]) -> dict[str, Any]:
     """Measured quota points per adjudicated unit from batches without an intervening reset."""
     short = weekly = 0.0
@@ -791,6 +824,7 @@ def main() -> None:
         "paired_haiku_vs_jev": paired(units),
         "other_unsupported_investigation": other_unsupported(units, outputs),
         "calibration_gpt_vs_opus_exploratory": calibration,
+        "opus_test_retest_exploratory": opus_retest(),
         "cross_language_assessability": cross_language(units, outputs),
         "classifier_agreement": classifier_agreement(units, outputs),
         "policies": policies(units, outputs),
