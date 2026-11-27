@@ -1,0 +1,65 @@
+{
+  "protocol_fingerprint": "b8bd6d65c522a4e2300b1e006db88e08c7a058aff7fdfeb142be62c9dbdad961",
+  "historical_opus_probability_completed": 55,
+  "gpt_audit_counts": {
+    "S-AUD-D:pending": 37,
+    "S-AUD-P:done": 26,
+    "S-AUD-P:pending": 119
+  },
+  "attempts_recorded": 52,
+  "validated_stages": 52,
+  "recorded_turn_tokens": {
+    "totalTokens": 1329594,
+    "inputTokens": 1318545,
+    "cachedInputTokens": 727296,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 11049,
+    "reasoningOutputTokens": 371
+  },
+  "integrity_checks": "PASS",
+  "status": "PAUSED_SHORT_WINDOW_RESERVE",
+  "remaining": 156,
+  "quota": {
+    "start_used_percent_5h": 40,
+    "latest_used_percent_5h": 72,
+    "start_used_percent_weekly": 11,
+    "latest_used_percent_weekly": 16,
+    "weekly_reserve_percent": 25,
+    "short_window_soft_stop_percent": 73,
+    "short_window_reset_utc": "2026-11-27T05:59:44Z",
+    "batch_completed": [
+      20,
+      5,
+      1
+    ]
+  },
+  "calibration_exploratory_other_unsupported": {
+    "haiku": {
+      "SUPPORTED|OTHER_UNSUPPORTED|PARTIAL|CORRECT_SUPPORTED": 2,
+      "SUPPORTED|OTHER_UNSUPPORTED|PARTIAL|ERROR_SUPPORTED": 3,
+      "MISSED_SUPPORTED_ATTRIBUTION|OTHER_UNSUPPORTED|PARTIAL|AMBIGUOUS": 1,
+      "SUPPORTED|OTHER_UNSUPPORTED|PARTIAL|AMBIGUOUS": 1
+    },
+    "jev": {
+      "INCORRECT_CROSS_LANGUAGE_PROJECTION|OTHER_UNSUPPORTED|ASSESSABLE|AMBIGUOUS": 1,
+      "OTHER_UNSUPPORTED|INCORRECT_CROSS_LANGUAGE_PROJECTION|ASSESSABLE|AMBIGUOUS": 1,
+      "MISSED_SUPPORTED_ATTRIBUTION|OTHER_UNSUPPORTED|ASSESSABLE|AMBIGUOUS": 1,
+      "OTHER_UNSUPPORTED|INCORRECT_CROSS_LANGUAGE_PROJECTION|ASSESSABLE|ERROR_SUPPORTED": 1,
+      "SUPPORTED|OTHER_UNSUPPORTED|ASSESSABLE|ERROR_SUPPORTED": 1
+    }
+  },
+  "qa": {
+    "g6_tests_passed": 169,
+    "ruff_repository": "PASS",
+    "mypy_source_files_passed": 491,
+    "synthetic_retry_and_idempotency": "PASS",
+    "public_preregistration_checks_passed": 18,
+    "public_preregistration_checks_no_longer_applicable": [
+      "no_tracked_file_modified_or_staged",
+      "no_g6_attribution_ledger_file",
+      "no_network_code_in_phase2",
+      "no_execution_freeze_or_validation_claims"
+    ]
+  },
+  "gate_b": "PENDING_INCOMPLETE_SEMANTIC_AUDIT"
+}

@@ -1,0 +1,1138 @@
+{
+  "status": "PREPARATION_ONLY_NO_ADJUDICATED_METRICS",
+  "sample_fingerprint": "e6fe41b4773df6a1651b571ddf1a00013de317e0e117495c5deb2731551cdd95",
+  "paired_audit_patterns": 282,
+  "policy_projection_counts": {
+    "haiku": {
+      "probability": {
+        "O_FULL": {
+          "correct": 527,
+          "error": 150
+        },
+        "O_EVAL": {
+          "correct": 362,
+          "abstain": 165,
+          "error": 150
+        },
+        "ABSTAIN": {
+          "correct": 345,
+          "abstain": 182,
+          "error": 150
+        },
+        "PESSIMISTIC": {
+          "correct": 345,
+          "abstain": 165,
+          "error": 167
+        },
+        "ABSTAIN_PARTIAL": {
+          "correct": 127,
+          "abstain": 400,
+          "error": 150
+        }
+      },
+      "directed_only": {
+        "O_FULL": {
+          "correct": 89,
+          "error": 45
+        },
+        "O_EVAL": {
+          "correct": 52,
+          "error": 45,
+          "abstain": 37
+        },
+        "ABSTAIN": {
+          "correct": 47,
+          "error": 45,
+          "abstain": 42
+        },
+        "PESSIMISTIC": {
+          "correct": 47,
+          "error": 50,
+          "abstain": 37
+        },
+        "ABSTAIN_PARTIAL": {
+          "abstain": 89,
+          "error": 45
+        }
+      }
+    },
+    "jev": {
+      "probability": {
+        "O_FULL": {
+          "correct": 548,
+          "error": 129
+        },
+        "O_EVAL": {
+          "correct": 398,
+          "abstain": 150,
+          "error": 129
+        },
+        "ABSTAIN": {
+          "correct": 306,
+          "abstain": 242,
+          "error": 129
+        },
+        "PESSIMISTIC": {
+          "correct": 306,
+          "abstain": 150,
+          "error": 221
+        },
+        "ABSTAIN_PARTIAL": {
+          "correct": 120,
+          "abstain": 428,
+          "error": 129
+        }
+      },
+      "directed_only": {
+        "O_FULL": {
+          "correct": 96,
+          "error": 38
+        },
+        "O_EVAL": {
+          "correct": 63,
+          "error": 38,
+          "abstain": 33
+        },
+        "ABSTAIN": {
+          "correct": 41,
+          "error": 38,
+          "abstain": 55
+        },
+        "PESSIMISTIC": {
+          "correct": 41,
+          "error": 60,
+          "abstain": 33
+        },
+        "ABSTAIN_PARTIAL": {
+          "abstain": 96,
+          "error": 38
+        }
+      }
+    }
+  },
+  "classifier_assessability_counts": {
+    "haiku": {
+      "probability": {
+        "verb_forms.copula_selection": {
+          "NOT_PRESERVED": 58
+        },
+        "noun_phrase.gender_number_agreement": {
+          "NOT_PRESERVED": 28
+        },
+        "pronouns.formal_informal_address": {
+          "NOT_PRESERVED": 14
+        },
+        "prepositions.preposition_article_contraction": {},
+        "determiners.articles": {
+          "ASSESSABLE": 115,
+          "NOT_PRESERVED": 3,
+          "PARTIAL": 1
+        },
+        "lexical_phraseology.formulaic_expressions": {
+          "INSUFFICIENT_EVIDENCE": 1,
+          "ASSESSABLE": 8,
+          "PARTIAL": 2
+        },
+        "tense_aspect.present_simple": {
+          "ASSESSABLE": 95,
+          "PARTIAL": 3,
+          "NOT_PRESERVED": 2
+        },
+        "verb_forms.person_number_agreement": {
+          "ASSESSABLE": 64,
+          "NOT_PRESERVED": 40,
+          "PARTIAL": 20
+        },
+        "determiners.possessives": {
+          "ASSESSABLE": 26,
+          "PARTIAL": 2
+        },
+        "negation.sentential_negation": {
+          "ASSESSABLE": 12,
+          "NOT_PRESERVED": 1
+        },
+        "noun_phrase.plural_formation": {
+          "ASSESSABLE": 24,
+          "NOT_PRESERVED": 1,
+          "PARTIAL": 1
+        },
+        "pronouns.object_pronouns": {
+          "ASSESSABLE": 6,
+          "NOT_PRESERVED": 5,
+          "PARTIAL": 2
+        },
+        "tense_aspect.past_simple": {
+          "ASSESSABLE": 6,
+          "PARTIAL": 1
+        },
+        "pronouns.subject_pronouns": {
+          "ASSESSABLE": 43,
+          "INSUFFICIENT_EVIDENCE": 2,
+          "PARTIAL": 5,
+          "NOT_PRESERVED": 1
+        },
+        "prepositions.place_time_direction": {
+          "ASSESSABLE": 15,
+          "PARTIAL": 2,
+          "NOT_PRESERVED": 1
+        },
+        "modality_mood.imperative": {
+          "ASSESSABLE": 4
+        },
+        "clause_structure.infinitive_gerund_complements": {
+          "ASSESSABLE": 3
+        },
+        "questions.wh_questions": {
+          "ASSESSABLE": 12
+        },
+        "noun_phrase.attributive_adjective": {
+          "ASSESSABLE": 8
+        },
+        "pronouns.reflexive_constructions": {
+          "NOT_PRESERVED": 3
+        },
+        "tense_aspect.present_progressive": {
+          "NOT_PRESERVED": 1,
+          "PARTIAL": 2,
+          "ASSESSABLE": 2
+        },
+        "clause_structure.connectors": {
+          "ASSESSABLE": 1
+        },
+        "questions.yes_no_questions": {
+          "ASSESSABLE": 5
+        },
+        "determiners.quantity_expressions": {
+          "PARTIAL": 1,
+          "ASSESSABLE": 1,
+          "NOT_PRESERVED": 1
+        },
+        "tense_aspect.past_imperfective": {
+          "NOT_PRESERVED": 1
+        },
+        "tense_aspect.present_perfect": {
+          "ASSESSABLE": 6
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "ASSESSABLE": 8
+        },
+        "modality_mood.modal_verbs": {
+          "ASSESSABLE": 2
+        },
+        "prepositions.verb_governed": {
+          "PARTIAL": 1
+        },
+        "clause_structure.existential_constructions": {
+          "ASSESSABLE": 1
+        },
+        "determiners.demonstratives": {
+          "ASSESSABLE": 2
+        },
+        "tense_aspect.future_reference": {
+          "ASSESSABLE": 1
+        },
+        "modality_mood.subjunctive": {
+          "NOT_PRESERVED": 1
+        }
+      },
+      "directed_only": {
+        "verb_forms.copula_selection": {
+          "NOT_PRESERVED": 9
+        },
+        "noun_phrase.gender_number_agreement": {
+          "NOT_PRESERVED": 6
+        },
+        "pronouns.formal_informal_address": {
+          "NOT_PRESERVED": 4
+        },
+        "prepositions.preposition_article_contraction": {},
+        "pronouns.subject_pronouns": {
+          "ASSESSABLE": 8,
+          "PARTIAL": 4
+        },
+        "tense_aspect.present_simple": {
+          "ASSESSABLE": 20
+        },
+        "verb_forms.person_number_agreement": {
+          "NOT_PRESERVED": 14,
+          "PARTIAL": 7,
+          "ASSESSABLE": 6
+        },
+        "determiners.demonstratives": {
+          "ASSESSABLE": 1
+        },
+        "tense_aspect.present_perfect": {
+          "ASSESSABLE": 2
+        },
+        "determiners.possessives": {
+          "ASSESSABLE": 6
+        },
+        "noun_phrase.plural_formation": {
+          "ASSESSABLE": 6
+        },
+        "determiners.articles": {
+          "ASSESSABLE": 9,
+          "NOT_PRESERVED": 2
+        },
+        "prepositions.place_time_direction": {
+          "ASSESSABLE": 3
+        },
+        "noun_phrase.attributive_adjective": {
+          "ASSESSABLE": 1
+        },
+        "modality_mood.imperative": {
+          "ASSESSABLE": 3
+        },
+        "modality_mood.modal_verbs": {
+          "PARTIAL": 1,
+          "ASSESSABLE": 1
+        },
+        "pronouns.reflexive_constructions": {
+          "ASSESSABLE": 1
+        },
+        "clause_structure.connectors": {
+          "ASSESSABLE": 2
+        },
+        "tense_aspect.present_progressive": {
+          "ASSESSABLE": 1
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "ASSESSABLE": 1
+        },
+        "determiners.quantity_expressions": {
+          "PARTIAL": 1
+        },
+        "pronouns.object_pronouns": {
+          "ASSESSABLE": 2,
+          "PARTIAL": 1,
+          "NOT_PRESERVED": 1
+        },
+        "questions.yes_no_questions": {
+          "PARTIAL": 2
+        },
+        "clause_structure.existential_constructions": {
+          "ASSESSABLE": 2
+        },
+        "questions.wh_questions": {
+          "ASSESSABLE": 2
+        },
+        "negation.sentential_negation": {
+          "ASSESSABLE": 1
+        },
+        "prepositions.verb_governed": {
+          "NOT_PRESERVED": 1
+        },
+        "tense_aspect.future_reference": {
+          "ASSESSABLE": 1
+        },
+        "clause_structure.infinitive_gerund_complements": {
+          "PARTIAL": 1
+        },
+        "modality_mood.conditional_hypothetical": {
+          "ASSESSABLE": 1
+        }
+      }
+    },
+    "jev": {
+      "probability": {
+        "verb_forms.copula_selection": {
+          "NOT_PRESERVED": 58
+        },
+        "noun_phrase.gender_number_agreement": {
+          "NOT_PRESERVED": 27,
+          "ASSESSABLE": 1
+        },
+        "pronouns.formal_informal_address": {
+          "NOT_PRESERVED": 14
+        },
+        "prepositions.preposition_article_contraction": {},
+        "determiners.articles": {
+          "ASSESSABLE": 118,
+          "NOT_PRESERVED": 1
+        },
+        "lexical_phraseology.formulaic_expressions": {
+          "INSUFFICIENT_EVIDENCE": 1,
+          "ASSESSABLE": 10
+        },
+        "tense_aspect.present_simple": {
+          "ASSESSABLE": 98,
+          "NOT_PRESERVED": 2
+        },
+        "verb_forms.person_number_agreement": {
+          "ASSESSABLE": 94,
+          "NOT_PRESERVED": 26,
+          "PARTIAL": 4
+        },
+        "determiners.possessives": {
+          "ASSESSABLE": 28
+        },
+        "negation.sentential_negation": {
+          "ASSESSABLE": 13
+        },
+        "noun_phrase.plural_formation": {
+          "ASSESSABLE": 24,
+          "NOT_PRESERVED": 2
+        },
+        "pronouns.object_pronouns": {
+          "ASSESSABLE": 9,
+          "NOT_PRESERVED": 4
+        },
+        "tense_aspect.past_simple": {
+          "ASSESSABLE": 7
+        },
+        "pronouns.subject_pronouns": {
+          "ASSESSABLE": 50,
+          "NOT_PRESERVED": 1
+        },
+        "prepositions.place_time_direction": {
+          "ASSESSABLE": 18
+        },
+        "modality_mood.imperative": {
+          "ASSESSABLE": 4
+        },
+        "clause_structure.infinitive_gerund_complements": {
+          "ASSESSABLE": 3
+        },
+        "questions.wh_questions": {
+          "ASSESSABLE": 12
+        },
+        "noun_phrase.attributive_adjective": {
+          "ASSESSABLE": 8
+        },
+        "pronouns.reflexive_constructions": {
+          "NOT_PRESERVED": 3
+        },
+        "tense_aspect.present_progressive": {
+          "ASSESSABLE": 5
+        },
+        "clause_structure.connectors": {
+          "ASSESSABLE": 1
+        },
+        "questions.yes_no_questions": {
+          "ASSESSABLE": 5
+        },
+        "determiners.quantity_expressions": {
+          "ASSESSABLE": 3
+        },
+        "tense_aspect.past_imperfective": {
+          "NOT_PRESERVED": 1
+        },
+        "tense_aspect.present_perfect": {
+          "ASSESSABLE": 6
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "ASSESSABLE": 8
+        },
+        "modality_mood.modal_verbs": {
+          "ASSESSABLE": 2
+        },
+        "prepositions.verb_governed": {
+          "ASSESSABLE": 1
+        },
+        "clause_structure.existential_constructions": {
+          "ASSESSABLE": 1
+        },
+        "determiners.demonstratives": {
+          "ASSESSABLE": 2
+        },
+        "tense_aspect.future_reference": {
+          "ASSESSABLE": 1
+        },
+        "modality_mood.subjunctive": {
+          "NOT_PRESERVED": 1
+        }
+      },
+      "directed_only": {
+        "verb_forms.copula_selection": {
+          "NOT_PRESERVED": 9
+        },
+        "noun_phrase.gender_number_agreement": {
+          "NOT_PRESERVED": 6
+        },
+        "pronouns.formal_informal_address": {
+          "NOT_PRESERVED": 4
+        },
+        "prepositions.preposition_article_contraction": {},
+        "pronouns.subject_pronouns": {
+          "ASSESSABLE": 12
+        },
+        "tense_aspect.present_simple": {
+          "ASSESSABLE": 19,
+          "NOT_PRESERVED": 1
+        },
+        "verb_forms.person_number_agreement": {
+          "NOT_PRESERVED": 9,
+          "ASSESSABLE": 16,
+          "PARTIAL": 2
+        },
+        "determiners.demonstratives": {
+          "ASSESSABLE": 1
+        },
+        "tense_aspect.present_perfect": {
+          "ASSESSABLE": 2
+        },
+        "determiners.possessives": {
+          "ASSESSABLE": 6
+        },
+        "noun_phrase.plural_formation": {
+          "ASSESSABLE": 6
+        },
+        "determiners.articles": {
+          "ASSESSABLE": 9,
+          "NOT_PRESERVED": 2
+        },
+        "prepositions.place_time_direction": {
+          "ASSESSABLE": 3
+        },
+        "noun_phrase.attributive_adjective": {
+          "ASSESSABLE": 1
+        },
+        "modality_mood.imperative": {
+          "ASSESSABLE": 3
+        },
+        "modality_mood.modal_verbs": {
+          "ASSESSABLE": 2
+        },
+        "pronouns.reflexive_constructions": {
+          "ASSESSABLE": 1
+        },
+        "clause_structure.connectors": {
+          "ASSESSABLE": 2
+        },
+        "tense_aspect.present_progressive": {
+          "ASSESSABLE": 1
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "ASSESSABLE": 1
+        },
+        "determiners.quantity_expressions": {
+          "ASSESSABLE": 1
+        },
+        "pronouns.object_pronouns": {
+          "ASSESSABLE": 3,
+          "NOT_PRESERVED": 1
+        },
+        "questions.yes_no_questions": {
+          "ASSESSABLE": 2
+        },
+        "clause_structure.existential_constructions": {
+          "ASSESSABLE": 2
+        },
+        "questions.wh_questions": {
+          "ASSESSABLE": 2
+        },
+        "negation.sentential_negation": {
+          "ASSESSABLE": 1
+        },
+        "prepositions.verb_governed": {
+          "ASSESSABLE": 1
+        },
+        "tense_aspect.future_reference": {
+          "ASSESSABLE": 1
+        },
+        "clause_structure.infinitive_gerund_complements": {
+          "ASSESSABLE": 1
+        },
+        "modality_mood.conditional_hypothetical": {
+          "ASSESSABLE": 1
+        }
+      }
+    }
+  },
+  "workload_assumptions": {
+    "label": "ASSUMED_PRE_PILOT",
+    "payload_bytes_per_request": {
+      "mean": 23826,
+      "p90": 32924,
+      "max": 57238,
+      "unit": "bytes (1 KiB=1024)",
+      "source": "MEASURED_LOCAL_PAYLOAD_BYTES"
+    },
+    "tokens_per_byte_expected": "1/4",
+    "tokens_per_byte_conservative": "7/20",
+    "retry_allowance_fraction": "1/10",
+    "expected_failure_rate": "1/20",
+    "haiku_harness_overhead_tokens_per_request": 20000,
+    "haiku_output_tokens_per_request": 2000,
+    "throughput_requests_per_hour": {
+      "jev": 600,
+      "haiku_claude_code_agent": 120
+    },
+    "haiku_requests_per_quota_window": 400,
+    "correct_semantic_assessability_fraction": "1",
+    "second_opinion_fraction": "1/5",
+    "audit_fraction": "1/2"
+  },
+  "production_projection_planning_only": {
+    "schema": "g6-phase2-economics-v1",
+    "assumptions": {
+      "correct_semantic_fraction": "1",
+      "second_opinion_fraction": "1/5",
+      "retry_allowance_fraction": "1/10",
+      "failure_rate": "1/20",
+      "throughput_requests_per_hour": {
+        "haiku_claude_code_agent": 120,
+        "jev": 600
+      },
+      "requests_per_quota_window": 400,
+      "payload_bytes": {
+        "mean": 23826,
+        "p90": 32924,
+        "max": 57238
+      },
+      "correct_events_represented": "ASSUMED_PROPORTIONAL to the pattern fraction; the event distribution over fully-correct patterns is not used here"
+    },
+    "scenarios": {
+      "R1_exact_pattern_cache": {
+        "role": "PRINCIPAL",
+        "error_pattern_calls": 22079,
+        "correct_assessability_items": 7434,
+        "items_total": 29513,
+        "error_events_represented": 134980,
+        "correct_events_represented_assumed_proportional": 387754,
+        "events_represented": 522734,
+        "strategies": {
+          "haiku_only": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29513,
+                "retry_allowance": 2952,
+                "expected_attempts": 30989,
+                "upper_bound_attempts": 32465,
+                "expected_successes": 29439,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 258.242,
+                "upper_bound_hours_extrapolated": 270.542,
+                "quota_requests_expected": 30989,
+                "quota_requests_upper_bound": 32465,
+                "quota_harness_tokens_expected": 866359473,
+                "quota_harness_tokens_conservative": 1088356660,
+                "quota_windows_upper_bound": 82,
+                "quota_wall_clock_floor_hours": 405
+              }
+            ],
+            "requests_total": 29513,
+            "upper_bound_attempts_total": 32465,
+            "expected_nano_usd": 0,
+            "expected_usd": "0.000000000",
+            "conservative_upper_bound_nano_usd": 0,
+            "conservative_upper_bound_usd": "0.000000000",
+            "worst_case_nano_usd": 0,
+            "worst_case_usd": "0.000000000",
+            "quota_requests_upper_bound": 32465,
+            "quota_harness_tokens_expected": 866359473,
+            "expected_hours_sequential_extrapolated": 258.242
+          },
+          "jev_only": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "jev",
+                "share_of_items": "1",
+                "requests": 29513,
+                "retry_allowance": 2952,
+                "expected_attempts": 30989,
+                "upper_bound_attempts": 32465,
+                "expected_successes": 29439,
+                "expected_nano_usd": 7753261866,
+                "conservative_upper_bound_nano_usd": 15713319720,
+                "worst_case_nano_usd": 27316960020,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 51.648,
+                "upper_bound_hours_extrapolated": 54.108
+              }
+            ],
+            "requests_total": 29513,
+            "upper_bound_attempts_total": 32465,
+            "expected_nano_usd": 7753261866,
+            "expected_usd": "7.753261866",
+            "conservative_upper_bound_nano_usd": 15713319720,
+            "conservative_upper_bound_usd": "15.713319720",
+            "worst_case_nano_usd": 27316960020,
+            "worst_case_usd": "27.316960020",
+            "quota_requests_upper_bound": 0,
+            "quota_harness_tokens_expected": 0,
+            "expected_hours_sequential_extrapolated": 51.648
+          },
+          "selective_second_opinion": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29513,
+                "retry_allowance": 2952,
+                "expected_attempts": 30989,
+                "upper_bound_attempts": 32465,
+                "expected_successes": 29439,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 258.242,
+                "upper_bound_hours_extrapolated": 270.542,
+                "quota_requests_expected": 30989,
+                "quota_requests_upper_bound": 32465,
+                "quota_harness_tokens_expected": 866359473,
+                "quota_harness_tokens_conservative": 1088356660,
+                "quota_windows_upper_bound": 82,
+                "quota_wall_clock_floor_hours": 405
+              },
+              {
+                "provider": "jev",
+                "share_of_items": "1/5",
+                "requests": 5903,
+                "retry_allowance": 591,
+                "expected_attempts": 6199,
+                "upper_bound_attempts": 6494,
+                "expected_successes": 5889,
+                "expected_nano_usd": 1550952606,
+                "conservative_upper_bound_nano_usd": 3143147952,
+                "worst_case_nano_usd": 5464233432,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 10.332,
+                "upper_bound_hours_extrapolated": 10.823
+              }
+            ],
+            "requests_total": 35416,
+            "upper_bound_attempts_total": 38959,
+            "expected_nano_usd": 1550952606,
+            "expected_usd": "1.550952606",
+            "conservative_upper_bound_nano_usd": 3143147952,
+            "conservative_upper_bound_usd": "3.143147952",
+            "worst_case_nano_usd": 5464233432,
+            "worst_case_usd": "5.464233432",
+            "quota_requests_upper_bound": 32465,
+            "quota_harness_tokens_expected": 866359473,
+            "expected_hours_sequential_extrapolated": 268.574
+          },
+          "recommended_placeholder": {
+            "status": "PLACEHOLDER_PENDING_PILOT_MEASUREMENTS_NOT_A_RECOMMENDATION",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29513,
+                "retry_allowance": 2952,
+                "expected_attempts": 30989,
+                "upper_bound_attempts": 32465,
+                "expected_successes": 29439,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 258.242,
+                "upper_bound_hours_extrapolated": 270.542,
+                "quota_requests_expected": 30989,
+                "quota_requests_upper_bound": 32465,
+                "quota_harness_tokens_expected": 866359473,
+                "quota_harness_tokens_conservative": 1088356660,
+                "quota_windows_upper_bound": 82,
+                "quota_wall_clock_floor_hours": 405
+              },
+              {
+                "provider": "jev",
+                "share_of_items": "1/5",
+                "requests": 5903,
+                "retry_allowance": 591,
+                "expected_attempts": 6199,
+                "upper_bound_attempts": 6494,
+                "expected_successes": 5889,
+                "expected_nano_usd": 1550952606,
+                "conservative_upper_bound_nano_usd": 3143147952,
+                "worst_case_nano_usd": 5464233432,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 10.332,
+                "upper_bound_hours_extrapolated": 10.823
+              }
+            ],
+            "requests_total": 35416,
+            "upper_bound_attempts_total": 38959,
+            "expected_nano_usd": 1550952606,
+            "expected_usd": "1.550952606",
+            "conservative_upper_bound_nano_usd": 3143147952,
+            "conservative_upper_bound_usd": "3.143147952",
+            "worst_case_nano_usd": 5464233432,
+            "worst_case_usd": "5.464233432",
+            "quota_requests_upper_bound": 32465,
+            "quota_harness_tokens_expected": 866359473,
+            "expected_hours_sequential_extrapolated": 268.574
+          }
+        }
+      },
+      "R2_exact_cache_labelled_patterns_only": {
+        "role": "SENSITIVITY",
+        "error_pattern_calls": 21748,
+        "correct_assessability_items": 7434,
+        "items_total": 29182,
+        "error_events_represented": 128219,
+        "correct_events_represented_assumed_proportional": 387754,
+        "events_represented": 515973,
+        "strategies": {
+          "haiku_only": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29182,
+                "retry_allowance": 2919,
+                "expected_attempts": 30642,
+                "upper_bound_attempts": 32101,
+                "expected_successes": 29109,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 255.35,
+                "upper_bound_hours_extrapolated": 267.508,
+                "quota_requests_expected": 30642,
+                "quota_requests_upper_bound": 32101,
+                "quota_harness_tokens_expected": 856658394,
+                "quota_harness_tokens_conservative": 1076153924,
+                "quota_windows_upper_bound": 81,
+                "quota_wall_clock_floor_hours": 400
+              }
+            ],
+            "requests_total": 29182,
+            "upper_bound_attempts_total": 32101,
+            "expected_nano_usd": 0,
+            "expected_usd": "0.000000000",
+            "conservative_upper_bound_nano_usd": 0,
+            "conservative_upper_bound_usd": "0.000000000",
+            "worst_case_nano_usd": 0,
+            "worst_case_usd": "0.000000000",
+            "quota_requests_upper_bound": 32101,
+            "quota_harness_tokens_expected": 856658394,
+            "expected_hours_sequential_extrapolated": 255.35
+          },
+          "jev_only": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "jev",
+                "share_of_items": "1",
+                "requests": 29182,
+                "retry_allowance": 2919,
+                "expected_attempts": 30642,
+                "upper_bound_attempts": 32101,
+                "expected_successes": 29109,
+                "expected_nano_usd": 7666444548,
+                "conservative_upper_bound_nano_usd": 15537140808,
+                "worst_case_nano_usd": 27010680228,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 51.07,
+                "upper_bound_hours_extrapolated": 53.502
+              }
+            ],
+            "requests_total": 29182,
+            "upper_bound_attempts_total": 32101,
+            "expected_nano_usd": 7666444548,
+            "expected_usd": "7.666444548",
+            "conservative_upper_bound_nano_usd": 15537140808,
+            "conservative_upper_bound_usd": "15.537140808",
+            "worst_case_nano_usd": 27010680228,
+            "worst_case_usd": "27.010680228",
+            "quota_requests_upper_bound": 0,
+            "quota_harness_tokens_expected": 0,
+            "expected_hours_sequential_extrapolated": 51.07
+          },
+          "selective_second_opinion": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29182,
+                "retry_allowance": 2919,
+                "expected_attempts": 30642,
+                "upper_bound_attempts": 32101,
+                "expected_successes": 29109,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 255.35,
+                "upper_bound_hours_extrapolated": 267.508,
+                "quota_requests_expected": 30642,
+                "quota_requests_upper_bound": 32101,
+                "quota_harness_tokens_expected": 856658394,
+                "quota_harness_tokens_conservative": 1076153924,
+                "quota_windows_upper_bound": 81,
+                "quota_wall_clock_floor_hours": 400
+              },
+              {
+                "provider": "jev",
+                "share_of_items": "1/5",
+                "requests": 5837,
+                "retry_allowance": 584,
+                "expected_attempts": 6129,
+                "upper_bound_attempts": 6421,
+                "expected_successes": 5822,
+                "expected_nano_usd": 1533439026,
+                "conservative_upper_bound_nano_usd": 3107815368,
+                "worst_case_nano_usd": 5402809188,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 10.215,
+                "upper_bound_hours_extrapolated": 10.702
+              }
+            ],
+            "requests_total": 35019,
+            "upper_bound_attempts_total": 38522,
+            "expected_nano_usd": 1533439026,
+            "expected_usd": "1.533439026",
+            "conservative_upper_bound_nano_usd": 3107815368,
+            "conservative_upper_bound_usd": "3.107815368",
+            "worst_case_nano_usd": 5402809188,
+            "worst_case_usd": "5.402809188",
+            "quota_requests_upper_bound": 32101,
+            "quota_harness_tokens_expected": 856658394,
+            "expected_hours_sequential_extrapolated": 265.565
+          },
+          "recommended_placeholder": {
+            "status": "PLACEHOLDER_PENDING_PILOT_MEASUREMENTS_NOT_A_RECOMMENDATION",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29182,
+                "retry_allowance": 2919,
+                "expected_attempts": 30642,
+                "upper_bound_attempts": 32101,
+                "expected_successes": 29109,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 255.35,
+                "upper_bound_hours_extrapolated": 267.508,
+                "quota_requests_expected": 30642,
+                "quota_requests_upper_bound": 32101,
+                "quota_harness_tokens_expected": 856658394,
+                "quota_harness_tokens_conservative": 1076153924,
+                "quota_windows_upper_bound": 81,
+                "quota_wall_clock_floor_hours": 400
+              },
+              {
+                "provider": "jev",
+                "share_of_items": "1/5",
+                "requests": 5837,
+                "retry_allowance": 584,
+                "expected_attempts": 6129,
+                "upper_bound_attempts": 6421,
+                "expected_successes": 5822,
+                "expected_nano_usd": 1533439026,
+                "conservative_upper_bound_nano_usd": 3107815368,
+                "worst_case_nano_usd": 5402809188,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 10.215,
+                "upper_bound_hours_extrapolated": 10.702
+              }
+            ],
+            "requests_total": 35019,
+            "upper_bound_attempts_total": 38522,
+            "expected_nano_usd": 1533439026,
+            "expected_usd": "1.533439026",
+            "conservative_upper_bound_nano_usd": 3107815368,
+            "conservative_upper_bound_usd": "3.107815368",
+            "worst_case_nano_usd": 5402809188,
+            "worst_case_usd": "5.402809188",
+            "quota_requests_upper_bound": 32101,
+            "quota_harness_tokens_expected": 856658394,
+            "expected_hours_sequential_extrapolated": 265.565
+          }
+        }
+      },
+      "R3_exact_cache_preliminary_candidates_only": {
+        "role": "SENSITIVITY_ONLY_NOT_RECOMMENDED",
+        "error_pattern_calls": 21744,
+        "correct_assessability_items": 7434,
+        "items_total": 29178,
+        "error_events_represented": 128212,
+        "correct_events_represented_assumed_proportional": 387754,
+        "events_represented": 515966,
+        "strategies": {
+          "haiku_only": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29178,
+                "retry_allowance": 2918,
+                "expected_attempts": 30637,
+                "upper_bound_attempts": 32096,
+                "expected_successes": 29105,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 255.308,
+                "upper_bound_hours_extrapolated": 267.467,
+                "quota_requests_expected": 30637,
+                "quota_requests_upper_bound": 32096,
+                "quota_harness_tokens_expected": 856518609,
+                "quota_harness_tokens_conservative": 1075986304,
+                "quota_windows_upper_bound": 81,
+                "quota_wall_clock_floor_hours": 400
+              }
+            ],
+            "requests_total": 29178,
+            "upper_bound_attempts_total": 32096,
+            "expected_nano_usd": 0,
+            "expected_usd": "0.000000000",
+            "conservative_upper_bound_nano_usd": 0,
+            "conservative_upper_bound_usd": "0.000000000",
+            "worst_case_nano_usd": 0,
+            "worst_case_usd": "0.000000000",
+            "quota_requests_upper_bound": 32096,
+            "quota_harness_tokens_expected": 856518609,
+            "expected_hours_sequential_extrapolated": 255.308
+          },
+          "jev_only": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "jev",
+                "share_of_items": "1",
+                "requests": 29178,
+                "retry_allowance": 2918,
+                "expected_attempts": 30637,
+                "upper_bound_attempts": 32096,
+                "expected_successes": 29105,
+                "expected_nano_usd": 7665193578,
+                "conservative_upper_bound_nano_usd": 15534720768,
+                "worst_case_nano_usd": 27006473088,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 51.062,
+                "upper_bound_hours_extrapolated": 53.493
+              }
+            ],
+            "requests_total": 29178,
+            "upper_bound_attempts_total": 32096,
+            "expected_nano_usd": 7665193578,
+            "expected_usd": "7.665193578",
+            "conservative_upper_bound_nano_usd": 15534720768,
+            "conservative_upper_bound_usd": "15.534720768",
+            "worst_case_nano_usd": 27006473088,
+            "worst_case_usd": "27.006473088",
+            "quota_requests_upper_bound": 0,
+            "quota_harness_tokens_expected": 0,
+            "expected_hours_sequential_extrapolated": 51.062
+          },
+          "selective_second_opinion": {
+            "status": "SCENARIO",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29178,
+                "retry_allowance": 2918,
+                "expected_attempts": 30637,
+                "upper_bound_attempts": 32096,
+                "expected_successes": 29105,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 255.308,
+                "upper_bound_hours_extrapolated": 267.467,
+                "quota_requests_expected": 30637,
+                "quota_requests_upper_bound": 32096,
+                "quota_harness_tokens_expected": 856518609,
+                "quota_harness_tokens_conservative": 1075986304,
+                "quota_windows_upper_bound": 81,
+                "quota_wall_clock_floor_hours": 400
+              },
+              {
+                "provider": "jev",
+                "share_of_items": "1/5",
+                "requests": 5836,
+                "retry_allowance": 584,
+                "expected_attempts": 6128,
+                "upper_bound_attempts": 6420,
+                "expected_successes": 5821,
+                "expected_nano_usd": 1533188832,
+                "conservative_upper_bound_nano_usd": 3107331360,
+                "worst_case_nano_usd": 5401967760,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 10.213,
+                "upper_bound_hours_extrapolated": 10.7
+              }
+            ],
+            "requests_total": 35014,
+            "upper_bound_attempts_total": 38516,
+            "expected_nano_usd": 1533188832,
+            "expected_usd": "1.533188832",
+            "conservative_upper_bound_nano_usd": 3107331360,
+            "conservative_upper_bound_usd": "3.107331360",
+            "worst_case_nano_usd": 5401967760,
+            "worst_case_usd": "5.401967760",
+            "quota_requests_upper_bound": 32096,
+            "quota_harness_tokens_expected": 856518609,
+            "expected_hours_sequential_extrapolated": 265.521
+          },
+          "recommended_placeholder": {
+            "status": "PLACEHOLDER_PENDING_PILOT_MEASUREMENTS_NOT_A_RECOMMENDATION",
+            "legs": [
+              {
+                "provider": "haiku_claude_code_agent",
+                "share_of_items": "1",
+                "requests": 29178,
+                "retry_allowance": 2918,
+                "expected_attempts": 30637,
+                "upper_bound_attempts": 32096,
+                "expected_successes": 29105,
+                "expected_nano_usd": 0,
+                "conservative_upper_bound_nano_usd": 0,
+                "worst_case_nano_usd": 0,
+                "throughput_requests_per_hour": 120,
+                "expected_hours_extrapolated": 255.308,
+                "upper_bound_hours_extrapolated": 267.467,
+                "quota_requests_expected": 30637,
+                "quota_requests_upper_bound": 32096,
+                "quota_harness_tokens_expected": 856518609,
+                "quota_harness_tokens_conservative": 1075986304,
+                "quota_windows_upper_bound": 81,
+                "quota_wall_clock_floor_hours": 400
+              },
+              {
+                "provider": "jev",
+                "share_of_items": "1/5",
+                "requests": 5836,
+                "retry_allowance": 584,
+                "expected_attempts": 6128,
+                "upper_bound_attempts": 6420,
+                "expected_successes": 5821,
+                "expected_nano_usd": 1533188832,
+                "conservative_upper_bound_nano_usd": 3107331360,
+                "worst_case_nano_usd": 5401967760,
+                "throughput_requests_per_hour": 600,
+                "expected_hours_extrapolated": 10.213,
+                "upper_bound_hours_extrapolated": 10.7
+              }
+            ],
+            "requests_total": 35014,
+            "upper_bound_attempts_total": 38516,
+            "expected_nano_usd": 1533188832,
+            "expected_usd": "1.533188832",
+            "conservative_upper_bound_nano_usd": 3107331360,
+            "conservative_upper_bound_usd": "3.107331360",
+            "worst_case_nano_usd": 5401967760,
+            "worst_case_usd": "5.401967760",
+            "quota_requests_upper_bound": 32096,
+            "quota_harness_tokens_expected": 856518609,
+            "expected_hours_sequential_extrapolated": 265.521
+          }
+        }
+      }
+    },
+    "execution_time_note": "execution time is an extrapolation from an assumed throughput, not a guarantee; subscription quota windows, HTTP 429 back-off and provider latency can lengthen it"
+  }
+}

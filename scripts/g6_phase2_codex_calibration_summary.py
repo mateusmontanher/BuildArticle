@@ -3,20 +3,21 @@
 import json
 import sqlite3
 from collections import Counter
+from typing import Any
 
-from g6_phase2_g63_adjudication import ADJ, DB, ROOT
-from g6_phase2_protocol_v3_5 import canonical_fp
+from g6_phase2_g63_adjudication import ADJ, DB, ROOT, _outputs
+from g6_phase2_protocol_v3_4 import canonical_fp
 
 
-def supported(subjects):
+def supported(subjects: dict[str, dict[str, Any]]) -> set[str]:
     return {sid for sid, item in subjects.items() if item["state"] == "ERROR_SUPPORTED"}
 
 
-def by_subject(items):
+def by_subject(items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return {item["subject_id"]: item for item in items}
 
 
-def ratings(answer, a_is):
+def ratings(answer: dict[str, Any], a_is: str) -> dict[tuple[str, str], str]:
     return {
         (provider, item["subject_id"]): item["rating"]
         for side, provider in zip(
@@ -26,7 +27,7 @@ def ratings(answer, a_is):
     }
 
 
-def main():
+def main() -> None:
     calibration = sqlite3.connect(
         (ADJ / "v3_5_calibration.sqlite3").resolve().as_uri() + "?mode=ro", uri=True
     )
@@ -46,14 +47,18 @@ def main():
     checked_before_both_stages = {entry["unit"] for entry in roster["calibration"][15:]}
     if set(units) != {(manifest["fingerprint"], unit) for unit in groups}:
         raise RuntimeError("Calibration must be fully frozen before comparison")
-    summary = Counter()
-    details = {name: Counter() for name in ("gpt", "opus")}
-    arm_ratings = {provider: {name: Counter() for name in details} for provider in ("haiku", "jev")}
-    by_group = {name: Counter() for name in groups.values()}
-    fully_isolated = Counter()
+    summary: Counter[str] = Counter()
+    details: dict[str, Counter[str]] = {name: Counter() for name in ("gpt", "opus")}
+    arm_ratings: dict[str, dict[str, Counter[str]]] = {
+        provider: {name: Counter() for name in details} for provider in ("haiku", "jev")
+    }
+    by_group: dict[str, Counter[str]] = {name: Counter() for name in groups.values()}
+    fully_isolated: Counter[str] = Counter()
+    differential: dict[str, Counter[str]] = {provider: Counter() for provider in arm_ratings}
+    _, haiku, jev = _outputs()
     for protocol, uid in units:
-        first, second, opus_a = history.execute(
-            "SELECT stage1, stage2, a_is FROM units WHERE unit_id=? AND status='done'",
+        first, second, opus_a, payload_fp = history.execute(
+            "SELECT stage1, stage2, a_is, payload_fp FROM units WHERE unit_id=? AND status='done'",
             (uid,),
         ).fetchone()
         opus1, opus2 = json.loads(first), json.loads(second)
@@ -98,7 +103,18 @@ def main():
             details[name].update(result.values())
             for (provider, _), rating in result.items():
                 arm_ratings[provider][name][rating] += 1
-    metering = Counter()
+        for provider, outputs in (("haiku", haiku), ("jev", jev)):
+            for raw in outputs[payload_fp]["subjects"]:
+                rating_key = (provider, raw["subject_id"])
+                if gr[rating_key] != op[rating_key] and "OTHER_UNSUPPORTED" in (
+                    gr[rating_key],
+                    op[rating_key],
+                ):
+                    label = "|".join(
+                        (op[rating_key], gr[rating_key], raw["assessability"], raw["state"])
+                    )
+                    differential[provider][label] += 1
+    metering: Counter[str] = Counter()
     for (raw_usage,) in calibration.execute("SELECT usage FROM stages"):
         usage = json.loads(raw_usage)
         if usage is not None:
@@ -111,6 +127,7 @@ def main():
                 "comparison": summary,
                 "by_adjudicator": details,
                 "ratings_by_classifier": arm_ratings,
+                "other_unsupported_disagreements": differential,
                 "by_calibration_group": by_group,
                 "turn_token_usage": metering,
                 "verified_isolation_subset": fully_isolated,

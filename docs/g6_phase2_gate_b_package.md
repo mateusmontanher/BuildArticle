@@ -1,3 +1,18 @@
+# G6 Fase II — estado do Gate B após a calibração V3.5
+
+**Gate B pendente.** Os braços Haiku e Jev terminaram. A auditoria semântica com GPT‑6.2 Sol avançou 26 unidades e pausou na margem conservadora da janela curta. Restam 119 unidades probabilísticas e 37 dirigidas. Os resultados Opus e a calibração GPT permanecem em registros separados. O [checkpoint sanitizado](../data/reports/c064_g6_phase2_audit_progress.json) registra a cota, o horário de renovação e o estado da QA.
+
+O [protocolo V3.5](../data/manifests/c064_g6_phase2_protocol_v3_5_execution.json) conserva a amostra de 182 unidades pendentes no início da retomada. O [executor](../scripts/g6_phase2_codex_audit.py) verifica as duas janelas de cota e a ausência de ferramentas MCP antes de enviar dados. A projeção da janela curta limita o tamanho de cada lote. A próxima execução recupera os estágios gravados do ledger e exclui as unidades já concluídas. O arquivo da [pré-verificação](../data/manifests/c064_g6_phase2_openai_preflight.json) registra o incidente de anúncio de ferramentas MCP na calibração. A ausência de chamadas observadas não estabelece que exposição adicional era impossível.
+
+## Preparação do G6.4 e G6.5
+
+- As projeções das cinco políticas usam as saídas pareadas de Haiku e Jev. São contagens descritivas, separadas por seleção probabilística ou dirigidas. Os quatro candidatos translinguísticos permanecem explícitos. A validação por adjudicador e subject depende da auditoria completa. [Preparação agregada](../data/reports/c064_g6_phase2_audit_preparation.json)
+- Na calibração, as sete divergências do Haiku em que GPT marcou `OTHER_UNSUPPORTED` ocorreram onde a saída do Haiku marcava `PARTIAL`. Opus marcou seis como `SUPPORTED` e uma como `MISSED_SUPPORTED_ATTRIBUTION`. No relatório final, a comparação pareada deve estratificar por assessabilidade e estado, manter o denominador por braço e apresentar a sensibilidade da conclusão ao tratamento de `OTHER_UNSUPPORTED`. A calibração de 20 casos permanece exploratória.
+- A comparação da auditoria deve manter uma tabela por adjudicador, estrato e tipo de padrão. Estimativas agregadas devem preservar as probabilidades de inclusão e documentar falhas técnicas. O subconjunto dirigido permanece diagnóstico. A identidade do adjudicador pode estar associada à ordem e à composição da amostra, o que limita a interpretação de diferenças entre adjudicadores.
+- A regra S0 preserva estados semânticos apoiados, documenta contradições e mantém os escores suaves separados. Os testes da regra passaram. Falta rodar a avaliação empírica com históricos causais elegíveis, sem reabrir S0 × S1. A projeção de produção já usa tamanhos locais medidos. Taxas de cobertura e roteamento dependentes da auditoria continuam sendo hipóteses de planejamento. [Especificação S0](g6_phase2_s0_reconciliation_spec.md)
+
+## Registro histórico anterior à conclusão do braço Jev
+
 # G6 Phase II — Pacote do Researcher Gate B (relatório experimental, 2026-11-26)
 
 **Estado: Fase II PARCIAL — não pronta para decisão de seleção de classificador.**

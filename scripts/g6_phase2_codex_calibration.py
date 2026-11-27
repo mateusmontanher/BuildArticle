@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import tomllib
 from pathlib import Path
+from typing import Any
 
 from g6_phase2_g63_adjudication import (
     ADJ,
@@ -19,7 +20,7 @@ from g6_phase2_g63_adjudication import (
     _stage1,
     _stage2,
 )
-from g6_phase2_protocol_v3_5 import canonical_fp
+from g6_phase2_protocol_v3_4 import canonical_fp
 
 from buildarticle.data.c064.g6.contract import assert_minimized
 
@@ -27,9 +28,9 @@ MODEL = "gpt-6.2-sol"
 
 
 class Codex:
-    def __init__(self, directory):
+    def __init__(self, directory: str) -> None:
         config = Path.home() / ".codex" / "config.toml"
-        overrides = []
+        overrides: list[str] = []
         if config.is_file():
             with config.open("rb") as file:
                 settings = tomllib.load(file)
@@ -48,9 +49,12 @@ class Codex:
                 f"{json.dumps(name)}={{enabled=false}}" for name in settings.get("plugins", {})
             )
             overrides.extend(("-c", f"plugins={{{plugins}}}"))
+        executable = shutil.which("codex")
+        if executable is None:
+            raise RuntimeError("Official Codex CLI unavailable")
         self.process = subprocess.Popen(
             [
-                shutil.which("codex"),
+                executable,
                 "app-server",
                 "--stdio",
                 "-c",
@@ -66,6 +70,8 @@ class Codex:
             text=True,
             encoding="utf-8",
         )
+        assert self.process.stdin is not None and self.process.stdout is not None
+        self.stdin, self.stdout = self.process.stdin, self.process.stdout
         self.directory = directory
         self.sequence = 0
         self.request(
@@ -77,21 +83,21 @@ class Codex:
         )
         self.send({"method": "initialized"})
 
-    def send(self, message):
-        self.process.stdin.write(json.dumps(message) + "\n")
-        self.process.stdin.flush()
+    def send(self, message: dict[str, Any]) -> None:
+        self.stdin.write(json.dumps(message) + "\n")
+        self.stdin.flush()
 
-    def receive(self):
-        line = self.process.stdout.readline()
+    def receive(self) -> dict[str, Any]:
+        line = self.stdout.readline()
         if not line:
             raise RuntimeError("Codex app server closed")
-        message = json.loads(line)
+        message: dict[str, Any] = json.loads(line)
         if "id" in message and "method" in message:
             self.send({"id": message["id"], "error": {"code": -32601, "message": "Denied"}})
             raise RuntimeError("Unexpected Codex tool or permission request")
         return message
 
-    def request(self, method, params):
+    def request(self, method: str, params: dict[str, Any]) -> dict[str, Any]:
         self.sequence += 1
         self.send({"id": self.sequence, "method": method, "params": params})
         while True:
@@ -99,22 +105,31 @@ class Codex:
             if message.get("id") == self.sequence:
                 if "error" in message:
                     raise RuntimeError(f"Codex {method} failed")
-                return message["result"]
+                result: dict[str, Any] = message["result"]
+                return result
 
-    def limits(self):
+    def quota(self) -> tuple[bool, list[int], list[int]]:
         result = self.request("account/rateLimits/read", {})
         limits = result["rateLimits"]
         used = [limits[key]["usedPercent"] for key in ("primary", "secondary")]
-        if not result["ordinaryUsageAllowed"] or max(used) >= 75:
+        return (
+            result["ordinaryUsageAllowed"],
+            used,
+            [limits[key]["resetsAt"] for key in ("primary", "secondary")],
+        )
+
+    def limits(self) -> list[int]:
+        allowed, used, _ = self.quota()
+        if not allowed or max(used) >= 75:
             raise RuntimeError(f"Codex quota reserve reached: {used}")
         return used
 
-    def verify_account(self):
+    def verify_account(self) -> None:
         account = self.request("account/read", {"refreshToken": False})["account"]
         if account is None or (account["type"], account["planType"]) != ("chatgpt", "plus"):
             raise RuntimeError("Expected ChatGPT Plus authentication for adjudication")
 
-    def start(self):
+    def start(self) -> str:
         result = self.request(
             "thread/start",
             {
@@ -132,7 +147,7 @@ class Codex:
             or not result["thread"]["ephemeral"]
         ):
             raise RuntimeError("Unexpected Codex model, instruction sources, or persistence")
-        thread_id = result["thread"]["id"]
+        thread_id: str = result["thread"]["id"]
         servers = self.request(
             "mcpServerStatus/list",
             {"threadId": thread_id, "limit": 100, "detail": "toolsAndAuthOnly"},
@@ -141,12 +156,12 @@ class Codex:
             raise RuntimeError("MCP servers advertised in adjudication thread")
         return thread_id
 
-    def turn(self, thread_id, prompt):
+    def turn(self, thread_id: str, prompt: str, effort: str = "low") -> tuple[dict[str, Any], Any]:
         self.request(
             "turn/start",
             {
                 "threadId": thread_id,
-                "effort": "low",
+                "effort": effort,
                 "environments": [],
                 "input": [{"type": "text", "text": prompt}],
             },
@@ -177,8 +192,8 @@ class Codex:
                     output.strip().removeprefix("```json").removesuffix("```").strip()
                 ), usage
 
-    def close(self):
-        self.process.stdin.close()
+    def close(self) -> None:
+        self.stdin.close()
         try:
             self.process.wait(timeout=5)
         except subprocess.TimeoutExpired:
@@ -186,7 +201,7 @@ class Codex:
             self.process.wait(timeout=5)
 
 
-def main():
+def main() -> None:
     manifest = ROOT / "data/manifests/c064_g6_phase2_protocol_v3_5_execution.json"
     protocol = json.loads(manifest.read_text(encoding="utf-8"))
     roster = json.loads((ADJ / "v3_5_roster.json").read_text(encoding="utf-8"))

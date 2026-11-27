@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import sqlite3
 from collections import Counter
+from pathlib import Path
+from typing import Any
 
 from g6_phase2_g63_adjudication import ADJ, DB, ROOT, R, _outputs, h
 from g6_phase2_protocol_v3_4 import canonical_fp
@@ -16,8 +18,10 @@ PARENT = "b0fa1f926f5bd22a4b8c5121bf769ab271a13aedbd800f8246fc3817e8598209"
 SEED = "g6.3-v3.5-opus-sol-calibration"
 
 
-def select_calibration(rows, haiku, jev):
-    pools = {
+def select_calibration(
+    rows: list[tuple[str, str]], haiku: dict[str, Any], jev: dict[str, Any]
+) -> list[dict[str, str]]:
+    pools: dict[str, list[str]] = {
         name: []
         for name in (
             "agreement_nonempty",
@@ -44,7 +48,7 @@ def select_calibration(rows, haiku, jev):
             pools["cross_language"].append(unit_id)
         if len(payload["incorrect_positions"]) >= 2 and len(payload["candidate_subjects"]) >= 2:
             pools["difficult_grammar"].append(unit_id)
-    selected = {}
+    selected: dict[str, str] = {}
     for group, count in (
         ("cross_language", 3),
         ("ambiguity", 3),
@@ -63,7 +67,7 @@ def select_calibration(rows, haiku, jev):
     ]
 
 
-def freeze(path, data):
+def freeze(path: Path, data: Any) -> None:
     content = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     if path.exists():
         if path.read_text(encoding="utf-8") != content:
@@ -73,7 +77,7 @@ def freeze(path, data):
         file.write(content)
 
 
-def main():
+def main() -> None:
     parent = json.loads(
         (MANIFESTS / "c064_g6_phase2_protocol_v3_4_execution.json").read_text(encoding="utf-8")
     )
