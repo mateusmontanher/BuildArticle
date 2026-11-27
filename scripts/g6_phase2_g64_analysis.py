@@ -667,6 +667,36 @@ def _disagree(outputs: dict[str, Any], payload_fp: str) -> float:
     )
 
 
+def _quota_per_unit(progress_quota: dict[str, Any]) -> dict[str, Any]:
+    """Measured quota points per adjudicated unit from batches without an intervening reset."""
+    short = weekly = 0.0
+    units = 0
+    log = ADJ / "v3_5_batch_log.jsonl"
+    lines = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
+    for line in lines:
+        record = json.loads(line) if line.startswith("{") else {}
+        first, last = record.get("quota_first"), record.get("quota_last")
+        if record.get("event") != "batch" or not record.get("units") or not first or not last:
+            continue
+        start = first["used_percent"]
+        if last[0] < start[0] or last[1] < start[1]:
+            continue  # a window renewed inside the batch; the delta is not interpretable
+        short += last[0] - start[0]
+        weekly += last[1] - start[1]
+        units += record["units"]
+    first_session = progress_quota.get("latest_used_percent_5h", 0) - progress_quota.get(
+        "start_used_percent_5h", 0
+    )
+    return {
+        "logged_batches_units": units,
+        "short_window_points_per_unit": short / units if units else None,
+        "weekly_points_per_unit": weekly / units if units else None,
+        "first_session_short_window_points": first_session,
+        "first_session_units": 26,
+        "note": "Integer percentages reported by the account; per-unit values are coarse.",
+    }
+
+
 def workload(
     units: list[Unit],
     outputs: dict[str, Any],
@@ -676,43 +706,59 @@ def workload(
     quota: dict[str, Any],
 ) -> dict[str, Any]:
     aggregate = read(ROOT / "data/reports/c064_g6_pilot_population_aggregate.json")
-    review = {
-        arm: _ht_ratio(units, partial(_value, arm, "any_non_supported"), False) for arm in ARMS
+    population = {
+        "error": aggregate["unique_error_patterns"],
+        "correct": aggregate["unique_correct_patterns"],
     }
-    disagreement = _ht_ratio(units, lambda u: _disagree(outputs, u.payload_fp), False)
-    error_patterns = aggregate["unique_error_patterns"]
+    rates: dict[str, Any] = {}
+    projected: dict[str, Any] = {}
+    for kind, size in population.items():
+        subset = [u for u in units if u.kind == kind]
+        block = {
+            f"review_{arm}": _ht_ratio(subset, partial(_value, arm, "any_non_supported"), False)
+            for arm in ARMS
+        }
+        block["classifier_disagreement"] = _ht_ratio(
+            subset, lambda u: _disagree(outputs, u.payload_fp), False
+        )
+        rates[kind] = block
+        projected[kind] = {
+            name: None if value is None else round(value["estimate"] * size)
+            for name, value in block.items()
+        }
     per_unit = {
         name: {k: v / meter["units"] for k, v in meter.items() if k != "units"}
         for name, meter in usage.items()
         if meter["units"]
     }
     escalations = Counter((u.adjudicator, u.escalated) for u in units)
+    quota_rates = _quota_per_unit(quota)
+    windows = None
+    if quota_rates["short_window_points_per_unit"]:
+        per_window = 73 / quota_rates["short_window_points_per_unit"]
+        windows = {
+            "units_per_short_window_at_73pct": per_window,
+            "short_windows_for_projected_error_disagreements": None
+            if projected["error"]["classifier_disagreement"] is None
+            else projected["error"]["classifier_disagreement"] / per_window,
+        }
     return {
         "status": "MEASURED_PILOT_RATES_WITH_PLANNING_EXTRAPOLATION",
-        "population": {
-            "error_patterns": error_patterns,
-            "usable_error_events": aggregate["counts"]["usable_error_events"],
-            "correct_patterns": aggregate["unique_correct_patterns"],
+        "population_patterns": population,
+        "usable_error_events": aggregate["counts"]["usable_error_events"],
+        "no_candidate_subject_patterns_in_audit": {
+            k: v for k, v in counts.items() if "no_candidate" in k
         },
-        "no_candidate_subject_patterns_in_audit": counts,
-        "review_share_any_non_supported_decision": review,
-        "classifier_disagreement_share": disagreement,
-        "projected_error_patterns_routed": {
-            "review_haiku": None
-            if review["haiku"] is None
-            else round(review["haiku"]["estimate"] * error_patterns),
-            "review_jev": None
-            if review["jev"] is None
-            else round(review["jev"]["estimate"] * error_patterns),
-            "classifier_disagreement": None
-            if disagreement is None
-            else round(disagreement["estimate"] * error_patterns),
-            "note": "Error-pattern projections apply design-weighted pilot rates that include "
-            "correct strata; treat as planning orders of magnitude, not production estimates.",
-        },
+        "design_weighted_rates_by_kind": rates,
+        "projected_patterns_by_kind": projected,
+        "projection_note": "Pilot design-weighted rates times population pattern counts. "
+        "Patterns without candidate subjects are outside the domain. Planning orders of "
+        "magnitude only; AI-adjudicated, not human-validated.",
         "adjudicator_tokens_per_unit": per_unit,
         "adjudicator_escalations": {f"{a}:{e}": n for (a, e), n in sorted(escalations.items())},
-        "gpt_quota_observations": quota,
+        "gpt_quota_per_unit": quota_rates,
+        "gpt_subscription_capacity": windows,
+        "gpt_quota_first_session": quota,
         "planning_projection": preparation.get("production_projection_planning_only"),
     }
 
