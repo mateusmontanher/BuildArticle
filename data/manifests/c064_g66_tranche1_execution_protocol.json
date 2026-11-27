@@ -1,0 +1,87 @@
+{
+  "status": "FROZEN",
+  "fingerprint": "f2461e218d4a6b876c2aef3a7e1914e488e2ba49fad4577faab185b3ddd0cdd5",
+  "protocol": {
+    "name": "G6.6 Tranche I execution protocol (amendment of g6.6-production-protocol-v2)",
+    "base_protocol_fingerprint": "9466f6f0a15cb5386ff05e1d128c187dc598d33014a29703518cf33b6b530ffb",
+    "authorization_fingerprint": "840155909ea41c4bbdde4eaac9db054aceb223646c1b836c3da4ca599a406de2",
+    "selection_sha256": "2c083d62b75ff80fca8dd20f70f3082db4fdb520bc6ac012e7d47f739ac8a788",
+    "channel": "native Claude Code Agent tool, model=haiku, subscription; Sonnet 5.5 orchestrator; no paid API",
+    "prompt_version": "g6.6-haiku-batch-prompt-v1",
+    "batch_size": 25,
+    "batch_format": "instructions.md (shared task/constraints/schema/definitions) + input.jsonl (one compact minimized payload per pattern) -> output.jsonl",
+    "validation": "per item: contract.parse_output + validate_output against the item's own AttributionInput; unknown/duplicate item ids = contamination (halt)",
+    "retry": "one retry after invalid output or technical failure, then quarantine",
+    "canary": "one adjudicated audit pattern in every 10th batch (separate ledger; never a production result)",
+    "halts": [
+      "schema/contract violation rate > 0.20 after >= 50 items",
+      "technical failure rate > 0.20 after >= 50 items",
+      "validity after retry < 0.95",
+      "batch contamination",
+      "model identity not claude-haiku",
+      "canary ABSTAIN agreement with reference < 0.90 after >= 10 canaries",
+      "subscription limit (429 / usage limit): stop, resume after reset",
+      "tranche complete (5,373)"
+    ],
+    "policy": {
+      "fully_correct": "optimistic deterministic y=0 (no external call)",
+      "erroneous": "ABSTAIN primary, ABSTAIN_PARTIAL sensitivity",
+      "not_preserved_subjects_excluded_from_primary_outcomes": [
+        "verb_forms.copula_selection",
+        "noun_phrase.gender_number_agreement",
+        "pronouns.formal_informal_address",
+        "prepositions.preposition_article_contraction",
+        "modality_mood.subjunctive"
+      ],
+      "s0": "descriptive only"
+    },
+    "bridge_evidence": {
+      "ledger": {
+        "requests": 50,
+        "successes": 50,
+        "invalid_outputs": 0,
+        "technical_failures": 0,
+        "in_flight": 0,
+        "quarantined": 0,
+        "retries": 0,
+        "uncertain_billing": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "metered_nano_usd": 0,
+        "accounted_nano_usd": 0,
+        "scope_keys": 187
+      },
+      "batched_vs_individual_haiku": {
+        "patterns": 50,
+        "error_set_match": 44,
+        "rows": 168,
+        "state_match": 161,
+        "both_labelled": 119,
+        "abstain_agree": 119,
+        "projection_identical": 161,
+        "a_labelled": 123,
+        "b_labelled": 122,
+        "error_set_match_rate": 0.88,
+        "state_match_rate": 0.9583333333333334,
+        "abstain_agreement": 1.0,
+        "projection_identical_rate": 0.9583333333333334
+      },
+      "batched_vs_reference": {
+        "patterns": 50,
+        "error_set_match": 45,
+        "rows": 168,
+        "state_match": 161,
+        "both_labelled": 122,
+        "abstain_agree": 122,
+        "projection_identical": 161,
+        "a_labelled": 123,
+        "b_labelled": 128,
+        "error_set_match_rate": 0.9,
+        "state_match_rate": 0.9583333333333334,
+        "abstain_agreement": 1.0,
+        "projection_identical_rate": 0.9583333333333334
+      }
+    }
+  },
+  "frozen_at_utc": "2026-11-27T19:17:31Z"
+}

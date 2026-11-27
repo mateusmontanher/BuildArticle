@@ -1,0 +1,78 @@
+{
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "name": "selection sha matches public manifest",
+      "pass": true
+    },
+    {
+      "name": "selection = 5,373 distinct patterns",
+      "pass": true
+    },
+    {
+      "name": "selection subset of remaining erroneous inventory",
+      "pass": true
+    },
+    {
+      "name": "no fully correct pattern selected",
+      "pass": true
+    },
+    {
+      "name": "remaining inventory 21,492 -> 16,119 after tranche",
+      "pass": true
+    },
+    {
+      "name": "ledger scope = selection",
+      "pass": true
+    },
+    {
+      "name": "exactly one success per tranche pattern",
+      "pass": true
+    },
+    {
+      "name": "subscription billing, zero cost, haiku alias, batch prompt",
+      "pass": true
+    },
+    {
+      "name": "every stored success re-validates against its own pattern",
+      "pass": true
+    },
+    {
+      "name": "no quarantine, no in-flight reservation",
+      "pass": true
+    },
+    {
+      "name": "at most one retry per pattern",
+      "pass": true
+    },
+    {
+      "name": "validity after retry >= 0.95 and primary invalid rate <= 0.20",
+      "pass": true
+    },
+    {
+      "name": "all transcripts identify claude-haiku-5-5 only",
+      "pass": true
+    },
+    {
+      "name": "no batch contamination (unknown/duplicate item ids)",
+      "pass": true
+    },
+    {
+      "name": "no forbidden (student/time/split/...) key in any production input",
+      "pass": true
+    },
+    {
+      "name": "canaries are separate from production",
+      "pass": true
+    },
+    {
+      "name": "checkpoints 250/1,000/2,500/5,373 recorded",
+      "pass": true
+    },
+    {
+      "name": "canary ABSTAIN agreement >= 0.90",
+      "pass": true
+    }
+  ]
+}

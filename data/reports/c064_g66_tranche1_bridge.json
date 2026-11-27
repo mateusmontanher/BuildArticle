@@ -1,0 +1,138 @@
+{
+  "schema": "c064-g66-tranche1-bridge-v1",
+  "reference": "historical individual Haiku outputs (G6.3 V3.1) and AI adjudication stage 1 (Opus / GPT-6.2 Sol); no new adjudication",
+  "ledger": {
+    "requests": 50,
+    "successes": 50,
+    "invalid_outputs": 0,
+    "technical_failures": 0,
+    "in_flight": 0,
+    "quarantined": 0,
+    "retries": 0,
+    "uncertain_billing": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "metered_nano_usd": 0,
+    "accounted_nano_usd": 0,
+    "scope_keys": 187
+  },
+  "batches": [
+    {
+      "batch": "b0001-5ab322d5",
+      "size": 25,
+      "usage": {
+        "total_tokens": 118254,
+        "tool_uses": 3,
+        "duration_ms": 118782
+      },
+      "transcript": {
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "usage": {
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 118066,
+          "cache_read_input_tokens": 128970,
+          "output_tokens": 35926,
+          "assistant_messages": 3
+        }
+      },
+      "results": {
+        "bridge:valid": 25,
+        "lines": 25,
+        "unparsable": 0,
+        "unknown_item": 0,
+        "duplicate_item": 0
+      }
+    },
+    {
+      "batch": "b0002-4b90805e",
+      "size": 25,
+      "usage": {
+        "total_tokens": 126485,
+        "tool_uses": 3,
+        "duration_ms": 148298
+      },
+      "transcript": {
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "usage": {
+          "input_tokens": 6,
+          "cache_creation_input_tokens": 100219,
+          "cache_read_input_tokens": 155598,
+          "output_tokens": 43684,
+          "assistant_messages": 3
+        }
+      },
+      "results": {
+        "bridge:valid": 25,
+        "lines": 25,
+        "unparsable": 0,
+        "unknown_item": 0,
+        "duplicate_item": 0
+      }
+    }
+  ],
+  "positions_within_reference": 50,
+  "batched_vs_individual_haiku": {
+    "patterns": 50,
+    "error_set_match": 44,
+    "rows": 168,
+    "state_match": 161,
+    "both_labelled": 119,
+    "abstain_agree": 119,
+    "projection_identical": 161,
+    "a_labelled": 123,
+    "b_labelled": 122,
+    "error_set_match_rate": 0.88,
+    "state_match_rate": 0.9583333333333334,
+    "abstain_agreement": 1.0,
+    "projection_identical_rate": 0.9583333333333334
+  },
+  "batched_vs_reference": {
+    "patterns": 50,
+    "error_set_match": 45,
+    "rows": 168,
+    "state_match": 161,
+    "both_labelled": 122,
+    "abstain_agree": 122,
+    "projection_identical": 161,
+    "a_labelled": 123,
+    "b_labelled": 128,
+    "error_set_match_rate": 0.9,
+    "state_match_rate": 0.9583333333333334,
+    "abstain_agreement": 1.0,
+    "projection_identical_rate": 0.9583333333333334
+  },
+  "individual_haiku_vs_reference_same_patterns": {
+    "patterns": 50,
+    "error_set_match": 45,
+    "rows": 168,
+    "state_match": 160,
+    "both_labelled": 121,
+    "abstain_agree": 121,
+    "projection_identical": 160,
+    "a_labelled": 122,
+    "b_labelled": 128,
+    "error_set_match_rate": 0.9,
+    "state_match_rate": 0.9523809523809523,
+    "abstain_agreement": 1.0,
+    "projection_identical_rate": 0.9523809523809523
+  },
+  "individual_haiku_test_retest_baseline": {
+    "patterns": 20,
+    "error_set_match": 18,
+    "rows": 57,
+    "state_match": 54,
+    "both_labelled": 37,
+    "abstain_agree": 37,
+    "projection_identical": 54,
+    "a_labelled": 37,
+    "b_labelled": 40,
+    "error_set_match_rate": 0.9,
+    "state_match_rate": 0.9473684210526315,
+    "abstain_agreement": 1.0,
+    "projection_identical_rate": 0.9473684210526315
+  }
+}

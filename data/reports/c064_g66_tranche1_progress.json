@@ -1,0 +1,295 @@
+{
+  "schema": "c064-g66-tranche1-progress-v1",
+  "protocol_fingerprint": "f2461e218d4a6b876c2aef3a7e1914e488e2ba49fad4577faab185b3ddd0cdd5",
+  "tranche_patterns": 5373,
+  "current": {
+    "validated": 5373,
+    "requested_items": 5403,
+    "invalid_outputs": 30,
+    "technical_failures": 0,
+    "retries": 30,
+    "quarantined": 0,
+    "in_flight": 0,
+    "subagents": 218,
+    "patterns_per_subagent": 24.65,
+    "transcript_tokens": {
+      "input_tokens": 1312,
+      "cache_creation_input_tokens": 21999812,
+      "cache_read_input_tokens": 24753589,
+      "output_tokens": 11044766,
+      "assistant_messages": 660,
+      "transcripts": 218
+    },
+    "transcript_tokens_per_validated_pattern": {
+      "input_tokens": 0.2,
+      "cache_creation_input_tokens": 4094.5,
+      "cache_read_input_tokens": 4607.0,
+      "output_tokens": 2055.6,
+      "assistant_messages": 0.1,
+      "transcripts": 0.0
+    },
+    "agent_total_tokens_mean": 137992,
+    "agent_duration_ms_mean": 175780.0275229358,
+    "elapsed_hours_first_prepare_to_last_ingest": 2.767,
+    "throughput_validated_per_hour": 1942.0,
+    "orchestrator_usage_since_first_batch": {
+      "input_tokens": 92,
+      "cache_creation_input_tokens": 704233,
+      "cache_read_input_tokens": 21928134,
+      "output_tokens": 111521,
+      "messages": 47
+    },
+    "canary": {
+      "patterns": 22,
+      "error_set_match": 21,
+      "rows": 84,
+      "state_match": 79,
+      "both_labelled": 59,
+      "abstain_agree": 58,
+      "projection_identical": 79,
+      "a_labelled": 60,
+      "b_labelled": 62,
+      "abstain_agreement": 0.9830508474576272,
+      "error_set_match_rate": 0.9545454545454546
+    },
+    "recorded_at_utc": "2026-11-27T22:03:36Z"
+  },
+  "checkpoints": {
+    "250": {
+      "validated": 444,
+      "requested_items": 448,
+      "invalid_outputs": 4,
+      "technical_failures": 0,
+      "retries": 3,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 18,
+      "patterns_per_subagent": 24.67,
+      "transcript_tokens": {
+        "input_tokens": 110,
+        "cache_creation_input_tokens": 2000587,
+        "cache_read_input_tokens": 2930219,
+        "output_tokens": 919133,
+        "assistant_messages": 55,
+        "transcripts": 18
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 4505.8,
+        "cache_read_input_tokens": 6599.6,
+        "output_tokens": 2070.1,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": 137992,
+      "agent_duration_ms_mean": 170163.11111111112,
+      "elapsed_hours_first_prepare_to_last_ingest": 0.128,
+      "throughput_validated_per_hour": 3480.0,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 22815,
+        "cache_read_input_tokens": 2794082,
+        "output_tokens": 14184,
+        "messages": 7
+      },
+      "canary": {
+        "patterns": 2,
+        "error_set_match": 2,
+        "rows": 9,
+        "state_match": 8,
+        "both_labelled": 7,
+        "abstain_agree": 7,
+        "projection_identical": 8,
+        "a_labelled": 7,
+        "b_labelled": 8,
+        "abstain_agreement": 1.0,
+        "error_set_match_rate": 1.0
+      },
+      "recorded_at_utc": "2026-11-27T19:25:14Z"
+    },
+    "1000": {
+      "validated": 1282,
+      "requested_items": 1294,
+      "invalid_outputs": 12,
+      "technical_failures": 0,
+      "retries": 11,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 52,
+      "patterns_per_subagent": 24.65,
+      "transcript_tokens": {
+        "input_tokens": 314,
+        "cache_creation_input_tokens": 5665598,
+        "cache_read_input_tokens": 8322760,
+        "output_tokens": 2561937,
+        "assistant_messages": 157,
+        "transcripts": 52
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 4419.3,
+        "cache_read_input_tokens": 6492.0,
+        "output_tokens": 1998.4,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": 137992,
+      "agent_duration_ms_mean": 163952.5576923077,
+      "elapsed_hours_first_prepare_to_last_ingest": 0.329,
+      "throughput_validated_per_hour": 3899.2,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 28,
+        "cache_creation_input_tokens": 55866,
+        "cache_read_input_tokens": 5755320,
+        "output_tokens": 31246,
+        "messages": 14
+      },
+      "canary": {
+        "patterns": 6,
+        "error_set_match": 6,
+        "rows": 24,
+        "state_match": 22,
+        "both_labelled": 17,
+        "abstain_agree": 17,
+        "projection_identical": 22,
+        "a_labelled": 18,
+        "b_labelled": 18,
+        "abstain_agreement": 1.0,
+        "error_set_match_rate": 1.0
+      },
+      "recorded_at_utc": "2026-11-27T19:37:19Z"
+    },
+    "2500": {
+      "validated": 2772,
+      "requested_items": 2788,
+      "invalid_outputs": 16,
+      "technical_failures": 0,
+      "retries": 14,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 112,
+      "patterns_per_subagent": 24.75,
+      "transcript_tokens": {
+        "input_tokens": 682,
+        "cache_creation_input_tokens": 12191538,
+        "cache_read_input_tokens": 18322904,
+        "output_tokens": 5497318,
+        "assistant_messages": 341,
+        "transcripts": 112
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 4398.1,
+        "cache_read_input_tokens": 6610.0,
+        "output_tokens": 1983.2,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": 137992,
+      "agent_duration_ms_mean": 163546.7767857143,
+      "elapsed_hours_first_prepare_to_last_ingest": 0.657,
+      "throughput_validated_per_hour": 4222.1,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 48,
+        "cache_creation_input_tokens": 107710,
+        "cache_read_input_tokens": 10413093,
+        "output_tokens": 59061,
+        "messages": 24
+      },
+      "canary": {
+        "patterns": 12,
+        "error_set_match": 11,
+        "rows": 47,
+        "state_match": 43,
+        "both_labelled": 33,
+        "abstain_agree": 32,
+        "projection_identical": 43,
+        "a_labelled": 34,
+        "b_labelled": 35,
+        "abstain_agreement": 0.9696969696969697,
+        "error_set_match_rate": 0.9166666666666666
+      },
+      "recorded_at_utc": "2026-11-27T19:56:59Z"
+    },
+    "5373": {
+      "validated": 5373,
+      "requested_items": 5403,
+      "invalid_outputs": 30,
+      "technical_failures": 0,
+      "retries": 30,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 218,
+      "patterns_per_subagent": 24.65,
+      "transcript_tokens": {
+        "input_tokens": 1312,
+        "cache_creation_input_tokens": 21999812,
+        "cache_read_input_tokens": 24753589,
+        "output_tokens": 11044766,
+        "assistant_messages": 660,
+        "transcripts": 218
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 4094.5,
+        "cache_read_input_tokens": 4607.0,
+        "output_tokens": 2055.6,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": 137992,
+      "agent_duration_ms_mean": 175780.0275229358,
+      "elapsed_hours_first_prepare_to_last_ingest": 2.767,
+      "throughput_validated_per_hour": 1942.0,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 92,
+        "cache_creation_input_tokens": 704233,
+        "cache_read_input_tokens": 21928134,
+        "output_tokens": 111521,
+        "messages": 47
+      },
+      "canary": {
+        "patterns": 22,
+        "error_set_match": 21,
+        "rows": 84,
+        "state_match": 79,
+        "both_labelled": 59,
+        "abstain_agree": 58,
+        "projection_identical": 79,
+        "a_labelled": 60,
+        "b_labelled": 62,
+        "abstain_agreement": 0.9830508474576272,
+        "error_set_match_rate": 0.9545454545454546
+      },
+      "recorded_at_utc": "2026-11-27T22:03:36Z"
+    }
+  },
+  "quota_events": [
+    {
+      "at_utc": "2026-11-27T21:25:22Z",
+      "note": "HTTP 429 five-hour limit reached during wave 11 (batches p0113-p0124): 'You have hit your 5-hour limit - resets 6:20pm (America/Sao_Paulo)'. 8/12 agents completed; p0113, p0119, p0121, p0123 terminated before writing output and stay reserved (not failures) for re-dispatch of the same run directories after the reset. Dispatch stopped; no circumvention."
+    },
+    {
+      "at_utc": "2026-11-27T21:25:37Z",
+      "note": "Correction: the four 'terminated' agents had already written output.jsonl (the 429 hit their final reply turn); outputs ingested through normal validation at 18:25 -03:00, after the 18:20 reset. Window reset observed at 18:20 America/Sao_Paulo."
+    }
+  ],
+  "usage_observations": [
+    {
+      "at_utc": "2026-11-27T19:11:59Z",
+      "note": "Baseline: /usage percentages not observable via a supported interface in this host (T3 Code). Researcher chose to proceed without a baseline (2026-11-27). Quota percentages are NOT measured; only transcript tokens and limit events are recorded."
+    },
+    {
+      "at_utc": "2026-11-27T19:49:27Z",
+      "note": "Provenance deviation: worker of batch p0087 self-corrected output.jsonl with one Edit after the Write (5 tool uses instead of 3); the validated file is the final one (same deviation class as Phase II)."
+    },
+    {
+      "at_utc": "2026-11-27T19:56:51Z",
+      "note": "Provenance deviation: worker of batch p0104 fixed a JSON trailing-comma error with one Edit after the Write (4 tool uses)."
+    },
+    {
+      "at_utc": "2026-11-27T21:25:46Z",
+      "note": "Configuration change at batch boundary p0125 (new 5-hour window after the 18:20 reset): worker agent type switched from general-purpose (all tools) to project agent g6-batch-classifier (tools Read, Write; model haiku), loaded by the harness mid-session. Same task message, instructions, model and validation; purpose: reduce harness context per subagent. Token statistics are reported separately for both configurations."
+    }
+  ]
+}

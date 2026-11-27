@@ -1,0 +1,185 @@
+{
+  "schema": "c064-g66-tranche1-usage-analysis-v1",
+  "protocol_fingerprint": "f2461e218d4a6b876c2aef3a7e1914e488e2ba49fad4577faab185b3ddd0cdd5",
+  "timeline_utc": {
+    "first_bridge_prepare": "2026-11-27T19:08:55Z",
+    "window1_last_ingest": "2026-11-27T21:25:36Z",
+    "subscription_limit_reset_local": "2026-11-27 18:20 -03:00",
+    "window2_first_prepare": "2026-11-27T21:25:50Z",
+    "last_ingest": "2026-11-27T22:03:34Z",
+    "elapsed_hours_total": 2.91
+  },
+  "quota_events": [
+    {
+      "at_utc": "2026-11-27T21:25:22Z",
+      "note": "HTTP 429 five-hour limit reached during wave 11 (batches p0113-p0124): 'You have hit your 5-hour limit - resets 6:20pm (America/Sao_Paulo)'. 8/12 agents completed; p0113, p0119, p0121, p0123 terminated before writing output and stay reserved (not failures) for re-dispatch of the same run directories after the reset. Dispatch stopped; no circumvention."
+    },
+    {
+      "at_utc": "2026-11-27T21:25:37Z",
+      "note": "Correction: the four 'terminated' agents had already written output.jsonl (the 429 hit their final reply turn); outputs ingested through normal validation at 18:25 -03:00, after the 18:20 reset. Window reset observed at 18:20 America/Sao_Paulo."
+    }
+  ],
+  "usage_observations": [
+    {
+      "at_utc": "2026-11-27T19:11:59Z",
+      "note": "Baseline: /usage percentages not observable via a supported interface in this host (T3 Code). Researcher chose to proceed without a baseline (2026-11-27). Quota percentages are NOT measured; only transcript tokens and limit events are recorded."
+    },
+    {
+      "at_utc": "2026-11-27T19:49:27Z",
+      "note": "Provenance deviation: worker of batch p0087 self-corrected output.jsonl with one Edit after the Write (5 tool uses instead of 3); the validated file is the final one (same deviation class as Phase II)."
+    },
+    {
+      "at_utc": "2026-11-27T19:56:51Z",
+      "note": "Provenance deviation: worker of batch p0104 fixed a JSON trailing-comma error with one Edit after the Write (4 tool uses)."
+    },
+    {
+      "at_utc": "2026-11-27T21:25:46Z",
+      "note": "Configuration change at batch boundary p0125 (new 5-hour window after the 18:20 reset): worker agent type switched from general-purpose (all tools) to project agent g6-batch-classifier (tools Read, Write; model haiku), loaded by the harness mid-session. Same task message, instructions, model and validation; purpose: reduce harness context per subagent. Token statistics are reported separately for both configurations."
+    }
+  ],
+  "subscription_percentages": "NOT OBSERVABLE in this host; researcher chose to proceed without a baseline. No percentage is inferred from tokens.",
+  "window1": {
+    "description": "5-hour window ending at the 18:20 reset; includes this session's earlier Sonnet orchestration and any unrelated account usage since its start (start time not observable)",
+    "bridge_subagents": 2,
+    "production_subagents": 124,
+    "production_patterns_validated": 3069,
+    "limit_reached": true
+  },
+  "window2": {
+    "description": "after the reset, lean agent configuration; limit NOT reached",
+    "production_subagents": 94,
+    "production_patterns_validated": 2304,
+    "limit_reached": false
+  },
+  "tokens_general_purpose_agent": {
+    "subagents": 124,
+    "validated_items_incl_canary": 3082,
+    "items_per_subagent": 24.85,
+    "tokens": {
+      "input_tokens": 748,
+      "cache_creation_input_tokens": 13282474,
+      "cache_read_input_tokens": 20005201,
+      "output_tokens": 6097299
+    },
+    "tokens_per_subagent_mean": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 107117,
+      "cache_read_input_tokens": 161332,
+      "output_tokens": 49172
+    },
+    "tokens_per_validated_item": {
+      "input_tokens": 0.2,
+      "cache_creation_input_tokens": 4309.7,
+      "cache_read_input_tokens": 6491.0,
+      "output_tokens": 1978.4
+    },
+    "total_tokens_per_subagent": {
+      "mean": 317627,
+      "median": 316374.0
+    },
+    "subagent_duration_s": {
+      "mean": 163.5,
+      "median": 162.4
+    }
+  },
+  "tokens_lean_agent": {
+    "subagents": 94,
+    "validated_items_incl_canary": 2313,
+    "items_per_subagent": 24.61,
+    "tokens": {
+      "input_tokens": 564,
+      "cache_creation_input_tokens": 8717338,
+      "cache_read_input_tokens": 4748388,
+      "output_tokens": 4947467
+    },
+    "tokens_per_subagent_mean": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 92738,
+      "cache_read_input_tokens": 50515,
+      "output_tokens": 52633
+    },
+    "tokens_per_validated_item": {
+      "input_tokens": 0.2,
+      "cache_creation_input_tokens": 3768.8,
+      "cache_read_input_tokens": 2052.9,
+      "output_tokens": 2139.0
+    },
+    "total_tokens_per_subagent": {
+      "mean": 195891,
+      "median": 198026.0
+    },
+    "subagent_duration_s": {
+      "mean": 191.4,
+      "median": 194.5
+    }
+  },
+  "tokens_bridge": {
+    "subagents": 2,
+    "validated_items_incl_canary": 50,
+    "items_per_subagent": 25.0,
+    "tokens": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 218285,
+      "cache_read_input_tokens": 284568,
+      "output_tokens": 79610
+    },
+    "tokens_per_subagent_mean": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 109142,
+      "cache_read_input_tokens": 142284,
+      "output_tokens": 39805
+    },
+    "tokens_per_validated_item": {
+      "input_tokens": 0.2,
+      "cache_creation_input_tokens": 4365.7,
+      "cache_read_input_tokens": 5691.4,
+      "output_tokens": 1592.2
+    },
+    "total_tokens_per_subagent": {
+      "mean": 291238,
+      "median": 291237.5
+    },
+    "subagent_duration_s": {
+      "mean": null,
+      "median": null
+    }
+  },
+  "orchestrator_sonnet_usage_since_first_batch": {
+    "input_tokens": 136,
+    "cache_creation_input_tokens": 738212,
+    "cache_read_input_tokens": 32627102,
+    "output_tokens": 134691,
+    "messages": 69
+  },
+  "outputs": {
+    "subject_rows_by_state": {
+      "ASSESSABLE|CORRECT_SUPPORTED": 8446,
+      "NOT_PRESERVED|UNOBSERVED": 6313,
+      "ASSESSABLE|ERROR_SUPPORTED": 5727,
+      "PARTIAL|CORRECT_SUPPORTED": 865,
+      "PARTIAL|ERROR_SUPPORTED": 670,
+      "ASSESSABLE|AMBIGUOUS": 514,
+      "INSUFFICIENT_EVIDENCE|UNOBSERVED": 189,
+      "PARTIAL|AMBIGUOUS": 64,
+      "PARTIAL|UNOBSERVED": 15
+    },
+    "primary_subject_projection": {
+      "abstain_0": 9311,
+      "abstain_partial_None": 12648,
+      "abstain_1": 6397,
+      "abstain_partial_1": 6397,
+      "abstain_None": 3337
+    },
+    "primary_abstain_coverage": 0.8248,
+    "not_preserved_subject_projection_raw_kept_excluded_from_primary": {
+      "abstain_None": 3758
+    },
+    "event_flags_true": {
+      "error_outside_taxonomy": 2252,
+      "possible_annotation_defect": 272,
+      "unattributable_error": 1166,
+      "insufficient_evidence": 341
+    }
+  },
+  "remaining_after_tranche": 16119
+}

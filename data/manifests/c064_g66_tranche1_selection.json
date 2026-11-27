@@ -1,0 +1,129 @@
+{
+  "schema": "c064-g66-tranche1-selection-v1",
+  "seed": "g6.6-tranche1-20261127",
+  "method": "implicit stratification: the 21,492 remaining erroneous patterns are sorted by (errors, candidates, reference length, dependency-linked errors, payload quartile, frequency band, NOT_PRESERVED prior, PARTIAL prior, sha256 tie-break) and a systematic sample with interval 21,492/5,373 = 4 and a seeded start is taken; outcome-blind (no classifier output used); dispatch order = sha256(seed|dispatch|id)",
+  "remaining_inventory": 21492,
+  "tranche_patterns": 5373,
+  "tranche_events": 31180,
+  "population_events": 126118,
+  "payload_quartile_cuts_bytes": [
+    1443,
+    1665,
+    1890
+  ],
+  "representation": {
+    "n_errors": {
+      "population": {
+        "1": 0.507,
+        "2": 0.3157,
+        "3": 0.117,
+        "4": 0.0603
+      },
+      "tranche": {
+        "1": 0.507,
+        "2": 0.3157,
+        "3": 0.1171,
+        "4": 0.0603
+      },
+      "total_variation": 0.0
+    },
+    "n_candidates": {
+      "population": {
+        "1": 0.0609,
+        "2": 0.0423,
+        "3": 0.1647,
+        "4": 0.282,
+        "5": 0.4501
+      },
+      "tranche": {
+        "1": 0.0609,
+        "2": 0.0421,
+        "3": 0.1651,
+        "4": 0.2816,
+        "5": 0.4504
+      },
+      "total_variation": 0.0006
+    },
+    "ref_length": {
+      "population": {
+        "0": 0.5926,
+        "1": 0.336,
+        "2": 0.0654,
+        "3": 0.0059
+      },
+      "tranche": {
+        "0": 0.5932,
+        "1": 0.3354,
+        "2": 0.0653,
+        "3": 0.0061
+      },
+      "total_variation": 0.0007
+    },
+    "dependency_linked": {
+      "population": {
+        "False": 0.681,
+        "True": 0.319
+      },
+      "tranche": {
+        "False": 0.6804,
+        "True": 0.3196
+      },
+      "total_variation": 0.0006
+    },
+    "payload_quartile": {
+      "population": {
+        "0": 0.2498,
+        "1": 0.2491,
+        "2": 0.2506,
+        "3": 0.2505
+      },
+      "tranche": {
+        "0": 0.2496,
+        "1": 0.2492,
+        "2": 0.2507,
+        "3": 0.2505
+      },
+      "total_variation": 0.0002
+    },
+    "frequency": {
+      "population": {
+        "0": 0.5128,
+        "1": 0.2276,
+        "2": 0.1559,
+        "3": 0.1038
+      },
+      "tranche": {
+        "0": 0.5113,
+        "1": 0.2284,
+        "2": 0.1567,
+        "3": 0.1037
+      },
+      "total_variation": 0.0016
+    },
+    "has_not_preserved_prior": {
+      "population": {
+        "False": 0.4845,
+        "True": 0.5155
+      },
+      "tranche": {
+        "False": 0.4839,
+        "True": 0.5161
+      },
+      "total_variation": 0.0006
+    },
+    "has_partial_prior": {
+      "population": {
+        "False": 0.0451,
+        "True": 0.9549
+      },
+      "tranche": {
+        "False": 0.0437,
+        "True": 0.9563
+      },
+      "total_variation": 0.0014
+    }
+  },
+  "restricted_selection_sha256": "2c083d62b75ff80fca8dd20f70f3082db4fdb520bc6ac012e7d47f739ac8a788",
+  "remaining_after_tranche": 16119,
+  "note": "Selected patterns stay in the full production population; the other 16,119 remain pending for later tranches."
+}
