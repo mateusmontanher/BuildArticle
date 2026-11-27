@@ -775,10 +775,15 @@ def _quota_per_unit(progress_quota: dict[str, Any]) -> dict[str, Any]:
     """Measured quota points per adjudicated unit from batches without an intervening reset."""
     short = weekly = 0.0
     units = 0
-    log = ADJ / "v3_5_batch_log.jsonl"
-    lines = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
+    lines: list[str] = []
+    for log in (ADJ / "v3_5_batch_log.jsonl", ADJ / "v3_5_batch_loop_log.jsonl"):
+        if log.is_file():
+            lines += log.read_text(encoding="utf-8", errors="replace").splitlines()
     for line in lines:
-        record = json.loads(line) if line.startswith("{") else {}
+        try:
+            record = json.loads(line.replace("\x00", "")) if "{" in line else {}
+        except json.JSONDecodeError:
+            continue  # partial or re-encoded console lines are not batch records
         first, last = record.get("quota_first"), record.get("quota_last")
         if record.get("event") != "batch" or not record.get("units") or not first or not last:
             continue

@@ -1,0 +1,28 @@
+{
+  "schema": "c064-g66-production-feasibility-v1",
+  "scope": "project-train students only (1,815); validation/test need an authorized evaluation phase before their error patterns can be built",
+  "events": {
+    "correct": 387754,
+    "error": 134980,
+    "quarantined": 12904
+  },
+  "unique_patterns_required": {
+    "correct": 7434,
+    "error": 22079
+  },
+  "exact_pattern_cache_reuse_events_per_call": 17.712,
+  "already_classified_by_haiku_pilot": 385,
+  "remaining_classifications": 29128,
+  "haiku_subscription": {
+    "requests_per_5h_window_measured": 236,
+    "windows_required": 123.4,
+    "continuous_wall_clock_hours_lower_bound": 617.1,
+    "note": "One Pro 5h window measured in G6.3, with Sonnet orchestration; weekly caps were not observable and would lengthen this lower bound."
+  },
+  "monetary": "US$0 on the subscription route; any API or Jev route needs an approved budget (see data/reports/c064_g6_phase2_audit_preparation.json for planning costs).",
+  "authorization_open": [
+    "downstream use of Haiku/Jev outputs as training labels (provider terms)",
+    "Jev licence question BLK-1",
+    "evaluation phase for validation/test outcome decoding"
+  ]
+}

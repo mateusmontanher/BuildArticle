@@ -1,0 +1,43 @@
+{
+  "schema": "c064-g66-preliminary-tranche-v1",
+  "status": "PROPOSED_PRELIMINARY_POPULATION_NOT_AUTHORIZED_FOR_INFERENCE",
+  "selection": "training students ranked by sha256(seed|student); strict prefix while unique uncached patterns fit the budget; metadata only, outcome-blind; split-v1 unchanged; frozen full population unchanged",
+  "seed": "g6.6-preliminary-tranche-20261119",
+  "classification_budget": 4000,
+  "students": 45,
+  "training_students_available": 1815,
+  "events": 12974,
+  "unique_patterns": 4079,
+  "patterns_already_classified": 83,
+  "patterns_to_classify": 3996,
+  "students_with_quarantined_events": 45,
+  "budget_sweep": {
+    "500": {
+      "students": 2,
+      "patterns_to_classify": 272
+    },
+    "1000": {
+      "students": 4,
+      "patterns_to_classify": 951
+    },
+    "2000": {
+      "students": 20,
+      "patterns_to_classify": 1975
+    },
+    "4000": {
+      "students": 45,
+      "patterns_to_classify": 3996
+    },
+    "8000": {
+      "students": 133,
+      "patterns_to_classify": 7990
+    },
+    "16000": {
+      "students": 550,
+      "patterns_to_classify": 15997
+    }
+  },
+  "subject_exposure_total_variation_vs_population": 0.0112,
+  "restricted_list_sha256": "414d4bb0516ac73fd3f2b4142724db1b5153da2ead850878b21f6ed1a6c2936e",
+  "limitations": "Training students only. Validation/test tranches require an authorized evaluation phase. Preliminary results must never be reported as full-population results."
+}
