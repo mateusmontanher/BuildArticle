@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "event_population": true,
+    "exact_candidates": true,
+    "full_semantic_evidence_against_ledgers": true,
+    "observation_multiplicity_and_fk": true,
+    "one_to_one_source_event_index": true,
+    "original_annotations": true,
+    "primary_counts_match_frozen_closure": true,
+    "projections_and_np5": true,
+    "quarantine": true,
+    "subject_support": true,
+    "terminal_status": true,
+    "training_metadata_and_atomic_event_groups": true
+  },
+  "logical_sha256": "114c2f98b2b43ae6a82b24028e740ccfb4c780fabbfa73e9cbdf6c781bea8cdc",
+  "schema": "c064-g67-independent-reconciliation-v1",
+  "status": "PASS"
+}

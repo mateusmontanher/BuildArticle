@@ -1,0 +1,94 @@
+{
+  "by_status": {
+    "DETERMINISTIC_CORRECT": 360869,
+    "INHERITED_STRUCTURAL_QUARANTINE": 12904,
+    "NO_CANDIDATE_CORRECT": 26885,
+    "NO_CANDIDATE_ERROR": 6761,
+    "PILOT_REUSED": 2101,
+    "VALIDATED_T1": 31180,
+    "VALIDATED_T2": 32729,
+    "VALIDATED_T3": 30107,
+    "VALIDATED_T4": 32102
+  },
+  "event_routes": {
+    "ERROR_SEMANTIC": 128219,
+    "FULLY_CORRECT_DETERMINISTIC": 360869,
+    "INHERITED_STRUCTURAL_QUARANTINE": 12904,
+    "NO_CANDIDATES": 33646
+  },
+  "observation_routes": {
+    "ERROR_SEMANTIC": {
+      "ambiguous": 9453,
+      "masked_partial_error": 111405,
+      "missing_outcomes_and_exposures": 150454,
+      "np5_exclusions": 85432,
+      "observations": 486255,
+      "primary_correct": 224396,
+      "primary_error": 111405,
+      "primary_observations": 335801,
+      "students": 1815,
+      "unique_patterns": 21748,
+      "unmasked_deterministic_correct": 0,
+      "unmasked_partial_error": 111405,
+      "unmasked_semantic_correct": 224396,
+      "unmasked_semantic_error": 111405,
+      "unobserved": 141001
+    },
+    "FULLY_CORRECT_DETERMINISTIC": {
+      "ambiguous": 0,
+      "masked_partial_error": 0,
+      "missing_outcomes_and_exposures": 182039,
+      "np5_exclusions": 182039,
+      "observations": 1149066,
+      "primary_correct": 967027,
+      "primary_error": 0,
+      "primary_observations": 967027,
+      "students": 1815,
+      "unique_patterns": 7333,
+      "unmasked_deterministic_correct": 1149066,
+      "unmasked_partial_error": 0,
+      "unmasked_semantic_correct": 0,
+      "unmasked_semantic_error": 0,
+      "unobserved": 0
+    }
+  },
+  "primary_counts": {
+    "det_y0": 967027,
+    "sem_y0": 224396,
+    "sem_y1": 111405
+  },
+  "primary_delta": {
+    "det_y0": 0,
+    "sem_y0": 0,
+    "sem_y1": 0
+  },
+  "primary_targets": {
+    "det_y0": 967027,
+    "sem_y0": 224396,
+    "sem_y1": 111405
+  },
+  "quarantine_reasons": {
+    "[\"cycle\",\"head_references_absent_position\",\"self_head\"]": 105,
+    "[\"cycle\",\"self_head\"]": 1594,
+    "[\"head_references_absent_position\"]": 11205
+  },
+  "schema": "c064-g67-aggregate-v1",
+  "totals": {
+    "ambiguous": 9453,
+    "events": 535638,
+    "masked_partial_error": 111405,
+    "missing_outcomes_and_exposures": 332493,
+    "np5_exclusions": 267471,
+    "observations": 1635321,
+    "patterns": 29513,
+    "primary_correct": 1191423,
+    "primary_error": 111405,
+    "primary_observations": 1302828,
+    "students": 1815,
+    "unmasked_deterministic_correct": 1149066,
+    "unmasked_partial_error": 111405,
+    "unmasked_semantic_correct": 224396,
+    "unmasked_semantic_error": 111405,
+    "unobserved": 141001
+  }
+}

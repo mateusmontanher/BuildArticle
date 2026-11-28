@@ -1,0 +1,14 @@
+{
+  "schema": "c064-g67-observations-v1",
+  "specification": "C0.6.4 section 21.9.1 (2026-11-28)",
+  "baseline_commit": "2516a5e",
+  "scope": "SLAM en_es, project train only, es source to en reference",
+  "access": "RESTRICTED_LOCAL_EXPERIMENTAL",
+  "execution_authorization": "Researcher request G6.7, 2026-11-28",
+  "downstream_provider_use": "UNRESOLVED_FOR_TRAINING",
+  "primary": "ABSTAIN with NP5 mask",
+  "sensitivity": "Frozen ABSTAIN_PARTIAL on semantic events, with unmasked value retained",
+  "deterministic_policy": "g6.6-hybrid-attribution-v1-optimistic-correct",
+  "reference_fingerprint": "SHA-256 of canonical JSON array of ordered reference token surfaces",
+  "ordering": "student_ref, Policy B replay_order; original source order and ties retained"
+}
