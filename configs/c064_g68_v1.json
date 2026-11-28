@@ -1,0 +1,11 @@
+{
+  "schema": "c064-g68-audit-v1",
+  "authority": "C0.6.4 sections 21.9.1, 21.10, 21.10.1 and 21.11, 2026-11-28",
+  "scope": "Read-only local experimental SLAM project-train; STAPLE A2 aggregate annotation counts only",
+  "baselines": ["2516a5e", "58d231e"],
+  "population": "All 1815 training students; zero-depth students included per subject",
+  "exploratory_thresholds": [10, 20, 30, 50, 100],
+  "longitudinal_threshold_measure": "Distinct students with primary observations on at least two distinct observed relative days",
+  "session_semantics": "Session type is available; distinct session identifiers are unavailable",
+  "downstream_provider_training_use": "UNRESOLVED"
+}

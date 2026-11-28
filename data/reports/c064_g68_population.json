@@ -1,0 +1,314 @@
+{
+  "class_weight_sensitivity": {
+    "error_share_event_normalized": 0.08991928271108458,
+    "error_share_uniform": 0.08551013641094603,
+    "error_weight_event_normalized": 43614.26904761905,
+    "error_weight_uniform": 111405,
+    "label_weight_uniform": 1302828,
+    "supervised_events": 485038
+  },
+  "counts": {
+    "correct": 1191423,
+    "error": 111405,
+    "events": 535638,
+    "missing": 332493,
+    "np5": 267471,
+    "patterns": 29513,
+    "primary": 1302828,
+    "raw": 1635321,
+    "students": 1815
+  },
+  "coverage_all_candidate_rows": 0.7966802847881241,
+  "delta": {
+    "correct": 0,
+    "error": 0,
+    "events": 0,
+    "missing": 0,
+    "np5": 0,
+    "patterns": 0,
+    "primary": 0,
+    "raw": 0,
+    "students": 0
+  },
+  "event_multiplicity_all_candidate_rows": {
+    "0": 46550,
+    "1": 109600,
+    "2": 28832,
+    "3": 108336,
+    "4": 111000,
+    "5": 94970,
+    "6": 30610,
+    "7": 5449,
+    "8": 242,
+    "9": 30,
+    "10": 19
+  },
+  "events_by_terminal_status": {
+    "DETERMINISTIC_CORRECT": 360869,
+    "INHERITED_STRUCTURAL_QUARANTINE": 12904,
+    "NO_CANDIDATE_CORRECT": 26885,
+    "NO_CANDIDATE_ERROR": 6761,
+    "PILOT_REUSED": 2101,
+    "VALIDATED_T1": 31180,
+    "VALIDATED_T2": 32729,
+    "VALIDATED_T3": 30107,
+    "VALIDATED_T4": 32102
+  },
+  "missing_primary_by_exclusive_reason": {
+    "AMBIGUOUS": 9453,
+    "NP5_NOT_PRESERVED": 267471,
+    "UNOBSERVED": 55569
+  },
+  "missingness": {
+    "by_replay_quintile_and_original_event_error_status": [
+      {
+        "candidate_rows": 206730,
+        "event_error_status": "correct",
+        "events": 85714,
+        "missing_rows": 29333,
+        "quarantined": 3662,
+        "replay_quintile": 1,
+        "without_candidates": 4445
+      },
+      {
+        "candidate_rows": 63650,
+        "event_error_status": "error",
+        "events": 22149,
+        "missing_rows": 18007,
+        "quarantined": 1351,
+        "replay_quintile": 1,
+        "without_candidates": 1030
+      },
+      {
+        "candidate_rows": 250758,
+        "event_error_status": "correct",
+        "events": 80727,
+        "missing_rows": 35462,
+        "quarantined": 1163,
+        "replay_quintile": 2,
+        "without_candidates": 5183
+      },
+      {
+        "candidate_rows": 94046,
+        "event_error_status": "error",
+        "events": 26396,
+        "missing_rows": 28432,
+        "quarantined": 492,
+        "replay_quintile": 2,
+        "without_candidates": 1324
+      },
+      {
+        "candidate_rows": 234136,
+        "event_error_status": "correct",
+        "events": 77716,
+        "missing_rows": 36996,
+        "quarantined": 1303,
+        "replay_quintile": 3,
+        "without_candidates": 6024
+      },
+      {
+        "candidate_rows": 105379,
+        "event_error_status": "error",
+        "events": 29405,
+        "missing_rows": 33118,
+        "quarantined": 720,
+        "replay_quintile": 3,
+        "without_candidates": 1590
+      },
+      {
+        "candidate_rows": 227455,
+        "event_error_status": "correct",
+        "events": 76980,
+        "missing_rows": 39848,
+        "quarantined": 1384,
+        "replay_quintile": 4,
+        "without_candidates": 6208
+      },
+      {
+        "candidate_rows": 108895,
+        "event_error_status": "error",
+        "events": 30143,
+        "missing_rows": 34702,
+        "quarantined": 649,
+        "replay_quintile": 4,
+        "without_candidates": 1667
+      },
+      {
+        "candidate_rows": 229987,
+        "event_error_status": "correct",
+        "events": 75603,
+        "missing_rows": 40400,
+        "quarantined": 1474,
+        "replay_quintile": 5,
+        "without_candidates": 5025
+      },
+      {
+        "candidate_rows": 114285,
+        "event_error_status": "error",
+        "events": 30805,
+        "missing_rows": 36195,
+        "quarantined": 706,
+        "replay_quintile": 5,
+        "without_candidates": 1150
+      }
+    ],
+    "no_candidates_concentration_students": {
+      "effective_units_inverse_simpson": 1512.5141504266105,
+      "positive_units": 1814,
+      "top_10_share": 0.015009213576651014,
+      "top_1_percent_share": 0.027016584437971825,
+      "top_1_share": 0.001604945610176544
+    },
+    "quarantine_concentration_students": {
+      "effective_units_inverse_simpson": 1361.1137849856134,
+      "positive_units": 1805,
+      "top_10_share": 0.021853688778673278,
+      "top_1_percent_share": 0.03688778673279603,
+      "top_1_share": 0.003254804711717297
+    }
+  },
+  "observation_counts_by_route": [
+    {
+      "correct": 224396,
+      "error": 111405,
+      "missing": 150454,
+      "np5": 85432,
+      "raw": 486255,
+      "route": "ERROR_SEMANTIC",
+      "supervised": 335801
+    },
+    {
+      "correct": 967027,
+      "error": 0,
+      "missing": 182039,
+      "np5": 182039,
+      "raw": 1149066,
+      "route": "FULLY_CORRECT_DETERMINISTIC",
+      "supervised": 967027
+    }
+  ],
+  "original_temporal_availability": {
+    "events": 535638,
+    "missing_response_times": 12796,
+    "response_times": 522842,
+    "session_identifiers": 0,
+    "tied_with_previous": 394147
+  },
+  "patterns_by_terminal_status": {
+    "DETERMINISTIC_CORRECT": 7333,
+    "NO_CANDIDATE_CORRECT": 101,
+    "NO_CANDIDATE_ERROR": 331,
+    "PILOT_REUSED": 256,
+    "VALIDATED_T1": 5373,
+    "VALIDATED_T2": 5373,
+    "VALIDATED_T3": 5373,
+    "VALIDATED_T4": 5373
+  },
+  "primary_correct_share": 0.9144898635890539,
+  "primary_error_share": 0.08551013641094603,
+  "quarantine_reason_combinations": {
+    "[\"cycle\",\"head_references_absent_position\",\"self_head\"]": 105,
+    "[\"cycle\",\"self_head\"]": 1594,
+    "[\"head_references_absent_position\"]": 11205
+  },
+  "routes_patterns_and_events": {
+    "ERROR_SEMANTIC": [
+      21748,
+      128219
+    ],
+    "FULLY_CORRECT_DETERMINISTIC": [
+      7333,
+      360869
+    ],
+    "INHERITED_STRUCTURAL_QUARANTINE": [
+      0,
+      12904
+    ],
+    "NO_CANDIDATES": [
+      432,
+      33646
+    ]
+  },
+  "students_distributions": {
+    "errors": {
+      "depth_intervals": {
+        "0": 0,
+        "1-4": 4,
+        "10-19": 146,
+        "20-49": 798,
+        "5-9": 20,
+        "50+": 847
+      },
+      "quantiles_nearest_rank": {
+        "0": 3,
+        "0.25": 29,
+        "0.5": 46,
+        "0.75": 76,
+        "0.9": 118,
+        "0.95": 158,
+        "1": 571
+      },
+      "students": 1815
+    },
+    "exposures": {
+      "depth_intervals": {
+        "0": 0,
+        "1-4": 0,
+        "10-19": 0,
+        "20-49": 0,
+        "5-9": 0,
+        "50+": 1815
+      },
+      "quantiles_nearest_rank": {
+        "0": 69,
+        "0.25": 570,
+        "0.5": 752,
+        "0.75": 1065,
+        "0.9": 1560,
+        "0.95": 1954,
+        "1": 6322
+      },
+      "students": 1815
+    },
+    "missing": {
+      "depth_intervals": {
+        "0": 0,
+        "1-4": 0,
+        "10-19": 1,
+        "20-49": 21,
+        "5-9": 0,
+        "50+": 1793
+      },
+      "quantiles_nearest_rank": {
+        "0": 11,
+        "0.25": 113,
+        "0.5": 156,
+        "0.75": 221,
+        "0.9": 319,
+        "0.95": 397,
+        "1": 1052
+      },
+      "students": 1815
+    },
+    "supervised": {
+      "depth_intervals": {
+        "0": 0,
+        "1-4": 0,
+        "10-19": 0,
+        "20-49": 0,
+        "5-9": 0,
+        "50+": 1815
+      },
+      "quantiles_nearest_rank": {
+        "0": 58,
+        "0.25": 456,
+        "0.5": 601,
+        "0.75": 844,
+        "0.9": 1238,
+        "0.95": 1555,
+        "1": 5270
+      },
+      "students": 1815
+    }
+  }
+}

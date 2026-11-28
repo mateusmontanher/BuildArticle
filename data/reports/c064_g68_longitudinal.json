@@ -1,0 +1,5436 @@
+{
+  "clause_structure.connectors": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 43.46372239747634,
+        "positive_units": 85,
+        "top_10_share": 0.39759036144578314,
+        "top_1_percent_share": 0.05421686746987952,
+        "top_1_share": 0.05421686746987952
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 86.65408805031447,
+        "positive_units": 121,
+        "top_10_share": 0.2289156626506024,
+        "top_1_percent_share": 0.06626506024096386,
+        "top_1_share": 0.03614457831325301
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 24.054522213236638,
+        "positive_units": 355,
+        "top_10_share": 0.42341678939617083,
+        "top_1_percent_share": 0.296759941089838,
+        "top_1_share": 0.17746686303387335
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 379.1455592105263,
+        "positive_units": 677,
+        "top_10_share": 0.07584683357879234,
+        "top_1_percent_share": 0.055964653902798235,
+        "top_1_share": 0.011045655375552283
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 28.88,
+        "positive_units": 32,
+        "top_10_share": 0.42105263157894735,
+        "top_1_percent_share": 0.05263157894736842,
+        "top_1_share": 0.05263157894736842
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1138,
+          "1-4": 638,
+          "10-19": 2,
+          "20-49": 0,
+          "5-9": 37,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 3,
+          "1": 14
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1694,
+          "1-4": 119,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 2,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 6
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1138,
+          "1-4": 628,
+          "10-19": 6,
+          "20-49": 0,
+          "5-9": 43,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 4,
+          "1": 15
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1783,
+          "1-4": 32,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 2
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1145,
+          "1-4": 623,
+          "10-19": 4,
+          "20-49": 0,
+          "5-9": 43,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 3,
+          "1": 13
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 263
+  },
+  "clause_structure.existential_constructions": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 29.62962962962963,
+        "positive_units": 36,
+        "top_10_share": 0.35,
+        "top_1_percent_share": 0.1,
+        "top_1_share": 0.1
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 26.666666666666668,
+        "positive_units": 32,
+        "top_10_share": 0.45,
+        "top_1_percent_share": 0.075,
+        "top_1_share": 0.075
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 53.79474548440066,
+        "positive_units": 124,
+        "top_10_share": 0.3149171270718232,
+        "top_1_percent_share": 0.143646408839779,
+        "top_1_share": 0.0718232044198895
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 62.40190476190476,
+        "positive_units": 113,
+        "top_10_share": 0.292817679558011,
+        "top_1_percent_share": 0.09944751381215469,
+        "top_1_share": 0.06077348066298342
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 27.0,
+        "positive_units": 31,
+        "top_10_share": 0.4166666666666667,
+        "top_1_percent_share": 0.08333333333333333,
+        "top_1_share": 0.08333333333333333
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1702,
+          "1-4": 107,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 6,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 9
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1783,
+          "1-4": 32,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 3
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1702,
+          "1-4": 107,
+          "10-19": 1,
+          "20-49": 0,
+          "5-9": 5,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 11
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1784,
+          "1-4": 31,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 3
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1720,
+          "1-4": 90,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 5,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 8
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 21
+  },
+  "clause_structure.infinitive_gerund_complements": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 28.38750110336305,
+        "positive_units": 278,
+        "top_10_share": 0.39526184538653364,
+        "top_1_percent_share": 0.2743142144638404,
+        "top_1_share": 0.1433915211970075
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 232.53940708604483,
+        "positive_units": 404,
+        "top_10_share": 0.1172069825436409,
+        "top_1_percent_share": 0.07481296758104738,
+        "top_1_share": 0.02119700748129676
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 71.58042826623388,
+        "positive_units": 635,
+        "top_10_share": 0.30832130832130833,
+        "top_1_percent_share": 0.2611832611832612,
+        "top_1_share": 0.06156806156806157
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 294.17008099094807,
+        "positive_units": 632,
+        "top_10_share": 0.10726310726310727,
+        "top_1_percent_share": 0.08128908128908129,
+        "top_1_share": 0.017797017797017797
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 169.25498007968127,
+        "positive_units": 230,
+        "top_10_share": 0.12605042016806722,
+        "top_1_percent_share": 0.047619047619047616,
+        "top_1_share": 0.01680672268907563
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1183,
+          "1-4": 534,
+          "10-19": 18,
+          "20-49": 2,
+          "5-9": 78,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 3,
+          "0.95": 5,
+          "1": 25
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1411,
+          "1-4": 377,
+          "10-19": 3,
+          "20-49": 0,
+          "5-9": 24,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 2,
+          "0.95": 2,
+          "1": 17
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1183,
+          "1-4": 511,
+          "10-19": 27,
+          "20-49": 5,
+          "5-9": 89,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 37
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1585,
+          "1-4": 226,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 4,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 6
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1223,
+          "1-4": 495,
+          "10-19": 19,
+          "20-49": 3,
+          "5-9": 75,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 3,
+          "0.95": 5,
+          "1": 34
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 334
+  },
+  "clause_structure.passive_voice": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 0
+  },
+  "clause_structure.relative_clauses": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 2.0,
+        "positive_units": 2,
+        "top_10_share": 1.0,
+        "top_1_percent_share": 0.5,
+        "top_1_share": 0.5
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 2.0,
+        "positive_units": 2,
+        "top_10_share": 1.0,
+        "top_1_percent_share": 0.5,
+        "top_1_share": 0.5
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 2.6666666666666665,
+        "positive_units": 3,
+        "top_10_share": 1.0,
+        "top_1_percent_share": 0.5,
+        "top_1_share": 0.5
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 4.0,
+        "positive_units": 4,
+        "top_10_share": 1.0,
+        "top_1_percent_share": 0.25,
+        "top_1_share": 0.25
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1811,
+          "1-4": 4,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 1
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1813,
+          "1-4": 2,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 1
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1811,
+          "1-4": 4,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 1
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1811,
+          "1-4": 4,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 1
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 0
+  },
+  "determiners.articles": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 434.69800378081874,
+        "positive_units": 3003,
+        "top_10_share": 0.10303764254717933,
+        "top_1_percent_share": 0.20496518316681805,
+        "top_1_share": 0.01392673327278232
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 844.6376398936765,
+        "positive_units": 1685,
+        "top_10_share": 0.04289030174588758,
+        "top_1_percent_share": 0.06287213644161874,
+        "top_1_share": 0.009284488848521547
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 666.5439077075362,
+        "positive_units": 14219,
+        "top_10_share": 0.056025853545762644,
+        "top_1_percent_share": 0.3885803668488286,
+        "top_1_share": 0.007166783899576486
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1294.3757635373195,
+        "positive_units": 1815,
+        "top_10_share": 0.02543052351462624,
+        "top_1_percent_share": 0.0431630258879778,
+        "top_1_share": 0.0038563888656609232
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 998.463035186217,
+        "positive_units": 1642,
+        "top_10_share": 0.032815704658658074,
+        "top_1_percent_share": 0.05039554644008204,
+        "top_1_share": 0.005566949897450923
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 19,
+          "20-49": 675,
+          "5-9": 1,
+          "50+": 1120
+        },
+        "quantiles_nearest_rank": {
+          "0": 6,
+          "0.25": 42,
+          "0.5": 56,
+          "0.75": 79,
+          "0.9": 114,
+          "0.95": 141,
+          "1": 421
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 130,
+          "1-4": 927,
+          "10-19": 221,
+          "20-49": 51,
+          "5-9": 485,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 2,
+          "0.5": 4,
+          "0.75": 7,
+          "0.9": 12,
+          "0.95": 17,
+          "1": 92
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 1,
+          "20-49": 127,
+          "5-9": 1,
+          "50+": 1686
+        },
+        "quantiles_nearest_rank": {
+          "0": 7,
+          "0.25": 66,
+          "0.5": 91,
+          "0.75": 133,
+          "0.9": 197,
+          "0.95": 252,
+          "1": 784
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 173,
+          "1-4": 1082,
+          "10-19": 98,
+          "20-49": 6,
+          "5-9": 456,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 3,
+          "0.75": 5,
+          "0.9": 8,
+          "0.95": 10,
+          "1": 38
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 4,
+          "20-49": 139,
+          "5-9": 1,
+          "50+": 1671
+        },
+        "quantiles_nearest_rank": {
+          "0": 7,
+          "0.25": 64,
+          "0.5": 88,
+          "0.75": 129,
+          "0.9": 190,
+          "0.95": 244,
+          "1": 776
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1815
+  },
+  "determiners.demonstratives": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 15.748852860201897,
+        "positive_units": 118,
+        "top_10_share": 0.55470737913486,
+        "top_1_percent_share": 0.29770992366412213,
+        "top_1_share": 0.19083969465648856
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 187.2109090909091,
+        "positive_units": 256,
+        "top_10_share": 0.12213740458015267,
+        "top_1_percent_share": 0.04834605597964377,
+        "top_1_share": 0.017811704834605598
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 15.755384391685023,
+        "positive_units": 477,
+        "top_10_share": 0.5826725403817915,
+        "top_1_percent_share": 0.5116005873715125,
+        "top_1_share": 0.1644640234948605
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 508.35379488753455,
+        "positive_units": 1250,
+        "top_10_share": 0.07606461086637298,
+        "top_1_percent_share": 0.09133627019089574,
+        "top_1_share": 0.015271659324522761
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 394.8814298169137,
+        "positive_units": 512,
+        "top_10_share": 0.06686478454680535,
+        "top_1_percent_share": 0.04309063893016345,
+        "top_1_share": 0.010401188707280832
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 565,
+          "1-4": 1118,
+          "10-19": 31,
+          "20-49": 5,
+          "5-9": 96,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 6,
+          "1": 46
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1559,
+          "1-4": 252,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 4,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 565,
+          "1-4": 1091,
+          "10-19": 35,
+          "20-49": 7,
+          "5-9": 116,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 6,
+          "1": 52
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1303,
+          "1-4": 509,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 3,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 1,
+          "0.95": 2,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 805,
+          "1-4": 889,
+          "10-19": 35,
+          "20-49": 4,
+          "5-9": 81,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 6,
+          "1": 52
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 535
+  },
+  "determiners.possessives": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 167.58177816830445,
+        "positive_units": 1457,
+        "top_10_share": 0.18083126550868486,
+        "top_1_percent_share": 0.22518610421836227,
+        "top_1_share": 0.03303349875930521
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 922.6964935641367,
+        "positive_units": 1572,
+        "top_10_share": 0.03458436724565757,
+        "top_1_percent_share": 0.050713399503722084,
+        "top_1_share": 0.0057382133995037225
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 240.33789428021876,
+        "positive_units": 5195,
+        "top_10_share": 0.1395478775614986,
+        "top_1_percent_share": 0.38030232101599193,
+        "top_1_share": 0.018136240769544405
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1402.8419606168354,
+        "positive_units": 1815,
+        "top_10_share": 0.02109602694009453,
+        "top_1_percent_share": 0.03634798628833753,
+        "top_1_share": 0.0030050890200993643
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 232.9448818897638,
+        "positive_units": 285,
+        "top_10_share": 0.09883720930232558,
+        "top_1_percent_share": 0.0377906976744186,
+        "top_1_share": 0.01744186046511628
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 3,
+          "10-19": 513,
+          "20-49": 1105,
+          "5-9": 31,
+          "50+": 163
+        },
+        "quantiles_nearest_rank": {
+          "0": 2,
+          "0.25": 18,
+          "0.5": 24,
+          "0.75": 34,
+          "0.9": 48,
+          "0.95": 58,
+          "1": 159
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 243,
+          "1-4": 1064,
+          "10-19": 111,
+          "20-49": 4,
+          "5-9": 393,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 3,
+          "0.75": 5,
+          "0.9": 8,
+          "0.95": 10,
+          "1": 37
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 2,
+          "10-19": 239,
+          "20-49": 1229,
+          "5-9": 13,
+          "50+": 332
+        },
+        "quantiles_nearest_rank": {
+          "0": 2,
+          "0.25": 23,
+          "0.5": 32,
+          "0.75": 44,
+          "0.9": 62,
+          "0.95": 76,
+          "1": 199
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1530,
+          "1-4": 284,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 1,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 6
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 2,
+          "10-19": 241,
+          "20-49": 1232,
+          "5-9": 13,
+          "50+": 327
+        },
+        "quantiles_nearest_rank": {
+          "0": 2,
+          "0.25": 23,
+          "0.5": 32,
+          "0.75": 44,
+          "0.9": 61,
+          "0.95": 75,
+          "1": 198
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1815
+  },
+  "determiners.quantity_expressions": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 25.1934646065778,
+        "positive_units": 190,
+        "top_10_share": 0.4625641025641026,
+        "top_1_percent_share": 0.19897435897435897,
+        "top_1_share": 0.15794871794871795
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 394.94183631076027,
+        "positive_units": 580,
+        "top_10_share": 0.07282051282051281,
+        "top_1_percent_share": 0.04717948717948718,
+        "top_1_share": 0.008205128205128205
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 25.110614437306992,
+        "positive_units": 534,
+        "top_10_share": 0.5349426513736997,
+        "top_1_percent_share": 0.4385169378500934,
+        "top_1_share": 0.11002934115764204
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1170.2748542880934,
+        "positive_units": 1747,
+        "top_10_share": 0.025073352894105096,
+        "top_1_percent_share": 0.04094425180048013,
+        "top_1_share": 0.0038676980528140835
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 288.0517598343685,
+        "positive_units": 325,
+        "top_10_share": 0.07238605898123325,
+        "top_1_percent_share": 0.032171581769437,
+        "top_1_share": 0.00804289544235925
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 68,
+          "1-4": 1340,
+          "10-19": 57,
+          "20-49": 1,
+          "5-9": 349,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 2,
+          "0.5": 3,
+          "0.75": 4,
+          "0.9": 6,
+          "0.95": 8,
+          "1": 24
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1235,
+          "1-4": 562,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 18,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 3,
+          "1": 8
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 68,
+          "1-4": 1109,
+          "10-19": 104,
+          "20-49": 2,
+          "5-9": 532,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 2,
+          "0.5": 3,
+          "0.75": 6,
+          "0.9": 8,
+          "0.95": 10,
+          "1": 29
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1490,
+          "1-4": 325,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 3
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 90,
+          "1-4": 1134,
+          "10-19": 93,
+          "20-49": 2,
+          "5-9": 496,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 2,
+          "0.5": 3,
+          "0.75": 5,
+          "0.9": 8,
+          "0.95": 10,
+          "1": 27
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1360
+  },
+  "lexical_phraseology.formulaic_expressions": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 34.92911810679258,
+        "positive_units": 228,
+        "top_10_share": 0.4576035585209897,
+        "top_1_percent_share": 0.19377258826800112,
+        "top_1_share": 0.0856269113149847
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 937.633814044496,
+        "positive_units": 1459,
+        "top_10_share": 0.036419238254100636,
+        "top_1_percent_share": 0.04920767306088407,
+        "top_1_share": 0.00778426466499861
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 63.0815309934368,
+        "positive_units": 751,
+        "top_10_share": 0.3168722918665035,
+        "top_1_percent_share": 0.2666953329143651,
+        "top_1_share": 0.04779545529719181
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1506.0532981165154,
+        "positive_units": 1807,
+        "top_10_share": 0.022525055403036415,
+        "top_1_percent_share": 0.03568947838454669,
+        "top_1_share": 0.00310918532729137
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 894.187675070028,
+        "positive_units": 1333,
+        "top_10_share": 0.035398230088495575,
+        "top_1_percent_share": 0.04601769911504425,
+        "top_1_share": 0.006371681415929204
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 8,
+          "1-4": 102,
+          "10-19": 686,
+          "20-49": 49,
+          "5-9": 970,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 7,
+          "0.5": 9,
+          "0.75": 11,
+          "0.9": 14,
+          "0.95": 17,
+          "1": 43
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 356,
+          "1-4": 1308,
+          "10-19": 10,
+          "20-49": 1,
+          "5-9": 140,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 2,
+          "0.75": 3,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 28
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 8,
+          "1-4": 51,
+          "10-19": 1207,
+          "20-49": 441,
+          "5-9": 101,
+          "50+": 7
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 13,
+          "0.5": 16,
+          "0.75": 19,
+          "0.9": 24,
+          "0.95": 29,
+          "1": 94
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 482,
+          "1-4": 1245,
+          "10-19": 3,
+          "20-49": 0,
+          "5-9": 85,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 3,
+          "0.95": 4,
+          "1": 18
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 9,
+          "1-4": 60,
+          "10-19": 1306,
+          "20-49": 293,
+          "5-9": 141,
+          "50+": 6
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 12,
+          "0.5": 14,
+          "0.75": 18,
+          "0.9": 22,
+          "0.95": 25,
+          "1": 86
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1785
+  },
+  "lexical_phraseology.numbers_dates_time": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 66.8136470858984,
+        "positive_units": 390,
+        "top_10_share": 0.28805774278215224,
+        "top_1_percent_share": 0.16601049868766404,
+        "top_1_share": 0.08005249343832022
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 333.70344827586206,
+        "positive_units": 703,
+        "top_10_share": 0.10039370078740158,
+        "top_1_percent_share": 0.08727034120734908,
+        "top_1_share": 0.017716535433070866
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 92.0385345848607,
+        "positive_units": 1373,
+        "top_10_share": 0.25472473294987674,
+        "top_1_percent_share": 0.3129384994627394,
+        "top_1_share": 0.04013652740029075
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 905.2423681307752,
+        "positive_units": 1763,
+        "top_10_share": 0.031477150622590225,
+        "top_1_percent_share": 0.05182984640667467,
+        "top_1_share": 0.0042980848239681435
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 113.85128205128206,
+        "positive_units": 132,
+        "top_10_share": 0.15436241610738255,
+        "top_1_percent_share": 0.04697986577181208,
+        "top_1_share": 0.03355704697986577
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 52,
+          "1-4": 791,
+          "10-19": 341,
+          "20-49": 61,
+          "5-9": 570,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 3,
+          "0.5": 5,
+          "0.75": 9,
+          "0.9": 13,
+          "0.95": 17,
+          "1": 46
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1112,
+          "1-4": 647,
+          "10-19": 10,
+          "20-49": 2,
+          "5-9": 44,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 4,
+          "1": 27
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 52,
+          "1-4": 728,
+          "10-19": 309,
+          "20-49": 221,
+          "5-9": 500,
+          "50+": 5
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 3,
+          "0.5": 5,
+          "0.75": 11,
+          "0.9": 21,
+          "0.95": 27,
+          "1": 68
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1683,
+          "1-4": 131,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 1,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 5
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 53,
+          "1-4": 734,
+          "10-19": 308,
+          "20-49": 219,
+          "5-9": 496,
+          "50+": 5
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 3,
+          "0.5": 5,
+          "0.75": 11,
+          "0.9": 21,
+          "0.95": 27,
+          "1": 68
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1627
+  },
+  "modality_mood.conditional_hypothetical": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 7.27415849926826,
+        "positive_units": 28,
+        "top_10_share": 0.9209876543209876,
+        "top_1_percent_share": 0.23209876543209876,
+        "top_1_share": 0.23209876543209876
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 289.2857142857143,
+        "positive_units": 343,
+        "top_10_share": 0.08395061728395062,
+        "top_1_percent_share": 0.03950617283950617,
+        "top_1_share": 0.012345679012345678
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 3.2814533333150884,
+        "positive_units": 69,
+        "top_10_share": 0.9155251141552512,
+        "top_1_percent_share": 0.5164383561643836,
+        "top_1_share": 0.5164383561643836
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 972.051074179165,
+        "positive_units": 1310,
+        "top_10_share": 0.026940639269406392,
+        "top_1_percent_share": 0.036073059360730596,
+        "top_1_share": 0.0031963470319634705
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 16.333333333333332,
+        "positive_units": 18,
+        "top_10_share": 0.6190476190476191,
+        "top_1_percent_share": 0.09523809523809523,
+        "top_1_share": 0.09523809523809523
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 505,
+          "1-4": 1284,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 26,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 3,
+          "0.95": 3,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1472,
+          "1-4": 342,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 1,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 5
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 505,
+          "1-4": 1282,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 28,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 3,
+          "0.95": 3,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1797,
+          "1-4": 18,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 2
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 511,
+          "1-4": 1276,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 28,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 3,
+          "0.95": 3,
+          "1": 7
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 539
+  },
+  "modality_mood.imperative": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 27.162543474567936,
+        "positive_units": 236,
+        "top_10_share": 0.46930579460699945,
+        "top_1_percent_share": 0.2472748135398738,
+        "top_1_share": 0.1434308663224326
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 655.1755445331033,
+        "positive_units": 965,
+        "top_10_share": 0.045324153757888695,
+        "top_1_percent_share": 0.045324153757888695,
+        "top_1_share": 0.007458405048766495
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 42.64125003154325,
+        "positive_units": 621,
+        "top_10_share": 0.3885809312638581,
+        "top_1_percent_share": 0.3109140182310914,
+        "top_1_share": 0.07939147573293914
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1232.963966323667,
+        "positive_units": 1811,
+        "top_10_share": 0.022357723577235773,
+        "top_1_percent_share": 0.038186745503818675,
+        "top_1_share": 0.0030179847253017987
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 33.8,
+        "positive_units": 36,
+        "top_10_share": 0.3333333333333333,
+        "top_1_percent_share": 0.05128205128205128,
+        "top_1_share": 0.05128205128205128
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 671,
+          "10-19": 384,
+          "20-49": 35,
+          "5-9": 721,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 3,
+          "0.5": 6,
+          "0.75": 9,
+          "0.9": 13,
+          "0.95": 16,
+          "1": 38
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 850,
+          "1-4": 928,
+          "10-19": 3,
+          "20-49": 0,
+          "5-9": 34,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 1,
+          "0.9": 3,
+          "0.95": 3,
+          "1": 13
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 532,
+          "10-19": 638,
+          "20-49": 110,
+          "5-9": 531,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 4,
+          "0.5": 8,
+          "0.75": 12,
+          "0.9": 17,
+          "0.95": 20,
+          "1": 49
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1779,
+          "1-4": 36,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 2
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 532,
+          "10-19": 634,
+          "20-49": 109,
+          "5-9": 536,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 4,
+          "0.5": 8,
+          "0.75": 12,
+          "0.9": 17,
+          "0.95": 20,
+          "1": 49
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1754
+  },
+  "modality_mood.modal_verbs": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 32.366320166320165,
+        "positive_units": 147,
+        "top_10_share": 0.4157706093189964,
+        "top_1_percent_share": 0.1935483870967742,
+        "top_1_share": 0.12544802867383512
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 107.9625520110957,
+        "positive_units": 160,
+        "top_10_share": 0.18996415770609318,
+        "top_1_percent_share": 0.053763440860215055,
+        "top_1_share": 0.02867383512544803
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 121.20617077254245,
+        "positive_units": 630,
+        "top_10_share": 0.20802919708029197,
+        "top_1_percent_share": 0.16950527169505272,
+        "top_1_share": 0.037712895377128956
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 131.769360780065,
+        "positive_units": 426,
+        "top_10_share": 0.15855636658556366,
+        "top_1_percent_share": 0.09367396593673966,
+        "top_1_share": 0.0364963503649635
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 73.1655172413793,
+        "positive_units": 87,
+        "top_10_share": 0.23300970873786409,
+        "top_1_percent_share": 0.038834951456310676,
+        "top_1_share": 0.038834951456310676
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1389,
+          "1-4": 315,
+          "10-19": 44,
+          "20-49": 3,
+          "5-9": 64,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 3,
+          "0.95": 5,
+          "1": 41
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1655,
+          "1-4": 155,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 5,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 8
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1389,
+          "1-4": 299,
+          "10-19": 24,
+          "20-49": 40,
+          "5-9": 62,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 4,
+          "0.95": 6,
+          "1": 90
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1728,
+          "1-4": 87,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 4
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1403,
+          "1-4": 291,
+          "10-19": 20,
+          "20-49": 40,
+          "5-9": 60,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 3,
+          "0.95": 6,
+          "1": 86
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 257
+  },
+  "modality_mood.subjunctive": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 45.55160142348755,
+        "positive_units": 84,
+        "top_10_share": 0.38125,
+        "top_1_percent_share": 0.05625,
+        "top_1_share": 0.05625
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 79.01234567901234,
+        "positive_units": 104,
+        "top_10_share": 0.225,
+        "top_1_percent_share": 0.05,
+        "top_1_share": 0.025
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 79.01234567901234,
+        "positive_units": 104,
+        "top_10_share": 0.225,
+        "top_1_percent_share": 0.05,
+        "top_1_share": 0.025
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1711,
+          "1-4": 104,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 4
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1711,
+          "1-4": 104,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 4
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1711,
+          "1-4": 104,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 4
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 0
+  },
+  "negation.negative_polarity_words": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 8.359183673469389,
+        "positive_units": 43,
+        "top_10_share": 0.7708333333333334,
+        "top_1_percent_share": 0.3020833333333333,
+        "top_1_share": 0.3020833333333333
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 145.13385826771653,
+        "positive_units": 167,
+        "top_10_share": 0.13020833333333334,
+        "top_1_percent_share": 0.036458333333333336,
+        "top_1_share": 0.020833333333333332
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 13.997383391888516,
+        "positive_units": 182,
+        "top_10_share": 0.6644927536231884,
+        "top_1_percent_share": 0.2807971014492754,
+        "top_1_share": 0.1423913043478261
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 695.925452219989,
+        "positive_units": 912,
+        "top_10_share": 0.040942028985507244,
+        "top_1_percent_share": 0.040942028985507244,
+        "top_1_share": 0.008333333333333333
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 3.769230769230769,
+        "positive_units": 5,
+        "top_10_share": 1.0,
+        "top_1_percent_share": 0.42857142857142855,
+        "top_1_share": 0.42857142857142855
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 903,
+          "1-4": 872,
+          "10-19": 3,
+          "20-49": 0,
+          "5-9": 37,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 3,
+          "0.95": 4,
+          "1": 19
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1648,
+          "1-4": 167,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 4
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 903,
+          "1-4": 785,
+          "10-19": 6,
+          "20-49": 1,
+          "5-9": 120,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 3,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 23
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1810,
+          "1-4": 5,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 3
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 903,
+          "1-4": 786,
+          "10-19": 5,
+          "20-49": 1,
+          "5-9": 120,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 3,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 22
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 506
+  },
+  "negation.sentential_negation": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 184.84997192588435,
+        "positive_units": 637,
+        "top_10_share": 0.1691348402182385,
+        "top_1_percent_share": 0.13795791114575215,
+        "top_1_share": 0.03117692907248636
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 211.17241821680565,
+        "positive_units": 572,
+        "top_10_share": 0.1449727201870616,
+        "top_1_percent_share": 0.1122369446609509,
+        "top_1_share": 0.029618082618862042
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 79.15131316322281,
+        "positive_units": 2130,
+        "top_10_share": 0.2705377763114484,
+        "top_1_percent_share": 0.36236665566919607,
+        "top_1_share": 0.07104365995820962
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 605.8002637652489,
+        "positive_units": 1538,
+        "top_10_share": 0.06565489937314417,
+        "top_1_percent_share": 0.09039920818211811,
+        "top_1_share": 0.013196964698119432
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 158.23185840707964,
+        "positive_units": 212,
+        "top_10_share": 0.13712374581939799,
+        "top_1_percent_share": 0.05351170568561873,
+        "top_1_share": 0.020066889632107024
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 277,
+          "1-4": 1086,
+          "10-19": 131,
+          "20-49": 31,
+          "5-9": 289,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 2,
+          "0.75": 4,
+          "0.9": 9,
+          "0.95": 12,
+          "1": 82
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1243,
+          "1-4": 523,
+          "10-19": 7,
+          "20-49": 4,
+          "5-9": 38,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 3,
+          "1": 38
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 277,
+          "1-4": 947,
+          "10-19": 199,
+          "20-49": 51,
+          "5-9": 335,
+          "50+": 6
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 2,
+          "0.5": 3,
+          "0.75": 6,
+          "0.9": 12,
+          "0.95": 17,
+          "1": 120
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1603,
+          "1-4": 209,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 3,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 6
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 284,
+          "1-4": 954,
+          "10-19": 193,
+          "20-49": 46,
+          "5-9": 332,
+          "50+": 6
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 3,
+          "0.75": 6,
+          "0.9": 11,
+          "0.95": 16,
+          "1": 118
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1110
+  },
+  "noun_phrase.attributive_adjective": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 50.62809542432538,
+        "positive_units": 463,
+        "top_10_share": 0.34741523068371316,
+        "top_1_percent_share": 0.245136186770428,
+        "top_1_share": 0.08504724847137299
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 651.05632669483,
+        "positive_units": 1013,
+        "top_10_share": 0.05058365758754864,
+        "top_1_percent_share": 0.05391884380211229,
+        "top_1_share": 0.009449694274596998
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 37.581018797633234,
+        "positive_units": 1608,
+        "top_10_share": 0.446388903938885,
+        "top_1_percent_share": 0.5624966137508804,
+        "top_1_share": 0.07894023947553773
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1364.2532147934562,
+        "positive_units": 1814,
+        "top_10_share": 0.026548193097469794,
+        "top_1_percent_share": 0.04307308880099691,
+        "top_1_share": 0.004496938830795904
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 280.7567954220315,
+        "positive_units": 359,
+        "top_10_share": 0.08803611738148984,
+        "top_1_percent_share": 0.045146726862302484,
+        "top_1_share": 0.01805869074492099
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 109,
+          "10-19": 614,
+          "20-49": 84,
+          "5-9": 1005,
+          "50+": 2
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 7,
+          "0.5": 8,
+          "0.75": 11,
+          "0.9": 15,
+          "0.95": 19,
+          "1": 75
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 802,
+          "1-4": 973,
+          "10-19": 2,
+          "20-49": 0,
+          "5-9": 38,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 4,
+          "1": 17
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 96,
+          "10-19": 636,
+          "20-49": 107,
+          "5-9": 973,
+          "50+": 2
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 7,
+          "0.5": 9,
+          "0.75": 12,
+          "0.9": 16,
+          "0.95": 21,
+          "1": 83
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1456,
+          "1-4": 358,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 1,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 8
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 103,
+          "10-19": 595,
+          "20-49": 99,
+          "5-9": 1015,
+          "50+": 2
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 7,
+          "0.5": 8,
+          "0.75": 11,
+          "0.9": 16,
+          "0.95": 20,
+          "1": 79
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1810
+  },
+  "noun_phrase.comparison_degree": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 22.252747252747252,
+        "positive_units": 32,
+        "top_10_share": 0.5111111111111111,
+        "top_1_percent_share": 0.13333333333333333,
+        "top_1_share": 0.13333333333333333
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 32.142857142857146,
+        "positive_units": 37,
+        "top_10_share": 0.4,
+        "top_1_percent_share": 0.06666666666666667,
+        "top_1_share": 0.06666666666666667
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 43.12452211906062,
+        "positive_units": 130,
+        "top_10_share": 0.37722419928825623,
+        "top_1_percent_share": 0.14590747330960854,
+        "top_1_share": 0.08540925266903915
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 99.32201257861635,
+        "positive_units": 151,
+        "top_10_share": 0.199288256227758,
+        "top_1_percent_share": 0.05693950177935943,
+        "top_1_share": 0.028469750889679714
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 26.06382978723404,
+        "positive_units": 30,
+        "top_10_share": 0.42857142857142855,
+        "top_1_percent_share": 0.08571428571428572,
+        "top_1_share": 0.08571428571428572
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1664,
+          "1-4": 148,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 3,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 6
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1778,
+          "1-4": 37,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 3
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1664,
+          "1-4": 144,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 7,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 8
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1785,
+          "1-4": 30,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 3
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1678,
+          "1-4": 131,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 6,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 8
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 35
+  },
+  "noun_phrase.gender_number_agreement": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 254.1622195856288,
+        "positive_units": 5250,
+        "top_10_share": 0.12936676583085424,
+        "top_1_percent_share": 0.37459777791269505,
+        "top_1_share": 0.01769170056462874
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1411.2913833008759,
+        "positive_units": 1815,
+        "top_10_share": 0.02030234958411754,
+        "top_1_percent_share": 0.03512840750409811,
+        "top_1_share": 0.003242061805597717
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 1411.2913833008759,
+        "positive_units": 1815,
+        "top_10_share": 0.02030234958411754,
+        "top_1_percent_share": 0.03512840750409811,
+        "top_1_share": 0.003242061805597717
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 2,
+          "10-19": 320,
+          "20-49": 1244,
+          "5-9": 35,
+          "50+": 214
+        },
+        "quantiles_nearest_rank": {
+          "0": 3,
+          "0.25": 21,
+          "0.5": 28,
+          "0.75": 38,
+          "0.9": 53,
+          "0.95": 64,
+          "1": 185
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 2,
+          "10-19": 114,
+          "20-49": 1092,
+          "5-9": 20,
+          "50+": 587
+        },
+        "quantiles_nearest_rank": {
+          "0": 3,
+          "0.25": 29,
+          "0.5": 40,
+          "0.75": 55,
+          "0.9": 77,
+          "0.95": 93,
+          "1": 267
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 2,
+          "10-19": 114,
+          "20-49": 1092,
+          "5-9": 20,
+          "50+": 587
+        },
+        "quantiles_nearest_rank": {
+          "0": 3,
+          "0.25": 29,
+          "0.5": 40,
+          "0.75": 55,
+          "0.9": 77,
+          "0.95": 93,
+          "1": 267
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 0
+  },
+  "noun_phrase.plural_formation": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 197.78732861601816,
+        "positive_units": 1571,
+        "top_10_share": 0.15660569105691058,
+        "top_1_percent_share": 0.21707317073170732,
+        "top_1_share": 0.023170731707317073
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 962.5193844685673,
+        "positive_units": 1720,
+        "top_10_share": 0.03902439024390244,
+        "top_1_percent_share": 0.06056910569105691,
+        "top_1_share": 0.005182926829268293
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 232.25069423238352,
+        "positive_units": 4809,
+        "top_10_share": 0.13224763079401436,
+        "top_1_percent_share": 0.3868507494619731,
+        "top_1_share": 0.017267201127653953
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1427.771312208169,
+        "positive_units": 1815,
+        "top_10_share": 0.01957033363957864,
+        "top_1_percent_share": 0.03362825175881294,
+        "top_1_share": 0.0027436223366097386
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 891.3994834266035,
+        "positive_units": 1313,
+        "top_10_share": 0.03509381514940931,
+        "top_1_percent_share": 0.045170257123002086,
+        "top_1_share": 0.00590687977762335
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 7,
+          "10-19": 295,
+          "20-49": 1266,
+          "5-9": 35,
+          "50+": 212
+        },
+        "quantiles_nearest_rank": {
+          "0": 2,
+          "0.25": 21,
+          "0.5": 28,
+          "0.75": 38,
+          "0.9": 52,
+          "0.95": 62,
+          "1": 158
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 95,
+          "1-4": 906,
+          "10-19": 224,
+          "20-49": 36,
+          "5-9": 553,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 2,
+          "0.5": 4,
+          "0.75": 7,
+          "0.9": 11,
+          "0.95": 15,
+          "1": 51
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 7,
+          "10-19": 96,
+          "20-49": 1139,
+          "5-9": 22,
+          "50+": 551
+        },
+        "quantiles_nearest_rank": {
+          "0": 3,
+          "0.25": 29,
+          "0.5": 38,
+          "0.75": 53,
+          "0.9": 73,
+          "0.95": 88,
+          "1": 218
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 502,
+          "1-4": 1220,
+          "10-19": 3,
+          "20-49": 0,
+          "5-9": 90,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 3,
+          "0.95": 5,
+          "1": 17
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 8,
+          "10-19": 108,
+          "20-49": 1178,
+          "5-9": 21,
+          "50+": 500
+        },
+        "quantiles_nearest_rank": {
+          "0": 3,
+          "0.25": 28,
+          "0.5": 37,
+          "0.75": 51,
+          "0.9": 71,
+          "0.95": 86,
+          "1": 217
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1815
+  },
+  "prepositions.place_time_direction": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 131.77497956568803,
+        "positive_units": 1005,
+        "top_10_share": 0.22611464968152867,
+        "top_1_percent_share": 0.2374059061957151,
+        "top_1_share": 0.03532136653155762
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 602.6528591634674,
+        "positive_units": 1248,
+        "top_10_share": 0.06311522872032427,
+        "top_1_percent_share": 0.07585408222350898,
+        "top_1_share": 0.010712217718587146
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 81.94033831143365,
+        "positive_units": 2916,
+        "top_10_share": 0.2956725644851844,
+        "top_1_percent_share": 0.4440844169686634,
+        "top_1_share": 0.05286719249626945
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1117.3766164920269,
+        "positive_units": 1811,
+        "top_10_share": 0.03397996162865061,
+        "top_1_percent_share": 0.05755702408868045,
+        "top_1_share": 0.004263483265828182
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 208.47272727272727,
+        "positive_units": 319,
+        "top_10_share": 0.11538461538461539,
+        "top_1_percent_share": 0.05311355311355311,
+        "top_1_share": 0.014652014652014652
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 144,
+          "10-19": 631,
+          "20-49": 198,
+          "5-9": 825,
+          "50+": 13
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 6,
+          "0.5": 9,
+          "0.75": 13,
+          "0.9": 21,
+          "0.95": 26,
+          "1": 83
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 567,
+          "1-4": 1061,
+          "10-19": 35,
+          "20-49": 6,
+          "5-9": 146,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 3,
+          "0.9": 5,
+          "0.95": 6,
+          "1": 37
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 125,
+          "10-19": 674,
+          "20-49": 272,
+          "5-9": 718,
+          "50+": 22
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 7,
+          "0.5": 10,
+          "0.75": 15,
+          "0.9": 24,
+          "0.95": 32,
+          "1": 100
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1496,
+          "1-4": 304,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 15,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 2,
+          "1": 8
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 129,
+          "10-19": 676,
+          "20-49": 258,
+          "5-9": 729,
+          "50+": 19
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 7,
+          "0.5": 10,
+          "0.75": 15,
+          "0.9": 23,
+          "0.95": 30,
+          "1": 99
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1799
+  },
+  "prepositions.preposition_article_contraction": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 13.664966724088785,
+        "positive_units": 410,
+        "top_10_share": 0.6373737373737374,
+        "top_1_percent_share": 0.5198653198653199,
+        "top_1_share": 0.19528619528619529
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 733.6077844311377,
+        "positive_units": 1236,
+        "top_10_share": 0.04579124579124579,
+        "top_1_percent_share": 0.056228956228956226,
+        "top_1_share": 0.006060606060606061
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 733.6077844311377,
+        "positive_units": 1236,
+        "top_10_share": 0.04579124579124579,
+        "top_1_percent_share": 0.056228956228956226,
+        "top_1_share": 0.006060606060606061
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 579,
+          "1-4": 1142,
+          "10-19": 10,
+          "20-49": 0,
+          "5-9": 84,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 3,
+          "0.95": 5,
+          "1": 17
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 579,
+          "1-4": 1104,
+          "10-19": 18,
+          "20-49": 0,
+          "5-9": 114,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 18
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 579,
+          "1-4": 1104,
+          "10-19": 18,
+          "20-49": 0,
+          "5-9": 114,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 18
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 0
+  },
+  "prepositions.verb_governed": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 39.04875670404681,
+        "positive_units": 126,
+        "top_10_share": 0.36395759717314485,
+        "top_1_percent_share": 0.1519434628975265,
+        "top_1_share": 0.1166077738515901
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 158.5920792079208,
+        "positive_units": 206,
+        "top_10_share": 0.1413427561837456,
+        "top_1_percent_share": 0.053003533568904596,
+        "top_1_share": 0.0176678445229682
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 19.710289513324238,
+        "positive_units": 546,
+        "top_10_share": 0.4942008486562942,
+        "top_1_percent_share": 0.4065063649222065,
+        "top_1_share": 0.19123055162659122
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 623.7820096840213,
+        "positive_units": 1292,
+        "top_10_share": 0.06025459688826026,
+        "top_1_percent_share": 0.07213578500707214,
+        "top_1_share": 0.013578500707213578
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 294.26070038910507,
+        "positive_units": 402,
+        "top_10_share": 0.0890909090909091,
+        "top_1_percent_share": 0.05272727272727273,
+        "top_1_share": 0.012727272727272728
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 523,
+          "1-4": 1164,
+          "10-19": 21,
+          "20-49": 3,
+          "5-9": 104,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 6,
+          "1": 39
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1609,
+          "1-4": 203,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 3,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 1,
+          "1": 5
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 523,
+          "1-4": 1105,
+          "10-19": 31,
+          "20-49": 5,
+          "5-9": 151,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 3,
+          "0.9": 5,
+          "0.95": 6,
+          "1": 48
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1413,
+          "1-4": 397,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 5,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 2,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 604,
+          "1-4": 1067,
+          "10-19": 19,
+          "20-49": 3,
+          "5-9": 122,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 45
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 553
+  },
+  "pronouns.formal_informal_address": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 135.32270497356643,
+        "positive_units": 3573,
+        "top_10_share": 0.20605977138135242,
+        "top_1_percent_share": 0.4115686544553092,
+        "top_1_share": 0.03550475141165129
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1201.9571826819347,
+        "positive_units": 1814,
+        "top_10_share": 0.028453381076986643,
+        "top_1_percent_share": 0.047734471835835283,
+        "top_1_share": 0.0048753615204517285
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 1201.9571826819347,
+        "positive_units": 1814,
+        "top_10_share": 0.028453381076986643,
+        "top_1_percent_share": 0.047734471835835283,
+        "top_1_share": 0.0048753615204517285
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 52,
+          "10-19": 880,
+          "20-49": 429,
+          "5-9": 418,
+          "50+": 35
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 9,
+          "0.5": 13,
+          "0.75": 20,
+          "0.9": 29,
+          "0.95": 37,
+          "1": 132
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 38,
+          "10-19": 788,
+          "20-49": 588,
+          "5-9": 311,
+          "50+": 89
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 11,
+          "0.5": 16,
+          "0.75": 25,
+          "0.9": 36,
+          "0.95": 49,
+          "1": 177
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 38,
+          "10-19": 788,
+          "20-49": 588,
+          "5-9": 311,
+          "50+": 89
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 11,
+          "0.5": 16,
+          "0.75": 25,
+          "0.9": 36,
+          "0.95": 49,
+          "1": 177
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 0
+  },
+  "pronouns.object_pronouns": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 46.800437009218165,
+        "positive_units": 579,
+        "top_10_share": 0.33460656990068754,
+        "top_1_percent_share": 0.27883880825057294,
+        "top_1_share": 0.09090909090909091
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 484.6502616320181,
+        "positive_units": 951,
+        "top_10_share": 0.06990068754774637,
+        "top_1_percent_share": 0.06990068754774637,
+        "top_1_share": 0.01145912910618793
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 86.41547326608875,
+        "positive_units": 2206,
+        "top_10_share": 0.2865244056120306,
+        "top_1_percent_share": 0.4215323867932454,
+        "top_1_share": 0.0391918003864572
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1156.290318368413,
+        "positive_units": 1811,
+        "top_10_share": 0.033142905149962196,
+        "top_1_percent_share": 0.05452406956229522,
+        "top_1_share": 0.006678988490296564
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 989.094696969697,
+        "positive_units": 1498,
+        "top_10_share": 0.028864970645792562,
+        "top_1_percent_share": 0.0410958904109589,
+        "top_1_share": 0.0031800391389432484
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 217,
+          "10-19": 568,
+          "20-49": 146,
+          "5-9": 873,
+          "50+": 7
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 6,
+          "0.5": 8,
+          "0.75": 12,
+          "0.9": 18,
+          "0.95": 24,
+          "1": 112
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 864,
+          "1-4": 823,
+          "10-19": 25,
+          "20-49": 2,
+          "5-9": 101,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 6,
+          "1": 30
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 4,
+          "1-4": 78,
+          "10-19": 785,
+          "20-49": 250,
+          "5-9": 678,
+          "50+": 20
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 8,
+          "0.5": 10,
+          "0.75": 15,
+          "0.9": 23,
+          "0.95": 31,
+          "1": 159
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 317,
+          "1-4": 1278,
+          "10-19": 16,
+          "20-49": 0,
+          "5-9": 204,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 2,
+          "0.75": 3,
+          "0.9": 5,
+          "0.95": 6,
+          "1": 13
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 7,
+          "1-4": 224,
+          "10-19": 575,
+          "20-49": 174,
+          "5-9": 818,
+          "50+": 17
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 6,
+          "0.5": 8,
+          "0.75": 13,
+          "0.9": 20,
+          "0.95": 26,
+          "1": 152
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1788
+  },
+  "pronouns.reflexive_constructions": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 6.368421052631579,
+        "positive_units": 8,
+        "top_10_share": 1.0,
+        "top_1_percent_share": 0.2727272727272727,
+        "top_1_share": 0.2727272727272727
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 2.2830188679245285,
+        "positive_units": 5,
+        "top_10_share": 1.0,
+        "top_1_percent_share": 0.6363636363636364,
+        "top_1_share": 0.6363636363636364
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 11.251306669940206,
+        "positive_units": 418,
+        "top_10_share": 0.634888844382135,
+        "top_1_percent_share": 0.5127178049268977,
+        "top_1_share": 0.25816142599639497
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 863.0794183832439,
+        "positive_units": 1700,
+        "top_10_share": 0.04406168636090527,
+        "top_1_percent_share": 0.06649309032645705,
+        "top_1_share": 0.007610654916883637
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 465.15486725663715,
+        "positive_units": 795,
+        "top_10_share": 0.06551724137931035,
+        "top_1_percent_share": 0.05448275862068966,
+        "top_1_share": 0.00896551724137931
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 115,
+          "1-4": 1468,
+          "10-19": 54,
+          "20-49": 3,
+          "5-9": 175,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 2,
+          "0.75": 3,
+          "0.9": 5,
+          "0.95": 7,
+          "1": 36
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1810,
+          "1-4": 4,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 1,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 115,
+          "1-4": 1454,
+          "10-19": 58,
+          "20-49": 5,
+          "5-9": 183,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 2,
+          "0.75": 3,
+          "0.9": 5,
+          "0.95": 8,
+          "1": 38
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1020,
+          "1-4": 748,
+          "10-19": 4,
+          "20-49": 0,
+          "5-9": 43,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 3,
+          "1": 13
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 195,
+          "1-4": 1508,
+          "10-19": 23,
+          "20-49": 1,
+          "5-9": 88,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 30
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 821
+  },
+  "pronouns.subject_pronouns": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 255.9080059511842,
+        "positive_units": 1723,
+        "top_10_share": 0.14571884417656444,
+        "top_1_percent_share": 0.191100868640312,
+        "top_1_share": 0.02588193582698103
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 736.1684441873915,
+        "positive_units": 1518,
+        "top_10_share": 0.05300478638539266,
+        "top_1_percent_share": 0.07605034568338948,
+        "top_1_share": 0.008331856053891154
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 494.57341951734765,
+        "positive_units": 9738,
+        "top_10_share": 0.06782651677127158,
+        "top_1_percent_share": 0.3728533002276019,
+        "top_1_share": 0.008374140745338758
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1396.17434127326,
+        "positive_units": 1815,
+        "top_10_share": 0.021064671126744372,
+        "top_1_percent_share": 0.03622088879692852,
+        "top_1_share": 0.0036554245120353126
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 448.878125,
+        "positive_units": 574,
+        "top_10_share": 0.05804749340369393,
+        "top_1_percent_share": 0.040897097625329816,
+        "top_1_share": 0.010554089709762533
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 45,
+          "20-49": 891,
+          "5-9": 2,
+          "50+": 877
+        },
+        "quantiles_nearest_rank": {
+          "0": 5,
+          "0.25": 38,
+          "0.5": 49,
+          "0.75": 66,
+          "0.9": 93,
+          "0.95": 112,
+          "1": 301
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 297,
+          "1-4": 1131,
+          "10-19": 73,
+          "20-49": 18,
+          "5-9": 296,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 2,
+          "0.75": 4,
+          "0.9": 7,
+          "0.95": 10,
+          "1": 47
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 9,
+          "20-49": 192,
+          "5-9": 1,
+          "50+": 1613
+        },
+        "quantiles_nearest_rank": {
+          "0": 8,
+          "0.25": 63,
+          "0.5": 82,
+          "0.75": 113,
+          "0.9": 161,
+          "0.95": 201,
+          "1": 636
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1241,
+          "1-4": 570,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 4,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 1,
+          "0.95": 2,
+          "1": 8
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 10,
+          "20-49": 192,
+          "5-9": 1,
+          "50+": 1612
+        },
+        "quantiles_nearest_rank": {
+          "0": 8,
+          "0.25": 63,
+          "0.5": 82,
+          "0.75": 113,
+          "0.9": 161,
+          "0.95": 200,
+          "1": 636
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1815
+  },
+  "questions.wh_questions": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 47.166634883334666,
+        "positive_units": 421,
+        "top_10_share": 0.38967136150234744,
+        "top_1_percent_share": 0.24738172625496568,
+        "top_1_share": 0.06572769953051644
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 754.1419297727944,
+        "positive_units": 1187,
+        "top_10_share": 0.03972553268327916,
+        "top_1_percent_share": 0.04622607439508848,
+        "top_1_share": 0.0061394005055976884
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 51.12619609117384,
+        "positive_units": 1725,
+        "top_10_share": 0.39396007507251324,
+        "top_1_percent_share": 0.5097082409145197,
+        "top_1_share": 0.05326736051868282
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1476.7825606209901,
+        "positive_units": 1814,
+        "top_10_share": 0.019587101177273504,
+        "top_1_percent_share": 0.034328612864698856,
+        "top_1_share": 0.0022862992663368028
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 76.73684210526316,
+        "positive_units": 91,
+        "top_10_share": 0.2222222222222222,
+        "top_1_percent_share": 0.037037037037037035,
+        "top_1_share": 0.037037037037037035
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 41,
+          "10-19": 1092,
+          "20-49": 219,
+          "5-9": 460,
+          "50+": 2
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 9,
+          "0.5": 11,
+          "0.75": 15,
+          "0.9": 21,
+          "0.95": 26,
+          "1": 53
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 628,
+          "1-4": 1068,
+          "10-19": 8,
+          "20-49": 0,
+          "5-9": 111,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 5,
+          "1": 17
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 24,
+          "10-19": 1204,
+          "20-49": 398,
+          "5-9": 177,
+          "50+": 11
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 11,
+          "0.5": 14,
+          "0.75": 19,
+          "0.9": 25,
+          "0.95": 31,
+          "1": 67
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1724,
+          "1-4": 91,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 4
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1,
+          "1-4": 24,
+          "10-19": 1203,
+          "20-49": 398,
+          "5-9": 179,
+          "50+": 10
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 11,
+          "0.5": 14,
+          "0.75": 19,
+          "0.9": 25,
+          "0.95": 31,
+          "1": 66
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1806
+  },
+  "questions.yes_no_questions": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 41.51678803972661,
+        "positive_units": 602,
+        "top_10_share": 0.37438423645320196,
+        "top_1_percent_share": 0.3136288998357964,
+        "top_1_share": 0.11083743842364532
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 820.6340503995083,
+        "positive_units": 1351,
+        "top_10_share": 0.039135194307608104,
+        "top_1_percent_share": 0.052271483305966066,
+        "top_1_share": 0.005199781061850027
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 103.55192231236444,
+        "positive_units": 1619,
+        "top_10_share": 0.2444921037239228,
+        "top_1_percent_share": 0.3238448040553714,
+        "top_1_share": 0.042503411971144475
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 989.883200692367,
+        "positive_units": 1772,
+        "top_10_share": 0.03762916747904075,
+        "top_1_percent_share": 0.06005069214271788,
+        "top_1_share": 0.008188730746734256
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 467.91373439273553,
+        "positive_units": 636,
+        "top_10_share": 0.05837004405286344,
+        "top_1_percent_share": 0.042951541850220265,
+        "top_1_share": 0.007709251101321586
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 43,
+          "1-4": 983,
+          "10-19": 168,
+          "20-49": 26,
+          "5-9": 594,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 3,
+          "0.5": 4,
+          "0.75": 6,
+          "0.9": 10,
+          "0.95": 13,
+          "1": 69
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 464,
+          "1-4": 1163,
+          "10-19": 23,
+          "20-49": 0,
+          "5-9": 165,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 3,
+          "0.9": 5,
+          "0.95": 6,
+          "1": 19
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 43,
+          "1-4": 927,
+          "10-19": 193,
+          "20-49": 44,
+          "5-9": 607,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 3,
+          "0.5": 4,
+          "0.75": 7,
+          "0.9": 11,
+          "0.95": 15,
+          "1": 84
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1179,
+          "1-4": 627,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 9,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 1,
+          "0.95": 2,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 60,
+          "1-4": 1008,
+          "10-19": 169,
+          "20-49": 37,
+          "5-9": 540,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 2,
+          "0.5": 4,
+          "0.75": 6,
+          "0.9": 10,
+          "0.95": 14,
+          "1": 81
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1611
+  },
+  "tense_aspect.future_reference": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 49.0,
+        "positive_units": 59,
+        "top_10_share": 0.3,
+        "top_1_percent_share": 0.05714285714285714,
+        "top_1_share": 0.05714285714285714
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 13.315217391304348,
+        "positive_units": 23,
+        "top_10_share": 0.7285714285714285,
+        "top_1_percent_share": 0.18571428571428572,
+        "top_1_share": 0.18571428571428572
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 117.73086248701074,
+        "positive_units": 300,
+        "top_10_share": 0.2058319039451115,
+        "top_1_percent_share": 0.07375643224699828,
+        "top_1_share": 0.0274442538593482
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 15.277970063379332,
+        "positive_units": 35,
+        "top_10_share": 0.6500857632933105,
+        "top_1_percent_share": 0.1680960548885077,
+        "top_1_share": 0.1680960548885077
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 17.485549132947977,
+        "positive_units": 26,
+        "top_10_share": 0.6727272727272727,
+        "top_1_percent_share": 0.10909090909090909,
+        "top_1_share": 0.10909090909090909
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1780,
+          "1-4": 17,
+          "10-19": 11,
+          "20-49": 2,
+          "5-9": 5,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 27
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1792,
+          "1-4": 19,
+          "10-19": 1,
+          "20-49": 0,
+          "5-9": 3,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 13
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1780,
+          "1-4": 14,
+          "10-19": 2,
+          "20-49": 14,
+          "5-9": 4,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 98
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1789,
+          "1-4": 23,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 3,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 6
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1782,
+          "1-4": 12,
+          "10-19": 3,
+          "20-49": 13,
+          "5-9": 4,
+          "50+": 1
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 92
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 23
+  },
+  "tense_aspect.past_imperfective": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 10.882845188284518,
+        "positive_units": 25,
+        "top_10_share": 0.7058823529411765,
+        "top_1_percent_share": 0.23529411764705882,
+        "top_1_share": 0.23529411764705882
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 34.68,
+        "positive_units": 43,
+        "top_10_share": 0.35294117647058826,
+        "top_1_percent_share": 0.0784313725490196,
+        "top_1_share": 0.0784313725490196
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 25.575447570332482,
+        "positive_units": 176,
+        "top_10_share": 0.46166666666666667,
+        "top_1_percent_share": 0.20833333333333334,
+        "top_1_share": 0.15
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 96.82625067240451,
+        "positive_units": 203,
+        "top_10_share": 0.20333333333333334,
+        "top_1_percent_share": 0.08666666666666667,
+        "top_1_share": 0.041666666666666664
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 54.91559633027523,
+        "positive_units": 91,
+        "top_10_share": 0.3179190751445087,
+        "top_1_percent_share": 0.057803468208092484,
+        "top_1_share": 0.057803468208092484
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1612,
+          "1-4": 175,
+          "10-19": 2,
+          "20-49": 1,
+          "5-9": 25,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 2,
+          "1": 21
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1772,
+          "1-4": 43,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 4
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1612,
+          "1-4": 159,
+          "10-19": 6,
+          "20-49": 1,
+          "5-9": 37,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 2,
+          "1": 25
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1724,
+          "1-4": 85,
+          "10-19": 1,
+          "20-49": 0,
+          "5-9": 5,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 10
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1636,
+          "1-4": 157,
+          "10-19": 1,
+          "20-49": 0,
+          "5-9": 21,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 1,
+          "1": 19
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 77
+  },
+  "tense_aspect.past_simple": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 140.68658178256612,
+        "positive_units": 393,
+        "top_10_share": 0.17678100263852242,
+        "top_1_percent_share": 0.0853122251539138,
+        "top_1_share": 0.022867194371152155
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 137.8659485976325,
+        "positive_units": 226,
+        "top_10_share": 0.14072119613016712,
+        "top_1_percent_share": 0.05013192612137203,
+        "top_1_share": 0.019349164467897976
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 205.6991212129759,
+        "positive_units": 1203,
+        "top_10_share": 0.1245626312106368,
+        "top_1_percent_share": 0.156333100069979,
+        "top_1_share": 0.015115465360391883
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 165.1522087249082,
+        "positive_units": 261,
+        "top_10_share": 0.11224632610216935,
+        "top_1_percent_share": 0.04282715185444367,
+        "top_1_share": 0.02099370188943317
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 21.355555555555554,
+        "positive_units": 25,
+        "top_10_share": 0.5161290322580645,
+        "top_1_percent_share": 0.0967741935483871,
+        "top_1_share": 0.0967741935483871
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1554,
+          "1-4": 76,
+          "10-19": 129,
+          "20-49": 28,
+          "5-9": 26,
+          "50+": 2
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 5,
+          "0.95": 13,
+          "1": 51
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1589,
+          "1-4": 127,
+          "10-19": 31,
+          "20-49": 1,
+          "5-9": 67,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 1,
+          "0.95": 5,
+          "1": 22
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1554,
+          "1-4": 52,
+          "10-19": 23,
+          "20-49": 133,
+          "5-9": 28,
+          "50+": 25
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 9,
+          "0.95": 36,
+          "1": 150
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1790,
+          "1-4": 25,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 3
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1554,
+          "1-4": 52,
+          "10-19": 23,
+          "20-49": 133,
+          "5-9": 28,
+          "50+": 25
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 9,
+          "0.95": 36,
+          "1": 150
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 235
+  },
+  "tense_aspect.present_perfect": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 41.0873786407767,
+        "positive_units": 64,
+        "top_10_share": 0.358695652173913,
+        "top_1_percent_share": 0.07608695652173914,
+        "top_1_share": 0.07608695652173914
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 28.789115646258505,
+        "positive_units": 45,
+        "top_10_share": 0.4782608695652174,
+        "top_1_percent_share": 0.08695652173913043,
+        "top_1_share": 0.08695652173913043
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 90.30739665856146,
+        "positive_units": 320,
+        "top_10_share": 0.24044734389561975,
+        "top_1_percent_share": 0.10624417520969245,
+        "top_1_share": 0.028890959925442685
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 57.40857641485914,
+        "positive_units": 74,
+        "top_10_share": 0.2637465051258155,
+        "top_1_percent_share": 0.04007455731593663,
+        "top_1_share": 0.04007455731593663
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 46.912152269399705,
+        "positive_units": 62,
+        "top_10_share": 0.3240223463687151,
+        "top_1_percent_share": 0.03910614525139665,
+        "top_1_share": 0.03910614525139665
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 1741,
+          "1-4": 17,
+          "10-19": 4,
+          "20-49": 0,
+          "5-9": 53,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 17
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1770,
+          "1-4": 41,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 4,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 8
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 1741,
+          "1-4": 9,
+          "10-19": 43,
+          "20-49": 16,
+          "5-9": 6,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 43
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 1753,
+          "1-4": 51,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 11,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 7
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1742,
+          "1-4": 10,
+          "10-19": 46,
+          "20-49": 6,
+          "5-9": 11,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 40
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 66
+  },
+  "tense_aspect.present_progressive": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 19.692141877327064,
+        "positive_units": 239,
+        "top_10_share": 0.47634069400630913,
+        "top_1_percent_share": 0.3038906414300736,
+        "top_1_share": 0.19453207150368035
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 428.4230222643297,
+        "positive_units": 615,
+        "top_10_share": 0.060988433228180865,
+        "top_1_percent_share": 0.0452155625657203,
+        "top_1_share": 0.00946372239747634
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 26.723653514234595,
+        "positive_units": 954,
+        "top_10_share": 0.39202471215950574,
+        "top_1_percent_share": 0.39202471215950574,
+        "top_1_share": 0.16554338668913227
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1034.8652221814175,
+        "positive_units": 1784,
+        "top_10_share": 0.03173265936534681,
+        "top_1_percent_share": 0.05167087896658242,
+        "top_1_share": 0.0037910699241786015
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 570.5970361926475,
+        "positive_units": 835,
+        "top_10_share": 0.053003533568904596,
+        "top_1_percent_share": 0.04876325088339223,
+        "top_1_share": 0.0077738515901060075
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 31,
+          "1-4": 1300,
+          "10-19": 53,
+          "20-49": 3,
+          "5-9": 428,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 3,
+          "0.75": 5,
+          "0.9": 7,
+          "0.95": 8,
+          "1": 22
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1200,
+          "1-4": 598,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 17,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 2,
+          "1": 9
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 31,
+          "1-4": 1197,
+          "10-19": 99,
+          "20-49": 7,
+          "5-9": 481,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 3,
+          "0.75": 5,
+          "0.9": 8,
+          "0.95": 10,
+          "1": 27
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 980,
+          "1-4": 809,
+          "10-19": 1,
+          "20-49": 0,
+          "5-9": 25,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": 2,
+          "0.95": 3,
+          "1": 11
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 79,
+          "1-4": 1310,
+          "10-19": 59,
+          "20-49": 3,
+          "5-9": 364,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 1,
+          "0.5": 2,
+          "0.75": 4,
+          "0.9": 6,
+          "0.95": 8,
+          "1": 24
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1194
+  },
+  "tense_aspect.present_simple": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 494.69010308965835,
+        "positive_units": 6446,
+        "top_10_share": 0.09771749917300694,
+        "top_1_percent_share": 0.2622560370492888,
+        "top_1_share": 0.020410188554416144
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 1084.5065057129702,
+        "positive_units": 1808,
+        "top_10_share": 0.03271584518690043,
+        "top_1_percent_share": 0.054283824015878265,
+        "top_1_share": 0.0051935163744624546
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 970.1428060251526,
+        "positive_units": 21060,
+        "top_10_share": 0.0396536750441724,
+        "top_1_percent_share": 0.3929463908400909,
+        "top_1_share": 0.004848150083020827
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1410.0586995576205,
+        "positive_units": 1815,
+        "top_10_share": 0.020663700765654998,
+        "top_1_percent_share": 0.035337923048511445,
+        "top_1_share": 0.002854984743467309
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 589.8096871846619,
+        "positive_units": 1099,
+        "top_10_share": 0.05369807497467072,
+        "top_1_percent_share": 0.058088483620398514,
+        "top_1_share": 0.0060790273556231
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 8,
+          "20-49": 297,
+          "5-9": 1,
+          "50+": 1509
+        },
+        "quantiles_nearest_rank": {
+          "0": 5,
+          "0.25": 54,
+          "0.5": 70,
+          "0.75": 97,
+          "0.9": 133,
+          "0.95": 158,
+          "1": 392
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 7,
+          "1-4": 147,
+          "10-19": 711,
+          "20-49": 460,
+          "5-9": 436,
+          "50+": 54
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 8,
+          "0.5": 13,
+          "0.75": 21,
+          "0.9": 33,
+          "0.95": 42,
+          "1": 157
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 32,
+          "5-9": 1,
+          "50+": 1782
+        },
+        "quantiles_nearest_rank": {
+          "0": 7,
+          "0.25": 107,
+          "0.5": 141,
+          "0.75": 200,
+          "0.9": 282,
+          "0.95": 347,
+          "1": 858
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 716,
+          "1-4": 920,
+          "10-19": 30,
+          "20-49": 0,
+          "5-9": 149,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": 4,
+          "0.95": 6,
+          "1": 18
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 32,
+          "5-9": 1,
+          "50+": 1782
+        },
+        "quantiles_nearest_rank": {
+          "0": 7,
+          "0.25": 106,
+          "0.5": 140,
+          "0.75": 198,
+          "0.9": 279,
+          "0.95": 341,
+          "1": 841
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1815
+  },
+  "verb_forms.copula_selection": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": null,
+        "positive_units": 0,
+        "top_10_share": null,
+        "top_1_percent_share": null,
+        "top_1_share": null
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 530.739925816286,
+        "positive_units": 10382,
+        "top_10_share": 0.0697894715165327,
+        "top_1_percent_share": 0.3673986312559634,
+        "top_1_share": 0.009417837604080147
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1401.67022292635,
+        "positive_units": 1815,
+        "top_10_share": 0.020640989559379742,
+        "top_1_percent_share": 0.03585917175197864,
+        "top_1_share": 0.002738860935880451
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 1401.67022292635,
+        "positive_units": 1815,
+        "top_10_share": 0.020640989559379742,
+        "top_1_percent_share": 0.03585917175197864,
+        "top_1_share": 0.002738860935880451
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 1,
+          "10-19": 67,
+          "20-49": 1185,
+          "5-9": 4,
+          "50+": 558
+        },
+        "quantiles_nearest_rank": {
+          "0": 4,
+          "0.25": 30,
+          "0.5": 39,
+          "0.75": 54,
+          "0.9": 76,
+          "0.95": 92,
+          "1": 219
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 12,
+          "20-49": 383,
+          "5-9": 1,
+          "50+": 1419
+        },
+        "quantiles_nearest_rank": {
+          "0": 5,
+          "0.25": 52,
+          "0.5": 70,
+          "0.75": 97,
+          "0.9": 137,
+          "0.95": 164,
+          "1": 399
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 12,
+          "20-49": 383,
+          "5-9": 1,
+          "50+": 1419
+        },
+        "quantiles_nearest_rank": {
+          "0": 5,
+          "0.25": 52,
+          "0.5": 70,
+          "0.75": 97,
+          "0.9": 137,
+          "0.95": 164,
+          "1": 399
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 1815,
+          "1-4": 0,
+          "10-19": 0,
+          "20-49": 0,
+          "5-9": 0,
+          "50+": 0
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 0,
+          "0.5": 0,
+          "0.75": 0,
+          "0.9": 0,
+          "0.95": 0,
+          "1": 0
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 0
+  },
+  "verb_forms.person_number_agreement": {
+    "concentration": {
+      "errors_by_pattern": {
+        "effective_units_inverse_simpson": 321.5474523857776,
+        "positive_units": 4924,
+        "top_10_share": 0.13051137986858394,
+        "top_1_percent_share": 0.27092657842110274,
+        "top_1_share": 0.029378154461479858
+      },
+      "errors_by_student": {
+        "effective_units_inverse_simpson": 1043.269717826817,
+        "positive_units": 1796,
+        "top_10_share": 0.03375868964860489,
+        "top_1_percent_share": 0.05499476240358061,
+        "top_1_share": 0.004951909341967432
+      },
+      "exposures_by_pattern": {
+        "effective_units_inverse_simpson": 1077.0027218363498,
+        "positive_units": 24951,
+        "top_10_share": 0.03754747660109668,
+        "top_1_percent_share": 0.4043087063581975,
+        "top_1_share": 0.004547142665430793
+      },
+      "exposures_by_student": {
+        "effective_units_inverse_simpson": 1328.4505368612497,
+        "positive_units": 1815,
+        "top_10_share": 0.02451150205510875,
+        "top_1_percent_share": 0.04132375843031512,
+        "top_1_share": 0.004116459283255467
+      },
+      "missing_by_student": {
+        "effective_units_inverse_simpson": 1011.7071743523792,
+        "positive_units": 1812,
+        "top_10_share": 0.0320734994773615,
+        "top_1_percent_share": 0.05603234857237168,
+        "top_1_share": 0.005171370413159487
+      }
+    },
+    "sessions": null,
+    "student_support": {
+      "distinct_observed_days": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 7,
+          "20-49": 277,
+          "5-9": 1,
+          "50+": 1530
+        },
+        "quantiles_nearest_rank": {
+          "0": 7,
+          "0.25": 55,
+          "0.5": 71,
+          "0.75": 99,
+          "0.9": 139,
+          "0.95": 172,
+          "1": 487
+        },
+        "students": 1815
+      },
+      "errors": {
+        "depth_intervals": {
+          "0": 19,
+          "1-4": 317,
+          "10-19": 595,
+          "20-49": 230,
+          "5-9": 633,
+          "50+": 21
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 5,
+          "0.5": 9,
+          "0.75": 15,
+          "0.9": 23,
+          "0.95": 30,
+          "1": 104
+        },
+        "students": 1815
+      },
+      "exposures": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 1,
+          "20-49": 29,
+          "5-9": 0,
+          "50+": 1785
+        },
+        "quantiles_nearest_rank": {
+          "0": 11,
+          "0.25": 110,
+          "0.5": 145,
+          "0.75": 208,
+          "0.9": 304,
+          "0.95": 392,
+          "1": 1319
+        },
+        "students": 1815
+      },
+      "missing": {
+        "depth_intervals": {
+          "0": 3,
+          "1-4": 114,
+          "10-19": 647,
+          "20-49": 527,
+          "5-9": 407,
+          "50+": 117
+        },
+        "quantiles_nearest_rank": {
+          "0": 0,
+          "0.25": 9,
+          "0.5": 15,
+          "0.75": 25,
+          "0.9": 41,
+          "0.95": 55,
+          "1": 188
+        },
+        "students": 1815
+      },
+      "primary": {
+        "depth_intervals": {
+          "0": 0,
+          "1-4": 0,
+          "10-19": 1,
+          "20-49": 38,
+          "5-9": 0,
+          "50+": 1776
+        },
+        "quantiles_nearest_rank": {
+          "0": 10,
+          "0.25": 99,
+          "0.5": 131,
+          "0.75": 185,
+          "0.9": 269,
+          "0.95": 340,
+          "1": 1210
+        },
+        "students": 1815
+      }
+    },
+    "students_with_primary_on_two_or_more_days": 1815
+  }
+}

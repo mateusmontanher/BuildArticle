@@ -1,0 +1,2462 @@
+{
+  "candidates_with_fewer_than_10_error_patterns": [
+    "noun_phrase.gender_number_agreement",
+    "prepositions.preposition_article_contraction",
+    "pronouns.formal_informal_address",
+    "pronouns.reflexive_constructions",
+    "verb_forms.copula_selection"
+  ],
+  "candidates_without_both_classes": [
+    "noun_phrase.gender_number_agreement",
+    "prepositions.preposition_article_contraction",
+    "pronouns.formal_informal_address",
+    "verb_forms.copula_selection"
+  ],
+  "non_candidates_with_both_classes": [
+    "clause_structure.connectors",
+    "clause_structure.existential_constructions",
+    "clause_structure.relative_clauses",
+    "modality_mood.conditional_hypothetical",
+    "modality_mood.modal_verbs",
+    "noun_phrase.comparison_degree",
+    "tense_aspect.future_reference",
+    "tense_aspect.past_imperfective",
+    "tense_aspect.present_perfect"
+  ],
+  "preliminary_training_candidates": 27,
+  "subjects": {
+    "clause_structure.connectors": {
+      "cross_language_limitation": "connectors mostly preserved; boundary with complementizers",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 1154,
+        "correct_patterns": 244,
+        "error_events": 166,
+        "error_patterns": 85,
+        "students_error": 121,
+        "students_with_primary_on_two_or_more_days": 263
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 1154,
+      "primary_error_events": 166,
+      "slam_candidate_events": 1358,
+      "staple_validated_prompt_keys": 164
+    },
+    "clause_structure.existential_constructions": {
+      "cross_language_limitation": "hay <-> there is/are",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 105,
+        "correct_patterns": 57,
+        "error_events": 40,
+        "error_patterns": 36,
+        "students_error": 32,
+        "students_with_primary_on_two_or_more_days": 21
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 105,
+      "primary_error_events": 40,
+      "slam_candidate_events": 181,
+      "staple_validated_prompt_keys": 138
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "cross_language_limitation": "infinitive complements mostly preserved; periphrases excluded",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 920,
+        "correct_patterns": 205,
+        "error_events": 802,
+        "error_patterns": 278,
+        "students_error": 404,
+        "students_with_primary_on_two_or_more_days": 334
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 920,
+      "primary_error_events": 802,
+      "slam_candidate_events": 2079,
+      "staple_validated_prompt_keys": 366
+    },
+    "clause_structure.passive_voice": {
+      "cross_language_limitation": "se-passive usually rendered active in en",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "slam_candidate_events": 0,
+      "staple_validated_prompt_keys": 70
+    },
+    "clause_structure.relative_clauses": {
+      "cross_language_limitation": "en zero relatives lose the marker",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 2,
+        "correct_patterns": 1,
+        "error_events": 2,
+        "error_patterns": 2,
+        "students_error": 2,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "INSUFFICIENT_SUPPORT",
+        "category": "INSUFFICIENT_SUPPORT",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 2,
+      "primary_error_events": 2,
+      "slam_candidate_events": 4,
+      "staple_validated_prompt_keys": 21
+    },
+    "determiners.articles": {
+      "cross_language_limitation": "es articles often absent in en (generic plurals, zero article)",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 186564,
+        "correct_patterns": 9876,
+        "error_events": 9909,
+        "error_patterns": 3003,
+        "students_error": 1685,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 186564,
+      "primary_error_events": 9909,
+      "slam_candidate_events": 203299,
+      "staple_validated_prompt_keys": 2235
+    },
+    "determiners.demonstratives": {
+      "cross_language_limitation": "three-way vs two-way, same label",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2339,
+        "correct_patterns": 311,
+        "error_events": 393,
+        "error_patterns": 118,
+        "students_error": 256,
+        "students_with_primary_on_two_or_more_days": 535
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 2339,
+      "primary_error_events": 393,
+      "slam_candidate_events": 3405,
+      "staple_validated_prompt_keys": 389
+    },
+    "determiners.possessives": {
+      "cross_language_limitation": "possessive determiners preserved",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 59429,
+        "correct_patterns": 3658,
+        "error_events": 6448,
+        "error_patterns": 1457,
+        "students_error": 1572,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 59429,
+      "primary_error_events": 6448,
+      "slam_candidate_events": 66221,
+      "staple_validated_prompt_keys": 853
+    },
+    "determiners.quantity_expressions": {
+      "cross_language_limitation": "quantifiers preserved",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 6150,
+        "correct_patterns": 268,
+        "error_events": 975,
+        "error_patterns": 190,
+        "students_error": 580,
+        "students_with_primary_on_two_or_more_days": 1360
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 6150,
+      "primary_error_events": 975,
+      "slam_candidate_events": 7498,
+      "staple_validated_prompt_keys": 354
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "cross_language_limitation": "formula identity needs a lexical judgement",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 23811,
+        "correct_patterns": 251,
+        "error_events": 3597,
+        "error_patterns": 228,
+        "students_error": 1459,
+        "students_with_primary_on_two_or_more_days": 1785
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 23811,
+      "primary_error_events": 3597,
+      "slam_candidate_events": 30233,
+      "staple_validated_prompt_keys": 92
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "cross_language_limitation": "numerals, dates and clock times preserved",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 14148,
+        "correct_patterns": 918,
+        "error_events": 1524,
+        "error_patterns": 390,
+        "students_error": 703,
+        "students_with_primary_on_two_or_more_days": 1627
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 14148,
+      "primary_error_events": 1524,
+      "slam_candidate_events": 15821,
+      "staple_validated_prompt_keys": 363
+    },
+    "modality_mood.conditional_hypothetical": {
+      "cross_language_limitation": "conditional form <-> would; podrías vs could asymmetry documented",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 1764,
+        "correct_patterns": 34,
+        "error_events": 405,
+        "error_patterns": 28,
+        "students_error": 343,
+        "students_with_primary_on_two_or_more_days": 539
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 1764,
+      "primary_error_events": 405,
+      "slam_candidate_events": 2190,
+      "staple_validated_prompt_keys": 72
+    },
+    "modality_mood.imperative": {
+      "cross_language_limitation": "command function is preserved",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 14454,
+        "correct_patterns": 360,
+        "error_events": 1743,
+        "error_patterns": 236,
+        "students_error": 965,
+        "students_with_primary_on_two_or_more_days": 1754
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 14454,
+      "primary_error_events": 1743,
+      "slam_candidate_events": 16236,
+      "staple_validated_prompt_keys": 193
+    },
+    "modality_mood.modal_verbs": {
+      "cross_language_limitation": "poder/deber <-> can/must/should; tener que and conditional modals are asymmetric",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2084,
+        "correct_patterns": 431,
+        "error_events": 279,
+        "error_patterns": 147,
+        "students_error": 160,
+        "students_with_primary_on_two_or_more_days": 257
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 2084,
+      "primary_error_events": 279,
+      "slam_candidate_events": 2466,
+      "staple_validated_prompt_keys": 369
+    },
+    "modality_mood.subjunctive": {
+      "cross_language_limitation": "Spanish-only label; English reference has no corresponding category",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 160,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "INSUFFICIENT_SUPPORT",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "slam_candidate_events": 160,
+      "staple_validated_prompt_keys": 0
+    },
+    "negation.negative_polarity_words": {
+      "cross_language_limitation": "nadie/nunca <-> nobody/anybody/never; double negation is es-only",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2561,
+        "correct_patterns": 132,
+        "error_events": 192,
+        "error_patterns": 43,
+        "students_error": 167,
+        "students_with_primary_on_two_or_more_days": 506
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 2561,
+      "primary_error_events": 192,
+      "slam_candidate_events": 2760,
+      "staple_validated_prompt_keys": 113
+    },
+    "negation.sentential_negation": {
+      "cross_language_limitation": "no <-> not/n't",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 7511,
+        "correct_patterns": 1345,
+        "error_events": 1283,
+        "error_patterns": 637,
+        "students_error": 572,
+        "students_with_primary_on_two_or_more_days": 1110
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 7511,
+      "primary_error_events": 1283,
+      "slam_candidate_events": 9093,
+      "staple_validated_prompt_keys": 597
+    },
+    "noun_phrase.attributive_adjective": {
+      "cross_language_limitation": "presence usually preserved; placement difficulty not observable",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 16215,
+        "correct_patterns": 1038,
+        "error_events": 1799,
+        "error_patterns": 463,
+        "students_error": 1013,
+        "students_with_primary_on_two_or_more_days": 1810
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 16215,
+      "primary_error_events": 1799,
+      "slam_candidate_events": 18457,
+      "staple_validated_prompt_keys": 618
+    },
+    "noun_phrase.comparison_degree": {
+      "cross_language_limitation": "más/menos/-ísimo <-> -er/-est/more/most",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 201,
+        "correct_patterns": 69,
+        "error_events": 45,
+        "error_patterns": 32,
+        "students_error": 37,
+        "students_with_primary_on_two_or_more_days": 35
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 201,
+      "primary_error_events": 45,
+      "slam_candidate_events": 281,
+      "staple_validated_prompt_keys": 183
+    },
+    "noun_phrase.gender_number_agreement": {
+      "cross_language_limitation": "Spanish-only concord; en has no gender concord",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 82355,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "slam_candidate_events": 82355,
+      "staple_validated_prompt_keys": 0
+    },
+    "noun_phrase.plural_formation": {
+      "cross_language_limitation": "plural nouns usually preserved (mass-noun exceptions)",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 66739,
+        "correct_patterns": 2933,
+        "error_events": 9840,
+        "error_patterns": 1571,
+        "students_error": 1720,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 66739,
+      "primary_error_events": 9840,
+      "slam_candidate_events": 79457,
+      "staple_validated_prompt_keys": 934
+    },
+    "prepositions.place_time_direction": {
+      "cross_language_limitation": "spatial/temporal prepositions usually preserved (choice differs)",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 19455,
+        "correct_patterns": 1731,
+        "error_events": 3454,
+        "error_patterns": 1005,
+        "students_error": 1248,
+        "students_with_primary_on_two_or_more_days": 1799
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 19455,
+      "primary_error_events": 3454,
+      "slam_candidate_events": 23455,
+      "staple_validated_prompt_keys": 1057
+    },
+    "prepositions.preposition_article_contraction": {
+      "cross_language_limitation": "al/del contraction has no en counterpart",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 2970,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "slam_candidate_events": 2970,
+      "staple_validated_prompt_keys": 0
+    },
+    "prepositions.verb_governed": {
+      "cross_language_limitation": "governed vs spatial preposition needs a lexical judgement",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2702,
+        "correct_patterns": 277,
+        "error_events": 283,
+        "error_patterns": 126,
+        "students_error": 206,
+        "students_with_primary_on_two_or_more_days": 553
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 2702,
+      "primary_error_events": 283,
+      "slam_candidate_events": 3535,
+      "staple_validated_prompt_keys": 315
+    },
+    "pronouns.formal_informal_address": {
+      "cross_language_limitation": "tú/usted collapses into you",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 36305,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "slam_candidate_events": 36305,
+      "staple_validated_prompt_keys": 0
+    },
+    "pronouns.object_pronouns": {
+      "cross_language_limitation": "clitic <-> object pronoun; leísmo/duplication asymmetric",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 17100,
+        "correct_patterns": 939,
+        "error_events": 2618,
+        "error_patterns": 579,
+        "students_error": 951,
+        "students_with_primary_on_two_or_more_days": 1788
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 17100,
+      "primary_error_events": 2618,
+      "slam_candidate_events": 23806,
+      "staple_validated_prompt_keys": 255
+    },
+    "pronouns.reflexive_constructions": {
+      "cross_language_limitation": "many pronominal verbs lose the reflexive in en (me llamo -> my name is)",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 3532,
+        "correct_patterns": 117,
+        "error_events": 11,
+        "error_patterns": 8,
+        "students_error": 5,
+        "students_with_primary_on_two_or_more_days": 821
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 3532,
+      "primary_error_events": 11,
+      "slam_candidate_events": 4993,
+      "staple_validated_prompt_keys": 32
+    },
+    "pronouns.subject_pronouns": {
+      "cross_language_limitation": "en subject pronoun is obligatory; es overt pronoun is marked: presence differs",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 167589,
+        "correct_patterns": 7908,
+        "error_events": 5641,
+        "error_patterns": 1723,
+        "students_error": 1518,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 167589,
+      "primary_error_events": 5641,
+      "slam_candidate_events": 173988,
+      "staple_validated_prompt_keys": 2935
+    },
+    "questions.wh_questions": {
+      "cross_language_limitation": "interrogative word preserved",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 26428,
+        "correct_patterns": 1275,
+        "error_events": 2769,
+        "error_patterns": 421,
+        "students_error": 1187,
+        "students_with_primary_on_two_or_more_days": 1806
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 26428,
+      "primary_error_events": 2769,
+      "slam_candidate_events": 29305,
+      "staple_validated_prompt_keys": 530
+    },
+    "questions.yes_no_questions": {
+      "cross_language_limitation": "en inversion is overt; es marking weak without punctuation",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 5696,
+        "correct_patterns": 775,
+        "error_events": 3654,
+        "error_patterns": 602,
+        "students_error": 1351,
+        "students_with_primary_on_two_or_more_days": 1611
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 5696,
+      "primary_error_events": 3654,
+      "slam_candidate_events": 10258,
+      "staple_validated_prompt_keys": 600
+    },
+    "tense_aspect.future_reference": {
+      "cross_language_limitation": "ir a / futuro <-> will / going to; es present-for-future may be rendered otherwise",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 458,
+        "correct_patterns": 195,
+        "error_events": 70,
+        "error_patterns": 59,
+        "students_error": 23,
+        "students_with_primary_on_two_or_more_days": 23
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 458,
+      "primary_error_events": 70,
+      "slam_candidate_events": 583,
+      "staple_validated_prompt_keys": 306
+    },
+    "tense_aspect.past_imperfective": {
+      "cross_language_limitation": "imperfecto is usually rendered as simple past (distinction lost); assessable only with was/were+V-ing or used to",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 376,
+        "correct_patterns": 52,
+        "error_events": 51,
+        "error_patterns": 25,
+        "students_error": 43,
+        "students_with_primary_on_two_or_more_days": 77
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 376,
+      "primary_error_events": 51,
+      "slam_candidate_events": 600,
+      "staple_validated_prompt_keys": 67
+    },
+    "tense_aspect.past_simple": {
+      "cross_language_limitation": "indefinido <-> simple past, but en simple past also renders imperfecto",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 5977,
+        "correct_patterns": 791,
+        "error_events": 1137,
+        "error_patterns": 393,
+        "students_error": 226,
+        "students_with_primary_on_two_or_more_days": 235
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 5977,
+      "primary_error_events": 1137,
+      "slam_candidate_events": 7145,
+      "staple_validated_prompt_keys": 795
+    },
+    "tense_aspect.present_perfect": {
+      "cross_language_limitation": "haber+participio <-> have+participle (variety differences documented)",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 802,
+        "correct_patterns": 159,
+        "error_events": 92,
+        "error_patterns": 64,
+        "students_error": 45,
+        "students_with_primary_on_two_or_more_days": 66
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 802,
+      "primary_error_events": 92,
+      "slam_candidate_events": 1073,
+      "staple_validated_prompt_keys": 228
+    },
+    "tense_aspect.present_progressive": {
+      "cross_language_limitation": "estar+gerundio <-> be+V-ing",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 4756,
+        "correct_patterns": 381,
+        "error_events": 951,
+        "error_patterns": 239,
+        "students_error": 615,
+        "students_with_primary_on_two_or_more_days": 1194
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 4756,
+      "primary_error_events": 951,
+      "slam_candidate_events": 7122,
+      "staple_validated_prompt_keys": 245
+    },
+    "tense_aspect.present_simple": {
+      "cross_language_limitation": "es present often maps to en present, but also to progressive/future readings",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 267336,
+        "correct_patterns": 13640,
+        "error_events": 30230,
+        "error_patterns": 6446,
+        "students_error": 1808,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 267336,
+      "primary_error_events": 30230,
+      "slam_candidate_events": 300527,
+      "staple_validated_prompt_keys": 2558
+    },
+    "verb_forms.copula_selection": {
+      "cross_language_limitation": "ser/estar contrast collapses into be",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 145681,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "slam_candidate_events": 145681,
+      "staple_validated_prompt_keys": 0
+    },
+    "verb_forms.person_number_agreement": {
+      "cross_language_limitation": "near-universal in es; overt in en only for -s, be, have",
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 263065,
+        "correct_patterns": 12423,
+        "error_events": 21002,
+        "error_patterns": 4924,
+        "students_error": 1796,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 263065,
+      "primary_error_events": 21002,
+      "slam_candidate_events": 320421,
+      "staple_validated_prompt_keys": 2350
+    }
+  },
+  "thresholds_are_descriptive_only": true
+}

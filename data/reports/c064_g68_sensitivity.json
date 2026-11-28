@@ -1,0 +1,2913 @@
+{
+  "by_subject": {
+    "clause_structure.connectors": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.12223858615611193,
+        "denominator_all_candidate_rows": 1358,
+        "error": 166,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 1192
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.12223858615611193,
+        "denominator_all_candidate_rows": 1358,
+        "error": 166,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 1192
+      },
+      "abstain_y_masked": {
+        "correct": 450,
+        "coverage": 0.4536082474226804,
+        "denominator_all_candidate_rows": 1358,
+        "error": 166,
+        "error_prevalence": 0.2694805194805195,
+        "missing_or_outside_projection": 742
+      },
+      "abstain_y_unmasked": {
+        "correct": 450,
+        "coverage": 0.4536082474226804,
+        "denominator_all_candidate_rows": 1358,
+        "error": 166,
+        "error_prevalence": 0.2694805194805195,
+        "missing_or_outside_projection": 742
+      },
+      "hybrid_partial_masked": {
+        "correct": 704,
+        "coverage": 0.6406480117820325,
+        "denominator_all_candidate_rows": 1358,
+        "error": 166,
+        "error_prevalence": 0.19080459770114944,
+        "missing_or_outside_projection": 488
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 1154,
+        "coverage": 0.9720176730486009,
+        "denominator_all_candidate_rows": 1358,
+        "error": 166,
+        "error_prevalence": 0.12575757575757576,
+        "missing_or_outside_projection": 38
+      },
+      "operational_y_masked": {
+        "correct": 704,
+        "coverage": 0.5184094256259205,
+        "denominator_all_candidate_rows": 1358,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 654
+      },
+      "operational_y_unmasked": {
+        "correct": 704,
+        "coverage": 0.5184094256259205,
+        "denominator_all_candidate_rows": 1358,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 654
+      },
+      "primary_y_masked": {
+        "correct": 1154,
+        "coverage": 0.9720176730486009,
+        "denominator_all_candidate_rows": 1358,
+        "error": 166,
+        "error_prevalence": 0.12575757575757576,
+        "missing_or_outside_projection": 38
+      }
+    },
+    "clause_structure.existential_constructions": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.22099447513812154,
+        "denominator_all_candidate_rows": 181,
+        "error": 40,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 141
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.22099447513812154,
+        "denominator_all_candidate_rows": 181,
+        "error": 40,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 141
+      },
+      "abstain_y_masked": {
+        "correct": 31,
+        "coverage": 0.39226519337016574,
+        "denominator_all_candidate_rows": 181,
+        "error": 40,
+        "error_prevalence": 0.5633802816901409,
+        "missing_or_outside_projection": 110
+      },
+      "abstain_y_unmasked": {
+        "correct": 31,
+        "coverage": 0.39226519337016574,
+        "denominator_all_candidate_rows": 181,
+        "error": 40,
+        "error_prevalence": 0.5633802816901409,
+        "missing_or_outside_projection": 110
+      },
+      "hybrid_partial_masked": {
+        "correct": 74,
+        "coverage": 0.6298342541436464,
+        "denominator_all_candidate_rows": 181,
+        "error": 40,
+        "error_prevalence": 0.3508771929824561,
+        "missing_or_outside_projection": 67
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 105,
+        "coverage": 0.8011049723756906,
+        "denominator_all_candidate_rows": 181,
+        "error": 40,
+        "error_prevalence": 0.27586206896551724,
+        "missing_or_outside_projection": 36
+      },
+      "operational_y_masked": {
+        "correct": 74,
+        "coverage": 0.4088397790055249,
+        "denominator_all_candidate_rows": 181,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 107
+      },
+      "operational_y_unmasked": {
+        "correct": 74,
+        "coverage": 0.4088397790055249,
+        "denominator_all_candidate_rows": 181,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 107
+      },
+      "primary_y_masked": {
+        "correct": 105,
+        "coverage": 0.8011049723756906,
+        "denominator_all_candidate_rows": 181,
+        "error": 40,
+        "error_prevalence": 0.27586206896551724,
+        "missing_or_outside_projection": 36
+      }
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.38576238576238575,
+        "denominator_all_candidate_rows": 2079,
+        "error": 802,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 1277
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.38576238576238575,
+        "denominator_all_candidate_rows": 2079,
+        "error": 802,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 1277
+      },
+      "abstain_y_masked": {
+        "correct": 124,
+        "coverage": 0.4454064454064454,
+        "denominator_all_candidate_rows": 2079,
+        "error": 802,
+        "error_prevalence": 0.8660907127429806,
+        "missing_or_outside_projection": 1153
+      },
+      "abstain_y_unmasked": {
+        "correct": 124,
+        "coverage": 0.4454064454064454,
+        "denominator_all_candidate_rows": 2079,
+        "error": 802,
+        "error_prevalence": 0.8660907127429806,
+        "missing_or_outside_projection": 1153
+      },
+      "hybrid_partial_masked": {
+        "correct": 796,
+        "coverage": 0.7686387686387687,
+        "denominator_all_candidate_rows": 2079,
+        "error": 802,
+        "error_prevalence": 0.5018773466833542,
+        "missing_or_outside_projection": 481
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 920,
+        "coverage": 0.8282828282828283,
+        "denominator_all_candidate_rows": 2079,
+        "error": 802,
+        "error_prevalence": 0.4657375145180023,
+        "missing_or_outside_projection": 357
+      },
+      "operational_y_masked": {
+        "correct": 796,
+        "coverage": 0.38287638287638287,
+        "denominator_all_candidate_rows": 2079,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1283
+      },
+      "operational_y_unmasked": {
+        "correct": 796,
+        "coverage": 0.38287638287638287,
+        "denominator_all_candidate_rows": 2079,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1283
+      },
+      "primary_y_masked": {
+        "correct": 920,
+        "coverage": 0.8282828282828283,
+        "denominator_all_candidate_rows": 2079,
+        "error": 802,
+        "error_prevalence": 0.4657375145180023,
+        "missing_or_outside_projection": 357
+      }
+    },
+    "clause_structure.passive_voice": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "abstain_y_masked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "abstain_y_unmasked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "hybrid_partial_masked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "operational_y_masked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "operational_y_unmasked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      },
+      "primary_y_masked": {
+        "correct": 0,
+        "coverage": null,
+        "denominator_all_candidate_rows": 0,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 0
+      }
+    },
+    "clause_structure.relative_clauses": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.5,
+        "denominator_all_candidate_rows": 4,
+        "error": 2,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.5,
+        "denominator_all_candidate_rows": 4,
+        "error": 2,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2
+      },
+      "abstain_y_masked": {
+        "correct": 0,
+        "coverage": 0.5,
+        "denominator_all_candidate_rows": 4,
+        "error": 2,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2
+      },
+      "abstain_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.5,
+        "denominator_all_candidate_rows": 4,
+        "error": 2,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2
+      },
+      "hybrid_partial_masked": {
+        "correct": 2,
+        "coverage": 1.0,
+        "denominator_all_candidate_rows": 4,
+        "error": 2,
+        "error_prevalence": 0.5,
+        "missing_or_outside_projection": 0
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 2,
+        "coverage": 1.0,
+        "denominator_all_candidate_rows": 4,
+        "error": 2,
+        "error_prevalence": 0.5,
+        "missing_or_outside_projection": 0
+      },
+      "operational_y_masked": {
+        "correct": 2,
+        "coverage": 0.5,
+        "denominator_all_candidate_rows": 4,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 2
+      },
+      "operational_y_unmasked": {
+        "correct": 2,
+        "coverage": 0.5,
+        "denominator_all_candidate_rows": 4,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 2
+      },
+      "primary_y_masked": {
+        "correct": 2,
+        "coverage": 1.0,
+        "denominator_all_candidate_rows": 4,
+        "error": 2,
+        "error_prevalence": 0.5,
+        "missing_or_outside_projection": 0
+      }
+    },
+    "determiners.articles": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.04874101692580878,
+        "denominator_all_candidate_rows": 203299,
+        "error": 9909,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 193390
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.04874101692580878,
+        "denominator_all_candidate_rows": 203299,
+        "error": 9909,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 193390
+      },
+      "abstain_y_masked": {
+        "correct": 36699,
+        "coverage": 0.22925838297286263,
+        "denominator_all_candidate_rows": 203299,
+        "error": 9909,
+        "error_prevalence": 0.21260298661174049,
+        "missing_or_outside_projection": 156691
+      },
+      "abstain_y_unmasked": {
+        "correct": 36699,
+        "coverage": 0.22925838297286263,
+        "denominator_all_candidate_rows": 203299,
+        "error": 9909,
+        "error_prevalence": 0.21260298661174049,
+        "missing_or_outside_projection": 156691
+      },
+      "hybrid_partial_masked": {
+        "correct": 149865,
+        "coverage": 0.785906472732281,
+        "denominator_all_candidate_rows": 203299,
+        "error": 9909,
+        "error_prevalence": 0.06201885162792444,
+        "missing_or_outside_projection": 43525
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 186564,
+        "coverage": 0.9664238387793349,
+        "denominator_all_candidate_rows": 203299,
+        "error": 9909,
+        "error_prevalence": 0.050434410835076576,
+        "missing_or_outside_projection": 6826
+      },
+      "operational_y_masked": {
+        "correct": 149865,
+        "coverage": 0.7371654558064722,
+        "denominator_all_candidate_rows": 203299,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 53434
+      },
+      "operational_y_unmasked": {
+        "correct": 149865,
+        "coverage": 0.7371654558064722,
+        "denominator_all_candidate_rows": 203299,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 53434
+      },
+      "primary_y_masked": {
+        "correct": 186564,
+        "coverage": 0.9664238387793349,
+        "denominator_all_candidate_rows": 203299,
+        "error": 9909,
+        "error_prevalence": 0.050434410835076576,
+        "missing_or_outside_projection": 6826
+      }
+    },
+    "determiners.demonstratives": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.11541850220264317,
+        "denominator_all_candidate_rows": 3405,
+        "error": 393,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 3012
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.11541850220264317,
+        "denominator_all_candidate_rows": 3405,
+        "error": 393,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 3012
+      },
+      "abstain_y_masked": {
+        "correct": 287,
+        "coverage": 0.19970631424375918,
+        "denominator_all_candidate_rows": 3405,
+        "error": 393,
+        "error_prevalence": 0.5779411764705882,
+        "missing_or_outside_projection": 2725
+      },
+      "abstain_y_unmasked": {
+        "correct": 287,
+        "coverage": 0.19970631424375918,
+        "denominator_all_candidate_rows": 3405,
+        "error": 393,
+        "error_prevalence": 0.5779411764705882,
+        "missing_or_outside_projection": 2725
+      },
+      "hybrid_partial_masked": {
+        "correct": 2052,
+        "coverage": 0.7180616740088106,
+        "denominator_all_candidate_rows": 3405,
+        "error": 393,
+        "error_prevalence": 0.1607361963190184,
+        "missing_or_outside_projection": 960
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 2339,
+        "coverage": 0.8023494860499266,
+        "denominator_all_candidate_rows": 3405,
+        "error": 393,
+        "error_prevalence": 0.1438506588579795,
+        "missing_or_outside_projection": 673
+      },
+      "operational_y_masked": {
+        "correct": 2052,
+        "coverage": 0.6026431718061674,
+        "denominator_all_candidate_rows": 3405,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1353
+      },
+      "operational_y_unmasked": {
+        "correct": 2052,
+        "coverage": 0.6026431718061674,
+        "denominator_all_candidate_rows": 3405,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1353
+      },
+      "primary_y_masked": {
+        "correct": 2339,
+        "coverage": 0.8023494860499266,
+        "denominator_all_candidate_rows": 3405,
+        "error": 393,
+        "error_prevalence": 0.1438506588579795,
+        "missing_or_outside_projection": 673
+      }
+    },
+    "determiners.possessives": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0973709246311593,
+        "denominator_all_candidate_rows": 66221,
+        "error": 6448,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 59773
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0973709246311593,
+        "denominator_all_candidate_rows": 66221,
+        "error": 6448,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 59773
+      },
+      "abstain_y_masked": {
+        "correct": 14991,
+        "coverage": 0.32374926382869484,
+        "denominator_all_candidate_rows": 66221,
+        "error": 6448,
+        "error_prevalence": 0.3007602966556276,
+        "missing_or_outside_projection": 44782
+      },
+      "abstain_y_unmasked": {
+        "correct": 14991,
+        "coverage": 0.32374926382869484,
+        "denominator_all_candidate_rows": 66221,
+        "error": 6448,
+        "error_prevalence": 0.3007602966556276,
+        "missing_or_outside_projection": 44782
+      },
+      "hybrid_partial_masked": {
+        "correct": 44438,
+        "coverage": 0.768426934054152,
+        "denominator_all_candidate_rows": 66221,
+        "error": 6448,
+        "error_prevalence": 0.12671461698699052,
+        "missing_or_outside_projection": 15335
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 59429,
+        "coverage": 0.9948052732516875,
+        "denominator_all_candidate_rows": 66221,
+        "error": 6448,
+        "error_prevalence": 0.09787938127115685,
+        "missing_or_outside_projection": 344
+      },
+      "operational_y_masked": {
+        "correct": 44438,
+        "coverage": 0.6710560094229927,
+        "denominator_all_candidate_rows": 66221,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 21783
+      },
+      "operational_y_unmasked": {
+        "correct": 44438,
+        "coverage": 0.6710560094229927,
+        "denominator_all_candidate_rows": 66221,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 21783
+      },
+      "primary_y_masked": {
+        "correct": 59429,
+        "coverage": 0.9948052732516875,
+        "denominator_all_candidate_rows": 66221,
+        "error": 6448,
+        "error_prevalence": 0.09787938127115685,
+        "missing_or_outside_projection": 344
+      }
+    },
+    "determiners.quantity_expressions": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.13003467591357695,
+        "denominator_all_candidate_rows": 7498,
+        "error": 975,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6523
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.13003467591357695,
+        "denominator_all_candidate_rows": 7498,
+        "error": 975,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6523
+      },
+      "abstain_y_masked": {
+        "correct": 1085,
+        "coverage": 0.27473993064817287,
+        "denominator_all_candidate_rows": 7498,
+        "error": 975,
+        "error_prevalence": 0.4733009708737864,
+        "missing_or_outside_projection": 5438
+      },
+      "abstain_y_unmasked": {
+        "correct": 1085,
+        "coverage": 0.27473993064817287,
+        "denominator_all_candidate_rows": 7498,
+        "error": 975,
+        "error_prevalence": 0.4733009708737864,
+        "missing_or_outside_projection": 5438
+      },
+      "hybrid_partial_masked": {
+        "correct": 5065,
+        "coverage": 0.8055481461723126,
+        "denominator_all_candidate_rows": 7498,
+        "error": 975,
+        "error_prevalence": 0.16142384105960264,
+        "missing_or_outside_projection": 1458
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 6150,
+        "coverage": 0.9502534009069085,
+        "denominator_all_candidate_rows": 7498,
+        "error": 975,
+        "error_prevalence": 0.1368421052631579,
+        "missing_or_outside_projection": 373
+      },
+      "operational_y_masked": {
+        "correct": 5065,
+        "coverage": 0.6755134702587356,
+        "denominator_all_candidate_rows": 7498,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 2433
+      },
+      "operational_y_unmasked": {
+        "correct": 5065,
+        "coverage": 0.6755134702587356,
+        "denominator_all_candidate_rows": 7498,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 2433
+      },
+      "primary_y_masked": {
+        "correct": 6150,
+        "coverage": 0.9502534009069085,
+        "denominator_all_candidate_rows": 7498,
+        "error": 975,
+        "error_prevalence": 0.1368421052631579,
+        "missing_or_outside_projection": 373
+      }
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.11897595342837297,
+        "denominator_all_candidate_rows": 30233,
+        "error": 3597,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 26636
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.11897595342837297,
+        "denominator_all_candidate_rows": 30233,
+        "error": 3597,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 26636
+      },
+      "abstain_y_masked": {
+        "correct": 878,
+        "coverage": 0.14801706744286044,
+        "denominator_all_candidate_rows": 30233,
+        "error": 3597,
+        "error_prevalence": 0.8037988826815643,
+        "missing_or_outside_projection": 25758
+      },
+      "abstain_y_unmasked": {
+        "correct": 878,
+        "coverage": 0.14801706744286044,
+        "denominator_all_candidate_rows": 30233,
+        "error": 3597,
+        "error_prevalence": 0.8037988826815643,
+        "missing_or_outside_projection": 25758
+      },
+      "hybrid_partial_masked": {
+        "correct": 22933,
+        "coverage": 0.8775179439685112,
+        "denominator_all_candidate_rows": 30233,
+        "error": 3597,
+        "error_prevalence": 0.13558235959291368,
+        "missing_or_outside_projection": 3703
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 23811,
+        "coverage": 0.9065590579829987,
+        "denominator_all_candidate_rows": 30233,
+        "error": 3597,
+        "error_prevalence": 0.13123905429071803,
+        "missing_or_outside_projection": 2825
+      },
+      "operational_y_masked": {
+        "correct": 22933,
+        "coverage": 0.7585419905401383,
+        "denominator_all_candidate_rows": 30233,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 7300
+      },
+      "operational_y_unmasked": {
+        "correct": 22933,
+        "coverage": 0.7585419905401383,
+        "denominator_all_candidate_rows": 30233,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 7300
+      },
+      "primary_y_masked": {
+        "correct": 23811,
+        "coverage": 0.9065590579829987,
+        "denominator_all_candidate_rows": 30233,
+        "error": 3597,
+        "error_prevalence": 0.13123905429071803,
+        "missing_or_outside_projection": 2825
+      }
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0963276657606978,
+        "denominator_all_candidate_rows": 15821,
+        "error": 1524,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 14297
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0963276657606978,
+        "denominator_all_candidate_rows": 15821,
+        "error": 1524,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 14297
+      },
+      "abstain_y_masked": {
+        "correct": 3069,
+        "coverage": 0.2903103470071424,
+        "denominator_all_candidate_rows": 15821,
+        "error": 1524,
+        "error_prevalence": 0.3318092749836708,
+        "missing_or_outside_projection": 11228
+      },
+      "abstain_y_unmasked": {
+        "correct": 3069,
+        "coverage": 0.2903103470071424,
+        "denominator_all_candidate_rows": 15821,
+        "error": 1524,
+        "error_prevalence": 0.3318092749836708,
+        "missing_or_outside_projection": 11228
+      },
+      "hybrid_partial_masked": {
+        "correct": 11079,
+        "coverage": 0.796599456418684,
+        "denominator_all_candidate_rows": 15821,
+        "error": 1524,
+        "error_prevalence": 0.12092358962151868,
+        "missing_or_outside_projection": 3218
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 14148,
+        "coverage": 0.9905821376651286,
+        "denominator_all_candidate_rows": 15821,
+        "error": 1524,
+        "error_prevalence": 0.09724349157733538,
+        "missing_or_outside_projection": 149
+      },
+      "operational_y_masked": {
+        "correct": 11079,
+        "coverage": 0.7002717906579862,
+        "denominator_all_candidate_rows": 15821,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 4742
+      },
+      "operational_y_unmasked": {
+        "correct": 11079,
+        "coverage": 0.7002717906579862,
+        "denominator_all_candidate_rows": 15821,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 4742
+      },
+      "primary_y_masked": {
+        "correct": 14148,
+        "coverage": 0.9905821376651286,
+        "denominator_all_candidate_rows": 15821,
+        "error": 1524,
+        "error_prevalence": 0.09724349157733538,
+        "missing_or_outside_projection": 149
+      }
+    },
+    "modality_mood.conditional_hypothetical": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.18493150684931506,
+        "denominator_all_candidate_rows": 2190,
+        "error": 405,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 1785
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.18493150684931506,
+        "denominator_all_candidate_rows": 2190,
+        "error": 405,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 1785
+      },
+      "abstain_y_masked": {
+        "correct": 111,
+        "coverage": 0.2356164383561644,
+        "denominator_all_candidate_rows": 2190,
+        "error": 405,
+        "error_prevalence": 0.7848837209302325,
+        "missing_or_outside_projection": 1674
+      },
+      "abstain_y_unmasked": {
+        "correct": 111,
+        "coverage": 0.2356164383561644,
+        "denominator_all_candidate_rows": 2190,
+        "error": 405,
+        "error_prevalence": 0.7848837209302325,
+        "missing_or_outside_projection": 1674
+      },
+      "hybrid_partial_masked": {
+        "correct": 1653,
+        "coverage": 0.9397260273972603,
+        "denominator_all_candidate_rows": 2190,
+        "error": 405,
+        "error_prevalence": 0.1967930029154519,
+        "missing_or_outside_projection": 132
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 1764,
+        "coverage": 0.9904109589041096,
+        "denominator_all_candidate_rows": 2190,
+        "error": 405,
+        "error_prevalence": 0.18672199170124482,
+        "missing_or_outside_projection": 21
+      },
+      "operational_y_masked": {
+        "correct": 1653,
+        "coverage": 0.7547945205479452,
+        "denominator_all_candidate_rows": 2190,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 537
+      },
+      "operational_y_unmasked": {
+        "correct": 1653,
+        "coverage": 0.7547945205479452,
+        "denominator_all_candidate_rows": 2190,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 537
+      },
+      "primary_y_masked": {
+        "correct": 1764,
+        "coverage": 0.9904109589041096,
+        "denominator_all_candidate_rows": 2190,
+        "error": 405,
+        "error_prevalence": 0.18672199170124482,
+        "missing_or_outside_projection": 21
+      }
+    },
+    "modality_mood.imperative": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.10735402808573541,
+        "denominator_all_candidate_rows": 16236,
+        "error": 1743,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 14493
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.10735402808573541,
+        "denominator_all_candidate_rows": 16236,
+        "error": 1743,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 14493
+      },
+      "abstain_y_masked": {
+        "correct": 2227,
+        "coverage": 0.24451835427445184,
+        "denominator_all_candidate_rows": 16236,
+        "error": 1743,
+        "error_prevalence": 0.4390428211586902,
+        "missing_or_outside_projection": 12266
+      },
+      "abstain_y_unmasked": {
+        "correct": 2227,
+        "coverage": 0.24451835427445184,
+        "denominator_all_candidate_rows": 16236,
+        "error": 1743,
+        "error_prevalence": 0.4390428211586902,
+        "missing_or_outside_projection": 12266
+      },
+      "hybrid_partial_masked": {
+        "correct": 12227,
+        "coverage": 0.8604336043360433,
+        "denominator_all_candidate_rows": 16236,
+        "error": 1743,
+        "error_prevalence": 0.12476735862562634,
+        "missing_or_outside_projection": 2266
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 14454,
+        "coverage": 0.9975979305247598,
+        "denominator_all_candidate_rows": 16236,
+        "error": 1743,
+        "error_prevalence": 0.10761252083719207,
+        "missing_or_outside_projection": 39
+      },
+      "operational_y_masked": {
+        "correct": 12227,
+        "coverage": 0.753079576250308,
+        "denominator_all_candidate_rows": 16236,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 4009
+      },
+      "operational_y_unmasked": {
+        "correct": 12227,
+        "coverage": 0.753079576250308,
+        "denominator_all_candidate_rows": 16236,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 4009
+      },
+      "primary_y_masked": {
+        "correct": 14454,
+        "coverage": 0.9975979305247598,
+        "denominator_all_candidate_rows": 16236,
+        "error": 1743,
+        "error_prevalence": 0.10761252083719207,
+        "missing_or_outside_projection": 39
+      }
+    },
+    "modality_mood.modal_verbs": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.11313868613138686,
+        "denominator_all_candidate_rows": 2466,
+        "error": 279,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2187
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.11313868613138686,
+        "denominator_all_candidate_rows": 2466,
+        "error": 279,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2187
+      },
+      "abstain_y_masked": {
+        "correct": 516,
+        "coverage": 0.3223844282238443,
+        "denominator_all_candidate_rows": 2466,
+        "error": 279,
+        "error_prevalence": 0.35094339622641507,
+        "missing_or_outside_projection": 1671
+      },
+      "abstain_y_unmasked": {
+        "correct": 516,
+        "coverage": 0.3223844282238443,
+        "denominator_all_candidate_rows": 2466,
+        "error": 279,
+        "error_prevalence": 0.35094339622641507,
+        "missing_or_outside_projection": 1671
+      },
+      "hybrid_partial_masked": {
+        "correct": 1568,
+        "coverage": 0.7489862124898621,
+        "denominator_all_candidate_rows": 2466,
+        "error": 279,
+        "error_prevalence": 0.15105576610720087,
+        "missing_or_outside_projection": 619
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 2084,
+        "coverage": 0.9582319545823196,
+        "denominator_all_candidate_rows": 2466,
+        "error": 279,
+        "error_prevalence": 0.11807024968260686,
+        "missing_or_outside_projection": 103
+      },
+      "operational_y_masked": {
+        "correct": 1568,
+        "coverage": 0.6358475263584753,
+        "denominator_all_candidate_rows": 2466,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 898
+      },
+      "operational_y_unmasked": {
+        "correct": 1568,
+        "coverage": 0.6358475263584753,
+        "denominator_all_candidate_rows": 2466,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 898
+      },
+      "primary_y_masked": {
+        "correct": 2084,
+        "coverage": 0.9582319545823196,
+        "denominator_all_candidate_rows": 2466,
+        "error": 279,
+        "error_prevalence": 0.11807024968260686,
+        "missing_or_outside_projection": 103
+      }
+    },
+    "modality_mood.subjunctive": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 160
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 160
+      },
+      "abstain_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 160
+      },
+      "abstain_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 160
+      },
+      "hybrid_partial_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 160
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 34,
+        "coverage": 0.2125,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 126
+      },
+      "operational_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 160
+      },
+      "operational_y_unmasked": {
+        "correct": 34,
+        "coverage": 0.2125,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 126
+      },
+      "primary_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 160,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 160
+      }
+    },
+    "negation.negative_polarity_words": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.06956521739130435,
+        "denominator_all_candidate_rows": 2760,
+        "error": 192,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2568
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.06956521739130435,
+        "denominator_all_candidate_rows": 2760,
+        "error": 192,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 2568
+      },
+      "abstain_y_masked": {
+        "correct": 349,
+        "coverage": 0.19601449275362318,
+        "denominator_all_candidate_rows": 2760,
+        "error": 192,
+        "error_prevalence": 0.35489833641404805,
+        "missing_or_outside_projection": 2219
+      },
+      "abstain_y_unmasked": {
+        "correct": 349,
+        "coverage": 0.19601449275362318,
+        "denominator_all_candidate_rows": 2760,
+        "error": 192,
+        "error_prevalence": 0.35489833641404805,
+        "missing_or_outside_projection": 2219
+      },
+      "hybrid_partial_masked": {
+        "correct": 2212,
+        "coverage": 0.8710144927536232,
+        "denominator_all_candidate_rows": 2760,
+        "error": 192,
+        "error_prevalence": 0.07986688851913477,
+        "missing_or_outside_projection": 356
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 2561,
+        "coverage": 0.9974637681159421,
+        "denominator_all_candidate_rows": 2760,
+        "error": 192,
+        "error_prevalence": 0.06974209952778787,
+        "missing_or_outside_projection": 7
+      },
+      "operational_y_masked": {
+        "correct": 2212,
+        "coverage": 0.8014492753623188,
+        "denominator_all_candidate_rows": 2760,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 548
+      },
+      "operational_y_unmasked": {
+        "correct": 2212,
+        "coverage": 0.8014492753623188,
+        "denominator_all_candidate_rows": 2760,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 548
+      },
+      "primary_y_masked": {
+        "correct": 2561,
+        "coverage": 0.9974637681159421,
+        "denominator_all_candidate_rows": 2760,
+        "error": 192,
+        "error_prevalence": 0.06974209952778787,
+        "missing_or_outside_projection": 7
+      }
+    },
+    "negation.sentential_negation": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.14109754756406026,
+        "denominator_all_candidate_rows": 9093,
+        "error": 1283,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 7810
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.14109754756406026,
+        "denominator_all_candidate_rows": 9093,
+        "error": 1283,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 7810
+      },
+      "abstain_y_masked": {
+        "correct": 2414,
+        "coverage": 0.4065764874078962,
+        "denominator_all_candidate_rows": 9093,
+        "error": 1283,
+        "error_prevalence": 0.34703813903164726,
+        "missing_or_outside_projection": 5396
+      },
+      "abstain_y_unmasked": {
+        "correct": 2414,
+        "coverage": 0.4065764874078962,
+        "denominator_all_candidate_rows": 9093,
+        "error": 1283,
+        "error_prevalence": 0.34703813903164726,
+        "missing_or_outside_projection": 5396
+      },
+      "hybrid_partial_masked": {
+        "correct": 5097,
+        "coverage": 0.7016386231166831,
+        "denominator_all_candidate_rows": 9093,
+        "error": 1283,
+        "error_prevalence": 0.20109717868338559,
+        "missing_or_outside_projection": 2713
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 7511,
+        "coverage": 0.9671175629605191,
+        "denominator_all_candidate_rows": 9093,
+        "error": 1283,
+        "error_prevalence": 0.14589492836024562,
+        "missing_or_outside_projection": 299
+      },
+      "operational_y_masked": {
+        "correct": 5097,
+        "coverage": 0.5605410755526229,
+        "denominator_all_candidate_rows": 9093,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 3996
+      },
+      "operational_y_unmasked": {
+        "correct": 5097,
+        "coverage": 0.5605410755526229,
+        "denominator_all_candidate_rows": 9093,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 3996
+      },
+      "primary_y_masked": {
+        "correct": 7511,
+        "coverage": 0.9671175629605191,
+        "denominator_all_candidate_rows": 9093,
+        "error": 1283,
+        "error_prevalence": 0.14589492836024562,
+        "missing_or_outside_projection": 299
+      }
+    },
+    "noun_phrase.attributive_adjective": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0974697946578534,
+        "denominator_all_candidate_rows": 18457,
+        "error": 1799,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 16658
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0974697946578534,
+        "denominator_all_candidate_rows": 18457,
+        "error": 1799,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 16658
+      },
+      "abstain_y_masked": {
+        "correct": 3040,
+        "coverage": 0.26217695183399253,
+        "denominator_all_candidate_rows": 18457,
+        "error": 1799,
+        "error_prevalence": 0.371771027071709,
+        "missing_or_outside_projection": 13618
+      },
+      "abstain_y_unmasked": {
+        "correct": 3040,
+        "coverage": 0.26217695183399253,
+        "denominator_all_candidate_rows": 18457,
+        "error": 1799,
+        "error_prevalence": 0.371771027071709,
+        "missing_or_outside_projection": 13618
+      },
+      "hybrid_partial_masked": {
+        "correct": 13175,
+        "coverage": 0.8112911090643117,
+        "denominator_all_candidate_rows": 18457,
+        "error": 1799,
+        "error_prevalence": 0.12014157873647656,
+        "missing_or_outside_projection": 3483
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 16215,
+        "coverage": 0.9759982662404508,
+        "denominator_all_candidate_rows": 18457,
+        "error": 1799,
+        "error_prevalence": 0.09986677028977461,
+        "missing_or_outside_projection": 443
+      },
+      "operational_y_masked": {
+        "correct": 13175,
+        "coverage": 0.7138213144064582,
+        "denominator_all_candidate_rows": 18457,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 5282
+      },
+      "operational_y_unmasked": {
+        "correct": 13175,
+        "coverage": 0.7138213144064582,
+        "denominator_all_candidate_rows": 18457,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 5282
+      },
+      "primary_y_masked": {
+        "correct": 16215,
+        "coverage": 0.9759982662404508,
+        "denominator_all_candidate_rows": 18457,
+        "error": 1799,
+        "error_prevalence": 0.09986677028977461,
+        "missing_or_outside_projection": 443
+      }
+    },
+    "noun_phrase.comparison_degree": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.1601423487544484,
+        "denominator_all_candidate_rows": 281,
+        "error": 45,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 236
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.1601423487544484,
+        "denominator_all_candidate_rows": 281,
+        "error": 45,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 236
+      },
+      "abstain_y_masked": {
+        "correct": 47,
+        "coverage": 0.3274021352313167,
+        "denominator_all_candidate_rows": 281,
+        "error": 45,
+        "error_prevalence": 0.4891304347826087,
+        "missing_or_outside_projection": 189
+      },
+      "abstain_y_unmasked": {
+        "correct": 47,
+        "coverage": 0.3274021352313167,
+        "denominator_all_candidate_rows": 281,
+        "error": 45,
+        "error_prevalence": 0.4891304347826087,
+        "missing_or_outside_projection": 189
+      },
+      "hybrid_partial_masked": {
+        "correct": 154,
+        "coverage": 0.708185053380783,
+        "denominator_all_candidate_rows": 281,
+        "error": 45,
+        "error_prevalence": 0.22613065326633167,
+        "missing_or_outside_projection": 82
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 201,
+        "coverage": 0.8754448398576512,
+        "denominator_all_candidate_rows": 281,
+        "error": 45,
+        "error_prevalence": 0.18292682926829268,
+        "missing_or_outside_projection": 35
+      },
+      "operational_y_masked": {
+        "correct": 154,
+        "coverage": 0.5480427046263345,
+        "denominator_all_candidate_rows": 281,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 127
+      },
+      "operational_y_unmasked": {
+        "correct": 154,
+        "coverage": 0.5480427046263345,
+        "denominator_all_candidate_rows": 281,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 127
+      },
+      "primary_y_masked": {
+        "correct": 201,
+        "coverage": 0.8754448398576512,
+        "denominator_all_candidate_rows": 281,
+        "error": 45,
+        "error_prevalence": 0.18292682926829268,
+        "missing_or_outside_projection": 35
+      }
+    },
+    "noun_phrase.gender_number_agreement": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 82355
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 82355
+      },
+      "abstain_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 82355
+      },
+      "abstain_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 82355
+      },
+      "hybrid_partial_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 82355
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 57234,
+        "coverage": 0.6949669115414971,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 25121
+      },
+      "operational_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 82355
+      },
+      "operational_y_unmasked": {
+        "correct": 57234,
+        "coverage": 0.6949669115414971,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 25121
+      },
+      "primary_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 82355,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 82355
+      }
+    },
+    "noun_phrase.plural_formation": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.12384056785431113,
+        "denominator_all_candidate_rows": 79457,
+        "error": 9840,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 69617
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.12384056785431113,
+        "denominator_all_candidate_rows": 79457,
+        "error": 9840,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 69617
+      },
+      "abstain_y_masked": {
+        "correct": 10307,
+        "coverage": 0.25355852851227706,
+        "denominator_all_candidate_rows": 79457,
+        "error": 9840,
+        "error_prevalence": 0.4884101851392267,
+        "missing_or_outside_projection": 59310
+      },
+      "abstain_y_unmasked": {
+        "correct": 10307,
+        "coverage": 0.25355852851227706,
+        "denominator_all_candidate_rows": 79457,
+        "error": 9840,
+        "error_prevalence": 0.4884101851392267,
+        "missing_or_outside_projection": 59310
+      },
+      "hybrid_partial_masked": {
+        "correct": 56432,
+        "coverage": 0.8340611903293605,
+        "denominator_all_candidate_rows": 79457,
+        "error": 9840,
+        "error_prevalence": 0.1484789956542733,
+        "missing_or_outside_projection": 13185
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 66739,
+        "coverage": 0.9637791509873265,
+        "denominator_all_candidate_rows": 79457,
+        "error": 9840,
+        "error_prevalence": 0.12849475704827695,
+        "missing_or_outside_projection": 2878
+      },
+      "operational_y_masked": {
+        "correct": 56432,
+        "coverage": 0.7102206224750494,
+        "denominator_all_candidate_rows": 79457,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 23025
+      },
+      "operational_y_unmasked": {
+        "correct": 56432,
+        "coverage": 0.7102206224750494,
+        "denominator_all_candidate_rows": 79457,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 23025
+      },
+      "primary_y_masked": {
+        "correct": 66739,
+        "coverage": 0.9637791509873265,
+        "denominator_all_candidate_rows": 79457,
+        "error": 9840,
+        "error_prevalence": 0.12849475704827695,
+        "missing_or_outside_projection": 2878
+      }
+    },
+    "prepositions.place_time_direction": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.1472607120017054,
+        "denominator_all_candidate_rows": 23455,
+        "error": 3454,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 20001
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.1472607120017054,
+        "denominator_all_candidate_rows": 23455,
+        "error": 3454,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 20001
+      },
+      "abstain_y_masked": {
+        "correct": 3738,
+        "coverage": 0.30662971647836285,
+        "denominator_all_candidate_rows": 23455,
+        "error": 3454,
+        "error_prevalence": 0.48025583982202447,
+        "missing_or_outside_projection": 16263
+      },
+      "abstain_y_unmasked": {
+        "correct": 3738,
+        "coverage": 0.30662971647836285,
+        "denominator_all_candidate_rows": 23455,
+        "error": 3454,
+        "error_prevalence": 0.48025583982202447,
+        "missing_or_outside_projection": 16263
+      },
+      "hybrid_partial_masked": {
+        "correct": 15717,
+        "coverage": 0.8173523768919208,
+        "denominator_all_candidate_rows": 23455,
+        "error": 3454,
+        "error_prevalence": 0.18016796202597674,
+        "missing_or_outside_projection": 4284
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 19455,
+        "coverage": 0.9767213813685781,
+        "denominator_all_candidate_rows": 23455,
+        "error": 3454,
+        "error_prevalence": 0.15077043956523636,
+        "missing_or_outside_projection": 546
+      },
+      "operational_y_masked": {
+        "correct": 15717,
+        "coverage": 0.6700916648902153,
+        "denominator_all_candidate_rows": 23455,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 7738
+      },
+      "operational_y_unmasked": {
+        "correct": 15717,
+        "coverage": 0.6700916648902153,
+        "denominator_all_candidate_rows": 23455,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 7738
+      },
+      "primary_y_masked": {
+        "correct": 19455,
+        "coverage": 0.9767213813685781,
+        "denominator_all_candidate_rows": 23455,
+        "error": 3454,
+        "error_prevalence": 0.15077043956523636,
+        "missing_or_outside_projection": 546
+      }
+    },
+    "prepositions.preposition_article_contraction": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 2970
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 2970
+      },
+      "abstain_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 2970
+      },
+      "abstain_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 2970
+      },
+      "hybrid_partial_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 2970
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 2277,
+        "coverage": 0.7666666666666667,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 693
+      },
+      "operational_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 2970
+      },
+      "operational_y_unmasked": {
+        "correct": 2277,
+        "coverage": 0.7666666666666667,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 693
+      },
+      "primary_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 2970,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 2970
+      }
+    },
+    "prepositions.verb_governed": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.08005657708628006,
+        "denominator_all_candidate_rows": 3535,
+        "error": 283,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 3252
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.08005657708628006,
+        "denominator_all_candidate_rows": 3535,
+        "error": 283,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 3252
+      },
+      "abstain_y_masked": {
+        "correct": 347,
+        "coverage": 0.1782178217821782,
+        "denominator_all_candidate_rows": 3535,
+        "error": 283,
+        "error_prevalence": 0.4492063492063492,
+        "missing_or_outside_projection": 2905
+      },
+      "abstain_y_unmasked": {
+        "correct": 347,
+        "coverage": 0.1782178217821782,
+        "denominator_all_candidate_rows": 3535,
+        "error": 283,
+        "error_prevalence": 0.4492063492063492,
+        "missing_or_outside_projection": 2905
+      },
+      "hybrid_partial_masked": {
+        "correct": 2355,
+        "coverage": 0.7462517680339462,
+        "denominator_all_candidate_rows": 3535,
+        "error": 283,
+        "error_prevalence": 0.10727824109173617,
+        "missing_or_outside_projection": 897
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 2702,
+        "coverage": 0.8444130127298444,
+        "denominator_all_candidate_rows": 3535,
+        "error": 283,
+        "error_prevalence": 0.0948073701842546,
+        "missing_or_outside_projection": 550
+      },
+      "operational_y_masked": {
+        "correct": 2355,
+        "coverage": 0.6661951909476662,
+        "denominator_all_candidate_rows": 3535,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1180
+      },
+      "operational_y_unmasked": {
+        "correct": 2355,
+        "coverage": 0.6661951909476662,
+        "denominator_all_candidate_rows": 3535,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1180
+      },
+      "primary_y_masked": {
+        "correct": 2702,
+        "coverage": 0.8444130127298444,
+        "denominator_all_candidate_rows": 3535,
+        "error": 283,
+        "error_prevalence": 0.0948073701842546,
+        "missing_or_outside_projection": 550
+      }
+    },
+    "pronouns.formal_informal_address": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 36305
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 36305
+      },
+      "abstain_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 36305
+      },
+      "abstain_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 36305
+      },
+      "hybrid_partial_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 36305
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 23706,
+        "coverage": 0.6529679107560942,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 12599
+      },
+      "operational_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 36305
+      },
+      "operational_y_unmasked": {
+        "correct": 23706,
+        "coverage": 0.6529679107560942,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 12599
+      },
+      "primary_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 36305,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 36305
+      }
+    },
+    "pronouns.object_pronouns": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.10997227589683273,
+        "denominator_all_candidate_rows": 23806,
+        "error": 2618,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 21188
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.10997227589683273,
+        "denominator_all_candidate_rows": 23806,
+        "error": 2618,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 21188
+      },
+      "abstain_y_masked": {
+        "correct": 1130,
+        "coverage": 0.15743930101655046,
+        "denominator_all_candidate_rows": 23806,
+        "error": 2618,
+        "error_prevalence": 0.6985058697972252,
+        "missing_or_outside_projection": 20058
+      },
+      "abstain_y_unmasked": {
+        "correct": 1130,
+        "coverage": 0.15743930101655046,
+        "denominator_all_candidate_rows": 23806,
+        "error": 2618,
+        "error_prevalence": 0.6985058697972252,
+        "missing_or_outside_projection": 20058
+      },
+      "hybrid_partial_masked": {
+        "correct": 15970,
+        "coverage": 0.7808115601108964,
+        "denominator_all_candidate_rows": 23806,
+        "error": 2618,
+        "error_prevalence": 0.14084355498170864,
+        "missing_or_outside_projection": 5218
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 17100,
+        "coverage": 0.8282785852306142,
+        "denominator_all_candidate_rows": 23806,
+        "error": 2618,
+        "error_prevalence": 0.13277208641850086,
+        "missing_or_outside_projection": 4088
+      },
+      "operational_y_masked": {
+        "correct": 15970,
+        "coverage": 0.6708392842140637,
+        "denominator_all_candidate_rows": 23806,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 7836
+      },
+      "operational_y_unmasked": {
+        "correct": 15970,
+        "coverage": 0.6708392842140637,
+        "denominator_all_candidate_rows": 23806,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 7836
+      },
+      "primary_y_masked": {
+        "correct": 17100,
+        "coverage": 0.8282785852306142,
+        "denominator_all_candidate_rows": 23806,
+        "error": 2618,
+        "error_prevalence": 0.13277208641850086,
+        "missing_or_outside_projection": 4088
+      }
+    },
+    "pronouns.reflexive_constructions": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0022030843180452634,
+        "denominator_all_candidate_rows": 4993,
+        "error": 11,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 4982
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0022030843180452634,
+        "denominator_all_candidate_rows": 4993,
+        "error": 11,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 4982
+      },
+      "abstain_y_masked": {
+        "correct": 4,
+        "coverage": 0.003004205888243541,
+        "denominator_all_candidate_rows": 4993,
+        "error": 11,
+        "error_prevalence": 0.7333333333333333,
+        "missing_or_outside_projection": 4978
+      },
+      "abstain_y_unmasked": {
+        "correct": 4,
+        "coverage": 0.003004205888243541,
+        "denominator_all_candidate_rows": 4993,
+        "error": 11,
+        "error_prevalence": 0.7333333333333333,
+        "missing_or_outside_projection": 4978
+      },
+      "hybrid_partial_masked": {
+        "correct": 3528,
+        "coverage": 0.7087923092329261,
+        "denominator_all_candidate_rows": 4993,
+        "error": 11,
+        "error_prevalence": 0.0031082226617688614,
+        "missing_or_outside_projection": 1454
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 3532,
+        "coverage": 0.7095934308031244,
+        "denominator_all_candidate_rows": 4993,
+        "error": 11,
+        "error_prevalence": 0.0031047135196161446,
+        "missing_or_outside_projection": 1450
+      },
+      "operational_y_masked": {
+        "correct": 3528,
+        "coverage": 0.7065892249148809,
+        "denominator_all_candidate_rows": 4993,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1465
+      },
+      "operational_y_unmasked": {
+        "correct": 3528,
+        "coverage": 0.7065892249148809,
+        "denominator_all_candidate_rows": 4993,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 1465
+      },
+      "primary_y_masked": {
+        "correct": 3532,
+        "coverage": 0.7095934308031244,
+        "denominator_all_candidate_rows": 4993,
+        "error": 11,
+        "error_prevalence": 0.0031047135196161446,
+        "missing_or_outside_projection": 1450
+      }
+    },
+    "pronouns.subject_pronouns": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.032421776214451574,
+        "denominator_all_candidate_rows": 173988,
+        "error": 5641,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 168347
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.032421776214451574,
+        "denominator_all_candidate_rows": 173988,
+        "error": 5641,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 168347
+      },
+      "abstain_y_masked": {
+        "correct": 39859,
+        "coverage": 0.2615122882037842,
+        "denominator_all_candidate_rows": 173988,
+        "error": 5641,
+        "error_prevalence": 0.12397802197802198,
+        "missing_or_outside_projection": 128488
+      },
+      "abstain_y_unmasked": {
+        "correct": 39859,
+        "coverage": 0.2615122882037842,
+        "denominator_all_candidate_rows": 173988,
+        "error": 5641,
+        "error_prevalence": 0.12397802197802198,
+        "missing_or_outside_projection": 128488
+      },
+      "hybrid_partial_masked": {
+        "correct": 127730,
+        "coverage": 0.7665528657148769,
+        "denominator_all_candidate_rows": 173988,
+        "error": 5641,
+        "error_prevalence": 0.04229555150669936,
+        "missing_or_outside_projection": 40617
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 167589,
+        "coverage": 0.9956433777042095,
+        "denominator_all_candidate_rows": 173988,
+        "error": 5641,
+        "error_prevalence": 0.03256364371067367,
+        "missing_or_outside_projection": 758
+      },
+      "operational_y_masked": {
+        "correct": 127730,
+        "coverage": 0.7341310895004253,
+        "denominator_all_candidate_rows": 173988,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 46258
+      },
+      "operational_y_unmasked": {
+        "correct": 127730,
+        "coverage": 0.7341310895004253,
+        "denominator_all_candidate_rows": 173988,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 46258
+      },
+      "primary_y_masked": {
+        "correct": 167589,
+        "coverage": 0.9956433777042095,
+        "denominator_all_candidate_rows": 173988,
+        "error": 5641,
+        "error_prevalence": 0.03256364371067367,
+        "missing_or_outside_projection": 758
+      }
+    },
+    "questions.wh_questions": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.09448899505203891,
+        "denominator_all_candidate_rows": 29305,
+        "error": 2769,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 26536
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.09448899505203891,
+        "denominator_all_candidate_rows": 29305,
+        "error": 2769,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 26536
+      },
+      "abstain_y_masked": {
+        "correct": 3706,
+        "coverage": 0.2209520559631462,
+        "denominator_all_candidate_rows": 29305,
+        "error": 2769,
+        "error_prevalence": 0.42764478764478764,
+        "missing_or_outside_projection": 22830
+      },
+      "abstain_y_unmasked": {
+        "correct": 3706,
+        "coverage": 0.2209520559631462,
+        "denominator_all_candidate_rows": 29305,
+        "error": 2769,
+        "error_prevalence": 0.42764478764478764,
+        "missing_or_outside_projection": 22830
+      },
+      "hybrid_partial_masked": {
+        "correct": 22722,
+        "coverage": 0.8698515611670363,
+        "denominator_all_candidate_rows": 29305,
+        "error": 2769,
+        "error_prevalence": 0.10862657408497117,
+        "missing_or_outside_projection": 3814
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 26428,
+        "coverage": 0.9963146220781437,
+        "denominator_all_candidate_rows": 29305,
+        "error": 2769,
+        "error_prevalence": 0.09483851080590472,
+        "missing_or_outside_projection": 108
+      },
+      "operational_y_masked": {
+        "correct": 22722,
+        "coverage": 0.7753625661149974,
+        "denominator_all_candidate_rows": 29305,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 6583
+      },
+      "operational_y_unmasked": {
+        "correct": 22722,
+        "coverage": 0.7753625661149974,
+        "denominator_all_candidate_rows": 29305,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 6583
+      },
+      "primary_y_masked": {
+        "correct": 26428,
+        "coverage": 0.9963146220781437,
+        "denominator_all_candidate_rows": 29305,
+        "error": 2769,
+        "error_prevalence": 0.09483851080590472,
+        "missing_or_outside_projection": 108
+      }
+    },
+    "questions.yes_no_questions": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.35620978748294013,
+        "denominator_all_candidate_rows": 10258,
+        "error": 3654,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6604
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.35620978748294013,
+        "denominator_all_candidate_rows": 10258,
+        "error": 3654,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6604
+      },
+      "abstain_y_masked": {
+        "correct": 1227,
+        "coverage": 0.47582374731916555,
+        "denominator_all_candidate_rows": 10258,
+        "error": 3654,
+        "error_prevalence": 0.7486170866625691,
+        "missing_or_outside_projection": 5377
+      },
+      "abstain_y_unmasked": {
+        "correct": 1227,
+        "coverage": 0.47582374731916555,
+        "denominator_all_candidate_rows": 10258,
+        "error": 3654,
+        "error_prevalence": 0.7486170866625691,
+        "missing_or_outside_projection": 5377
+      },
+      "hybrid_partial_masked": {
+        "correct": 4469,
+        "coverage": 0.791869760187171,
+        "denominator_all_candidate_rows": 10258,
+        "error": 3654,
+        "error_prevalence": 0.44983380524436783,
+        "missing_or_outside_projection": 2135
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 5696,
+        "coverage": 0.9114837200233964,
+        "denominator_all_candidate_rows": 10258,
+        "error": 3654,
+        "error_prevalence": 0.39080213903743316,
+        "missing_or_outside_projection": 908
+      },
+      "operational_y_masked": {
+        "correct": 4469,
+        "coverage": 0.43565997270423085,
+        "denominator_all_candidate_rows": 10258,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 5789
+      },
+      "operational_y_unmasked": {
+        "correct": 4469,
+        "coverage": 0.43565997270423085,
+        "denominator_all_candidate_rows": 10258,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 5789
+      },
+      "primary_y_masked": {
+        "correct": 5696,
+        "coverage": 0.9114837200233964,
+        "denominator_all_candidate_rows": 10258,
+        "error": 3654,
+        "error_prevalence": 0.39080213903743316,
+        "missing_or_outside_projection": 908
+      }
+    },
+    "tense_aspect.future_reference": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.12006861063464837,
+        "denominator_all_candidate_rows": 583,
+        "error": 70,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 513
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.12006861063464837,
+        "denominator_all_candidate_rows": 583,
+        "error": 70,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 513
+      },
+      "abstain_y_masked": {
+        "correct": 52,
+        "coverage": 0.20926243567753003,
+        "denominator_all_candidate_rows": 583,
+        "error": 70,
+        "error_prevalence": 0.5737704918032787,
+        "missing_or_outside_projection": 461
+      },
+      "abstain_y_unmasked": {
+        "correct": 52,
+        "coverage": 0.20926243567753003,
+        "denominator_all_candidate_rows": 583,
+        "error": 70,
+        "error_prevalence": 0.5737704918032787,
+        "missing_or_outside_projection": 461
+      },
+      "hybrid_partial_masked": {
+        "correct": 406,
+        "coverage": 0.8164665523156089,
+        "denominator_all_candidate_rows": 583,
+        "error": 70,
+        "error_prevalence": 0.14705882352941177,
+        "missing_or_outside_projection": 107
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 458,
+        "coverage": 0.9056603773584906,
+        "denominator_all_candidate_rows": 583,
+        "error": 70,
+        "error_prevalence": 0.13257575757575757,
+        "missing_or_outside_projection": 55
+      },
+      "operational_y_masked": {
+        "correct": 406,
+        "coverage": 0.6963979416809606,
+        "denominator_all_candidate_rows": 583,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 177
+      },
+      "operational_y_unmasked": {
+        "correct": 406,
+        "coverage": 0.6963979416809606,
+        "denominator_all_candidate_rows": 583,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 177
+      },
+      "primary_y_masked": {
+        "correct": 458,
+        "coverage": 0.9056603773584906,
+        "denominator_all_candidate_rows": 583,
+        "error": 70,
+        "error_prevalence": 0.13257575757575757,
+        "missing_or_outside_projection": 55
+      }
+    },
+    "tense_aspect.past_imperfective": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.085,
+        "denominator_all_candidate_rows": 600,
+        "error": 51,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 549
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.085,
+        "denominator_all_candidate_rows": 600,
+        "error": 51,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 549
+      },
+      "abstain_y_masked": {
+        "correct": 4,
+        "coverage": 0.09166666666666666,
+        "denominator_all_candidate_rows": 600,
+        "error": 51,
+        "error_prevalence": 0.9272727272727272,
+        "missing_or_outside_projection": 545
+      },
+      "abstain_y_unmasked": {
+        "correct": 4,
+        "coverage": 0.09166666666666666,
+        "denominator_all_candidate_rows": 600,
+        "error": 51,
+        "error_prevalence": 0.9272727272727272,
+        "missing_or_outside_projection": 545
+      },
+      "hybrid_partial_masked": {
+        "correct": 372,
+        "coverage": 0.705,
+        "denominator_all_candidate_rows": 600,
+        "error": 51,
+        "error_prevalence": 0.12056737588652482,
+        "missing_or_outside_projection": 177
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 376,
+        "coverage": 0.7116666666666667,
+        "denominator_all_candidate_rows": 600,
+        "error": 51,
+        "error_prevalence": 0.11943793911007025,
+        "missing_or_outside_projection": 173
+      },
+      "operational_y_masked": {
+        "correct": 372,
+        "coverage": 0.62,
+        "denominator_all_candidate_rows": 600,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 228
+      },
+      "operational_y_unmasked": {
+        "correct": 372,
+        "coverage": 0.62,
+        "denominator_all_candidate_rows": 600,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 228
+      },
+      "primary_y_masked": {
+        "correct": 376,
+        "coverage": 0.7116666666666667,
+        "denominator_all_candidate_rows": 600,
+        "error": 51,
+        "error_prevalence": 0.11943793911007025,
+        "missing_or_outside_projection": 173
+      }
+    },
+    "tense_aspect.past_simple": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.15913226032190342,
+        "denominator_all_candidate_rows": 7145,
+        "error": 1137,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6008
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.15913226032190342,
+        "denominator_all_candidate_rows": 7145,
+        "error": 1137,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6008
+      },
+      "abstain_y_masked": {
+        "correct": 1063,
+        "coverage": 0.3079076277116865,
+        "denominator_all_candidate_rows": 7145,
+        "error": 1137,
+        "error_prevalence": 0.5168181818181818,
+        "missing_or_outside_projection": 4945
+      },
+      "abstain_y_unmasked": {
+        "correct": 1063,
+        "coverage": 0.3079076277116865,
+        "denominator_all_candidate_rows": 7145,
+        "error": 1137,
+        "error_prevalence": 0.5168181818181818,
+        "missing_or_outside_projection": 4945
+      },
+      "hybrid_partial_masked": {
+        "correct": 4914,
+        "coverage": 0.8468859342197341,
+        "denominator_all_candidate_rows": 7145,
+        "error": 1137,
+        "error_prevalence": 0.18790282597917699,
+        "missing_or_outside_projection": 1094
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 5977,
+        "coverage": 0.9956613016095172,
+        "denominator_all_candidate_rows": 7145,
+        "error": 1137,
+        "error_prevalence": 0.15982569581107675,
+        "missing_or_outside_projection": 31
+      },
+      "operational_y_masked": {
+        "correct": 4914,
+        "coverage": 0.6877536738978306,
+        "denominator_all_candidate_rows": 7145,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 2231
+      },
+      "operational_y_unmasked": {
+        "correct": 4914,
+        "coverage": 0.6877536738978306,
+        "denominator_all_candidate_rows": 7145,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 2231
+      },
+      "primary_y_masked": {
+        "correct": 5977,
+        "coverage": 0.9956613016095172,
+        "denominator_all_candidate_rows": 7145,
+        "error": 1137,
+        "error_prevalence": 0.15982569581107675,
+        "missing_or_outside_projection": 31
+      }
+    },
+    "tense_aspect.present_perfect": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.08574091332712022,
+        "denominator_all_candidate_rows": 1073,
+        "error": 92,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 981
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.08574091332712022,
+        "denominator_all_candidate_rows": 1073,
+        "error": 92,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 981
+      },
+      "abstain_y_masked": {
+        "correct": 96,
+        "coverage": 0.17520969245107176,
+        "denominator_all_candidate_rows": 1073,
+        "error": 92,
+        "error_prevalence": 0.48936170212765956,
+        "missing_or_outside_projection": 885
+      },
+      "abstain_y_unmasked": {
+        "correct": 96,
+        "coverage": 0.17520969245107176,
+        "denominator_all_candidate_rows": 1073,
+        "error": 92,
+        "error_prevalence": 0.48936170212765956,
+        "missing_or_outside_projection": 885
+      },
+      "hybrid_partial_masked": {
+        "correct": 706,
+        "coverage": 0.7437092264678472,
+        "denominator_all_candidate_rows": 1073,
+        "error": 92,
+        "error_prevalence": 0.11528822055137844,
+        "missing_or_outside_projection": 275
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 802,
+        "coverage": 0.8331780055917987,
+        "denominator_all_candidate_rows": 1073,
+        "error": 92,
+        "error_prevalence": 0.1029082774049217,
+        "missing_or_outside_projection": 179
+      },
+      "operational_y_masked": {
+        "correct": 706,
+        "coverage": 0.6579683131407269,
+        "denominator_all_candidate_rows": 1073,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 367
+      },
+      "operational_y_unmasked": {
+        "correct": 706,
+        "coverage": 0.6579683131407269,
+        "denominator_all_candidate_rows": 1073,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 367
+      },
+      "primary_y_masked": {
+        "correct": 802,
+        "coverage": 0.8331780055917987,
+        "denominator_all_candidate_rows": 1073,
+        "error": 92,
+        "error_prevalence": 0.1029082774049217,
+        "missing_or_outside_projection": 179
+      }
+    },
+    "tense_aspect.present_progressive": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.13352990732940184,
+        "denominator_all_candidate_rows": 7122,
+        "error": 951,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6171
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.13352990732940184,
+        "denominator_all_candidate_rows": 7122,
+        "error": 951,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 6171
+      },
+      "abstain_y_masked": {
+        "correct": 751,
+        "coverage": 0.2389778152204437,
+        "denominator_all_candidate_rows": 7122,
+        "error": 951,
+        "error_prevalence": 0.5587544065804936,
+        "missing_or_outside_projection": 5420
+      },
+      "abstain_y_unmasked": {
+        "correct": 751,
+        "coverage": 0.2389778152204437,
+        "denominator_all_candidate_rows": 7122,
+        "error": 951,
+        "error_prevalence": 0.5587544065804936,
+        "missing_or_outside_projection": 5420
+      },
+      "hybrid_partial_masked": {
+        "correct": 4005,
+        "coverage": 0.6958719460825611,
+        "denominator_all_candidate_rows": 7122,
+        "error": 951,
+        "error_prevalence": 0.19188861985472155,
+        "missing_or_outside_projection": 2166
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 4756,
+        "coverage": 0.801319853973603,
+        "denominator_all_candidate_rows": 7122,
+        "error": 951,
+        "error_prevalence": 0.16663746276502542,
+        "missing_or_outside_projection": 1415
+      },
+      "operational_y_masked": {
+        "correct": 4005,
+        "coverage": 0.5623420387531592,
+        "denominator_all_candidate_rows": 7122,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 3117
+      },
+      "operational_y_unmasked": {
+        "correct": 4005,
+        "coverage": 0.5623420387531592,
+        "denominator_all_candidate_rows": 7122,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 3117
+      },
+      "primary_y_masked": {
+        "correct": 4756,
+        "coverage": 0.801319853973603,
+        "denominator_all_candidate_rows": 7122,
+        "error": 951,
+        "error_prevalence": 0.16663746276502542,
+        "missing_or_outside_projection": 1415
+      }
+    },
+    "tense_aspect.present_simple": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.10058996363055565,
+        "denominator_all_candidate_rows": 300527,
+        "error": 30230,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 270297
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.10058996363055565,
+        "denominator_all_candidate_rows": 300527,
+        "error": 30230,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 270297
+      },
+      "abstain_y_masked": {
+        "correct": 56284,
+        "coverage": 0.28787430081157434,
+        "denominator_all_candidate_rows": 300527,
+        "error": 30230,
+        "error_prevalence": 0.3494232147398109,
+        "missing_or_outside_projection": 214013
+      },
+      "abstain_y_unmasked": {
+        "correct": 56284,
+        "coverage": 0.28787430081157434,
+        "denominator_all_candidate_rows": 300527,
+        "error": 30230,
+        "error_prevalence": 0.3494232147398109,
+        "missing_or_outside_projection": 214013
+      },
+      "hybrid_partial_masked": {
+        "correct": 211052,
+        "coverage": 0.8028629707147777,
+        "denominator_all_candidate_rows": 300527,
+        "error": 30230,
+        "error_prevalence": 0.12528908082658466,
+        "missing_or_outside_projection": 59245
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 267336,
+        "coverage": 0.9901473078957964,
+        "denominator_all_candidate_rows": 300527,
+        "error": 30230,
+        "error_prevalence": 0.1015909075633641,
+        "missing_or_outside_projection": 2961
+      },
+      "operational_y_masked": {
+        "correct": 211052,
+        "coverage": 0.702273007084222,
+        "denominator_all_candidate_rows": 300527,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 89475
+      },
+      "operational_y_unmasked": {
+        "correct": 211052,
+        "coverage": 0.702273007084222,
+        "denominator_all_candidate_rows": 300527,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 89475
+      },
+      "primary_y_masked": {
+        "correct": 267336,
+        "coverage": 0.9901473078957964,
+        "denominator_all_candidate_rows": 300527,
+        "error": 30230,
+        "error_prevalence": 0.1015909075633641,
+        "missing_or_outside_projection": 2961
+      }
+    },
+    "verb_forms.copula_selection": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 145681
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 145681
+      },
+      "abstain_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 145681
+      },
+      "abstain_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 145681
+      },
+      "hybrid_partial_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 145681
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 98788,
+        "coverage": 0.6781117647462607,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 46893
+      },
+      "operational_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 145681
+      },
+      "operational_y_unmasked": {
+        "correct": 98788,
+        "coverage": 0.6781117647462607,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 46893
+      },
+      "primary_y_masked": {
+        "correct": 0,
+        "coverage": 0.0,
+        "denominator_all_candidate_rows": 145681,
+        "error": 0,
+        "error_prevalence": null,
+        "missing_or_outside_projection": 145681
+      }
+    },
+    "verb_forms.person_number_agreement": {
+      "abstain_partial_y_masked": {
+        "correct": 0,
+        "coverage": 0.06554501733656658,
+        "denominator_all_candidate_rows": 320421,
+        "error": 21002,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 299419
+      },
+      "abstain_partial_y_unmasked": {
+        "correct": 0,
+        "coverage": 0.06554501733656658,
+        "denominator_all_candidate_rows": 320421,
+        "error": 21002,
+        "error_prevalence": 1.0,
+        "missing_or_outside_projection": 299419
+      },
+      "abstain_y_masked": {
+        "correct": 39510,
+        "coverage": 0.18885154218980654,
+        "denominator_all_candidate_rows": 320421,
+        "error": 21002,
+        "error_prevalence": 0.34707165520888417,
+        "missing_or_outside_projection": 259909
+      },
+      "abstain_y_unmasked": {
+        "correct": 39510,
+        "coverage": 0.18885154218980654,
+        "denominator_all_candidate_rows": 320421,
+        "error": 21002,
+        "error_prevalence": 0.34707165520888417,
+        "missing_or_outside_projection": 259909
+      },
+      "hybrid_partial_masked": {
+        "correct": 223555,
+        "coverage": 0.7632364919902254,
+        "denominator_all_candidate_rows": 320421,
+        "error": 21002,
+        "error_prevalence": 0.0858777299361703,
+        "missing_or_outside_projection": 75864
+      },
+      "hybrid_unmasked_unmasked": {
+        "correct": 263065,
+        "coverage": 0.8865430168434654,
+        "denominator_all_candidate_rows": 320421,
+        "error": 21002,
+        "error_prevalence": 0.07393326222334871,
+        "missing_or_outside_projection": 36354
+      },
+      "operational_y_masked": {
+        "correct": 223555,
+        "coverage": 0.6976914746536588,
+        "denominator_all_candidate_rows": 320421,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 96866
+      },
+      "operational_y_unmasked": {
+        "correct": 223555,
+        "coverage": 0.6976914746536588,
+        "denominator_all_candidate_rows": 320421,
+        "error": 0,
+        "error_prevalence": 0.0,
+        "missing_or_outside_projection": 96866
+      },
+      "primary_y_masked": {
+        "correct": 263065,
+        "coverage": 0.8865430168434654,
+        "denominator_all_candidate_rows": 320421,
+        "error": 21002,
+        "error_prevalence": 0.07393326222334871,
+        "missing_or_outside_projection": 36354
+      }
+    }
+  },
+  "conservative_reference_inherited_sample_only": {
+    "counts": {
+      "detector_not_found": 40,
+      "haiku_abstain_partial_y0": 127,
+      "haiku_abstain_y0": 127,
+      "jev_abstain_y0": 120,
+      "new_vs_haiku_abstain": 33,
+      "new_vs_ref_abstain": 33,
+      "optimistic_y0": 160,
+      "prior_not_preserved": 23,
+      "prior_partial": 106,
+      "ref_abstain_partial_y0": 127,
+      "ref_abstain_y0": 127,
+      "ref_not_preserved": 33,
+      "ref_partial": 8,
+      "ref_unobserved": 33,
+      "subject_rows": 160
+    },
+    "patterns": 50,
+    "reference": "AI adjudicator stage-1 (Opus or GPT-6.2 Sol); not human ground truth",
+    "source_sha256": "7bf3e55cd0335093dc7284ef3c857e6a3b88b28515f15ccc83bad1aa95bdf67c",
+    "subject_rows": 160
+  },
+  "global": {
+    "abstain_partial_y_masked": {
+      "correct": 0,
+      "coverage": 0.06812423982814383,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 111405,
+      "error_prevalence": 1.0,
+      "missing_or_outside_projection": 1523916
+    },
+    "abstain_partial_y_unmasked": {
+      "correct": 0,
+      "coverage": 0.06812423982814383,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 111405,
+      "error_prevalence": 1.0,
+      "missing_or_outside_projection": 1523916
+    },
+    "abstain_y_masked": {
+      "correct": 224396,
+      "coverage": 0.20534255965648335,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 111405,
+      "error_prevalence": 0.3317589882102793,
+      "missing_or_outside_projection": 1299520
+    },
+    "abstain_y_unmasked": {
+      "correct": 224396,
+      "coverage": 0.20534255965648335,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 111405,
+      "error_prevalence": 0.3317589882102793,
+      "missing_or_outside_projection": 1299520
+    },
+    "hybrid_partial_masked": {
+      "correct": 967027,
+      "coverage": 0.6594619649597847,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 111405,
+      "error_prevalence": 0.1033027580783953,
+      "missing_or_outside_projection": 556889
+    },
+    "hybrid_unmasked_unmasked": {
+      "correct": 1373462,
+      "coverage": 0.9079972678146981,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 111405,
+      "error_prevalence": 0.0750269216030796,
+      "missing_or_outside_projection": 150454
+    },
+    "operational_y_masked": {
+      "correct": 967027,
+      "coverage": 0.5913377251316408,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 0,
+      "error_prevalence": 0.0,
+      "missing_or_outside_projection": 668294
+    },
+    "operational_y_unmasked": {
+      "correct": 1149066,
+      "coverage": 0.7026547081582148,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 0,
+      "error_prevalence": 0.0,
+      "missing_or_outside_projection": 486255
+    },
+    "primary_y_masked": {
+      "correct": 1191423,
+      "coverage": 0.7966802847881241,
+      "denominator_all_candidate_rows": 1635321,
+      "error": 111405,
+      "error_prevalence": 0.08551013641094603,
+      "missing_or_outside_projection": 332493
+    }
+  }
+}
