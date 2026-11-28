@@ -1,9 +1,9 @@
 {
-  "researcher_authorization": "Researcher decision 2026-11-27 (G6.6 Production Tranche I and Subscription Usage Measurement): approves deterministic optimistic correct attribution; Haiku 5.5 as primary semantic classifier for erroneous events; ABSTAIN primary, ABSTAIN_PARTIAL sensitivity; S0 descriptive only; exclusion of the five structurally NOT_PRESERVED subjects from primary supervised outcomes (raw records kept); no further Jev contract experiments; complete training population preserved; bounded first production tranche of 5,373 erroneous patterns through the existing official subscription route.",
+  "researcher_authorization": "Researcher decision 2026-11-27 (G6.6 Complete Full-Population Production Attribution): Tranche I accepted; all three remaining production tranches (16,119 previously unclassified erroneous patterns) authorized through the existing Anthropic subscription route, subject to the existing provider authorization conditions and actual subscription limits; no separate approval needed between these tranches. Methodology unchanged (Haiku 5.5, optimistic deterministic correct, ABSTAIN primary, ABSTAIN_PARTIAL sensitivity, S0 descriptive, five NOT_PRESERVED subjects excluded from primary outcomes).",
   "provider": "Anthropic Claude Haiku 5.5 via native Claude Code Agent tool (researcher's own subscription; Claude Code hosted by T3 Code)",
   "spending_cap_usd": "0.00 (subscription quota only; paid API inference NOT authorized; no credit purchase; no automatic fallback to API billing)",
-  "downstream_use": "Outputs are experimental semantic records with provenance; their projection into supervised outcomes for the academic, non-commercial predictor P (not a competing AI model; no imitation or distillation of Claude) is authorized by the researcher subject to Anthropic's applicable terms; promotion happens only at G6.7.",
-  "population": "tranche1_v1",
+  "downstream_use": "Outputs are experimental semantic records with provenance; projection into supervised outcomes for the academic, non-commercial predictor P is authorized by the researcher subject to Anthropic's applicable terms; promotion happens only at G6.7.",
+  "population": "tranches2_4_v1",
   "conditions_recorded": [
     "unmodified Claude Code binary signed in with the researcher's own subscription (Claude Code legal page permits this, including where a platform hosts Claude Code); no OAuth token extraction, no scripts outside Claude Code, no routing to third parties (BLK-3 resolution, Gate B Phase II)",
     "usage limits respected: on HTTP 429 / 5-hour or weekly limit stop dispatch, keep in-flight units, resume only after reset; never switch account or channel",
@@ -12,5 +12,5 @@
     "SLAM CC BY-NC 4.0: non-commercial academic purpose, attribution preserved",
     "residual uncertainty (recorded, not blocking): whether a research batch counts as ordinary individual usage under the consumer terms"
   ],
-  "recorded_at_utc": "2026-11-27T19:08:37Z"
+  "recorded_at_utc": "2026-11-27T22:17:22Z"
 }

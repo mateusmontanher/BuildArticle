@@ -1,0 +1,1135 @@
+{
+  "schema": "c064-g66-closure-reconciliation-v1",
+  "policy_version": "g6.6-hybrid-attribution-v1-optimistic-correct",
+  "methodology": "Haiku 5.5 batch-25 via subscription; optimistic deterministic correct for fully correct events; ABSTAIN primary, ABSTAIN_PARTIAL sensitivity; S0 descriptive only; NP5 raw rows kept but excluded from primary outcomes; frozen taxonomy and partitions",
+  "totals": {
+    "patterns": 29513,
+    "routes": {
+      "ERROR_SEMANTIC": 21748,
+      "NO_CANDIDATES": 432,
+      "FULLY_CORRECT_DETERMINISTIC": 7333
+    },
+    "terminal_status": {
+      "DETERMINISTIC_CORRECT": 7333,
+      "NO_CANDIDATE_CORRECT": 101,
+      "NO_CANDIDATE_ERROR": 331,
+      "PILOT_REUSED": 256,
+      "VALIDATED_T1": 5373,
+      "VALIDATED_T2": 5373,
+      "VALIDATED_T3": 5373,
+      "VALIDATED_T4": 5373
+    },
+    "semantic_validated_in_tranches": 21492,
+    "pilot_outputs_not_reused_off_semantic_route": {
+      "FULLY_CORRECT_DETERMINISTIC": 66,
+      "NO_CANDIDATES": 63
+    },
+    "technical_failures": 0,
+    "quarantined": 0,
+    "missing_outputs": 0
+  },
+  "retry_accounting": {
+    "per_tranche": {
+      "1": {
+        "attempts_by_status": {
+          "success": 5373,
+          "invalid_output": 30
+        },
+        "succeeded_on_retry": 30,
+        "max_attempt_no": 2
+      },
+      "2": {
+        "attempts_by_status": {
+          "success": 5373,
+          "invalid_output": 15
+        },
+        "succeeded_on_retry": 15,
+        "max_attempt_no": 2
+      },
+      "3": {
+        "attempts_by_status": {
+          "success": 5373,
+          "invalid_output": 35
+        },
+        "succeeded_on_retry": 35,
+        "max_attempt_no": 2
+      },
+      "4": {
+        "attempts_by_status": {
+          "success": 5373,
+          "invalid_output": 29
+        },
+        "succeeded_on_retry": 29,
+        "max_attempt_no": 2
+      }
+    },
+    "invalid_output_codes": {
+      "invalid_subject_id": 36,
+      "missing_item": 33,
+      "invalid_schema": 13,
+      "annotation_defect_note_mismatch": 11,
+      "correct_evidence_on_incorrect_token": 7,
+      "error_evidence_on_correct_token": 5,
+      "supported_state_without_evidence": 3,
+      "missing_subject": 1
+    },
+    "invalid_outputs_total": 109
+  },
+  "canaries": {
+    "attempts_by_status": {
+      "success": 87,
+      "invalid_output": 1
+    },
+    "patterns": 87
+  },
+  "subject_rows": {
+    "pattern_weighted": {
+      "det_y0": 24867,
+      "np5_det_y0": 4623,
+      "np5_sem_abstain": 15076,
+      "sem_abstain": 13625,
+      "sem_partial_abstain": 51552,
+      "sem_partial_y1": 25558,
+      "sem_y0": 37927,
+      "sem_y1": 25558
+    },
+    "event_weighted": {
+      "det_y0": 967027,
+      "np5_det_y0": 182039,
+      "np5_sem_abstain": 85432,
+      "sem_abstain": 65022,
+      "sem_partial_abstain": 289418,
+      "sem_partial_y1": 111405,
+      "sem_y0": 224396,
+      "sem_y1": 111405
+    },
+    "semantic_states": {
+      "ASSESSABLE|CORRECT_SUPPORTED": 34987,
+      "NOT_PRESERVED|UNOBSERVED": 25329,
+      "ASSESSABLE|ERROR_SUPPORTED": 23249,
+      "PARTIAL|CORRECT_SUPPORTED": 2940,
+      "PARTIAL|ERROR_SUPPORTED": 2309,
+      "ASSESSABLE|AMBIGUOUS": 2286,
+      "INSUFFICIENT_EVIDENCE|UNOBSERVED": 726,
+      "PARTIAL|AMBIGUOUS": 277,
+      "PARTIAL|UNOBSERVED": 83
+    },
+    "event_flags_true": {
+      "error_outside_taxonomy": 9035,
+      "unattributable_error": 5163,
+      "possible_annotation_defect": 1318,
+      "insufficient_evidence": 1582
+    }
+  },
+  "coverage": {
+    "definition": "share of non-NP5 candidate subject rows with a 0/1 label (ABSTAIN primary); event-weighted rows count each pattern once per training event that instantiates it",
+    "semantic_route": {
+      "pattern_weighted": 0.8233,
+      "event_weighted": 0.8378,
+      "abstain_partial_pattern_weighted": 0.3314,
+      "abstain_partial_event_weighted": 0.2779,
+      "patterns_with_any_primary_label": 21429,
+      "patterns_with_any_primary_label_share": 0.9853
+    },
+    "deterministic_route": {
+      "pattern_weighted": 1.0,
+      "event_weighted": 1.0,
+      "patterns_with_any_primary_label": 7333
+    },
+    "all_candidate_rows": {
+      "pattern_weighted": 0.8664,
+      "event_weighted": 0.9525
+    },
+    "patterns_with_any_primary_label_share_of_all": 0.9746,
+    "events_by_route": {
+      "ERROR_SEMANTIC": 128219,
+      "NO_CANDIDATES": 33646,
+      "FULLY_CORRECT_DETERMINISTIC": 360869
+    },
+    "events_without_pattern_census_quarantine": {
+      "correct": 8986,
+      "error": 3918
+    }
+  },
+  "per_subject_support": {
+    "clause_structure.connectors": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 55,
+        "sem_abstain": 26,
+        "sem_partial_abstain": 215,
+        "sem_partial_y1": 85,
+        "sem_y0": 189,
+        "sem_y1": 85
+      },
+      "events": {
+        "det_y0": 704,
+        "sem_abstain": 38,
+        "sem_partial_abstain": 488,
+        "sem_partial_y1": 166,
+        "sem_y0": 450,
+        "sem_y1": 166
+      }
+    },
+    "clause_structure.existential_constructions": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 34,
+        "sem_abstain": 31,
+        "sem_partial_abstain": 54,
+        "sem_partial_y1": 36,
+        "sem_y0": 23,
+        "sem_y1": 36
+      },
+      "events": {
+        "det_y0": 74,
+        "sem_abstain": 36,
+        "sem_partial_abstain": 67,
+        "sem_partial_y1": 40,
+        "sem_y0": 31,
+        "sem_y1": 40
+      }
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 136,
+        "sem_abstain": 152,
+        "sem_partial_abstain": 221,
+        "sem_partial_y1": 278,
+        "sem_y0": 69,
+        "sem_y1": 278
+      },
+      "events": {
+        "det_y0": 796,
+        "sem_abstain": 357,
+        "sem_partial_abstain": 481,
+        "sem_partial_y1": 802,
+        "sem_y0": 124,
+        "sem_y1": 802
+      }
+    },
+    "clause_structure.relative_clauses": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 1,
+        "sem_partial_y1": 2,
+        "sem_y1": 2
+      },
+      "events": {
+        "det_y0": 2,
+        "sem_partial_y1": 2,
+        "sem_y1": 2
+      }
+    },
+    "determiners.articles": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 3651,
+        "sem_abstain": 1340,
+        "sem_partial_abstain": 7565,
+        "sem_partial_y1": 3003,
+        "sem_y0": 6225,
+        "sem_y1": 3003
+      },
+      "events": {
+        "det_y0": 149865,
+        "sem_abstain": 6826,
+        "sem_partial_abstain": 43525,
+        "sem_partial_y1": 9909,
+        "sem_y0": 36699,
+        "sem_y1": 9909
+      }
+    },
+    "determiners.demonstratives": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 154,
+        "sem_abstain": 48,
+        "sem_partial_abstain": 205,
+        "sem_partial_y1": 118,
+        "sem_y0": 157,
+        "sem_y1": 118
+      },
+      "events": {
+        "det_y0": 2052,
+        "sem_abstain": 673,
+        "sem_partial_abstain": 960,
+        "sem_partial_y1": 393,
+        "sem_y0": 287,
+        "sem_y1": 393
+      }
+    },
+    "determiners.possessives": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 1173,
+        "sem_abstain": 80,
+        "sem_partial_abstain": 2565,
+        "sem_partial_y1": 1457,
+        "sem_y0": 2485,
+        "sem_y1": 1457
+      },
+      "events": {
+        "det_y0": 44438,
+        "sem_abstain": 344,
+        "sem_partial_abstain": 15335,
+        "sem_partial_y1": 6448,
+        "sem_y0": 14991,
+        "sem_y1": 6448
+      }
+    },
+    "determiners.quantity_expressions": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 93,
+        "sem_abstain": 76,
+        "sem_partial_abstain": 251,
+        "sem_partial_y1": 190,
+        "sem_y0": 175,
+        "sem_y1": 190
+      },
+      "events": {
+        "det_y0": 5065,
+        "sem_abstain": 373,
+        "sem_partial_abstain": 1458,
+        "sem_partial_y1": 975,
+        "sem_y0": 1085,
+        "sem_y1": 975
+      }
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 185,
+        "sem_abstain": 272,
+        "sem_partial_abstain": 338,
+        "sem_partial_y1": 228,
+        "sem_y0": 66,
+        "sem_y1": 228
+      },
+      "events": {
+        "det_y0": 22933,
+        "sem_abstain": 2825,
+        "sem_partial_abstain": 3703,
+        "sem_partial_y1": 3597,
+        "sem_y0": 878,
+        "sem_y1": 3597
+      }
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 292,
+        "sem_abstain": 65,
+        "sem_partial_abstain": 691,
+        "sem_partial_y1": 390,
+        "sem_y0": 626,
+        "sem_y1": 390
+      },
+      "events": {
+        "det_y0": 11079,
+        "sem_abstain": 149,
+        "sem_partial_abstain": 3218,
+        "sem_partial_y1": 1524,
+        "sem_y0": 3069,
+        "sem_y1": 1524
+      }
+    },
+    "modality_mood.conditional_hypothetical": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 13,
+        "sem_abstain": 7,
+        "sem_partial_abstain": 28,
+        "sem_partial_y1": 28,
+        "sem_y0": 21,
+        "sem_y1": 28
+      },
+      "events": {
+        "det_y0": 1653,
+        "sem_abstain": 21,
+        "sem_partial_abstain": 132,
+        "sem_partial_y1": 405,
+        "sem_y0": 111,
+        "sem_y1": 405
+      }
+    },
+    "modality_mood.imperative": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 152,
+        "sem_abstain": 25,
+        "sem_partial_abstain": 233,
+        "sem_partial_y1": 236,
+        "sem_y0": 208,
+        "sem_y1": 236
+      },
+      "events": {
+        "det_y0": 12227,
+        "sem_abstain": 39,
+        "sem_partial_abstain": 2266,
+        "sem_partial_y1": 1743,
+        "sem_y0": 2227,
+        "sem_y1": 1743
+      }
+    },
+    "modality_mood.modal_verbs": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 187,
+        "sem_abstain": 52,
+        "sem_partial_abstain": 296,
+        "sem_partial_y1": 147,
+        "sem_y0": 244,
+        "sem_y1": 147
+      },
+      "events": {
+        "det_y0": 1568,
+        "sem_abstain": 103,
+        "sem_partial_abstain": 619,
+        "sem_partial_y1": 279,
+        "sem_y0": 516,
+        "sem_y1": 279
+      }
+    },
+    "modality_mood.subjunctive": {
+      "np5_excluded_from_primary": true,
+      "patterns": {
+        "np5_det_y0": 15,
+        "np5_sem_abstain": 69
+      },
+      "events": {
+        "np5_det_y0": 34,
+        "np5_sem_abstain": 126
+      }
+    },
+    "negation.negative_polarity_words": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 54,
+        "sem_abstain": 7,
+        "sem_partial_abstain": 85,
+        "sem_partial_y1": 43,
+        "sem_y0": 78,
+        "sem_y1": 43
+      },
+      "events": {
+        "det_y0": 2212,
+        "sem_abstain": 7,
+        "sem_partial_abstain": 356,
+        "sem_partial_y1": 192,
+        "sem_y0": 349,
+        "sem_y1": 192
+      }
+    },
+    "negation.sentential_negation": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 471,
+        "sem_abstain": 148,
+        "sem_partial_abstain": 1022,
+        "sem_partial_y1": 637,
+        "sem_y0": 874,
+        "sem_y1": 637
+      },
+      "events": {
+        "det_y0": 5097,
+        "sem_abstain": 299,
+        "sem_partial_abstain": 2713,
+        "sem_partial_y1": 1283,
+        "sem_y0": 2414,
+        "sem_y1": 1283
+      }
+    },
+    "noun_phrase.attributive_adjective": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 421,
+        "sem_abstain": 107,
+        "sem_partial_abstain": 724,
+        "sem_partial_y1": 463,
+        "sem_y0": 617,
+        "sem_y1": 463
+      },
+      "events": {
+        "det_y0": 13175,
+        "sem_abstain": 443,
+        "sem_partial_abstain": 3483,
+        "sem_partial_y1": 1799,
+        "sem_y0": 3040,
+        "sem_y1": 1799
+      }
+    },
+    "noun_phrase.comparison_degree": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 41,
+        "sem_abstain": 29,
+        "sem_partial_abstain": 57,
+        "sem_partial_y1": 32,
+        "sem_y0": 28,
+        "sem_y1": 32
+      },
+      "events": {
+        "det_y0": 154,
+        "sem_abstain": 35,
+        "sem_partial_abstain": 82,
+        "sem_partial_y1": 45,
+        "sem_y0": 47,
+        "sem_y1": 45
+      }
+    },
+    "noun_phrase.gender_number_agreement": {
+      "np5_excluded_from_primary": true,
+      "patterns": {
+        "np5_det_y0": 1312,
+        "np5_sem_abstain": 3938
+      },
+      "events": {
+        "np5_det_y0": 57234,
+        "np5_sem_abstain": 25121
+      }
+    },
+    "noun_phrase.plural_formation": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 1218,
+        "sem_abstain": 305,
+        "sem_partial_abstain": 2020,
+        "sem_partial_y1": 1571,
+        "sem_y0": 1715,
+        "sem_y1": 1571
+      },
+      "events": {
+        "det_y0": 56432,
+        "sem_abstain": 2878,
+        "sem_partial_abstain": 13185,
+        "sem_partial_y1": 9840,
+        "sem_y0": 10307,
+        "sem_y1": 9840
+      }
+    },
+    "prepositions.place_time_direction": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 615,
+        "sem_abstain": 180,
+        "sem_partial_abstain": 1296,
+        "sem_partial_y1": 1005,
+        "sem_y0": 1116,
+        "sem_y1": 1005
+      },
+      "events": {
+        "det_y0": 15717,
+        "sem_abstain": 546,
+        "sem_partial_abstain": 4284,
+        "sem_partial_y1": 3454,
+        "sem_y0": 3738,
+        "sem_y1": 3454
+      }
+    },
+    "prepositions.preposition_article_contraction": {
+      "np5_excluded_from_primary": true,
+      "patterns": {
+        "np5_det_y0": 94,
+        "np5_sem_abstain": 316
+      },
+      "events": {
+        "np5_det_y0": 2277,
+        "np5_sem_abstain": 693
+      }
+    },
+    "prepositions.verb_governed": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 139,
+        "sem_abstain": 143,
+        "sem_partial_abstain": 281,
+        "sem_partial_y1": 126,
+        "sem_y0": 138,
+        "sem_y1": 126
+      },
+      "events": {
+        "det_y0": 2355,
+        "sem_abstain": 550,
+        "sem_partial_abstain": 897,
+        "sem_partial_y1": 283,
+        "sem_y0": 347,
+        "sem_y1": 283
+      }
+    },
+    "pronouns.formal_informal_address": {
+      "np5_excluded_from_primary": true,
+      "patterns": {
+        "np5_det_y0": 824,
+        "np5_sem_abstain": 2749
+      },
+      "events": {
+        "np5_det_y0": 23706,
+        "np5_sem_abstain": 12599
+      }
+    },
+    "pronouns.object_pronouns": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 544,
+        "sem_abstain": 688,
+        "sem_partial_abstain": 1083,
+        "sem_partial_y1": 579,
+        "sem_y0": 395,
+        "sem_y1": 579
+      },
+      "events": {
+        "det_y0": 15970,
+        "sem_abstain": 4088,
+        "sem_partial_abstain": 5218,
+        "sem_partial_y1": 2618,
+        "sem_y0": 1130,
+        "sem_y1": 2618
+      }
+    },
+    "pronouns.reflexive_constructions": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 113,
+        "sem_abstain": 293,
+        "sem_partial_abstain": 297,
+        "sem_partial_y1": 8,
+        "sem_y0": 4,
+        "sem_y1": 8
+      },
+      "events": {
+        "det_y0": 3528,
+        "sem_abstain": 1450,
+        "sem_partial_abstain": 1454,
+        "sem_partial_y1": 11,
+        "sem_y0": 4,
+        "sem_y1": 11
+      }
+    },
+    "pronouns.subject_pronouns": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 2464,
+        "sem_abstain": 107,
+        "sem_partial_abstain": 5551,
+        "sem_partial_y1": 1723,
+        "sem_y0": 5444,
+        "sem_y1": 1723
+      },
+      "events": {
+        "det_y0": 127730,
+        "sem_abstain": 758,
+        "sem_partial_abstain": 40617,
+        "sem_partial_y1": 5641,
+        "sem_y0": 39859,
+        "sem_y1": 5641
+      }
+    },
+    "questions.wh_questions": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 426,
+        "sem_abstain": 29,
+        "sem_partial_abstain": 878,
+        "sem_partial_y1": 421,
+        "sem_y0": 849,
+        "sem_y1": 421
+      },
+      "events": {
+        "det_y0": 22722,
+        "sem_abstain": 108,
+        "sem_partial_abstain": 3814,
+        "sem_partial_y1": 2769,
+        "sem_y0": 3706,
+        "sem_y1": 2769
+      }
+    },
+    "questions.yes_no_questions": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 343,
+        "sem_abstain": 242,
+        "sem_partial_abstain": 674,
+        "sem_partial_y1": 602,
+        "sem_y0": 432,
+        "sem_y1": 602
+      },
+      "events": {
+        "det_y0": 4469,
+        "sem_abstain": 908,
+        "sem_partial_abstain": 2135,
+        "sem_partial_y1": 3654,
+        "sem_y0": 1227,
+        "sem_y1": 3654
+      }
+    },
+    "tense_aspect.future_reference": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 150,
+        "sem_abstain": 46,
+        "sem_partial_abstain": 91,
+        "sem_partial_y1": 59,
+        "sem_y0": 45,
+        "sem_y1": 59
+      },
+      "events": {
+        "det_y0": 406,
+        "sem_abstain": 55,
+        "sem_partial_abstain": 107,
+        "sem_partial_y1": 70,
+        "sem_y0": 52,
+        "sem_y1": 70
+      }
+    },
+    "tense_aspect.past_imperfective": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 48,
+        "sem_abstain": 99,
+        "sem_partial_abstain": 103,
+        "sem_partial_y1": 25,
+        "sem_y0": 4,
+        "sem_y1": 25
+      },
+      "events": {
+        "det_y0": 372,
+        "sem_abstain": 173,
+        "sem_partial_abstain": 177,
+        "sem_partial_y1": 51,
+        "sem_y0": 4,
+        "sem_y1": 51
+      }
+    },
+    "tense_aspect.past_simple": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 353,
+        "sem_abstain": 19,
+        "sem_partial_abstain": 457,
+        "sem_partial_y1": 393,
+        "sem_y0": 438,
+        "sem_y1": 393
+      },
+      "events": {
+        "det_y0": 4914,
+        "sem_abstain": 31,
+        "sem_partial_abstain": 1094,
+        "sem_partial_y1": 1137,
+        "sem_y0": 1063,
+        "sem_y1": 1137
+      }
+    },
+    "tense_aspect.present_perfect": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 109,
+        "sem_abstain": 97,
+        "sem_partial_abstain": 147,
+        "sem_partial_y1": 64,
+        "sem_y0": 50,
+        "sem_y1": 64
+      },
+      "events": {
+        "det_y0": 706,
+        "sem_abstain": 179,
+        "sem_partial_abstain": 275,
+        "sem_partial_y1": 92,
+        "sem_y0": 96,
+        "sem_y1": 92
+      }
+    },
+    "tense_aspect.present_progressive": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 180,
+        "sem_abstain": 334,
+        "sem_partial_abstain": 535,
+        "sem_partial_y1": 239,
+        "sem_y0": 201,
+        "sem_y1": 239
+      },
+      "events": {
+        "det_y0": 4005,
+        "sem_abstain": 1415,
+        "sem_partial_abstain": 2166,
+        "sem_partial_y1": 951,
+        "sem_y0": 751,
+        "sem_y1": 951
+      }
+    },
+    "tense_aspect.present_simple": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 4959,
+        "sem_abstain": 974,
+        "sem_partial_abstain": 9655,
+        "sem_partial_y1": 6446,
+        "sem_y0": 8681,
+        "sem_y1": 6446
+      },
+      "events": {
+        "det_y0": 211052,
+        "sem_abstain": 2961,
+        "sem_partial_abstain": 59245,
+        "sem_partial_y1": 30230,
+        "sem_y0": 56284,
+        "sem_y1": 30230
+      }
+    },
+    "verb_forms.copula_selection": {
+      "np5_excluded_from_primary": true,
+      "patterns": {
+        "np5_det_y0": 2378,
+        "np5_sem_abstain": 8004
+      },
+      "events": {
+        "np5_det_y0": 98788,
+        "np5_sem_abstain": 46893
+      }
+    },
+    "verb_forms.person_number_agreement": {
+      "np5_excluded_from_primary": false,
+      "patterns": {
+        "det_y0": 6093,
+        "sem_abstain": 7604,
+        "sem_partial_abstain": 13934,
+        "sem_partial_y1": 4924,
+        "sem_y0": 6330,
+        "sem_y1": 4924
+      },
+      "events": {
+        "det_y0": 223555,
+        "sem_abstain": 36354,
+        "sem_partial_abstain": 75864,
+        "sem_partial_y1": 21002,
+        "sem_y0": 39510,
+        "sem_y1": 21002
+      }
+    }
+  },
+  "usage": {
+    "per_tranche": {
+      "T1": {
+        "production_subagents": 218,
+        "transcript_tokens": {
+          "input_tokens": 1312,
+          "cache_creation_input_tokens": 21999812,
+          "cache_read_input_tokens": 24753589,
+          "output_tokens": 11044766,
+          "assistant_messages": 660
+        },
+        "wall_clock_hours_first_prepare_to_last_ingest": 2.77,
+        "active_hours_union_of_agent_run_intervals": 1.15,
+        "batches_without_run_duration": 0,
+        "validated_per_active_hour": 4669.7,
+        "quota_events": [
+          {
+            "at_utc": "2026-11-27T21:25:22Z",
+            "note": "HTTP 429 five-hour limit reached during wave 11 (batches p0113-p0124): 'You have hit your 5-hour limit - resets 6:20pm (America/Sao_Paulo)'. 8/12 agents completed; p0113, p0119, p0121, p0123 terminated before writing output and stay reserved (not failures) for re-dispatch of the same run directories after the reset. Dispatch stopped; no circumvention."
+          },
+          {
+            "at_utc": "2026-11-27T21:25:37Z",
+            "note": "Correction: the four 'terminated' agents had already written output.jsonl (the 429 hit their final reply turn); outputs ingested through normal validation at 18:25 -03:00, after the 18:20 reset. Window reset observed at 18:20 America/Sao_Paulo."
+          }
+        ],
+        "usage_observations": [
+          {
+            "at_utc": "2026-11-27T19:11:59Z",
+            "note": "Baseline: /usage percentages not observable via a supported interface in this host (T3 Code). Researcher chose to proceed without a baseline (2026-11-27). Quota percentages are NOT measured; only transcript tokens and limit events are recorded."
+          },
+          {
+            "at_utc": "2026-11-27T19:49:27Z",
+            "note": "Provenance deviation: worker of batch p0087 self-corrected output.jsonl with one Edit after the Write (5 tool uses instead of 3); the validated file is the final one (same deviation class as Phase II)."
+          },
+          {
+            "at_utc": "2026-11-27T19:56:51Z",
+            "note": "Provenance deviation: worker of batch p0104 fixed a JSON trailing-comma error with one Edit after the Write (4 tool uses)."
+          },
+          {
+            "at_utc": "2026-11-27T21:25:46Z",
+            "note": "Configuration change at batch boundary p0125 (new 5-hour window after the 18:20 reset): worker agent type switched from general-purpose (all tools) to project agent g6-batch-classifier (tools Read, Write; model haiku), loaded by the harness mid-session. Same task message, instructions, model and validation; purpose: reduce harness context per subagent. Token statistics are reported separately for both configurations."
+          }
+        ],
+        "canary_abstain_agreement_at_close": 0.9830508474576272
+      },
+      "T2": {
+        "production_subagents": 218,
+        "transcript_tokens": {
+          "input_tokens": 1298,
+          "cache_creation_input_tokens": 20347202,
+          "cache_read_input_tokens": 10931270,
+          "output_tokens": 11936158,
+          "assistant_messages": 655
+        },
+        "wall_clock_hours_first_prepare_to_last_ingest": 4.5,
+        "active_hours_union_of_agent_run_intervals": 0.79,
+        "batches_without_run_duration": 0,
+        "validated_per_active_hour": 6765.1,
+        "quota_events": [
+          {
+            "at_utc": "2026-11-28T02:21:41Z",
+            "note": "HTTP 429 five-hour limit during Tranche II wave t2p0121-t2p0140 ('resets 11:20pm America/Sao_Paulo'). 6 agents terminated on their final reply after writing output; all 20 outputs ingested through normal validation at 23:21 -03:00, after the reset. Window 18:20-23:20 processed the last 2,304 Tranche I patterns plus 3,478 Tranche II patterns (~5,800 validated) with the lean agent and waves of 20, plus orchestration. Dispatch paused until reset; no circumvention."
+          }
+        ],
+        "usage_observations": [
+          {
+            "at_utc": "2026-11-27T22:34:05Z",
+            "note": "Halt investigated: batch t2p0050 emitted a spurious 26th line (item_id i26, 0 subjects, no evidence) after the 25 planned items; every planned item was validated independently against its own pattern (25 valid); no cross-pattern content. Classified as a spurious empty line, not contamination; dispatch resumed. The raw line stays in output.jsonl and the batch results record unknown_item=1."
+          },
+          {
+            "at_utc": "2026-11-27T22:44:37Z",
+            "note": "Operational clarification from batch t2p0081 onward: an unknown item line with no subject judgement (spurious empty trailing line) is counted as spurious_empty_unknown_lines and kept in output.jsonl, without halting; unknown lines that carry subjects and duplicate item ids still halt as contamination. Every planned item is validated independently, so a spurious empty line cannot change any result."
+          }
+        ],
+        "canary_abstain_agreement_at_close": 0.9814814814814815
+      },
+      "T3": {
+        "production_subagents": 218,
+        "transcript_tokens": {
+          "input_tokens": 1302,
+          "cache_creation_input_tokens": 20311760,
+          "cache_read_input_tokens": 11038350,
+          "output_tokens": 11913031,
+          "assistant_messages": 658
+        },
+        "wall_clock_hours_first_prepare_to_last_ingest": 4.9,
+        "active_hours_union_of_agent_run_intervals": 0.79,
+        "batches_without_run_duration": 0,
+        "validated_per_active_hour": 6783.0,
+        "quota_events": [
+          {
+            "at_utc": "2026-11-28T07:22:12Z",
+            "note": "2026-11-28 ~04:1x -03: HTTP 429 five-hour limit (resets 04:20 America/Sao_Paulo) during wave t3p0140-0159; 7 agents terminated at final reply after writing output; all 20 outputs present and ingested at 04:21 after reset; 0 redispatch; validated 3,928/5,373 at stop"
+          }
+        ],
+        "usage_observations": [],
+        "canary_abstain_agreement_at_close": 0.9878048780487805
+      },
+      "T4": {
+        "production_subagents": 218,
+        "transcript_tokens": {
+          "input_tokens": 1306,
+          "cache_creation_input_tokens": 20410015,
+          "cache_read_input_tokens": 11133756,
+          "output_tokens": 11776150,
+          "assistant_messages": 656
+        },
+        "wall_clock_hours_first_prepare_to_last_ingest": 11.04,
+        "active_hours_union_of_agent_run_intervals": 0.81,
+        "batches_without_run_duration": 0,
+        "validated_per_active_hour": 6658.7,
+        "quota_events": [
+          {
+            "at_utc": "2026-11-28T18:38:48Z",
+            "note": "2026-11-28 ~09:1x -03: HTTP 429 five-hour limit (resets 09:20 America/Sao_Paulo) during wave t4p0201-0217; 3 agents terminated at final reply (t4p0207, t4p0210, t4p0215); all 17 outputs present and ingested at 15:15 after reset (416 valid, 3 invalid routed to retry); 0 redispatch; validated 4,954/5,373 at stop"
+          }
+        ],
+        "usage_observations": [],
+        "canary_abstain_agreement_at_close": 0.9906542056074766
+      }
+    },
+    "production_subagents_total": 872,
+    "bridge_subagents_tranche1": 2,
+    "transcript_tokens_total": {
+      "input_tokens": 5218,
+      "cache_creation_input_tokens": 83068789,
+      "cache_read_input_tokens": 57856965,
+      "output_tokens": 46670105,
+      "assistant_messages": 2629
+    },
+    "active_hours_total": 3.54,
+    "validated_per_active_hour_total": 6072.1,
+    "wall_clock_hours_t1_start_to_t4_end": 23.37,
+    "quota_interruptions": 4,
+    "model_identity_transcripts": {
+      "claude-haiku-5-5": 872,
+      "<synthetic>": 20
+    },
+    "spend_usd": 0,
+    "billing": "Claude subscription via Claude Code Agent tool; no paid API inference"
+  },
+  "qa": {
+    "passed": 35,
+    "total": 35,
+    "checks": [
+      {
+        "name": "29,513 patterns, routes cover exactly the pattern store",
+        "pass": true,
+        "detail": "29513"
+      },
+      {
+        "name": "frozen route partition 21,748 / 7,333 / 432",
+        "pass": true,
+        "detail": "{'ERROR_SEMANTIC': 21748, 'NO_CANDIDATES': 432, 'FULLY_CORRECT_DETERMINISTIC': 7333}"
+      },
+      {
+        "name": "every route re-derives from its own pattern (mask + candidates)",
+        "pass": true,
+        "detail": "0"
+      },
+      {
+        "name": "NP5 = the five NOT_PRESERVED priors of the frozen taxonomy",
+        "pass": true,
+        "detail": "['modality_mood.subjunctive', 'noun_phrase.gender_number_agreement', 'prepositions.preposition_article_contraction', 'pronouns.formal_informal_address', 'verb_forms.copula_selection']"
+      },
+      {
+        "name": "pilot: one primary success per pattern",
+        "pass": true,
+        "detail": "385"
+      },
+      {
+        "name": "pilot reuse = 256 erroneous patterns, Haiku subscription, cost 0",
+        "pass": true,
+        "detail": "256"
+      },
+      {
+        "name": "T1 restricted selection sha = public manifest",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T1 one success per selected pattern, nothing reserved or quarantined",
+        "pass": true,
+        "detail": "{'success': 5373, 'invalid_output': 30}"
+      },
+      {
+        "name": "T1 Haiku alias, batch prompt, subscription, cost 0",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T1 every production batch ingested",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T2 restricted selection sha = public manifest",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T2 one success per selected pattern, nothing reserved or quarantined",
+        "pass": true,
+        "detail": "{'success': 5373, 'invalid_output': 15}"
+      },
+      {
+        "name": "T2 Haiku alias, batch prompt, subscription, cost 0",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T2 every production batch ingested",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T3 restricted selection sha = public manifest",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T3 one success per selected pattern, nothing reserved or quarantined",
+        "pass": true,
+        "detail": "{'success': 5373, 'invalid_output': 35}"
+      },
+      {
+        "name": "T3 Haiku alias, batch prompt, subscription, cost 0",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T3 every production batch ingested",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T4 restricted selection sha = public manifest",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T4 one success per selected pattern, nothing reserved or quarantined",
+        "pass": true,
+        "detail": "{'success': 5373, 'invalid_output': 29}"
+      },
+      {
+        "name": "T4 Haiku alias, batch prompt, subscription, cost 0",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "T4 every production batch ingested",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "tranches pairwise disjoint, 4 x 5,373",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "tranche union = remaining inventory 21,492",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "pilot and tranches disjoint and together = ERROR_SEMANTIC route",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "all transcripts identify claude-haiku-5-5 only",
+        "pass": true,
+        "detail": "{'claude-haiku-5-5': 872, '<synthetic>': 20}"
+      },
+      {
+        "name": "no batch contamination",
+        "pass": true,
+        "detail": "contamination=0 spurious_empty=1"
+      },
+      {
+        "name": "self-corrected batches keep their raw initial write",
+        "pass": true,
+        "detail": "6/6"
+      },
+      {
+        "name": "canaries disjoint from every production tranche",
+        "pass": true,
+        "detail": "87"
+      },
+      {
+        "name": "no forbidden (student/time/split/...) key in any production input",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "every pattern carries >= 1 training event and every patterned event maps to a pattern",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "every pattern has an explicit terminal status",
+        "pass": true,
+        "detail": "{'VALIDATED_T2': 5373, 'VALIDATED_T3': 5373, 'VALIDATED_T4': 5373, 'NO_CANDIDATE_ERROR': 331, 'VALIDATED_T1': 5373, 'DETERMINISTIC_CORRECT': 7333, 'NO_CANDIDATE_CORRECT': 101, 'PILOT_REUSED': 256}"
+      },
+      {
+        "name": "zero missing outputs, zero re-validation failures, zero quarantines",
+        "pass": true,
+        "detail": "{}"
+      },
+      {
+        "name": "validated per tranche = 5,373 and pilot = 256",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "spend US$0: every G6.6 attempt subscription-billed, zero cost and zero reservation",
+        "pass": true,
+        "detail": "{'subscription:cost': 0, 'subscription:reserved': 0}"
+      }
+    ]
+  }
+}

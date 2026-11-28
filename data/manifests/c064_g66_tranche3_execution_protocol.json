@@ -1,0 +1,43 @@
+{
+  "status": "FROZEN",
+  "fingerprint": "9591c86e6c01849587cecb8bcbd981bfb9e7031de16c4cf21b974e21f4fa8ebe",
+  "protocol": {
+    "name": "G6.6 Tranche 3 execution protocol (continuation of the frozen Tranche I protocol; no change to semantic inputs, model or output contract)",
+    "base_protocol_fingerprint": "f2461e218d4a6b876c2aef3a7e1914e488e2ba49fad4577faab185b3ddd0cdd5",
+    "authorization_fingerprint": "cab1e26a053fee855f47d684ad6a92312fff66640c375b16e0ab3fa8002b814c",
+    "selection_sha256": "ea6c8590ea8afb6442a5a82eafc92ad3396a14aaed13dd39c273fd3c12b0bafc",
+    "channel": "native Claude Code Agent tool, model=haiku, subscription; Sonnet 5.5 orchestrator; no paid API",
+    "worker_agent": "g6-batch-classifier (project agent; tools Read, Write; model haiku)",
+    "task_message": "Read {d}/instructions.md and follow it exactly. Your only input is {d}/input.jsonl. Write your complete answer, one JSON object per input line, to {d}/output.jsonl in a single Write call. Do not open, search or modify any other file and do not run code. Reply with only: the output path, the number of lines written and the exact model name/ID you are running as, if you know it.",
+    "prompt_version": "g6.6-haiku-batch-prompt-v1",
+    "batch_size": 25,
+    "batch_format": "instructions.md (shared task/constraints/schema/definitions) + input.jsonl (one compact minimized payload per pattern) -> output.jsonl",
+    "validation": "per item: contract.parse_output + validate_output against the item's own AttributionInput; unknown/duplicate item ids = contamination (halt)",
+    "retry": "one retry after invalid output or technical failure, then quarantine",
+    "canary": "one adjudicated audit pattern in every 10th batch (separate ledger; never a production result); canary ledger shared across tranches",
+    "halts": [
+      "schema/contract violation rate > 0.20 after >= 50 items",
+      "technical failure rate > 0.20 after >= 50 items",
+      "validity after retry < 0.95",
+      "batch contamination",
+      "model identity not claude-haiku",
+      "canary ABSTAIN agreement with reference < 0.90 after >= 10 canaries",
+      "subscription limit (429 / usage limit): stop, resume after reset",
+      "tranche complete (5,373)"
+    ],
+    "policy": {
+      "fully_correct": "optimistic deterministic y=0 (no external call)",
+      "erroneous": "ABSTAIN primary, ABSTAIN_PARTIAL sensitivity",
+      "not_preserved_subjects_excluded_from_primary_outcomes": [
+        "verb_forms.copula_selection",
+        "noun_phrase.gender_number_agreement",
+        "pronouns.formal_informal_address",
+        "prepositions.preposition_article_contraction",
+        "modality_mood.subjunctive"
+      ],
+      "s0": "descriptive only"
+    },
+    "bridge": "not repeated: worker semantic inputs, model identity and output contract unchanged since the Tranche I bridge"
+  },
+  "frozen_at_utc": "2026-11-27T22:17:32Z"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "c064-g66-tranche-selection-v2",
+  "tranche": 2,
+  "seed": "g6.6-tranches2-4-20261127",
+  "method": "the 16,119 patterns remaining after Tranche I are sorted by the Tranche I stratification key (sha256 tie-break) and dealt round-robin to Tranches II-IV with a seeded offset; exact cover, zero overlap; outcome-blind; dispatch order sha256(seed|dispatchN|id)",
+  "remaining_inventory_before_partition": 16119,
+  "tranche_patterns": 5373,
+  "tranche_events": 32729,
+  "total_variation_vs_remaining_by_dimension": {
+    "n_errors": 0.0002,
+    "n_candidates": 0.0001,
+    "ref_length": 0.0003,
+    "dependency_linked": 0.0004,
+    "payload_quartile": 0.0005,
+    "frequency": 0.0007,
+    "has_not_preserved_prior": 0.0002,
+    "has_partial_prior": 0.0003
+  },
+  "restricted_selection_sha256": "bb4bd2a4c1a4dafc43f81dba43401a4aa20ee4d8ea6ed12dee04be44518f4b7e"
+}

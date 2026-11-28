@@ -1,0 +1,42 @@
+{
+  "schema": "c064-g66-closure-manifest-v1",
+  "status": "G6.6 CLOSED",
+  "fingerprints_sha256": {
+    "routes_optimistic_v1": "26f7dc582297717ab2b8cc20106e5872f7208170738ab249de88360c1a33bbab",
+    "patterns_store": "a275a9694ee7cd27e2263936d9f41a7703580b223c21dc9b14633520e111a9b1",
+    "event_index": "bc6af4264f434a41f446799e19397fd1012363ecf7ccbfc142d9cbc433f1d963",
+    "pilot_ledger_v3_1": "435dcec14c848a0842ff64ca82ff57b501016bcf57b1478a9993b583f7d8f3c4",
+    "canary_ledger": "c73380062c4e719fcdd8053db52b7e1a687c65fd8b242b6b3e22d861004d6dc8",
+    "terminal_status": "0516d137fb6b20277ad6a0fd558a5d40d28c1e69ab680cc1f8bee59ea7fbb835",
+    "tranche1_selection": "2c083d62b75ff80fca8dd20f70f3082db4fdb520bc6ac012e7d47f739ac8a788",
+    "tranche2_selection": "bb4bd2a4c1a4dafc43f81dba43401a4aa20ee4d8ea6ed12dee04be44518f4b7e",
+    "tranche3_selection": "ea6c8590ea8afb6442a5a82eafc92ad3396a14aaed13dd39c273fd3c12b0bafc",
+    "tranche4_selection": "13c4889d969dffc5bd0e804a2fdd187605aced13c1c111356df95ee442c85489",
+    "tranche1_ledger_production": "68aa43f1d45deda5a081418b20211aa80c3e9f7ab9069a7d8d6cd9ed8850785f",
+    "tranche2_ledger_production": "da690a3dfbdfa11326a1945ed5b53b6a52345c3cb151b49184a3663687214137",
+    "tranche3_ledger_production": "b361d1eedab02f260ad8311e0f4df82fd78f8a8ac23b0d7bac4ac39622bc27c2",
+    "tranche4_ledger_production": "19071727da265c2067f5c50063bf72ccfa05f6726ec2146eb617f153264a3d41",
+    "tranche1_public_selection": "4416b007df92e7eb1fa7895da6df6a73d0b52d350d8cdf13913e0c36dc74b5b3",
+    "tranche2_public_selection": "48b9fb567665a439c839aa2117c4a3ba609d0fca6ee73d3369c52ce1efc28db7",
+    "tranche3_public_selection": "ed076aa13598cb242cdad1f33ee054a115d1ff9bfe19db6224f10048b03adaeb",
+    "tranche4_public_selection": "ffc430529dbe8446cd013c379e437ed6cee57ffeb86562445adf8be073f92c2d",
+    "tranche1_protocol": "4e05b2bcd571c7bcfc7fc826a33ca728bdd0b1816f0ffd99a430c35601577b29",
+    "tranche2_protocol": "9b53d908e010663a9020d112ec536d86d5a3c5e9ba66427a7f6d8f0e0e7d36d9",
+    "tranche3_protocol": "0a03d3458a6b54a56562bde39c0524ff5d5ae3303fe8ba9f8575d38fa8117009",
+    "tranche4_protocol": "850b12e18f5a6d895eaebef63f8401ef8a65fe14275fc1afbefd8172b71abbf6",
+    "reconciliation_report": "393606f2e38af5fbfd3bd5a16f1134be04c92e0ea16ac83b9e28df28d1563a36"
+  },
+  "g67_inputs_not_materialized": {
+    "status": "READY_NOT_MATERIALIZED; G6.7 needs its own authorization",
+    "label_sources": {
+      "semantic": "ABSTAIN projection of validated Haiku outputs (pilot 256 + T1-T4 21,492) for ERROR_SEMANTIC patterns; ABSTAIN_PARTIAL as sensitivity",
+      "deterministic": "y=0 for every candidate of FULLY_CORRECT_DETERMINISTIC patterns (optimistic-correct policy)",
+      "no_candidate": "432 patterns carry no subject rows (no label, not an exclusion)"
+    },
+    "exclusions_from_primary": "NP5 subject rows (raw kept)",
+    "join": "event_index.pattern_fp -> terminal_status -> outputs (training students only)",
+    "forbidden": "validation/test outcomes, S0 as a label, any reclassification of fully correct patterns",
+    "terminal_status_sha256": "0516d137fb6b20277ad6a0fd558a5d40d28c1e69ab680cc1f8bee59ea7fbb835"
+  },
+  "fingerprint": "59be616566ef487ac1e66469d26c41f9bb5fe7f9b986929444de5f5de2d4bbb6"
+}

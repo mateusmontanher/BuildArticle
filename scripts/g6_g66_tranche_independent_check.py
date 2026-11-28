@@ -21,7 +21,8 @@ from buildarticle.data.c064.g6.contract import (  # noqa: E402
 )
 
 G66 = ROOT / "data/processed/m1_1_c064_g6/restricted/g66"
-T = G66 / "tranche1"
+TRANCHE = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+T = G66 / f"tranche{TRANCHE}"
 results: list[tuple[str, bool, str]] = []
 
 
@@ -37,8 +38,13 @@ patterns = pickle.load((G66 / "patterns.pkl").open("rb"))
 selection_text = (T / "selection.json").read_text(encoding="utf-8")
 selection = json.loads(selection_text)["patterns"]
 public_sel = json.loads(
-    (ROOT / "data/manifests/c064_g66_tranche1_selection.json").read_text("utf-8")
+    (ROOT / f"data/manifests/c064_g66_tranche{TRANCHE}_selection.json").read_text("utf-8")
 )
+others: set[str] = set()
+for n in (1, 2, 3, 4):
+    path = G66 / f"tranche{n}" / "selection.json"
+    if n != TRANCHE and path.exists():
+        others |= set(json.loads(path.read_text("utf-8"))["patterns"])
 routes = json.loads((G66 / "routes_optimistic_v1.json").read_text("utf-8"))
 remaining = set(routes["semantic_classifications_remaining"])
 
@@ -49,8 +55,10 @@ check("selection = 5,373 distinct patterns", len(selection) == len(set(selection
 check("selection subset of remaining erroneous inventory", set(selection) <= remaining)
 check("no fully correct pattern selected",
       all(any(patterns[p].request.error_mask) for p in selection))
-check("remaining inventory 21,492 -> 16,119 after tranche",
-      len(remaining) == 21492 and len(remaining - set(selection)) == 16119)
+check("zero overlap with every other tranche manifest", not set(selection) & others,
+      len(others))
+check("remaining inventory 21,492; tranches never exceed it",
+      len(remaining) == 21492 and len(set(selection) | others) <= 21492)
 
 db = ro(T / "ledger_production.sqlite3")
 scope = {r[0] for r in db.execute("SELECT cache_key FROM g6_scope")}
@@ -64,14 +72,26 @@ check("subscription billing, zero cost, haiku alias, batch prompt",
       all(r[2] == "haiku" and r[3] == "g6.6-haiku-batch-prompt-v1" and r[4] == "subscription"
           and r[5] == 0 for r in succ))
 invalid = 0
+projections: Counter[str] = Counter()
 for key, raw, *_ in succ:
     obj = json.loads(bytes(raw))
     body = {k: v for k, v in obj.items() if k != "item_id"}
     try:
-        validate_output(patterns[key].request, parse_output(json.dumps(body)))
+        out = parse_output(json.dumps(body))
+        validate_output(patterns[key].request, out)
     except ContractViolation:
         invalid += 1
-check("every stored success re-validates against its own pattern", invalid == 0, invalid)
+        continue
+    n_tok = len(patterns[key].request.error_mask)
+    for s in out.subjects:
+        # evidence positions inside the reference; ABSTAIN projection from the raw state
+        if any(not 0 <= p < n_tok for p in s.direct_positions + s.relational_positions):
+            invalid += 1
+        y = {"ERROR_SUPPORTED": "1", "CORRECT_SUPPORTED": "0"}.get(s.state.value, "abstain")
+        projections[y] += 1
+check("every stored success re-validates against its own pattern (schema, candidates, "
+      "positions)", invalid == 0, invalid)
+check("raw output preserved for every success", all(raw for _, raw, *_ in succ))
 attempts = Counter(s for (s,) in db.execute("SELECT status FROM g6_attempts"))
 check("no quarantine, no in-flight reservation",
       attempts.get("quarantined", 0) == 0 and attempts.get("reserved", 0) == 0, dict(attempts))
@@ -84,30 +104,42 @@ check("validity after retry >= 0.95 and primary invalid rate <= 0.20",
 
 batches = db.execute("SELECT batch_id, plan, transcript, results FROM g66_batches").fetchall()
 models: Counter[str] = Counter()
-contamination = 0
+contamination = spurious = corrected = corrected_kept = 0
 for _, _, transcript, res in batches:
-    for m in (json.loads(transcript or "null") or {}).get("models", []):
+    tr = json.loads(transcript or "null") or {}
+    for m in tr.get("models", []):
         models[m] += 1
+    if tr.get("self_corrected"):
+        corrected += 1
+        corrected_kept += bool(tr.get("initial_write"))
     r = json.loads(res or "{}")
-    contamination += r.get("unknown_item", 0) + r.get("duplicate_item", 0)
+    spurious += r.get("spurious_empty_unknown_lines", 0)
+    contamination += r.get("unknown_item", 0) - r.get("spurious_empty_unknown_lines", 0) \
+        + r.get("duplicate_item", 0)
 check("all transcripts identify claude-haiku-5-5 only",
       set(models) - {"<synthetic>"} == {"claude-haiku-5-5"}, dict(models))
-check("no batch contamination (unknown/duplicate item ids)", contamination == 0, contamination)
+check("no batch contamination (duplicates or unknown items carrying subjects)",
+      contamination == 0, f"contamination={contamination} spurious_empty={spurious}")
+check("self-corrected batches keep their raw initial write",
+      corrected == corrected_kept, f"{corrected_kept}/{corrected}")
+print("ABSTAIN projection of stored subject rows:", dict(projections))
 
 forbidden = 0
-for path in (T / "runs").glob("p*/input.jsonl"):
+for path in (T / "runs").glob("*/input.jsonl"):
     for line in path.read_text(encoding="utf-8").splitlines():
         for key in json.loads(line):
             if set(key.lower().split("_")) & FORBIDDEN_KEY_WORDS:
                 forbidden += 1
 check("no forbidden (student/time/split/...) key in any production input", forbidden == 0)
 
-cdb = ro(T / "ledger_canary.sqlite3")
+cdb = ro(G66 / "tranche1" / "ledger_canary.sqlite3")
 canary_keys = [
     r[0] for r in cdb.execute("SELECT cache_key FROM g6_attempts WHERE status='success'")
 ]
 check("canaries are separate from production", not set(canary_keys) & scope, len(canary_keys))
-progress = json.loads((ROOT / "data/reports/c064_g66_tranche1_progress.json").read_text("utf-8"))
+progress = json.loads(
+    (ROOT / f"data/reports/c064_g66_tranche{TRANCHE}_progress.json").read_text("utf-8")
+)
 check("checkpoints 250/1,000/2,500/5,373 recorded",
       set(progress["checkpoints"]) == {"250", "1000", "2500", "5373"})
 check("canary ABSTAIN agreement >= 0.90",
@@ -118,7 +150,7 @@ for name, ok, detail in results:
     print(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}")
 passed = sum(ok for _, ok, _ in results)
 print(f"{passed}/{len(results)} checks passed")
-(ROOT / "data/reports/c064_g66_tranche1_independent_check.json").write_text(
+(ROOT / f"data/reports/c064_g66_tranche{TRANCHE}_independent_check.json").write_text(
     json.dumps({"passed": passed, "total": len(results),
                 "checks": [{"name": n, "pass": ok} for n, ok, _ in results]}, indent=2) + "\n",
     encoding="utf-8")

@@ -1,6 +1,6 @@
 {
-  "passed": 18,
-  "total": 18,
+  "passed": 21,
+  "total": 21,
   "checks": [
     {
       "name": "selection sha matches public manifest",
@@ -19,7 +19,11 @@
       "pass": true
     },
     {
-      "name": "remaining inventory 21,492 -> 16,119 after tranche",
+      "name": "zero overlap with every other tranche manifest",
+      "pass": true
+    },
+    {
+      "name": "remaining inventory 21,492; tranches never exceed it",
       "pass": true
     },
     {
@@ -35,7 +39,11 @@
       "pass": true
     },
     {
-      "name": "every stored success re-validates against its own pattern",
+      "name": "every stored success re-validates against its own pattern (schema, candidates, positions)",
+      "pass": true
+    },
+    {
+      "name": "raw output preserved for every success",
       "pass": true
     },
     {
@@ -55,7 +63,11 @@
       "pass": true
     },
     {
-      "name": "no batch contamination (unknown/duplicate item ids)",
+      "name": "no batch contamination (duplicates or unknown items carrying subjects)",
+      "pass": true
+    },
+    {
+      "name": "self-corrected batches keep their raw initial write",
       "pass": true
     },
     {

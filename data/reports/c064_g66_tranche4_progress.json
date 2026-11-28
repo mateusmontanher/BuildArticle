@@ -1,0 +1,274 @@
+{
+  "schema": "c064-g66-tranche1-progress-v1",
+  "protocol_fingerprint": "a6a57ca178d7849432b0e73522dc41e228e0da64333c0e2d55f078dd8703dac1",
+  "tranche_patterns": 5373,
+  "current": {
+    "validated": 5373,
+    "requested_items": 5402,
+    "invalid_outputs": 29,
+    "technical_failures": 0,
+    "retries": 29,
+    "quarantined": 0,
+    "in_flight": 0,
+    "subagents": 218,
+    "patterns_per_subagent": 24.65,
+    "transcript_tokens": {
+      "input_tokens": 1306,
+      "cache_creation_input_tokens": 20410015,
+      "cache_read_input_tokens": 11133756,
+      "output_tokens": 11776150,
+      "assistant_messages": 656,
+      "transcripts": 218
+    },
+    "transcript_tokens_per_validated_pattern": {
+      "input_tokens": 0.2,
+      "cache_creation_input_tokens": 3798.6,
+      "cache_read_input_tokens": 2072.2,
+      "output_tokens": 2191.7,
+      "assistant_messages": 0.1,
+      "transcripts": 0.0
+    },
+    "agent_total_tokens_mean": null,
+    "agent_duration_ms_mean": 194351.58256880735,
+    "elapsed_hours_first_prepare_to_last_ingest": 11.042,
+    "throughput_validated_per_hour": 486.6,
+    "orchestrator_usage_since_first_batch": {
+      "input_tokens": 52,
+      "cache_creation_input_tokens": 246642,
+      "cache_read_input_tokens": 5804764,
+      "output_tokens": 102843,
+      "messages": 27
+    },
+    "canary": {
+      "patterns": 87,
+      "error_set_match": 81,
+      "rows": 296,
+      "state_match": 284,
+      "both_labelled": 214,
+      "abstain_agree": 212,
+      "projection_identical": 284,
+      "a_labelled": 217,
+      "b_labelled": 221,
+      "abstain_agreement": 0.9906542056074766,
+      "error_set_match_rate": 0.9310344827586207
+    },
+    "recorded_at_utc": "2026-11-28T18:39:40Z"
+  },
+  "checkpoints": {
+    "250": {
+      "validated": 497,
+      "requested_items": 498,
+      "invalid_outputs": 1,
+      "technical_failures": 0,
+      "retries": 0,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 20,
+      "patterns_per_subagent": 24.85,
+      "transcript_tokens": {
+        "input_tokens": 120,
+        "cache_creation_input_tokens": 1932726,
+        "cache_read_input_tokens": 1035433,
+        "output_tokens": 1113429,
+        "assistant_messages": 60,
+        "transcripts": 20
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 3888.8,
+        "cache_read_input_tokens": 2083.4,
+        "output_tokens": 2240.3,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": null,
+      "agent_duration_ms_mean": 202089.25,
+      "elapsed_hours_first_prepare_to_last_ingest": 0.081,
+      "throughput_validated_per_hour": 6101.6,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 17758,
+        "cache_read_input_tokens": 362160,
+        "output_tokens": 9283,
+        "messages": 2
+      },
+      "canary": {
+        "patterns": 67,
+        "error_set_match": 61,
+        "rows": 228,
+        "state_match": 217,
+        "both_labelled": 165,
+        "abstain_agree": 163,
+        "projection_identical": 217,
+        "a_labelled": 167,
+        "b_labelled": 172,
+        "abstain_agreement": 0.9878787878787879,
+        "error_set_match_rate": 0.9104477611940298
+      },
+      "recorded_at_utc": "2026-11-28T07:42:02Z"
+    },
+    "1000": {
+      "validated": 1490,
+      "requested_items": 1494,
+      "invalid_outputs": 4,
+      "technical_failures": 0,
+      "retries": 2,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 60,
+      "patterns_per_subagent": 24.83,
+      "transcript_tokens": {
+        "input_tokens": 362,
+        "cache_creation_input_tokens": 5681364,
+        "cache_read_input_tokens": 3108391,
+        "output_tokens": 3243292,
+        "assistant_messages": 181,
+        "transcripts": 60
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 3813.0,
+        "cache_read_input_tokens": 2086.2,
+        "output_tokens": 2176.7,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": null,
+      "agent_duration_ms_mean": 195702.51666666666,
+      "elapsed_hours_first_prepare_to_last_ingest": 0.264,
+      "throughput_validated_per_hour": 5650.7,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 52069,
+        "cache_read_input_tokens": 1190765,
+        "output_tokens": 27830,
+        "messages": 6
+      },
+      "canary": {
+        "patterns": 71,
+        "error_set_match": 65,
+        "rows": 232,
+        "state_match": 221,
+        "both_labelled": 169,
+        "abstain_agree": 167,
+        "projection_identical": 221,
+        "a_labelled": 171,
+        "b_labelled": 176,
+        "abstain_agreement": 0.9881656804733728,
+        "error_set_match_rate": 0.9154929577464789
+      },
+      "recorded_at_utc": "2026-11-28T07:52:58Z"
+    },
+    "2500": {
+      "validated": 2972,
+      "requested_items": 2988,
+      "invalid_outputs": 16,
+      "technical_failures": 0,
+      "retries": 16,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 120,
+      "patterns_per_subagent": 24.77,
+      "transcript_tokens": {
+        "input_tokens": 722,
+        "cache_creation_input_tokens": 11375604,
+        "cache_read_input_tokens": 6174562,
+        "output_tokens": 6520081,
+        "assistant_messages": 361,
+        "transcripts": 120
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 3827.6,
+        "cache_read_input_tokens": 2077.6,
+        "output_tokens": 2193.8,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": null,
+      "agent_duration_ms_mean": 196023.08333333334,
+      "elapsed_hours_first_prepare_to_last_ingest": 0.522,
+      "throughput_validated_per_hour": 5698.6,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 24,
+        "cache_creation_input_tokens": 103988,
+        "cache_read_input_tokens": 2692751,
+        "output_tokens": 55683,
+        "messages": 12
+      },
+      "canary": {
+        "patterns": 77,
+        "error_set_match": 71,
+        "rows": 250,
+        "state_match": 239,
+        "both_labelled": 182,
+        "abstain_agree": 180,
+        "projection_identical": 239,
+        "a_labelled": 184,
+        "b_labelled": 189,
+        "abstain_agreement": 0.989010989010989,
+        "error_set_match_rate": 0.922077922077922
+      },
+      "recorded_at_utc": "2026-11-28T08:08:26Z"
+    },
+    "5373": {
+      "validated": 5373,
+      "requested_items": 5402,
+      "invalid_outputs": 29,
+      "technical_failures": 0,
+      "retries": 29,
+      "quarantined": 0,
+      "in_flight": 0,
+      "subagents": 218,
+      "patterns_per_subagent": 24.65,
+      "transcript_tokens": {
+        "input_tokens": 1306,
+        "cache_creation_input_tokens": 20410015,
+        "cache_read_input_tokens": 11133756,
+        "output_tokens": 11776150,
+        "assistant_messages": 656,
+        "transcripts": 218
+      },
+      "transcript_tokens_per_validated_pattern": {
+        "input_tokens": 0.2,
+        "cache_creation_input_tokens": 3798.6,
+        "cache_read_input_tokens": 2072.2,
+        "output_tokens": 2191.7,
+        "assistant_messages": 0.1,
+        "transcripts": 0.0
+      },
+      "agent_total_tokens_mean": null,
+      "agent_duration_ms_mean": 194351.58256880735,
+      "elapsed_hours_first_prepare_to_last_ingest": 11.042,
+      "throughput_validated_per_hour": 486.6,
+      "orchestrator_usage_since_first_batch": {
+        "input_tokens": 52,
+        "cache_creation_input_tokens": 246642,
+        "cache_read_input_tokens": 5804764,
+        "output_tokens": 102843,
+        "messages": 27
+      },
+      "canary": {
+        "patterns": 87,
+        "error_set_match": 81,
+        "rows": 296,
+        "state_match": 284,
+        "both_labelled": 214,
+        "abstain_agree": 212,
+        "projection_identical": 284,
+        "a_labelled": 217,
+        "b_labelled": 221,
+        "abstain_agreement": 0.9906542056074766,
+        "error_set_match_rate": 0.9310344827586207
+      },
+      "recorded_at_utc": "2026-11-28T18:39:40Z"
+    }
+  },
+  "quota_events": [
+    {
+      "at_utc": "2026-11-28T18:38:48Z",
+      "note": "2026-11-28 ~09:1x -03: HTTP 429 five-hour limit (resets 09:20 America/Sao_Paulo) during wave t4p0201-0217; 3 agents terminated at final reply (t4p0207, t4p0210, t4p0215); all 17 outputs present and ingested at 15:15 after reset (416 valid, 3 invalid routed to retry); 0 redispatch; validated 4,954/5,373 at stop"
+    }
+  ],
+  "usage_observations": []
+}

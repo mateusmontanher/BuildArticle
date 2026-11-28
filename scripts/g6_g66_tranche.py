@@ -34,7 +34,7 @@ from typing import Any
 import g6_g66_production as g66
 from g6_phase2_g63_adjudication import ROOT, R
 
-from buildarticle.data.c064.g6 import batch as bt
+import buildarticle.data.c064.g6.batch as bt
 from buildarticle.data.c064.g6 import ledger
 from buildarticle.data.c064.g6.contract import payload_fingerprint
 from buildarticle.data.c064.g6.policies import Observation, Policy, State, project
@@ -63,6 +63,31 @@ HALT = ledger.HaltCondition(
     max_schema_violation_rate=0.20, max_technical_failure_rate=0.20, min_sample=50
 )
 CHECKPOINTS = (250, 1_000, 2_500, 5_373)
+TRANCHE = 1
+CANARY_LEDGER = LEDGERS["canary"]  # shared by every tranche (each canary key used once)
+CONTINUATION_SEED = "g6.6-tranches2-4-20261127"
+CONTINUATION_AUTH = ROOT / "data/manifests/c064_g66_tranches2_4_authorization.json"
+CONTINUATION_TRANCHES = (2, 3, 4)
+LEAN_AGENT = "g6-batch-classifier (project agent; tools Read, Write; model haiku)"
+
+
+def configure(n: int) -> None:
+    """Point every path at tranche ``n`` (1 = Tranche I; 2-4 = continuation tranches)."""
+    global TRANCHE, T, RUNS, SELECTION, PUBLIC_SELECTION, PROTOCOL, PROGRESS, LEDGERS
+    TRANCHE = n
+    T = g66.OUT / f"tranche{n}"
+    RUNS = T / "runs"
+    SELECTION = T / "selection.json"
+    PUBLIC_SELECTION = ROOT / f"data/manifests/c064_g66_tranche{n}_selection.json"
+    PROTOCOL = ROOT / f"data/manifests/c064_g66_tranche{n}_execution_protocol.json"
+    PROGRESS = ROOT / f"data/reports/c064_g66_tranche{n}_progress.json"
+    LEDGERS = {
+        "production": T / "ledger_production.sqlite3",
+        "bridge": g66.OUT / "tranche1" / "ledger_bridge.sqlite3",
+        "canary": CANARY_LEDGER,
+    }
+
+
 EXTRA = """
 CREATE TABLE IF NOT EXISTS g66_batches (
     batch_id TEXT PRIMARY KEY, mode TEXT NOT NULL, size INTEGER NOT NULL, plan TEXT NOT NULL,
@@ -340,7 +365,8 @@ def prepare(mode: str, size: int, count: int) -> None:
         items: list[tuple[str, str, str]] = [("main", pid, "") for pid in members]
         if n_canary:
             items.append(("canary", canary_queue.pop(0), ""))
-        bid = f"{mode[0]}{done_batches + k + 1:04d}-" + _h(SEED, mode, *[i[1] for i in items])[:8]
+        prefix = mode[0] if TRANCHE == 1 else f"t{TRANCHE}p"
+        bid = f"{prefix}{done_batches + k + 1:04d}-" + _h(SEED, mode, *[i[1] for i in items])[:8]
         run = RUNS / bid
         lines, plan, payloads = [], {}, []
         for index, (which, pid, _) in enumerate(items, start=1):
@@ -370,10 +396,12 @@ def prepare(mode: str, size: int, count: int) -> None:
 # ------------------------------------------------------------------------------ ingest
 
 
-def _transcript(run: Path) -> dict[str, Any] | None:
+def _transcript(run: Path, *, scan_all: bool = False) -> dict[str, Any] | None:
     needle = run.as_posix()
     files = sorted(SESSION_ROOT.glob("*/subagents/*.jsonl"), key=lambda p: p.stat().st_mtime,
-                   reverse=True)[:300]
+                   reverse=True)
+    if not scan_all:
+        files = files[:300]
     for path in files:
         text = path.read_text(encoding="utf-8", errors="replace")
         if needle not in "\n".join(text.split("\n", 3)[:3]):
@@ -382,6 +410,8 @@ def _transcript(run: Path) -> dict[str, Any] | None:
         usage: Counter[str] = Counter()
         seen: set[str] = set()
         stamps: list[str] = []
+        file_ops: list[dict[str, Any]] = []
+        op_ids: set[str] = set()
         for line in text.splitlines():
             try:
                 obj = json.loads(line)
@@ -390,7 +420,17 @@ def _transcript(run: Path) -> dict[str, Any] | None:
             if obj.get("timestamp"):
                 stamps.append(str(obj["timestamp"]))
             msg = obj.get("message") or {}
-            if obj.get("type") != "assistant" or str(msg.get("id")) in seen:
+            if obj.get("type") != "assistant":
+                continue
+            # one message may be split over several lines: collect tool calls from every line
+            for block in msg.get("content") or []:
+                if isinstance(block, dict) and block.get("type") == "tool_use" \
+                        and block.get("name") in ("Write", "Edit") \
+                        and str(block.get("id")) not in op_ids:
+                    op_ids.add(str(block.get("id")))
+                    file_ops.append({"tool": block["name"],
+                                     "input": block.get("input") or {}})
+            if str(msg.get("id")) in seen:
                 continue
             seen.add(str(msg.get("id")))
             if msg.get("model"):
@@ -407,8 +447,13 @@ def _transcript(run: Path) -> dict[str, Any] | None:
             first, last = (datetime.fromisoformat(s.replace("Z", "+00:00"))
                            for s in (min(stamps), max(stamps)))
             duration = int((last - first).total_seconds() * 1000)
+        corrected = len(file_ops) > 1
         return {"models": sorted(models), "usage": dict(usage), "duration_ms": duration,
-                "path": path.name}
+                "path": path.name,
+                "file_ops": [op["tool"] for op in file_ops],
+                "self_corrected": corrected,
+                # raw initial output preserved (restricted) whenever the worker rewrote it
+                "initial_write": (file_ops[0]["input"].get("content") if corrected else None)}
     return None
 
 
@@ -422,6 +467,11 @@ def wave(count: int) -> None:
     import io
 
     agg: Counter[str] = Counter()
+    waiting = [b for b in pending if not (RUNS / b / "output.jsonl").exists()]
+    if waiting:
+        # interrupted by a usage limit before writing: keep reserved, re-dispatch same dirs
+        print("REDISPATCH " + " ".join(waiting))
+    pending = [b for b in pending if b not in waiting]
     for bid in pending:
         with contextlib.redirect_stdout(io.StringIO()):
             report = ingest(bid, {})
@@ -438,7 +488,7 @@ def wave(count: int) -> None:
     if not [p for p in plan.pending if p.attempts_remaining > 0]:
         print("TRANCHE_COMPLETE")
         return
-    if count:
+    if count and not waiting:
         buffer = io.StringIO()
         with contextlib.redirect_stdout(buffer):
             prepare("production", 25, count)
@@ -491,7 +541,20 @@ def ingest(batch_id: str, usage: dict[str, Any]) -> dict[str, Any]:
                 raw_response=res.raw.encode("utf-8") if res.raw else None,
             )
             summary[f"{meta['ledger']}:invalid:{res.code}"] += 1
-    contamination = counters["unknown_item"] + counters["duplicate_item"]
+    # Operational clarification (Tranche II, recorded in the progress notes): an unknown item
+    # line that carries no subject judgement is a spurious empty line, not cross-pattern
+    # contamination; it is counted and kept in output.jsonl. Duplicates and unknown lines that
+    # carry subjects still halt dispatch.
+    spurious = 0
+    for line in raw_lines:
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and obj.get("item_id") not in plan and not obj.get("subjects"):
+            spurious += 1
+    counters["spurious_empty_unknown_lines"] = spurious
+    contamination = counters["unknown_item"] - spurious + counters["duplicate_item"]
     db.execute(
         "UPDATE g66_batches SET ingested_at = ?, usage = ?, transcript = ?, results = ? "
         "WHERE batch_id = ?",
@@ -778,6 +841,174 @@ def note(kind: str, text: str) -> None:
     _write(PROGRESS, doc)
 
 
+def backfill() -> None:
+    """Re-derive provenance metadata of ingested batches (no ledger outcome changes).
+
+    Adds the self-correction record (file operations + raw initial write) from the subagent
+    transcript and the spurious-empty-line count from output.jsonl for batches ingested
+    before these fields existed.
+    """
+    db = _ledger("production")
+    rows = db.execute("SELECT batch_id, plan, transcript, results FROM g66_batches "
+                      "WHERE ingested_at IS NOT NULL").fetchall()
+    updated: Counter[str] = Counter()
+    for bid, plan_text, transcript_text, results_text in rows:
+        plan = json.loads(plan_text)
+        transcript = json.loads(transcript_text or "null") or {}
+        results = json.loads(results_text or "{}")
+        if not transcript.get("file_ops"):
+            fresh = _transcript(RUNS / bid, scan_all=True)
+            if fresh:
+                transcript.update({k: fresh[k] for k in ("file_ops", "self_corrected",
+                                                         "initial_write", "duration_ms")})
+                updated["transcript"] += 1
+            else:
+                updated["transcript_missing"] += 1
+        if "spurious_empty_unknown_lines" not in results:
+            out = RUNS / bid / "output.jsonl"
+            spurious = 0
+            for line in (out.read_text(encoding="utf-8").splitlines() if out.exists() else []):
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(obj, dict) and obj.get("item_id") not in plan \
+                        and not obj.get("subjects"):
+                    spurious += 1
+            results["spurious_empty_unknown_lines"] = spurious
+            updated["results"] += 1
+        db.execute("UPDATE g66_batches SET transcript = ?, results = ? WHERE batch_id = ?",
+                   (json.dumps(transcript), json.dumps(results), bid))
+    db.commit()
+    print(json.dumps({"tranche": TRANCHE, "batches": len(rows), **updated}))
+
+
+def authorize_continuation() -> None:
+    doc = {
+        "researcher_authorization": "Researcher decision 2026-11-27 (G6.6 Complete "
+        "Full-Population Production Attribution): Tranche I accepted; all three remaining "
+        "production tranches (16,119 previously unclassified erroneous patterns) authorized "
+        "through the existing Anthropic subscription route, subject to the existing provider "
+        "authorization conditions and actual subscription limits; no separate approval needed "
+        "between these tranches. Methodology unchanged (Haiku 5.5, optimistic deterministic "
+        "correct, ABSTAIN primary, ABSTAIN_PARTIAL sensitivity, S0 descriptive, five "
+        "NOT_PRESERVED subjects excluded from primary outcomes).",
+        "provider": "Anthropic Claude Haiku 5.5 via native Claude Code Agent tool "
+        "(researcher's own subscription; Claude Code hosted by T3 Code)",
+        "spending_cap_usd": "0.00 (subscription quota only; paid API inference NOT authorized; "
+        "no credit purchase; no automatic fallback to API billing)",
+        "downstream_use": "Outputs are experimental semantic records with provenance; "
+        "projection into supervised outcomes for the academic, non-commercial predictor P is "
+        "authorized by the researcher subject to Anthropic's applicable terms; promotion "
+        "happens only at G6.7.",
+        "population": "tranches2_4_v1",
+        "conditions_recorded": _read(AUTH_PUBLIC)["conditions_recorded"],
+        "recorded_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    _write(g66.EXECUTION, doc)
+    _write(CONTINUATION_AUTH, {"fingerprint": _canonical_fp(doc), **doc})
+    g66.dispatch_check()
+
+
+def select_rest() -> None:
+    """Partition the 16,119 remaining patterns into Tranches II-IV (exact cover, no overlap)."""
+    routes = _read(g66.ROUTES)
+    configure(1)
+    done = set(_read(SELECTION)["patterns"])
+    remaining = sorted(set(routes["semantic_classifications_remaining"]) - done)
+    if len(remaining) != 3 * TRANCHE_SIZE:
+        raise SystemExit(f"remaining inventory {len(remaining)} != {3 * TRANCHE_SIZE}")
+    if set(remaining) & g66._pilot_cache():
+        raise SystemExit("remaining inventory overlaps the pilot cache")
+    db = sqlite3.connect(g66.INDEX.resolve().as_uri() + "?mode=ro", uri=True)
+    events = Counter(
+        fp for (fp,) in db.execute("SELECT pattern_fp FROM events WHERE pattern_fp IS NOT NULL")
+    )
+    feats = {pid: _features(pid, events[pid]) for pid in remaining}
+    sizes = sorted(f["payload_bytes"] for f in feats.values())
+    cuts = [sizes[len(sizes) * q // 4] for q in (1, 2, 3)]
+    for f in feats.values():
+        f["payload_quartile"] = sum(f["payload_bytes"] >= c for c in cuts)
+    keys = ("n_errors", "n_candidates", "ref_length", "dependency_linked", "payload_quartile",
+            "frequency", "has_not_preserved_prior", "has_partial_prior")
+    ordered = sorted(remaining, key=lambda pid: (tuple(feats[pid][k] for k in keys),
+                                                 _h(CONTINUATION_SEED, "order", pid)))
+    offset = int(_h(CONTINUATION_SEED, "offset"), 16) % 3
+    groups: dict[int, list[str]] = {n: [] for n in CONTINUATION_TRANCHES}
+    for i, pid in enumerate(ordered):
+        groups[CONTINUATION_TRANCHES[(i + offset) % 3]].append(pid)
+    if sorted(p for g in groups.values() for p in g) != remaining:
+        raise SystemExit("tranche partition is not an exact cover")
+    if any(len(g) != TRANCHE_SIZE for g in groups.values()):
+        raise SystemExit("unequal tranche sizes")
+
+    def dist(pids: list[str], key: str) -> dict[str, float]:
+        c = Counter(str(feats[p][key]) for p in pids)
+        return {k: round(v / len(pids), 4) for k, v in sorted(c.items())}
+
+    for n, members in groups.items():
+        if set(members) & done:
+            raise SystemExit("overlap with Tranche I")
+        order = sorted(members, key=lambda pid: _h(CONTINUATION_SEED, f"dispatch{n}", pid))
+        text = json.dumps({"seed": CONTINUATION_SEED, "tranche": n, "patterns": order},
+                          sort_keys=True)
+        path = g66.OUT / f"tranche{n}" / "selection.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        representation = {}
+        for key in keys:
+            pop, tr = dist(remaining, key), dist(members, key)
+            representation[key] = round(
+                0.5 * sum(abs(pop.get(k, 0) - tr.get(k, 0)) for k in set(pop) | set(tr)), 4)
+        _write(ROOT / f"data/manifests/c064_g66_tranche{n}_selection.json", {
+            "schema": "c064-g66-tranche-selection-v2",
+            "tranche": n,
+            "seed": CONTINUATION_SEED,
+            "method": "the 16,119 patterns remaining after Tranche I are sorted by the "
+            "Tranche I stratification key (sha256 tie-break) and dealt round-robin to "
+            "Tranches II-IV with a seeded offset; exact cover, zero overlap; outcome-blind; "
+            "dispatch order sha256(seed|dispatchN|id)",
+            "remaining_inventory_before_partition": len(remaining),
+            "tranche_patterns": len(members),
+            "tranche_events": sum(events[p] for p in members),
+            "total_variation_vs_remaining_by_dimension": representation,
+            "restricted_selection_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        })
+        print(n, len(members), max(representation.values()),
+              hashlib.sha256(text.encode("utf-8")).hexdigest()[:12])
+
+
+def freeze_continuation(n: int) -> None:
+    configure(n)
+    if PROTOCOL.exists():
+        raise SystemExit(f"tranche {n} protocol already frozen")
+    base = _read(ROOT / "data/manifests/c064_g66_tranche1_execution_protocol.json")
+    protocol = {
+        "name": f"G6.6 Tranche {n} execution protocol (continuation of the frozen Tranche I "
+        "protocol; no change to semantic inputs, model or output contract)",
+        "base_protocol_fingerprint": base["fingerprint"],
+        "authorization_fingerprint": _read(CONTINUATION_AUTH)["fingerprint"],
+        "selection_sha256": _read(PUBLIC_SELECTION)["restricted_selection_sha256"],
+        "channel": base["protocol"]["channel"],
+        "worker_agent": LEAN_AGENT,
+        "task_message": bt.TASK_MESSAGE,
+        "prompt_version": bt.PROMPT_VERSION,
+        "batch_size": base["protocol"]["batch_size"],
+        "batch_format": base["protocol"]["batch_format"],
+        "validation": base["protocol"]["validation"],
+        "retry": base["protocol"]["retry"],
+        "canary": base["protocol"]["canary"] + "; canary ledger shared across tranches",
+        "halts": base["protocol"]["halts"],
+        "policy": base["protocol"]["policy"],
+        "bridge": "not repeated: worker semantic inputs, model identity and output contract "
+        "unchanged since the Tranche I bridge",
+    }
+    doc = {"status": "FROZEN", "fingerprint": _canonical_fp(protocol), "protocol": protocol,
+           "frozen_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    _write(PROTOCOL, doc)
+    print(n, doc["fingerprint"])
+
+
 def status() -> None:
     out: dict[str, Any] = {}
     for mode in ("bridge", "production", "canary"):
@@ -791,9 +1022,15 @@ def status() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tranche", type=int, default=1, choices=(1, 2, 3, 4))
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("authorize")
+    sub.add_parser("authorize-continuation")
+    sub.add_parser("backfill")
     sub.add_parser("select")
+    sub.add_parser("select-rest")
+    fc = sub.add_parser("freeze-continuation")
+    fc.add_argument("n", type=int, choices=CONTINUATION_TRANCHES)
     p = sub.add_parser("prepare")
     p.add_argument("mode", choices=("bridge", "production"))
     p.add_argument("--size", type=int, default=25)
@@ -813,8 +1050,17 @@ def main() -> None:
     n.add_argument("text")
     sub.add_parser("status")
     args = parser.parse_args()
+    configure(args.tranche)
     if args.cmd == "authorize":
         authorize()
+    elif args.cmd == "authorize-continuation":
+        authorize_continuation()
+    elif args.cmd == "backfill":
+        backfill()
+    elif args.cmd == "select-rest":
+        select_rest()
+    elif args.cmd == "freeze-continuation":
+        freeze_continuation(args.n)
     elif args.cmd == "select":
         select()
     elif args.cmd == "prepare":
