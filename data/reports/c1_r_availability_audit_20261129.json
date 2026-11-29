@@ -1,0 +1,2631 @@
+{
+  "A0_approved_rule": {
+    "alternative_A_keep_R_only_available": {
+      "lost": 1291189,
+      "retained": 0,
+      "students_retained": 0,
+      "subjects_retained": 0
+    },
+    "alternative_B_remove_R": {
+      "retained": 1291189,
+      "students_retained": 1815,
+      "subjects_retained": 22
+    },
+    "global": {
+      "R_COLD_START_ZERO": 0,
+      "R_COMPUTABLE": 0,
+      "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+      "R_UNAVAILABLE_NO_BOUNDARY": 1291189,
+      "R_UNAVAILABLE_TIED_ORDER": 0,
+      "available": 0,
+      "available_pct": 0.0,
+      "computable_pct": 0.0,
+      "total": 1291189
+    },
+    "students": {
+      "all_available": 0,
+      "none_available": 1815,
+      "partial": 0
+    },
+    "subject": {
+      "clause_structure.infinitive_gerund_complements": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 1722,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 1722
+      },
+      "determiners.articles": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 196473,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 196473
+      },
+      "determiners.demonstratives": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 2732,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 2732
+      },
+      "determiners.possessives": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 65877,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 65877
+      },
+      "determiners.quantity_expressions": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 7125,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 7125
+      },
+      "lexical_phraseology.formulaic_expressions": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 27408,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 27408
+      },
+      "lexical_phraseology.numbers_dates_time": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 15672,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 15672
+      },
+      "modality_mood.imperative": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 16197,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 16197
+      },
+      "negation.negative_polarity_words": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 2753,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 2753
+      },
+      "negation.sentential_negation": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 8794,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 8794
+      },
+      "noun_phrase.attributive_adjective": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 18014,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 18014
+      },
+      "noun_phrase.plural_formation": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 76579,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 76579
+      },
+      "prepositions.place_time_direction": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 22909,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 22909
+      },
+      "prepositions.verb_governed": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 2985,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 2985
+      },
+      "pronouns.object_pronouns": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 19718,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 19718
+      },
+      "pronouns.subject_pronouns": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 173230,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 173230
+      },
+      "questions.wh_questions": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 29197,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 29197
+      },
+      "questions.yes_no_questions": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 9350,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 9350
+      },
+      "tense_aspect.past_simple": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 7114,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 7114
+      },
+      "tense_aspect.present_progressive": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 5707,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 5707
+      },
+      "tense_aspect.present_simple": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 297566,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 297566
+      },
+      "verb_forms.person_number_agreement": {
+        "R_COLD_START_ZERO": 0,
+        "R_COMPUTABLE": 0,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 284067,
+        "R_UNAVAILABLE_TIED_ORDER": 0,
+        "available": 0,
+        "available_pct": 0.0,
+        "computable_pct": 0.0,
+        "total": 284067
+      }
+    }
+  },
+  "counterfactual_ceilings": {
+    "H1_lesson_sessions|exposure_identified": {
+      "alternative_A_keep_R_only_available": {
+        "lost": 50611,
+        "retained": 1240578,
+        "retained_computable_only": 1140868,
+        "students_retained": 1815,
+        "subjects_retained": 22
+      },
+      "by_certified_lessons_seen": {
+        "0": {
+          "R_COLD_START_ZERO": 54215,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 54215,
+          "available_pct": 100.0,
+          "computable_pct": 0.0,
+          "total": 54215
+        },
+        "1": {
+          "R_COLD_START_ZERO": 45495,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 45495,
+          "available_pct": 100.0,
+          "computable_pct": 0.0,
+          "total": 45495
+        },
+        "11-20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 204528,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 3295,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 5566,
+          "available": 204528,
+          "available_pct": 95.8475,
+          "computable_pct": 95.8475,
+          "total": 213389
+        },
+        "2": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 38004,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 850,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1079,
+          "available": 38004,
+          "available_pct": 95.1694,
+          "computable_pct": 95.1694,
+          "total": 39933
+        },
+        "3-5": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 97147,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2372,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 2262,
+          "available": 97147,
+          "available_pct": 95.4471,
+          "computable_pct": 95.4471,
+          "total": 101781
+        },
+        "6-10": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 125013,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2345,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 3294,
+          "available": 125013,
+          "available_pct": 95.684,
+          "computable_pct": 95.684,
+          "total": 130652
+        },
+        ">20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 676176,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 13551,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 15997,
+          "available": 676176,
+          "available_pct": 95.8131,
+          "computable_pct": 95.8131,
+          "total": 705724
+        }
+      },
+      "by_days_bucket": {
+        "[0,1)": {
+          "R_COLD_START_ZERO": 44952,
+          "R_COMPUTABLE": 127421,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1638,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1483,
+          "available": 172373,
+          "available_pct": 98.2216,
+          "computable_pct": 72.607,
+          "total": 175494
+        },
+        "[1,7)": {
+          "R_COLD_START_ZERO": 34535,
+          "R_COMPUTABLE": 454915,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 7867,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 10675,
+          "available": 489450,
+          "available_pct": 96.3499,
+          "computable_pct": 89.5516,
+          "total": 507992
+        },
+        "[14,30)": {
+          "R_COLD_START_ZERO": 7535,
+          "R_COMPUTABLE": 251113,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 6002,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6897,
+          "available": 258648,
+          "available_pct": 95.2498,
+          "computable_pct": 92.475,
+          "total": 271547
+        },
+        "[7,14)": {
+          "R_COLD_START_ZERO": 12688,
+          "R_COMPUTABLE": 307419,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 6906,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 9143,
+          "available": 320107,
+          "available_pct": 95.2257,
+          "computable_pct": 91.4513,
+          "total": 336156
+        }
+      },
+      "by_history_rank": {
+        "1": {
+          "R_COLD_START_ZERO": 34196,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 53,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 34196,
+          "available_pct": 99.8453,
+          "computable_pct": 0.0,
+          "total": 34249
+        },
+        "101-200": {
+          "R_COLD_START_ZERO": 263,
+          "R_COMPUTABLE": 217557,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 4444,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 4682,
+          "available": 217820,
+          "available_pct": 95.9788,
+          "computable_pct": 95.8629,
+          "total": 226946
+        },
+        "2-5": {
+          "R_COLD_START_ZERO": 54395,
+          "R_COMPUTABLE": 53733,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2155,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1460,
+          "available": 108128,
+          "available_pct": 96.7649,
+          "computable_pct": 48.0862,
+          "total": 111743
+        },
+        "21-50": {
+          "R_COLD_START_ZERO": 1995,
+          "R_COMPUTABLE": 270005,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 4568,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6806,
+          "available": 272000,
+          "available_pct": 95.9862,
+          "computable_pct": 95.2822,
+          "total": 283374
+        },
+        "51-100": {
+          "R_COLD_START_ZERO": 466,
+          "R_COMPUTABLE": 280607,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 4389,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 7458,
+          "available": 281073,
+          "available_pct": 95.9556,
+          "computable_pct": 95.7965,
+          "total": 292920
+        },
+        "6-20": {
+          "R_COLD_START_ZERO": 8392,
+          "R_COMPUTABLE": 232293,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 3864,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6093,
+          "available": 240685,
+          "available_pct": 96.0274,
+          "computable_pct": 92.6792,
+          "total": 250642
+        },
+        ">200": {
+          "R_COLD_START_ZERO": 3,
+          "R_COMPUTABLE": 86673,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2940,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1699,
+          "available": 86676,
+          "available_pct": 94.9198,
+          "computable_pct": 94.9165,
+          "total": 91315
+        }
+      },
+      "by_target_group_sessions": {
+        "1 session": {
+          "R_COLD_START_ZERO": 98453,
+          "R_COMPUTABLE": 1118429,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 22016,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 21215,
+          "available": 1216882,
+          "available_pct": 96.5693,
+          "computable_pct": 88.7562,
+          "total": 1260113
+        },
+        ">1 session": {
+          "R_COLD_START_ZERO": 1257,
+          "R_COMPUTABLE": 22439,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 397,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6983,
+          "available": 23696,
+          "available_pct": 76.2518,
+          "computable_pct": 72.2068,
+          "total": 31076
+        }
+      },
+      "by_target_label": {
+        "y=0": {
+          "R_COLD_START_ZERO": 86829,
+          "R_COMPUTABLE": 1048376,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 19922,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 25818,
+          "available": 1135205,
+          "available_pct": 96.1268,
+          "computable_pct": 88.7743,
+          "total": 1180945
+        },
+        "y=1": {
+          "R_COLD_START_ZERO": 12881,
+          "R_COMPUTABLE": 92492,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2491,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 2380,
+          "available": 105373,
+          "available_pct": 95.5816,
+          "computable_pct": 83.8975,
+          "total": 110244
+        }
+      },
+      "by_target_session_type": {
+        "lesson": {
+          "R_COLD_START_ZERO": 75751,
+          "R_COMPUTABLE": 907478,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 16036,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 19992,
+          "available": 983229,
+          "available_pct": 96.4653,
+          "computable_pct": 89.0333,
+          "total": 1019257
+        },
+        "practice": {
+          "R_COLD_START_ZERO": 16802,
+          "R_COMPUTABLE": 220364,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 6093,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 7754,
+          "available": 237166,
+          "available_pct": 94.4836,
+          "computable_pct": 87.7899,
+          "total": 251013
+        },
+        "test": {
+          "R_COLD_START_ZERO": 7157,
+          "R_COMPUTABLE": 13026,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 284,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 452,
+          "available": 20183,
+          "available_pct": 96.4817,
+          "computable_pct": 62.2688,
+          "total": 20919
+        }
+      },
+      "global": {
+        "R_COLD_START_ZERO": 99710,
+        "R_COMPUTABLE": 1140868,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 22413,
+        "R_UNAVAILABLE_NO_BOUNDARY": 0,
+        "R_UNAVAILABLE_TIED_ORDER": 28198,
+        "available": 1240578,
+        "available_pct": 96.0803,
+        "computable_pct": 88.3579,
+        "total": 1291189
+      },
+      "students": {
+        "all_available": 80,
+        "all_computable": 0,
+        "available_share_quartiles": [
+          0.9596977329974811,
+          0.980349344978166,
+          0.9904534606205251
+        ],
+        "first_available_rank_median": 1,
+        "n": 1815,
+        "none_available": 0,
+        "none_computable": 9,
+        "partial": 1735
+      },
+      "subject": {
+        "clause_structure.infinitive_gerund_complements": {
+          "R_COLD_START_ZERO": 1415,
+          "R_COMPUTABLE": 274,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 32,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1,
+          "available": 1689,
+          "available_pct": 98.0836,
+          "computable_pct": 15.9117,
+          "total": 1722
+        },
+        "determiners.articles": {
+          "R_COLD_START_ZERO": 5572,
+          "R_COMPUTABLE": 183148,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 3241,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 4512,
+          "available": 188720,
+          "available_pct": 96.0539,
+          "computable_pct": 93.2179,
+          "total": 196473
+        },
+        "determiners.demonstratives": {
+          "R_COLD_START_ZERO": 2006,
+          "R_COMPUTABLE": 687,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 22,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 17,
+          "available": 2693,
+          "available_pct": 98.5725,
+          "computable_pct": 25.1464,
+          "total": 2732
+        },
+        "determiners.possessives": {
+          "R_COLD_START_ZERO": 5250,
+          "R_COMPUTABLE": 58713,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 99,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1815,
+          "available": 63963,
+          "available_pct": 97.0946,
+          "computable_pct": 89.1252,
+          "total": 65877
+        },
+        "determiners.quantity_expressions": {
+          "R_COLD_START_ZERO": 4716,
+          "R_COMPUTABLE": 2291,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 61,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 57,
+          "available": 7007,
+          "available_pct": 98.3439,
+          "computable_pct": 32.1544,
+          "total": 7125
+        },
+        "lexical_phraseology.formulaic_expressions": {
+          "R_COLD_START_ZERO": 9762,
+          "R_COMPUTABLE": 16505,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 709,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 432,
+          "available": 26267,
+          "available_pct": 95.837,
+          "computable_pct": 60.2196,
+          "total": 27408
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "R_COLD_START_ZERO": 4329,
+          "R_COMPUTABLE": 10952,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 47,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 344,
+          "available": 15281,
+          "available_pct": 97.5051,
+          "computable_pct": 69.8826,
+          "total": 15672
+        },
+        "modality_mood.imperative": {
+          "R_COLD_START_ZERO": 4563,
+          "R_COMPUTABLE": 11192,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 32,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 410,
+          "available": 15755,
+          "available_pct": 97.2711,
+          "computable_pct": 69.0992,
+          "total": 16197
+        },
+        "negation.negative_polarity_words": {
+          "R_COLD_START_ZERO": 2337,
+          "R_COMPUTABLE": 411,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 5,
+          "available": 2748,
+          "available_pct": 99.8184,
+          "computable_pct": 14.9292,
+          "total": 2753
+        },
+        "negation.sentential_negation": {
+          "R_COLD_START_ZERO": 4848,
+          "R_COMPUTABLE": 3763,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 119,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 64,
+          "available": 8611,
+          "available_pct": 97.919,
+          "computable_pct": 42.7905,
+          "total": 8794
+        },
+        "noun_phrase.attributive_adjective": {
+          "R_COLD_START_ZERO": 3978,
+          "R_COMPUTABLE": 13208,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 375,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 453,
+          "available": 17186,
+          "available_pct": 95.4036,
+          "computable_pct": 73.3208,
+          "total": 18014
+        },
+        "noun_phrase.plural_formation": {
+          "R_COLD_START_ZERO": 4371,
+          "R_COMPUTABLE": 69528,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 584,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 2096,
+          "available": 73899,
+          "available_pct": 96.5003,
+          "computable_pct": 90.7925,
+          "total": 76579
+        },
+        "prepositions.place_time_direction": {
+          "R_COLD_START_ZERO": 5449,
+          "R_COMPUTABLE": 16898,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 217,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 345,
+          "available": 22347,
+          "available_pct": 97.5468,
+          "computable_pct": 73.7614,
+          "total": 22909
+        },
+        "prepositions.verb_governed": {
+          "R_COLD_START_ZERO": 2272,
+          "R_COMPUTABLE": 596,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 98,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 19,
+          "available": 2868,
+          "available_pct": 96.0804,
+          "computable_pct": 19.9665,
+          "total": 2985
+        },
+        "pronouns.object_pronouns": {
+          "R_COLD_START_ZERO": 5011,
+          "R_COMPUTABLE": 12107,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2132,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 468,
+          "available": 17118,
+          "available_pct": 86.8141,
+          "computable_pct": 61.4008,
+          "total": 19718
+        },
+        "pronouns.subject_pronouns": {
+          "R_COLD_START_ZERO": 5944,
+          "R_COMPUTABLE": 162603,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 486,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 4197,
+          "available": 168547,
+          "available_pct": 97.2967,
+          "computable_pct": 93.8654,
+          "total": 173230
+        },
+        "questions.wh_questions": {
+          "R_COLD_START_ZERO": 4295,
+          "R_COMPUTABLE": 24051,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 61,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 790,
+          "available": 28346,
+          "available_pct": 97.0853,
+          "computable_pct": 82.3749,
+          "total": 29197
+        },
+        "questions.yes_no_questions": {
+          "R_COLD_START_ZERO": 4536,
+          "R_COMPUTABLE": 4435,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 281,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 98,
+          "available": 8971,
+          "available_pct": 95.9465,
+          "computable_pct": 47.4332,
+          "total": 9350
+        },
+        "tense_aspect.past_simple": {
+          "R_COLD_START_ZERO": 1110,
+          "R_COMPUTABLE": 5938,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 64,
+          "available": 7048,
+          "available_pct": 99.0723,
+          "computable_pct": 83.4692,
+          "total": 7114
+        },
+        "tense_aspect.present_progressive": {
+          "R_COLD_START_ZERO": 4158,
+          "R_COMPUTABLE": 1313,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 219,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 17,
+          "available": 5471,
+          "available_pct": 95.8647,
+          "computable_pct": 23.0068,
+          "total": 5707
+        },
+        "tense_aspect.present_simple": {
+          "R_COLD_START_ZERO": 7087,
+          "R_COMPUTABLE": 282993,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1278,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6208,
+          "available": 290080,
+          "available_pct": 97.4843,
+          "computable_pct": 95.1026,
+          "total": 297566
+        },
+        "verb_forms.person_number_agreement": {
+          "R_COLD_START_ZERO": 6701,
+          "R_COMPUTABLE": 259262,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 12318,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 5786,
+          "available": 265963,
+          "available_pct": 93.6269,
+          "computable_pct": 91.2679,
+          "total": 284067
+        }
+      },
+      "subject_available_pct_range": [
+        86.8141,
+        99.8184
+      ],
+      "tied_last_lesson_group_sessions": {
+        "2": 8743,
+        "3": 6689,
+        "4": 5787,
+        "5": 3252,
+        "6": 1446,
+        "7": 984,
+        "8": 793,
+        "9": 297,
+        "10": 111,
+        "11": 77,
+        "12": 9,
+        "13": 10
+      }
+    },
+    "H1_lesson_sessions|outcome_only": {
+      "alternative_A_keep_R_only_available": {
+        "lost": 28231,
+        "retained": 1262958,
+        "retained_computable_only": 1160612,
+        "students_retained": 1815,
+        "subjects_retained": 22
+      },
+      "by_certified_lessons_seen": {
+        "0": {
+          "R_COLD_START_ZERO": 56134,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 56134,
+          "available_pct": 100.0,
+          "computable_pct": 0.0,
+          "total": 56134
+        },
+        "1": {
+          "R_COLD_START_ZERO": 46212,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 46212,
+          "available_pct": 100.0,
+          "computable_pct": 0.0,
+          "total": 46212
+        },
+        "11-20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 210078,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 5611,
+          "available": 210078,
+          "available_pct": 97.3986,
+          "computable_pct": 97.3986,
+          "total": 215689
+        },
+        "2": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 39441,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1098,
+          "available": 39441,
+          "available_pct": 97.2915,
+          "computable_pct": 97.2915,
+          "total": 40539
+        },
+        "3-5": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 100602,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 2238,
+          "available": 100602,
+          "available_pct": 97.8238,
+          "computable_pct": 97.8238,
+          "total": 102840
+        },
+        "6-10": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 126809,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 3313,
+          "available": 126809,
+          "available_pct": 97.4539,
+          "computable_pct": 97.4539,
+          "total": 130122
+        },
+        ">20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 683682,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 15971,
+          "available": 683682,
+          "available_pct": 97.7173,
+          "computable_pct": 97.7173,
+          "total": 699653
+        }
+      },
+      "by_days_bucket": {
+        "[0,1)": {
+          "R_COLD_START_ZERO": 45707,
+          "R_COMPUTABLE": 128329,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1458,
+          "available": 174036,
+          "available_pct": 99.1692,
+          "computable_pct": 73.1244,
+          "total": 175494
+        },
+        "[1,7)": {
+          "R_COLD_START_ZERO": 35587,
+          "R_COMPUTABLE": 461750,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 10655,
+          "available": 497337,
+          "available_pct": 97.9025,
+          "computable_pct": 90.8971,
+          "total": 507992
+        },
+        "[14,30)": {
+          "R_COLD_START_ZERO": 7869,
+          "R_COMPUTABLE": 256762,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6916,
+          "available": 264631,
+          "available_pct": 97.4531,
+          "computable_pct": 94.5553,
+          "total": 271547
+        },
+        "[7,14)": {
+          "R_COLD_START_ZERO": 13183,
+          "R_COMPUTABLE": 313771,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 9202,
+          "available": 326954,
+          "available_pct": 97.2626,
+          "computable_pct": 93.3409,
+          "total": 336156
+        }
+      },
+      "by_history_rank": {
+        "1": {
+          "R_COLD_START_ZERO": 34249,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 34249,
+          "available_pct": 100.0,
+          "computable_pct": 0.0,
+          "total": 34249
+        },
+        "101-200": {
+          "R_COLD_START_ZERO": 263,
+          "R_COMPUTABLE": 221981,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 4702,
+          "available": 222244,
+          "available_pct": 97.9281,
+          "computable_pct": 97.8123,
+          "total": 226946
+        },
+        "2-5": {
+          "R_COLD_START_ZERO": 56686,
+          "R_COMPUTABLE": 53666,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1391,
+          "available": 110352,
+          "available_pct": 98.7552,
+          "computable_pct": 48.0263,
+          "total": 111743
+        },
+        "21-50": {
+          "R_COLD_START_ZERO": 2014,
+          "R_COMPUTABLE": 274516,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6844,
+          "available": 276530,
+          "available_pct": 97.5848,
+          "computable_pct": 96.8741,
+          "total": 283374
+        },
+        "51-100": {
+          "R_COLD_START_ZERO": 481,
+          "R_COMPUTABLE": 284936,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 7503,
+          "available": 285417,
+          "available_pct": 97.4385,
+          "computable_pct": 97.2743,
+          "total": 292920
+        },
+        "6-20": {
+          "R_COLD_START_ZERO": 8650,
+          "R_COMPUTABLE": 235928,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6064,
+          "available": 244578,
+          "available_pct": 97.5806,
+          "computable_pct": 94.1295,
+          "total": 250642
+        },
+        ">200": {
+          "R_COLD_START_ZERO": 3,
+          "R_COMPUTABLE": 89585,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1727,
+          "available": 89588,
+          "available_pct": 98.1087,
+          "computable_pct": 98.1055,
+          "total": 91315
+        }
+      },
+      "by_target_group_sessions": {
+        "1 session": {
+          "R_COLD_START_ZERO": 101037,
+          "R_COMPUTABLE": 1137773,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 21303,
+          "available": 1238810,
+          "available_pct": 98.3094,
+          "computable_pct": 90.2913,
+          "total": 1260113
+        },
+        ">1 session": {
+          "R_COLD_START_ZERO": 1309,
+          "R_COMPUTABLE": 22839,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6928,
+          "available": 24148,
+          "available_pct": 77.7063,
+          "computable_pct": 73.494,
+          "total": 31076
+        }
+      },
+      "by_target_label": {
+        "y=0": {
+          "R_COLD_START_ZERO": 88992,
+          "R_COMPUTABLE": 1066098,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 25855,
+          "available": 1155090,
+          "available_pct": 97.8107,
+          "computable_pct": 90.275,
+          "total": 1180945
+        },
+        "y=1": {
+          "R_COLD_START_ZERO": 13354,
+          "R_COMPUTABLE": 94514,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 2376,
+          "available": 107868,
+          "available_pct": 97.8448,
+          "computable_pct": 85.7316,
+          "total": 110244
+        }
+      },
+      "by_target_session_type": {
+        "lesson": {
+          "R_COLD_START_ZERO": 77790,
+          "R_COMPUTABLE": 921458,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 20009,
+          "available": 999248,
+          "available_pct": 98.0369,
+          "computable_pct": 90.4049,
+          "total": 1019257
+        },
+        "practice": {
+          "R_COLD_START_ZERO": 17322,
+          "R_COMPUTABLE": 225931,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 7760,
+          "available": 243253,
+          "available_pct": 96.9085,
+          "computable_pct": 90.0077,
+          "total": 251013
+        },
+        "test": {
+          "R_COLD_START_ZERO": 7234,
+          "R_COMPUTABLE": 13223,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 462,
+          "available": 20457,
+          "available_pct": 97.7915,
+          "computable_pct": 63.2105,
+          "total": 20919
+        }
+      },
+      "global": {
+        "R_COLD_START_ZERO": 102346,
+        "R_COMPUTABLE": 1160612,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 0,
+        "R_UNAVAILABLE_TIED_ORDER": 28231,
+        "available": 1262958,
+        "available_pct": 97.8136,
+        "computable_pct": 89.8871,
+        "total": 1291189
+      },
+      "students": {
+        "all_available": 1284,
+        "all_computable": 0,
+        "available_share_quartiles": [
+          0.9874739039665971,
+          1.0,
+          1.0
+        ],
+        "first_available_rank_median": 1,
+        "n": 1815,
+        "none_available": 0,
+        "none_computable": 9,
+        "partial": 531
+      },
+      "subject": {
+        "clause_structure.infinitive_gerund_complements": {
+          "R_COLD_START_ZERO": 1442,
+          "R_COMPUTABLE": 279,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1,
+          "available": 1721,
+          "available_pct": 99.9419,
+          "computable_pct": 16.2021,
+          "total": 1722
+        },
+        "determiners.articles": {
+          "R_COLD_START_ZERO": 5704,
+          "R_COMPUTABLE": 186235,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 4534,
+          "available": 191939,
+          "available_pct": 97.6923,
+          "computable_pct": 94.7891,
+          "total": 196473
+        },
+        "determiners.demonstratives": {
+          "R_COLD_START_ZERO": 2049,
+          "R_COMPUTABLE": 666,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 17,
+          "available": 2715,
+          "available_pct": 99.3777,
+          "computable_pct": 24.3777,
+          "total": 2732
+        },
+        "determiners.possessives": {
+          "R_COLD_START_ZERO": 5266,
+          "R_COMPUTABLE": 58796,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 1815,
+          "available": 64062,
+          "available_pct": 97.2449,
+          "computable_pct": 89.2512,
+          "total": 65877
+        },
+        "determiners.quantity_expressions": {
+          "R_COLD_START_ZERO": 4787,
+          "R_COMPUTABLE": 2283,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 55,
+          "available": 7070,
+          "available_pct": 99.2281,
+          "computable_pct": 32.0421,
+          "total": 7125
+        },
+        "lexical_phraseology.formulaic_expressions": {
+          "R_COLD_START_ZERO": 9837,
+          "R_COMPUTABLE": 17144,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 427,
+          "available": 26981,
+          "available_pct": 98.4421,
+          "computable_pct": 62.5511,
+          "total": 27408
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "R_COLD_START_ZERO": 4333,
+          "R_COMPUTABLE": 10995,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 344,
+          "available": 15328,
+          "available_pct": 97.805,
+          "computable_pct": 70.157,
+          "total": 15672
+        },
+        "modality_mood.imperative": {
+          "R_COLD_START_ZERO": 4570,
+          "R_COMPUTABLE": 11217,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 410,
+          "available": 15787,
+          "available_pct": 97.4687,
+          "computable_pct": 69.2536,
+          "total": 16197
+        },
+        "negation.negative_polarity_words": {
+          "R_COLD_START_ZERO": 2337,
+          "R_COMPUTABLE": 411,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 5,
+          "available": 2748,
+          "available_pct": 99.8184,
+          "computable_pct": 14.9292,
+          "total": 2753
+        },
+        "negation.sentential_negation": {
+          "R_COLD_START_ZERO": 4896,
+          "R_COMPUTABLE": 3834,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 64,
+          "available": 8730,
+          "available_pct": 99.2722,
+          "computable_pct": 43.5979,
+          "total": 8794
+        },
+        "noun_phrase.attributive_adjective": {
+          "R_COLD_START_ZERO": 3989,
+          "R_COMPUTABLE": 13573,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 452,
+          "available": 17562,
+          "available_pct": 97.4908,
+          "computable_pct": 75.347,
+          "total": 18014
+        },
+        "noun_phrase.plural_formation": {
+          "R_COLD_START_ZERO": 5109,
+          "R_COMPUTABLE": 69399,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 2071,
+          "available": 74508,
+          "available_pct": 97.2956,
+          "computable_pct": 90.6241,
+          "total": 76579
+        },
+        "prepositions.place_time_direction": {
+          "R_COLD_START_ZERO": 5454,
+          "R_COMPUTABLE": 17113,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 342,
+          "available": 22567,
+          "available_pct": 98.5071,
+          "computable_pct": 74.6999,
+          "total": 22909
+        },
+        "prepositions.verb_governed": {
+          "R_COLD_START_ZERO": 2348,
+          "R_COMPUTABLE": 618,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 19,
+          "available": 2966,
+          "available_pct": 99.3635,
+          "computable_pct": 20.7035,
+          "total": 2985
+        },
+        "pronouns.object_pronouns": {
+          "R_COLD_START_ZERO": 5702,
+          "R_COMPUTABLE": 13570,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 446,
+          "available": 19272,
+          "available_pct": 97.7381,
+          "computable_pct": 68.8204,
+          "total": 19718
+        },
+        "pronouns.subject_pronouns": {
+          "R_COLD_START_ZERO": 5944,
+          "R_COMPUTABLE": 163073,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 4213,
+          "available": 169017,
+          "available_pct": 97.568,
+          "computable_pct": 94.1367,
+          "total": 173230
+        },
+        "questions.wh_questions": {
+          "R_COLD_START_ZERO": 4295,
+          "R_COMPUTABLE": 24116,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 786,
+          "available": 28411,
+          "available_pct": 97.3079,
+          "computable_pct": 82.5975,
+          "total": 29197
+        },
+        "questions.yes_no_questions": {
+          "R_COLD_START_ZERO": 4774,
+          "R_COMPUTABLE": 4488,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 88,
+          "available": 9262,
+          "available_pct": 99.0588,
+          "computable_pct": 48.0,
+          "total": 9350
+        },
+        "tense_aspect.past_simple": {
+          "R_COLD_START_ZERO": 1110,
+          "R_COMPUTABLE": 5940,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 64,
+          "available": 7050,
+          "available_pct": 99.1004,
+          "computable_pct": 83.4973,
+          "total": 7114
+        },
+        "tense_aspect.present_progressive": {
+          "R_COLD_START_ZERO": 4378,
+          "R_COMPUTABLE": 1312,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 17,
+          "available": 5690,
+          "available_pct": 99.7021,
+          "computable_pct": 22.9893,
+          "total": 5707
+        },
+        "tense_aspect.present_simple": {
+          "R_COLD_START_ZERO": 7107,
+          "R_COMPUTABLE": 284251,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 6208,
+          "available": 291358,
+          "available_pct": 97.9137,
+          "computable_pct": 95.5254,
+          "total": 297566
+        },
+        "verb_forms.person_number_agreement": {
+          "R_COLD_START_ZERO": 6915,
+          "R_COMPUTABLE": 271299,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 5853,
+          "available": 278214,
+          "available_pct": 97.9396,
+          "computable_pct": 95.5053,
+          "total": 284067
+        }
+      },
+      "subject_available_pct_range": [
+        97.2449,
+        99.9419
+      ],
+      "tied_last_lesson_group_sessions": {
+        "2": 8749,
+        "3": 6692,
+        "4": 5798,
+        "5": 3260,
+        "6": 1444,
+        "7": 986,
+        "8": 798,
+        "9": 297,
+        "10": 112,
+        "11": 76,
+        "12": 9,
+        "13": 10
+      }
+    },
+    "H2_lesson_sessions_visibly_complete|exposure_identified": {
+      "alternative_A_keep_R_only_available": {
+        "lost": 696583,
+        "retained": 594606,
+        "retained_computable_only": 517307,
+        "students_retained": 1815,
+        "subjects_retained": 22
+      },
+      "by_certified_lessons_seen": {
+        "0": {
+          "R_COLD_START_ZERO": 54215,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 51281,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 54215,
+          "available_pct": 51.3906,
+          "computable_pct": 0.0,
+          "total": 105496
+        },
+        "1": {
+          "R_COLD_START_ZERO": 23084,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 44549,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 23084,
+          "available_pct": 34.1313,
+          "computable_pct": 0.0,
+          "total": 67633
+        },
+        "11-20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 141394,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2880,
+          "R_UNAVAILABLE_NO_BOUNDARY": 194340,
+          "R_UNAVAILABLE_TIED_ORDER": 3525,
+          "available": 141394,
+          "available_pct": 41.3265,
+          "computable_pct": 41.3265,
+          "total": 342139
+        },
+        "2": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 30321,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 767,
+          "R_UNAVAILABLE_NO_BOUNDARY": 23881,
+          "R_UNAVAILABLE_TIED_ORDER": 657,
+          "available": 30321,
+          "available_pct": 54.5087,
+          "computable_pct": 54.5087,
+          "total": 55626
+        },
+        "3-5": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 73362,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1713,
+          "R_UNAVAILABLE_NO_BOUNDARY": 64359,
+          "R_UNAVAILABLE_TIED_ORDER": 1787,
+          "available": 73362,
+          "available_pct": 51.9484,
+          "computable_pct": 51.9484,
+          "total": 141221
+        },
+        "6-10": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 93807,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1054,
+          "R_UNAVAILABLE_NO_BOUNDARY": 116873,
+          "R_UNAVAILABLE_TIED_ORDER": 2566,
+          "available": 93807,
+          "available_pct": 43.7737,
+          "computable_pct": 43.7737,
+          "total": 214300
+        },
+        ">20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 178423,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 4663,
+          "R_UNAVAILABLE_NO_BOUNDARY": 176474,
+          "R_UNAVAILABLE_TIED_ORDER": 5214,
+          "available": 178423,
+          "available_pct": 48.9133,
+          "computable_pct": 48.9133,
+          "total": 364774
+        }
+      },
+      "by_days_bucket": {
+        "[0,1)": {
+          "R_COLD_START_ZERO": 35718,
+          "R_COMPUTABLE": 70125,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1048,
+          "R_UNAVAILABLE_NO_BOUNDARY": 67870,
+          "R_UNAVAILABLE_TIED_ORDER": 733,
+          "available": 105843,
+          "available_pct": 60.3115,
+          "computable_pct": 39.9586,
+          "total": 175494
+        },
+        "[1,7)": {
+          "R_COLD_START_ZERO": 26527,
+          "R_COMPUTABLE": 214151,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 4216,
+          "R_UNAVAILABLE_NO_BOUNDARY": 257890,
+          "R_UNAVAILABLE_TIED_ORDER": 5208,
+          "available": 240678,
+          "available_pct": 47.3783,
+          "computable_pct": 42.1564,
+          "total": 507992
+        },
+        "[14,30)": {
+          "R_COLD_START_ZERO": 5529,
+          "R_COMPUTABLE": 100900,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2552,
+          "R_UNAVAILABLE_NO_BOUNDARY": 159578,
+          "R_UNAVAILABLE_TIED_ORDER": 2988,
+          "available": 106429,
+          "available_pct": 39.1936,
+          "computable_pct": 37.1575,
+          "total": 271547
+        },
+        "[7,14)": {
+          "R_COLD_START_ZERO": 9525,
+          "R_COMPUTABLE": 132131,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 3261,
+          "R_UNAVAILABLE_NO_BOUNDARY": 186419,
+          "R_UNAVAILABLE_TIED_ORDER": 4820,
+          "available": 141656,
+          "available_pct": 42.14,
+          "computable_pct": 39.3065,
+          "total": 336156
+        }
+      },
+      "by_history_rank": {
+        "1": {
+          "R_COLD_START_ZERO": 33631,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 25,
+          "R_UNAVAILABLE_NO_BOUNDARY": 593,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 33631,
+          "available_pct": 98.1956,
+          "computable_pct": 0.0,
+          "total": 34249
+        },
+        "101-200": {
+          "R_COLD_START_ZERO": 263,
+          "R_COMPUTABLE": 72822,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1567,
+          "R_UNAVAILABLE_NO_BOUNDARY": 150530,
+          "R_UNAVAILABLE_TIED_ORDER": 1764,
+          "available": 73085,
+          "available_pct": 32.2037,
+          "computable_pct": 32.0878,
+          "total": 226946
+        },
+        "2-5": {
+          "R_COLD_START_ZERO": 35455,
+          "R_COMPUTABLE": 24779,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 958,
+          "R_UNAVAILABLE_NO_BOUNDARY": 49931,
+          "R_UNAVAILABLE_TIED_ORDER": 620,
+          "available": 60234,
+          "available_pct": 53.904,
+          "computable_pct": 22.175,
+          "total": 111743
+        },
+        "21-50": {
+          "R_COLD_START_ZERO": 1721,
+          "R_COMPUTABLE": 138577,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2752,
+          "R_UNAVAILABLE_NO_BOUNDARY": 136816,
+          "R_UNAVAILABLE_TIED_ORDER": 3508,
+          "available": 140298,
+          "available_pct": 49.5098,
+          "computable_pct": 48.9025,
+          "total": 283374
+        },
+        "51-100": {
+          "R_COLD_START_ZERO": 408,
+          "R_COMPUTABLE": 123283,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2401,
+          "R_UNAVAILABLE_NO_BOUNDARY": 163113,
+          "R_UNAVAILABLE_TIED_ORDER": 3715,
+          "available": 123691,
+          "available_pct": 42.2269,
+          "computable_pct": 42.0876,
+          "total": 292920
+        },
+        "6-20": {
+          "R_COLD_START_ZERO": 5818,
+          "R_COMPUTABLE": 127604,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2101,
+          "R_UNAVAILABLE_NO_BOUNDARY": 111891,
+          "R_UNAVAILABLE_TIED_ORDER": 3228,
+          "available": 133422,
+          "available_pct": 53.2321,
+          "computable_pct": 50.9109,
+          "total": 250642
+        },
+        ">200": {
+          "R_COLD_START_ZERO": 3,
+          "R_COMPUTABLE": 30242,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1273,
+          "R_UNAVAILABLE_NO_BOUNDARY": 58883,
+          "R_UNAVAILABLE_TIED_ORDER": 914,
+          "available": 30245,
+          "available_pct": 33.1216,
+          "computable_pct": 33.1183,
+          "total": 91315
+        }
+      },
+      "by_target_group_sessions": {
+        "1 session": {
+          "R_COLD_START_ZERO": 76352,
+          "R_COMPUTABLE": 506095,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 10893,
+          "R_UNAVAILABLE_NO_BOUNDARY": 656546,
+          "R_UNAVAILABLE_TIED_ORDER": 10227,
+          "available": 582447,
+          "available_pct": 46.2218,
+          "computable_pct": 40.1627,
+          "total": 1260113
+        },
+        ">1 session": {
+          "R_COLD_START_ZERO": 947,
+          "R_COMPUTABLE": 11212,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 184,
+          "R_UNAVAILABLE_NO_BOUNDARY": 15211,
+          "R_UNAVAILABLE_TIED_ORDER": 3522,
+          "available": 12159,
+          "available_pct": 39.1267,
+          "computable_pct": 36.0793,
+          "total": 31076
+        }
+      },
+      "by_target_label": {
+        "y=0": {
+          "R_COLD_START_ZERO": 67994,
+          "R_COMPUTABLE": 476182,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 9883,
+          "R_UNAVAILABLE_NO_BOUNDARY": 614239,
+          "R_UNAVAILABLE_TIED_ORDER": 12647,
+          "available": 544176,
+          "available_pct": 46.0797,
+          "computable_pct": 40.3221,
+          "total": 1180945
+        },
+        "y=1": {
+          "R_COLD_START_ZERO": 9305,
+          "R_COMPUTABLE": 41125,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1194,
+          "R_UNAVAILABLE_NO_BOUNDARY": 57518,
+          "R_UNAVAILABLE_TIED_ORDER": 1102,
+          "available": 50430,
+          "available_pct": 45.744,
+          "computable_pct": 37.3036,
+          "total": 110244
+        }
+      },
+      "by_target_session_type": {
+        "lesson": {
+          "R_COLD_START_ZERO": 57505,
+          "R_COMPUTABLE": 417952,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 7971,
+          "R_UNAVAILABLE_NO_BOUNDARY": 526070,
+          "R_UNAVAILABLE_TIED_ORDER": 9759,
+          "available": 475457,
+          "available_pct": 46.6474,
+          "computable_pct": 41.0056,
+          "total": 1019257
+        },
+        "practice": {
+          "R_COLD_START_ZERO": 13275,
+          "R_COMPUTABLE": 92713,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2914,
+          "R_UNAVAILABLE_NO_BOUNDARY": 138323,
+          "R_UNAVAILABLE_TIED_ORDER": 3788,
+          "available": 105988,
+          "available_pct": 42.2241,
+          "computable_pct": 36.9355,
+          "total": 251013
+        },
+        "test": {
+          "R_COLD_START_ZERO": 6519,
+          "R_COMPUTABLE": 6642,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 192,
+          "R_UNAVAILABLE_NO_BOUNDARY": 7364,
+          "R_UNAVAILABLE_TIED_ORDER": 202,
+          "available": 13161,
+          "available_pct": 62.9141,
+          "computable_pct": 31.751,
+          "total": 20919
+        }
+      },
+      "global": {
+        "R_COLD_START_ZERO": 77299,
+        "R_COMPUTABLE": 517307,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 11077,
+        "R_UNAVAILABLE_NO_BOUNDARY": 671757,
+        "R_UNAVAILABLE_TIED_ORDER": 13749,
+        "available": 594606,
+        "available_pct": 46.051,
+        "computable_pct": 40.0644,
+        "total": 1291189
+      },
+      "students": {
+        "all_available": 9,
+        "all_computable": 0,
+        "available_share_quartiles": [
+          0.3254281949934124,
+          0.5264367816091954,
+          0.6449086161879896
+        ],
+        "first_available_rank_median": 1.0,
+        "n": 1815,
+        "none_available": 0,
+        "none_computable": 12,
+        "partial": 1806
+      },
+      "subject": {
+        "clause_structure.infinitive_gerund_complements": {
+          "R_COLD_START_ZERO": 1232,
+          "R_COMPUTABLE": 28,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 4,
+          "R_UNAVAILABLE_NO_BOUNDARY": 457,
+          "R_UNAVAILABLE_TIED_ORDER": 1,
+          "available": 1260,
+          "available_pct": 73.1707,
+          "computable_pct": 1.626,
+          "total": 1722
+        },
+        "determiners.articles": {
+          "R_COLD_START_ZERO": 4783,
+          "R_COMPUTABLE": 95347,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 1505,
+          "R_UNAVAILABLE_NO_BOUNDARY": 92321,
+          "R_UNAVAILABLE_TIED_ORDER": 2517,
+          "available": 100130,
+          "available_pct": 50.9637,
+          "computable_pct": 48.5293,
+          "total": 196473
+        },
+        "determiners.demonstratives": {
+          "R_COLD_START_ZERO": 1690,
+          "R_COMPUTABLE": 102,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2,
+          "R_UNAVAILABLE_NO_BOUNDARY": 933,
+          "R_UNAVAILABLE_TIED_ORDER": 5,
+          "available": 1792,
+          "available_pct": 65.593,
+          "computable_pct": 3.7335,
+          "total": 2732
+        },
+        "determiners.possessives": {
+          "R_COLD_START_ZERO": 4300,
+          "R_COMPUTABLE": 29434,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 57,
+          "R_UNAVAILABLE_NO_BOUNDARY": 31135,
+          "R_UNAVAILABLE_TIED_ORDER": 951,
+          "available": 33734,
+          "available_pct": 51.2076,
+          "computable_pct": 44.6802,
+          "total": 65877
+        },
+        "determiners.quantity_expressions": {
+          "R_COLD_START_ZERO": 4117,
+          "R_COMPUTABLE": 1014,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 27,
+          "R_UNAVAILABLE_NO_BOUNDARY": 1939,
+          "R_UNAVAILABLE_TIED_ORDER": 28,
+          "available": 5131,
+          "available_pct": 72.014,
+          "computable_pct": 14.2316,
+          "total": 7125
+        },
+        "lexical_phraseology.formulaic_expressions": {
+          "R_COLD_START_ZERO": 5851,
+          "R_COMPUTABLE": 5740,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 326,
+          "R_UNAVAILABLE_NO_BOUNDARY": 15339,
+          "R_UNAVAILABLE_TIED_ORDER": 152,
+          "available": 11591,
+          "available_pct": 42.2906,
+          "computable_pct": 20.9428,
+          "total": 27408
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "R_COLD_START_ZERO": 3672,
+          "R_COMPUTABLE": 3450,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 8,
+          "R_UNAVAILABLE_NO_BOUNDARY": 8381,
+          "R_UNAVAILABLE_TIED_ORDER": 161,
+          "available": 7122,
+          "available_pct": 45.4441,
+          "computable_pct": 22.0138,
+          "total": 15672
+        },
+        "modality_mood.imperative": {
+          "R_COLD_START_ZERO": 2401,
+          "R_COMPUTABLE": 1307,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2,
+          "R_UNAVAILABLE_NO_BOUNDARY": 12442,
+          "R_UNAVAILABLE_TIED_ORDER": 45,
+          "available": 3708,
+          "available_pct": 22.8931,
+          "computable_pct": 8.0694,
+          "total": 16197
+        },
+        "negation.negative_polarity_words": {
+          "R_COLD_START_ZERO": 1849,
+          "R_COMPUTABLE": 31,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 873,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 1880,
+          "available_pct": 68.2891,
+          "computable_pct": 1.126,
+          "total": 2753
+        },
+        "negation.sentential_negation": {
+          "R_COLD_START_ZERO": 3635,
+          "R_COMPUTABLE": 461,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 13,
+          "R_UNAVAILABLE_NO_BOUNDARY": 4666,
+          "R_UNAVAILABLE_TIED_ORDER": 19,
+          "available": 4096,
+          "available_pct": 46.5772,
+          "computable_pct": 5.2422,
+          "total": 8794
+        },
+        "noun_phrase.attributive_adjective": {
+          "R_COLD_START_ZERO": 2605,
+          "R_COMPUTABLE": 4955,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 153,
+          "R_UNAVAILABLE_NO_BOUNDARY": 10136,
+          "R_UNAVAILABLE_TIED_ORDER": 165,
+          "available": 7560,
+          "available_pct": 41.9674,
+          "computable_pct": 27.5064,
+          "total": 18014
+        },
+        "noun_phrase.plural_formation": {
+          "R_COLD_START_ZERO": 2699,
+          "R_COMPUTABLE": 31466,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 281,
+          "R_UNAVAILABLE_NO_BOUNDARY": 41163,
+          "R_UNAVAILABLE_TIED_ORDER": 970,
+          "available": 34165,
+          "available_pct": 44.6141,
+          "computable_pct": 41.0896,
+          "total": 76579
+        },
+        "prepositions.place_time_direction": {
+          "R_COLD_START_ZERO": 4880,
+          "R_COMPUTABLE": 7338,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 86,
+          "R_UNAVAILABLE_NO_BOUNDARY": 10485,
+          "R_UNAVAILABLE_TIED_ORDER": 120,
+          "available": 12218,
+          "available_pct": 53.3328,
+          "computable_pct": 32.0311,
+          "total": 22909
+        },
+        "prepositions.verb_governed": {
+          "R_COLD_START_ZERO": 1777,
+          "R_COMPUTABLE": 46,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 11,
+          "R_UNAVAILABLE_NO_BOUNDARY": 1151,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 1823,
+          "available_pct": 61.072,
+          "computable_pct": 1.541,
+          "total": 2985
+        },
+        "pronouns.object_pronouns": {
+          "R_COLD_START_ZERO": 4775,
+          "R_COMPUTABLE": 4752,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 961,
+          "R_UNAVAILABLE_NO_BOUNDARY": 8991,
+          "R_UNAVAILABLE_TIED_ORDER": 239,
+          "available": 9527,
+          "available_pct": 48.3163,
+          "computable_pct": 24.0998,
+          "total": 19718
+        },
+        "pronouns.subject_pronouns": {
+          "R_COLD_START_ZERO": 4777,
+          "R_COMPUTABLE": 68228,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 329,
+          "R_UNAVAILABLE_NO_BOUNDARY": 97995,
+          "R_UNAVAILABLE_TIED_ORDER": 1901,
+          "available": 73005,
+          "available_pct": 42.1434,
+          "computable_pct": 39.3858,
+          "total": 173230
+        },
+        "questions.wh_questions": {
+          "R_COLD_START_ZERO": 3694,
+          "R_COMPUTABLE": 11779,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 2,
+          "R_UNAVAILABLE_NO_BOUNDARY": 13391,
+          "R_UNAVAILABLE_TIED_ORDER": 331,
+          "available": 15473,
+          "available_pct": 52.9952,
+          "computable_pct": 40.3432,
+          "total": 29197
+        },
+        "questions.yes_no_questions": {
+          "R_COLD_START_ZERO": 3527,
+          "R_COMPUTABLE": 1284,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 98,
+          "R_UNAVAILABLE_NO_BOUNDARY": 4407,
+          "R_UNAVAILABLE_TIED_ORDER": 34,
+          "available": 4811,
+          "available_pct": 51.4545,
+          "computable_pct": 13.7326,
+          "total": 9350
+        },
+        "tense_aspect.past_simple": {
+          "R_COLD_START_ZERO": 854,
+          "R_COMPUTABLE": 2850,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 3383,
+          "R_UNAVAILABLE_TIED_ORDER": 27,
+          "available": 3704,
+          "available_pct": 52.0663,
+          "computable_pct": 40.0618,
+          "total": 7114
+        },
+        "tense_aspect.present_progressive": {
+          "R_COLD_START_ZERO": 2882,
+          "R_COMPUTABLE": 502,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 55,
+          "R_UNAVAILABLE_NO_BOUNDARY": 2265,
+          "R_UNAVAILABLE_TIED_ORDER": 3,
+          "available": 3384,
+          "available_pct": 59.2956,
+          "computable_pct": 8.7962,
+          "total": 5707
+        },
+        "tense_aspect.present_simple": {
+          "R_COLD_START_ZERO": 5813,
+          "R_COMPUTABLE": 129605,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 462,
+          "R_UNAVAILABLE_NO_BOUNDARY": 158543,
+          "R_UNAVAILABLE_TIED_ORDER": 3143,
+          "available": 135418,
+          "available_pct": 45.5086,
+          "computable_pct": 43.555,
+          "total": 297566
+        },
+        "verb_forms.person_number_agreement": {
+          "R_COLD_START_ZERO": 5486,
+          "R_COMPUTABLE": 117588,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 6695,
+          "R_UNAVAILABLE_NO_BOUNDARY": 151361,
+          "R_UNAVAILABLE_TIED_ORDER": 2937,
+          "available": 123074,
+          "available_pct": 43.3257,
+          "computable_pct": 41.3945,
+          "total": 284067
+        }
+      },
+      "subject_available_pct_range": [
+        22.8931,
+        73.1707
+      ],
+      "tied_last_lesson_group_sessions": {
+        "2": 4075,
+        "3": 3339,
+        "4": 2867,
+        "5": 1523,
+        "6": 735,
+        "7": 463,
+        "8": 420,
+        "9": 188,
+        "10": 68,
+        "11": 60,
+        "12": 9,
+        "13": 2
+      }
+    },
+    "H2_lesson_sessions_visibly_complete|outcome_only": {
+      "alternative_A_keep_R_only_available": {
+        "lost": 685829,
+        "retained": 605360,
+        "retained_computable_only": 526088,
+        "students_retained": 1815,
+        "subjects_retained": 22
+      },
+      "by_certified_lessons_seen": {
+        "0": {
+          "R_COLD_START_ZERO": 56134,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 52466,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 56134,
+          "available_pct": 51.6888,
+          "computable_pct": 0.0,
+          "total": 108600
+        },
+        "1": {
+          "R_COLD_START_ZERO": 23138,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 45014,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 23138,
+          "available_pct": 33.9506,
+          "computable_pct": 0.0,
+          "total": 68152
+        },
+        "11-20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 146010,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 194481,
+          "R_UNAVAILABLE_TIED_ORDER": 3593,
+          "available": 146010,
+          "available_pct": 42.4344,
+          "computable_pct": 42.4344,
+          "total": 344084
+        },
+        "2": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 31320,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 24040,
+          "R_UNAVAILABLE_TIED_ORDER": 667,
+          "available": 31320,
+          "available_pct": 55.9016,
+          "computable_pct": 55.9016,
+          "total": 56027
+        },
+        "3-5": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 74740,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 63720,
+          "R_UNAVAILABLE_TIED_ORDER": 1772,
+          "available": 74740,
+          "available_pct": 53.2974,
+          "computable_pct": 53.2974,
+          "total": 140232
+        },
+        "6-10": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 95549,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 119439,
+          "R_UNAVAILABLE_TIED_ORDER": 2586,
+          "available": 95549,
+          "available_pct": 43.9156,
+          "computable_pct": 43.9156,
+          "total": 217574
+        },
+        ">20": {
+          "R_COLD_START_ZERO": 0,
+          "R_COMPUTABLE": 178469,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 172878,
+          "R_UNAVAILABLE_TIED_ORDER": 5173,
+          "available": 178469,
+          "available_pct": 50.0586,
+          "computable_pct": 50.0586,
+          "total": 356520
+        }
+      },
+      "by_days_bucket": {
+        "[0,1)": {
+          "R_COLD_START_ZERO": 36306,
+          "R_COMPUTABLE": 70759,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 67695,
+          "R_UNAVAILABLE_TIED_ORDER": 734,
+          "available": 107065,
+          "available_pct": 61.0078,
+          "computable_pct": 40.3199,
+          "total": 175494
+        },
+        "[1,7)": {
+          "R_COLD_START_ZERO": 27295,
+          "R_COMPUTABLE": 217645,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 257824,
+          "R_UNAVAILABLE_TIED_ORDER": 5228,
+          "available": 244940,
+          "available_pct": 48.2173,
+          "computable_pct": 42.8442,
+          "total": 507992
+        },
+        "[14,30)": {
+          "R_COLD_START_ZERO": 5772,
+          "R_COMPUTABLE": 102836,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 159938,
+          "R_UNAVAILABLE_TIED_ORDER": 3001,
+          "available": 108608,
+          "available_pct": 39.996,
+          "computable_pct": 37.8704,
+          "total": 271547
+        },
+        "[7,14)": {
+          "R_COLD_START_ZERO": 9899,
+          "R_COMPUTABLE": 134848,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 186581,
+          "R_UNAVAILABLE_TIED_ORDER": 4828,
+          "available": 144747,
+          "available_pct": 43.0595,
+          "computable_pct": 40.1147,
+          "total": 336156
+        }
+      },
+      "by_history_rank": {
+        "1": {
+          "R_COLD_START_ZERO": 34249,
+          "R_COMPUTABLE": 0,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 0,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 34249,
+          "available_pct": 100.0,
+          "computable_pct": 0.0,
+          "total": 34249
+        },
+        "101-200": {
+          "R_COLD_START_ZERO": 263,
+          "R_COMPUTABLE": 74082,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 150804,
+          "R_UNAVAILABLE_TIED_ORDER": 1797,
+          "available": 74345,
+          "available_pct": 32.7589,
+          "computable_pct": 32.643,
+          "total": 226946
+        },
+        "2-5": {
+          "R_COLD_START_ZERO": 36659,
+          "R_COMPUTABLE": 24829,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 49665,
+          "R_UNAVAILABLE_TIED_ORDER": 590,
+          "available": 61488,
+          "available_pct": 55.0263,
+          "computable_pct": 22.2197,
+          "total": 111743
+        },
+        "21-50": {
+          "R_COLD_START_ZERO": 1727,
+          "R_COMPUTABLE": 141405,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 136710,
+          "R_UNAVAILABLE_TIED_ORDER": 3532,
+          "available": 143132,
+          "available_pct": 50.5099,
+          "computable_pct": 49.9005,
+          "total": 283374
+        },
+        "51-100": {
+          "R_COLD_START_ZERO": 423,
+          "R_COMPUTABLE": 125498,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 163264,
+          "R_UNAVAILABLE_TIED_ORDER": 3735,
+          "available": 125921,
+          "available_pct": 42.9882,
+          "computable_pct": 42.8438,
+          "total": 292920
+        },
+        "6-20": {
+          "R_COLD_START_ZERO": 5948,
+          "R_COMPUTABLE": 129049,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 112424,
+          "R_UNAVAILABLE_TIED_ORDER": 3221,
+          "available": 134997,
+          "available_pct": 53.8605,
+          "computable_pct": 51.4874,
+          "total": 250642
+        },
+        ">200": {
+          "R_COLD_START_ZERO": 3,
+          "R_COMPUTABLE": 31225,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 59171,
+          "R_UNAVAILABLE_TIED_ORDER": 916,
+          "available": 31228,
+          "available_pct": 34.1981,
+          "computable_pct": 34.1948,
+          "total": 91315
+        }
+      },
+      "by_target_group_sessions": {
+        "1 session": {
+          "R_COLD_START_ZERO": 78287,
+          "R_COMPUTABLE": 514665,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 656870,
+          "R_UNAVAILABLE_TIED_ORDER": 10291,
+          "available": 592952,
+          "available_pct": 47.0555,
+          "computable_pct": 40.8428,
+          "total": 1260113
+        },
+        ">1 session": {
+          "R_COLD_START_ZERO": 985,
+          "R_COMPUTABLE": 11423,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 15168,
+          "R_UNAVAILABLE_TIED_ORDER": 3500,
+          "available": 12408,
+          "available_pct": 39.9279,
+          "computable_pct": 36.7583,
+          "total": 31076
+        }
+      },
+      "by_target_label": {
+        "y=0": {
+          "R_COLD_START_ZERO": 69575,
+          "R_COMPUTABLE": 484206,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 614475,
+          "R_UNAVAILABLE_TIED_ORDER": 12689,
+          "available": 553781,
+          "available_pct": 46.893,
+          "computable_pct": 41.0016,
+          "total": 1180945
+        },
+        "y=1": {
+          "R_COLD_START_ZERO": 9697,
+          "R_COMPUTABLE": 41882,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 57563,
+          "R_UNAVAILABLE_TIED_ORDER": 1102,
+          "available": 51579,
+          "available_pct": 46.7862,
+          "computable_pct": 37.9903,
+          "total": 110244
+        }
+      },
+      "by_target_session_type": {
+        "lesson": {
+          "R_COLD_START_ZERO": 59011,
+          "R_COMPUTABLE": 424514,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 525947,
+          "R_UNAVAILABLE_TIED_ORDER": 9785,
+          "available": 483525,
+          "available_pct": 47.439,
+          "computable_pct": 41.6494,
+          "total": 1019257
+        },
+        "practice": {
+          "R_COLD_START_ZERO": 13686,
+          "R_COMPUTABLE": 94850,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 138673,
+          "R_UNAVAILABLE_TIED_ORDER": 3804,
+          "available": 108536,
+          "available_pct": 43.2392,
+          "computable_pct": 37.7869,
+          "total": 251013
+        },
+        "test": {
+          "R_COLD_START_ZERO": 6575,
+          "R_COMPUTABLE": 6724,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 7418,
+          "R_UNAVAILABLE_TIED_ORDER": 202,
+          "available": 13299,
+          "available_pct": 63.5738,
+          "computable_pct": 32.143,
+          "total": 20919
+        }
+      },
+      "global": {
+        "R_COLD_START_ZERO": 79272,
+        "R_COMPUTABLE": 526088,
+        "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+        "R_UNAVAILABLE_NO_BOUNDARY": 672038,
+        "R_UNAVAILABLE_TIED_ORDER": 13791,
+        "available": 605360,
+        "available_pct": 46.8839,
+        "computable_pct": 40.7445,
+        "total": 1291189
+      },
+      "students": {
+        "all_available": 16,
+        "all_computable": 0,
+        "available_share_quartiles": [
+          0.3309734513274336,
+          0.5395763656633222,
+          0.6545454545454545
+        ],
+        "first_available_rank_median": 1,
+        "n": 1815,
+        "none_available": 0,
+        "none_computable": 12,
+        "partial": 1799
+      },
+      "subject": {
+        "clause_structure.infinitive_gerund_complements": {
+          "R_COLD_START_ZERO": 1248,
+          "R_COMPUTABLE": 21,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 452,
+          "R_UNAVAILABLE_TIED_ORDER": 1,
+          "available": 1269,
+          "available_pct": 73.6934,
+          "computable_pct": 1.2195,
+          "total": 1722
+        },
+        "determiners.articles": {
+          "R_COLD_START_ZERO": 4910,
+          "R_COMPUTABLE": 96786,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 92252,
+          "R_UNAVAILABLE_TIED_ORDER": 2525,
+          "available": 101696,
+          "available_pct": 51.7608,
+          "computable_pct": 49.2617,
+          "total": 196473
+        },
+        "determiners.demonstratives": {
+          "R_COLD_START_ZERO": 1777,
+          "R_COMPUTABLE": 82,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 868,
+          "R_UNAVAILABLE_TIED_ORDER": 5,
+          "available": 1859,
+          "available_pct": 68.0454,
+          "computable_pct": 3.0015,
+          "total": 2732
+        },
+        "determiners.possessives": {
+          "R_COLD_START_ZERO": 4318,
+          "R_COMPUTABLE": 29508,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 31100,
+          "R_UNAVAILABLE_TIED_ORDER": 951,
+          "available": 33826,
+          "available_pct": 51.3472,
+          "computable_pct": 44.7926,
+          "total": 65877
+        },
+        "determiners.quantity_expressions": {
+          "R_COLD_START_ZERO": 4174,
+          "R_COMPUTABLE": 1003,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 1920,
+          "R_UNAVAILABLE_TIED_ORDER": 28,
+          "available": 5177,
+          "available_pct": 72.6596,
+          "computable_pct": 14.0772,
+          "total": 7125
+        },
+        "lexical_phraseology.formulaic_expressions": {
+          "R_COLD_START_ZERO": 5914,
+          "R_COMPUTABLE": 5990,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 15349,
+          "R_UNAVAILABLE_TIED_ORDER": 155,
+          "available": 11904,
+          "available_pct": 43.4326,
+          "computable_pct": 21.8549,
+          "total": 27408
+        },
+        "lexical_phraseology.numbers_dates_time": {
+          "R_COLD_START_ZERO": 3676,
+          "R_COMPUTABLE": 3461,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 8374,
+          "R_UNAVAILABLE_TIED_ORDER": 161,
+          "available": 7137,
+          "available_pct": 45.5398,
+          "computable_pct": 22.084,
+          "total": 15672
+        },
+        "modality_mood.imperative": {
+          "R_COLD_START_ZERO": 2401,
+          "R_COMPUTABLE": 1307,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 12444,
+          "R_UNAVAILABLE_TIED_ORDER": 45,
+          "available": 3708,
+          "available_pct": 22.8931,
+          "computable_pct": 8.0694,
+          "total": 16197
+        },
+        "negation.negative_polarity_words": {
+          "R_COLD_START_ZERO": 1849,
+          "R_COMPUTABLE": 31,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 873,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 1880,
+          "available_pct": 68.2891,
+          "computable_pct": 1.126,
+          "total": 2753
+        },
+        "negation.sentential_negation": {
+          "R_COLD_START_ZERO": 3671,
+          "R_COMPUTABLE": 459,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 4645,
+          "R_UNAVAILABLE_TIED_ORDER": 19,
+          "available": 4130,
+          "available_pct": 46.9638,
+          "computable_pct": 5.2195,
+          "total": 8794
+        },
+        "noun_phrase.attributive_adjective": {
+          "R_COLD_START_ZERO": 2614,
+          "R_COMPUTABLE": 5054,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 10182,
+          "R_UNAVAILABLE_TIED_ORDER": 164,
+          "available": 7668,
+          "available_pct": 42.5669,
+          "computable_pct": 28.056,
+          "total": 18014
+        },
+        "noun_phrase.plural_formation": {
+          "R_COLD_START_ZERO": 3171,
+          "R_COMPUTABLE": 31383,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 41053,
+          "R_UNAVAILABLE_TIED_ORDER": 972,
+          "available": 34554,
+          "available_pct": 45.122,
+          "computable_pct": 40.9812,
+          "total": 76579
+        },
+        "prepositions.place_time_direction": {
+          "R_COLD_START_ZERO": 4882,
+          "R_COMPUTABLE": 7429,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 10480,
+          "R_UNAVAILABLE_TIED_ORDER": 118,
+          "available": 12311,
+          "available_pct": 53.7387,
+          "computable_pct": 32.4283,
+          "total": 22909
+        },
+        "prepositions.verb_governed": {
+          "R_COLD_START_ZERO": 1877,
+          "R_COMPUTABLE": 53,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 1055,
+          "R_UNAVAILABLE_TIED_ORDER": 0,
+          "available": 1930,
+          "available_pct": 64.6566,
+          "computable_pct": 1.7755,
+          "total": 2985
+        },
+        "pronouns.object_pronouns": {
+          "R_COLD_START_ZERO": 5162,
+          "R_COMPUTABLE": 5199,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 9148,
+          "R_UNAVAILABLE_TIED_ORDER": 209,
+          "available": 10361,
+          "available_pct": 52.5459,
+          "computable_pct": 26.3668,
+          "total": 19718
+        },
+        "pronouns.subject_pronouns": {
+          "R_COLD_START_ZERO": 4777,
+          "R_COMPUTABLE": 68565,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 97978,
+          "R_UNAVAILABLE_TIED_ORDER": 1910,
+          "available": 73342,
+          "available_pct": 42.3379,
+          "computable_pct": 39.5803,
+          "total": 173230
+        },
+        "questions.wh_questions": {
+          "R_COLD_START_ZERO": 3694,
+          "R_COMPUTABLE": 11810,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 13362,
+          "R_UNAVAILABLE_TIED_ORDER": 331,
+          "available": 15504,
+          "available_pct": 53.1013,
+          "computable_pct": 40.4494,
+          "total": 29197
+        },
+        "questions.yes_no_questions": {
+          "R_COLD_START_ZERO": 3699,
+          "R_COMPUTABLE": 1180,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 4446,
+          "R_UNAVAILABLE_TIED_ORDER": 25,
+          "available": 4879,
+          "available_pct": 52.1818,
+          "computable_pct": 12.6203,
+          "total": 9350
+        },
+        "tense_aspect.past_simple": {
+          "R_COLD_START_ZERO": 854,
+          "R_COMPUTABLE": 2851,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 3382,
+          "R_UNAVAILABLE_TIED_ORDER": 27,
+          "available": 3705,
+          "available_pct": 52.0804,
+          "computable_pct": 40.0759,
+          "total": 7114
+        },
+        "tense_aspect.present_progressive": {
+          "R_COLD_START_ZERO": 3089,
+          "R_COMPUTABLE": 504,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 2111,
+          "R_UNAVAILABLE_TIED_ORDER": 3,
+          "available": 3593,
+          "available_pct": 62.9578,
+          "computable_pct": 8.8313,
+          "total": 5707
+        },
+        "tense_aspect.present_simple": {
+          "R_COLD_START_ZERO": 5830,
+          "R_COMPUTABLE": 130068,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 158514,
+          "R_UNAVAILABLE_TIED_ORDER": 3154,
+          "available": 135898,
+          "available_pct": 45.6699,
+          "computable_pct": 43.7106,
+          "total": 297566
+        },
+        "verb_forms.person_number_agreement": {
+          "R_COLD_START_ZERO": 5685,
+          "R_COMPUTABLE": 123344,
+          "R_UNAVAILABLE_INSUFFICIENT_TRANSITIONS": 0,
+          "R_UNAVAILABLE_NO_BOUNDARY": 152050,
+          "R_UNAVAILABLE_TIED_ORDER": 2988,
+          "available": 129029,
+          "available_pct": 45.422,
+          "computable_pct": 43.4207,
+          "total": 284067
+        }
+      },
+      "subject_available_pct_range": [
+        22.8931,
+        73.6934
+      ],
+      "tied_last_lesson_group_sessions": {
+        "2": 4074,
+        "3": 3351,
+        "4": 2863,
+        "5": 1558,
+        "6": 743,
+        "7": 459,
+        "8": 418,
+        "9": 186,
+        "10": 68,
+        "11": 60,
+        "12": 9,
+        "13": 2
+      }
+    }
+  },
+  "inputs_sha256": {
+    "data\\manifests\\c064_g68_closure_manifest.json": "1eadd66a73cb6821d9dda0a5fd1a9f590f8df43a4a8b6be82479c9dbd4a12b45",
+    "data\\manifests\\c064_g7_eligibility_policy_v1.json": "f15ebe779dc01fa360ca6a8511a46d5cb3201a7e61e62d596d6d724508d7432e",
+    "data\\manifests\\c064_g7_mask_train_primary_v1.json": "6f1bbec588312bddf9f874a127439c90911db2b1d36eb3c2abab909f5e0c66cb",
+    "data\\manifests\\split-v1.csv": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+    "g67/v1/observations.sqlite3": "ed4b562ebd75868ba2079da9239b8885cd78ae1b759afeb3a08e59f9770a45df",
+    "policy_b_membership_gzip": "84f383e59b2d8b5ae7ecd472a18a00a31a4061d80e44af78eddcaac123280b90"
+  },
+  "population": {
+    "exposure_only_candidates": 62932,
+    "lesson_sessions": 163164,
+    "lesson_sessions_tied": 6216,
+    "lesson_sessions_visibly_complete": 87920,
+    "p30_candidate_observations": 1354121,
+    "positions": 1291189,
+    "sessions": 207976,
+    "student_subject_histories": 34249,
+    "students": 1815,
+    "subjects": 22
+  },
+  "schema": "c1-r-availability-audit-v1",
+  "scope": "Policy B project train; G6.8 primary observability; G7 P30 TRAIN_PRIMARY (22 subjects)"
+}
