@@ -211,7 +211,8 @@ attempt (same `lesson_id` and `exercise_id`). Raises `FutureInformationError`.
 **Open item for M3.** The model-specific feature vector `z_i` (§4 step 5) deliberately
 has no field here: it is model-specific, and a free-form payload would defeat the
 no-outcome guarantee. M3 must decide where it is persisted (e.g. a per-model record that
-references `snapshot_id`).
+references `snapshot_id`). For the classical P, C1 froze its content as the four features
+`[alpha, E*, V, T]` (ADR-0023, `buildarticle.data.c1.contract`); R is not part of it.
 
 ### `ModelRun` (§14.4)
 

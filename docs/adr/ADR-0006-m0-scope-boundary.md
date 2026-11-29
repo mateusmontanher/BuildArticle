@@ -26,6 +26,8 @@ M0 deliberately does not implement:
 - any SLAM or STAPLE download or parsing, taxonomy, classifier or Jev workflow (M1);
 - snapshot construction, metrics, bootstrap, H protocols, baselines, adapter interfaces (M2);
 - features alpha, E*, T, V, R; logistic regression; SGD; Q; K-Means; HistGradientBoosting (M3);
+  (amended by ADR-0023: the active P vector is `[alpha, E*, V, T]`; R removed from the active
+  architecture and kept as a historical, conditional future extension);
 - any Transformer or neural code (M4); any Qwen download, runtime or prompt code (M5);
 - benchmark and reports (M6); event store, replay, branch manager, curriculum planner, UI,
   simulator (M7); article (M8);

@@ -1,6 +1,6 @@
-# C1 · Parecer de fechamento e contrato proposto
+# C1 · Parecer de fechamento e contrato aprovado
 
-**Status: AWAITING_RESEARCHER_DECISION (permanência de R). C1-B, C1-F e a regra operacional de C1-C foram aprovadas. C1 não está COMPLETE e C2 permanece sem autorização.**
+**Status: C1 COMPLETE (29/11/2026).** Todas as decisões C1-A a C1-F estão aprovadas, e R foi removido da função P. O vetor canônico é `X_P = [alpha, E*, V, T]` ([ADR-0023](../../docs/adr/ADR-0023-c1-p-feature-vector-without-r.md), [fechamento](../../docs/c1_final_closure_ptbr.md)). A C2 não foi iniciada.
 
 Base local: main, HEAD `1085c4e990ef7c0777450e3451a125c0ff5894c5`. A direção científica é regressão logística P, com Jev e Qwen3 14B como comparadores. K-Means e Transformer saíram do escopo, e a plataforma demonstrativa fica para depois da publicação. A autorização de supervisão derivada de Haiku é posterior e independente.
 
@@ -8,11 +8,11 @@ Base local: main, HEAD `1085c4e990ef7c0777450e3451a125c0ff5894c5`. A direção c
 
 | Gate | Estado | Regra ou decisão |
 |---|---|---|
-| A | Aprovado na documentação | Grão estudante × tentativa original × subject. O exercício canônico é uma identidade reutilizável, separada da tentativa. Expandir todos os subjects elegíveis e preservar o estado bruto, a rota, a máscara P30 e o outcome primário por subject. Exposição e outcome são dimensões distintas. |
+| A | Aprovado | Grão estudante × tentativa original × subject. O exercício canônico é uma identidade reutilizável, separada da tentativa. Expandir todos os subjects elegíveis e preservar o estado bruto, a rota, a máscara P30 e o outcome primário por subject. Exposição e outcome são dimensões distintas. |
 | B | Aprovado pelo pesquisador (29/11/2026) | Registrar exposição P30 confirmada mesmo com outcome ausente. Registrar duração observada válida ou imputada pelo ensaio aprovado se houver associação confirmada ao subject. Reservar atualizações de α, V e R aos outcomes primários observados, conforme tabelas abaixo. Isso evita condicionar recência e tempos à observabilidade de erros e acertos. Uma política só com outcomes reduziria cobertura e vincularia esses históricos ao mecanismo de abstenção. |
-| C | Regra operacional aprovada; permanência de R em P condicionada | Aplicar a tabela de disponibilidade abaixo, incluindo R_UNAVAILABLE quando a fronteira não for demonstrável. Isso preserva a diferença entre cold start e ausência estrutural. Um proxy de sessão ampliaria cobertura com risco de misturar unidades pedagógicas e estados temporais. |
+| C | Aprovado; R removido de P (29/11/2026) | Aplicar a tabela de disponibilidade abaixo, incluindo R_UNAVAILABLE quando a fronteira não for demonstrável. Isso preserva a diferença entre cold start e ausência estrutural. Um proxy de sessão ampliaria cobertura com risco de misturar unidades pedagógicas e estados temporais. |
 | D | Aprovado pelo pesquisador e revalidado | Segundos por tentativa. Substituir negativos pela média global válida de treino. Preservar nulos originais e proveniência. Compartilhar o valor efetivo entre subjects sem dividir. |
-| E | Reconciliado | Ordenação por estudante e dias exatos. Ordem de origem serve à serialização. Empates sem precedência comprovada e linhas irmãs usam o mesmo estado pré-lote. Atualizações ocorrem após o fechamento. |
+| E | Aprovado (29/11/2026) | Ordenação por estudante e dias exatos. Ordem de origem serve à serialização. Empates sem precedência comprovada e linhas irmãs usam o mesmo estado pré-lote. Atualizações ocorrem após o fechamento. |
 | F | Aprovado pelo pesquisador (29/11/2026) | Taxa bruta primária, correção histórica apenas na sensibilidade, com regra de transições identificáveis abaixo. A restrição reduz cobertura onde a ordem é ambígua e evita criar alternância pela ordem de armazenamento. |
 
 Fontes de aprovação e distinção de propostas: [especificação canônica P](https://app.notion.com/p/4135ccb50fb881bcbef7c3686567059e) e [C0.6.4, decisões da C1](https://app.notion.com/p/4225ccb50fb88109897bd334da760a48). A última página registra A e o grão de D como decididos e solicita aprovação de B, C e F. A instrução do pesquisador nesta execução reafirma a imputação, α e o escopo científico.
@@ -79,6 +79,8 @@ Aprovar a definição matemática não aprova a permanência de R em P. Essa per
 Consequências de cada escolha:
 
 - **Manter R.** Com a regra aprovada, a cobertura no treino é de 0%, o coeficiente não é identificável e usar apenas linhas com R disponível eliminaria toda a população. Manter R só faz sentido com uma decisão separada que certifique fronteiras, o que exige nova versão e nova auditoria.
-- **Remover R de P.** P passa a `[α, E*, T, V]` e as 1.291.189 posições, 1.815 estudantes e 22 subjects são preservados. A mudança precisa de versão na especificação canônica. R fica registrado como extensão que depende de fronteiras certificadas, por exemplo os logs de lição da plataforma, e a hipótese de sinal por lição deixa de ser testável offline nesta publicação.
+- **Remover R de P.** P passa a `[α, E*, V, T]` e as 1.291.189 posições, 1.815 estudantes e 22 subjects são preservados. A mudança precisa de versão na especificação canônica. R fica registrado como extensão que depende de fronteiras certificadas, por exemplo os logs de lição da plataforma, e a hipótese de sinal por lição deixa de ser testável offline nesta publicação.
 
-A auditoria recomenda remover R. A decisão é do pesquisador. O contrato definitivo, seu manifesto e o fechamento da C1 dependem dela. Nenhum outcome reservado foi acessado e nenhuma feature real foi calculada.
+A auditoria recomendou remover R.
+
+**Decisão final (29/11/2026).** O pesquisador autorizou o encerramento da C1 com a remoção de R da função P. O vetor canônico passa a `X_P = [alpha, E*, V, T]`. A fórmula de α não muda. R fica documentado como extensão futura condicionada a logs com fronteiras pedagógicas certificadas, e nenhum substituto será procurado. O contrato está congelado em `buildarticle.data.c1.contract` e em `data/manifests/c1_contract_v1.json`. Nenhum outcome reservado foi acessado e nenhuma feature real foi calculada.

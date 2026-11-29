@@ -51,6 +51,13 @@ m_review = 5                         # review slots per lesson, selected by Q
 sgd_steps_per_lesson = 1
 regularise_intercept = false
 
+# Active feature vector of the classical error-risk function P, frozen by the C1 closure
+# (ADR-0023, buildarticle.data.c1.contract). Order is part of the contract. R (lesson
+# variation) was removed: 0 / 1,291,189 training positions can compute it under the approved
+# boundary rule. No substitute for R exists.
+[locked.p_features]
+vector = ["alpha", "e_star", "v", "t"]
+
 # ---------------------------------------------------------------------------
 # ENGINEERING DEFAULTS (the spec calls these defaults / initial settings)
 # ---------------------------------------------------------------------------
@@ -85,7 +92,6 @@ total_history_band_lower_bounds = [0, 10, 50]     # 0-9, 10-49, >=50 (initial pr
 e_star_first_exposure = 0            # E* = 0 on the first exposure; n = 0 flagged separately
 v_min_observations = 2               # V needs at least this many observations ...
 v_default = 0                        # ... otherwise V = 0 (n stays visible)
-r_before_comparable_pair = 0         # R = 0 until a comparable pair of lessons exists
 t_imputation_fit_on = "train"        # T imputation determined on the training set only
 alpha_prior = "global_train_prior"   # pi_train; also used by default for en_pt (spec §11.2)
 

@@ -33,8 +33,11 @@ and `data/processed/` (git-ignored), with small evidence under `data/manifests/`
 
 ## The three architectures (planned, not implemented yet)
 
-**Classical ML (`classical_p_q`).** A global logistic regression over five per-subject features
-`[alpha, E*, T, V, R]` gives the error risk P; one SGD step per lesson personalises it.
+**Classical ML (`classical_p_q`).** A global logistic regression over four per-subject features
+`[alpha, E*, V, T]` gives the error risk P; one SGD step per lesson personalises it. The vector is
+frozen by the C1 closure (ADR-0023, `buildarticle.data.c1.contract`). The historical fifth
+feature R (lesson variation of alpha) is removed from the active architecture: no training
+position can compute it without certified lesson boundaries.
 Questions are chosen by `Q(c,k) = P_c / (1 + beta*k)`.
 
 **Transformer knowledge tracing (`transformer_kt`).** A small causal Transformer reads the

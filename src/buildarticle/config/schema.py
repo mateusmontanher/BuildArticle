@@ -179,7 +179,6 @@ class ColdStartConventions(_Frozen):
     e_star_first_exposure: Literal[0]
     v_min_observations: int = Field(ge=1)
     v_default: Literal[0]
-    r_before_comparable_pair: Literal[0]
     t_imputation_fit_on: Literal["train"]
     alpha_prior: Literal["global_train_prior"]
 
@@ -187,6 +186,12 @@ class ColdStartConventions(_Frozen):
 class OnlineUpdateConfig(_Frozen):
     sgd_steps_per_lesson: int = Field(ge=1)
     regularise_intercept: bool
+
+
+class PFeaturesConfig(_Frozen):
+    """Active P feature vector frozen by C1 (ADR-0023): exactly [alpha, E*, V, T], no R."""
+
+    vector: tuple[Literal["alpha"], Literal["e_star"], Literal["v"], Literal["t"]]
 
 
 class LockedConfig(_Frozen):
@@ -197,6 +202,7 @@ class LockedConfig(_Frozen):
     labels: LabelConfig
     lesson_structure: LessonStructureConfig
     online_update: OnlineUpdateConfig
+    p_features: PFeaturesConfig
 
 
 # ------------------------------------------------------------ engineering defaults

@@ -40,8 +40,10 @@ import sqlite3
 import statistics
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable, Sequence
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 from buildarticle.data.c064.g6.source import load_membership
 from buildarticle.data.c064.g6.store import STORE
@@ -81,7 +83,10 @@ def ro(path: Path) -> sqlite3.Connection:
     return db
 
 
-def classify(lessons: list[tuple[bool, bool, bool]]) -> str:
+Lesson = tuple[bool, bool, bool, int]
+
+
+def classify(lessons: list[Lesson]) -> str:
     """lessons: chronological (certified, tied, has_outcome, group_sessions) of prior lessons."""
     if lessons and not lessons[-1][0]:
         return "R_UNAVAILABLE_NO_BOUNDARY"
@@ -98,7 +103,7 @@ def classify(lessons: list[tuple[bool, bool, bool]]) -> str:
     return "R_COMPUTABLE"
 
 
-def bucket(value: float, edges: list[float], labels: list[str]) -> str:
+def bucket(value: float, edges: Sequence[float], labels: Sequence[str]) -> str:
     for edge, label in zip(edges, labels[:-1], strict=True):
         if value < edge:
             return label
@@ -138,7 +143,7 @@ def main() -> None:
 
     # Events, sessions and exact-time groups.
     event: dict[str, tuple[str, Decimal, str, str]] = {}
-    sessions: dict[str, dict] = {}
+    sessions: dict[str, dict[str, Any]] = {}
     for eid, student, days_text, stype in db.execute(
         "select event_id,student_ref,days_original,session_type from events"
     ):
@@ -155,9 +160,9 @@ def main() -> None:
     group_sessions: dict[tuple[str, Decimal], set[str]] = defaultdict(set)
     for sid, info in sessions.items():
         group_sessions[(info["student"], info["clock"])].add(sid)
-        idx = sorted(info["idx"])
-        info["complete_visible"] = idx[0] == 1 and all(
-            b - a == 1 for a, b in zip(idx, idx[1:], strict=False)
+        order = sorted(info["idx"])
+        info["complete_visible"] = order[0] == 1 and all(
+            b - a == 1 for a, b in zip(order, order[1:], strict=False)
         )
     for info in sessions.values():
         info["tied"] = len(group_sessions[(info["student"], info["clock"])]) > 1
@@ -170,7 +175,9 @@ def main() -> None:
         "select o.event_id,o.subject_id,ps.primary_y,ps.np5 from observations o "
         "join pattern_subjects ps using(pattern_fp,subject_id)"
     )
-    hist: dict[tuple[str, str], dict[Decimal, list]] = defaultdict(lambda: defaultdict(list))
+    hist: dict[tuple[str, str], dict[Decimal, list[tuple[str, int | None]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
     candidates = primaries = errors = 0
     for eid, subject, y, np5 in rows:
         if subject not in p30:
@@ -188,9 +195,9 @@ def main() -> None:
         errors,
     )
 
-    regimes = {
+    regimes: dict[str, Callable[[dict[str, Any]], bool]] = {
         "H1_lesson_sessions": lambda s: True,
-        "H2_lesson_sessions_visibly_complete": lambda s: s["complete_visible"],
+        "H2_lesson_sessions_visibly_complete": lambda s: bool(s["complete_visible"]),
     }
     variants = ("exposure_identified", "outcome_only")
     days_edges = [1, 7, 14, 30, 60, 90]
@@ -200,10 +207,10 @@ def main() -> None:
     lesson_labels = ["0", "1", "2", "3-5", "6-10", "11-20", ">20"]
     lesson_edges = [1, 2, 3, 6, 11, 21]
 
-    def zero():
+    def zero() -> Counter[str]:
         return Counter()
 
-    res = {
+    res: dict[tuple[str, str], dict[str, Any]] = {
         (r, v): {
             "global": Counter(),
             "subject": defaultdict(zero),
@@ -220,15 +227,17 @@ def main() -> None:
         for r in regimes
         for v in variants
     }
-    a0_subject = Counter()
-    a0_students = set()
-    pos_student = Counter()
+    a0_subject: Counter[str] = Counter()
+    a0_students: set[str] = set()
+    pos_student: Counter[str] = Counter()
 
     for (student, subject), groups in hist.items():
         ordered = sorted(groups)
-        state = {(r, v): [] for r in regimes for v in variants}
+        state: dict[tuple[str, str], list[Lesson]] = {(r, v): [] for r in regimes for v in variants}
         rank = 0
-        first_avail = {(r, v): None for r in regimes for v in variants}
+        first_avail: dict[tuple[str, str], int | None] = {
+            (r, v): None for r in regimes for v in variants
+        }
         for clock in ordered:
             members = groups[clock]
             positions = [(sid, y) for sid, y in members if y is not None]
@@ -259,7 +268,7 @@ def main() -> None:
                     if st in AVAILABLE and first_avail[key] is None:
                         first_avail[key] = rank
             # Close the group: append identified lessons in this group, chronological.
-            by_session: dict[str, list] = defaultdict(list)
+            by_session: dict[str, list[int | None]] = defaultdict(list)
             for sid, y in members:
                 by_session[sid].append(y)
             for sid in sorted(by_session):
@@ -279,10 +288,10 @@ def main() -> None:
 
     assert sum(a0_subject.values()) == 1291189 and len(a0_subject) == 22
 
-    def pct(n, d):
+    def pct(n: int, d: int) -> float | None:
         return round(100 * n / d, 4) if d else None
 
-    def summarize(counter):
+    def summarize(counter: Counter[str]) -> dict[str, Any]:
         total = sum(counter.values())
         return {
             "total": total,
@@ -292,7 +301,7 @@ def main() -> None:
             "computable_pct": pct(counter.get("R_COMPUTABLE", 0), total),
         }
 
-    report = {
+    report: dict[str, Any] = {
         "schema": "c1-r-availability-audit-v1",
         "scope": (
             "Policy B project train; G6.8 primary observability; G7 P30 TRAIN_PRIMARY (22 subjects)"
@@ -349,7 +358,7 @@ def main() -> None:
         none_comp = sum(1 for c in studs.values() if c["R_COMPUTABLE"] == 0)
         share = sorted(sum(c[s] for s in AVAILABLE) / sum(c.values()) for c in studs.values())
         retained = sum(d["global"][s] for s in AVAILABLE)
-        subj_avail = {
+        subj_avail: dict[str, Any] = {
             k: pct(sum(c[s] for s in AVAILABLE), sum(c.values())) for k, c in d["subject"].items()
         }
         report["counterfactual_ceilings"][f"{r}|{v}"] = {

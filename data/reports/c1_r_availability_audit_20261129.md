@@ -2,7 +2,9 @@
 
 **29/11/2026 · Policy B treino · diagnóstico somente leitura**
 
-**Status: `DIAGNOSTIC_COMPLETE · AWAITING_RESEARCHER_DECISION`.** A C1 não está COMPLETE, e a C2 continua sem autorização. Nenhum valor de R, α ou de outra feature foi calculado, nenhum dataset de features foi materializado e nenhum modelo foi treinado.
+**Resolução (29/11/2026):** o pesquisador decidiu **remover R da função P** e encerrar a C1 com `X_P = [alpha, E*, V, T]` (ADR-0023). O texto abaixo preserva o diagnóstico tal como foi submetido.
+
+**Status original: `DIAGNOSTIC_COMPLETE · AWAITING_RESEARCHER_DECISION`.** A C1 não está COMPLETE, e a C2 continua sem autorização. Nenhum valor de R, α ou de outra feature foi calculado, nenhum dataset de features foi materializado e nenhum modelo foi treinado.
 
 ## 1. Pergunta e resposta curta
 
@@ -164,7 +166,7 @@ Manter R só seria coerente com uma nova decisão, fora deste escopo, que certif
 | `data/manifests/c064_g7_mask_train_primary_v1.json` | `6f1bbec588312bddf9f874a127439c90911db2b1d36eb3c2abab909f5e0c66cb` |
 | Whitelist Policy B, gzip físico | `84f383e59b2d8b5ae7ecd472a18a00a31a4061d80e44af78eddcaac123280b90` |
 | `g67/v1/observations.sqlite3`, físico | `ed4b562ebd75868ba2079da9239b8885cd78ae1b759afeb3a08e59f9770a45df` |
-| Script [`scripts/c1_r_availability_audit.py`](../../scripts/c1_r_availability_audit.py) | `a82307a93e8205c7da5499ab009a924f48c72327d984ef7fb6564785c824a66b` |
+| Script [`scripts/c1_r_availability_audit.py`](../../scripts/c1_r_availability_audit.py) | `3285185066bbe0fa10756f1a5b8f51a454d0e92cc6b734c7726a3943ccd31959`. A versão submetida (`a82307a93e8205c7da5499ab009a924f48c72327d984ef7fb6564785c824a66b`, commit `a56a9f3`) recebeu, no fechamento da C1, apenas anotações de tipo exigidas pelo mypy strict. A versão tipada regera o JSON idêntico byte a byte. |
 | Agregados [`c1_r_availability_audit_20261129.json`](c1_r_availability_audit_20261129.json) | `78b37e114e57bec5162cf9020679fef27e6b7a340b2f71e95989b0ca2095ba26` |
 
 O script verifica os hashes, a whitelist e as reconciliações (207.976 sessões, 203.570 grupos, 1.835 grupos com várias sessões, 1.354.121 candidatos, 1.291.189 primárias e 110.244 erros) antes de classificar. Ele grava apenas o JSON agregado, sem IDs. Para reproduzir: `.\.venv\Scripts\python.exe -B scripts/c1_r_availability_audit.py <saida-nova>.json`. Duas execuções produziram JSON idêntico byte a byte.

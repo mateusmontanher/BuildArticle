@@ -1,0 +1,165 @@
+{
+  "c1_r_evidence": {
+    "ceiling_h1_available_pct": 96.0803,
+    "ceiling_h2_available_pct": 46.051,
+    "positions": 1291189,
+    "r_available_under_approved_rule": 0
+  },
+  "c2_authorization": "C1 closure is a prerequisite; C2 starts only on explicit researcher authorization",
+  "config": {
+    "config_hash": "c2c0710fc03f9e70522c86a5f23695d6c5a344159c6c70a69120bc70830fd4ea",
+    "note": "split-v1 records the previous whole-config hash; split validation reports the designed CONFIG_HASH warning, split parameters (PARAMS) are unchanged",
+    "path": "configs/default.toml",
+    "previous_config_hash": "4af1afe3b4c36d371f5dd880ce875c7fe5dacda54509c400a988f9a0004fc668"
+  },
+  "contract": {
+    "feature_rules": [
+      {
+        "cold_start": "pi_train with outcome counter 0 exposed",
+        "definition": "alpha = (errors + m * pi_train) / (outcomes + m), m = 5 (initial, tunable_hyperparameters.classical.prior_strength_m); pi_train is estimated on the authorized project-train primary outcomes only; outcomes = 0 gives pi_train. Primary label coding: 1 = error, 0 = correct.",
+        "name": "alpha",
+        "symbol": "alpha",
+        "unavailable": "never unavailable (prior)",
+        "updated_by": "observed primary outcome of the subject (P30, G6.8 primary mask), after the exact-time batch closes"
+      },
+      {
+        "cold_start": "E* = 0 with a separate no-prior-exposure indicator/counter",
+        "definition": "E* = 1 - 2^(-dt / h), dt in exact source days since the latest confirmed prior exposure of the subject, h = 7 days initial (tunable_hyperparameters.classical.half_life_days)",
+        "name": "e_star",
+        "symbol": "E*",
+        "unavailable": "never unavailable (cold-start convention)",
+        "updated_by": "confirmed P30 exposure (C1-B), with or without observed outcome, after the batch closes"
+      },
+      {
+        "cold_start": "V = 0 when n < 2, with n and m exposed",
+        "definition": "Primary: raw alternation rate V = switches / m over identifiable transitions of observed primary outcomes. n < 2 gives V = 0 with support exposed; n >= 2 and m = 0 gives V_UNAVAILABLE. A boundary between consecutive exact-time groups counts only if both groups hold one outcome or external proof of adjacency and precedence exists. Sensitivity only: V_corrected = V - 2p(1-p), p = errors / n unsmoothed, same n, m and cold-start convention.",
+        "name": "v",
+        "symbol": "V",
+        "unavailable": "V_UNAVAILABLE when n >= 2 and m = 0",
+        "updated_by": "observed primary outcome of the subject, after the batch closes; tied outcomes enter n but create no transition with unidentifiable order"
+      },
+      {
+        "cold_start": "no eligible prior duration: history unavailable, exposed by a separate indicator; any fallback must be fitted on train only",
+        "definition": "T = arithmetic mean of eligible prior attempt durations (seconds) associated with the subject; one duration per attempt shared, never divided, across sibling subjects. Negative source values use the approved train mean 14,340,321 / 522,827 s via the C1.1 overlay; originally missing durations stay null.",
+        "name": "t",
+        "symbol": "T",
+        "unavailable": "T history unavailable without eligible prior duration",
+        "updated_by": "confirmed P30 exposure with verified subject association and a valid or C1-D-imputed duration, with or without outcome, after the batch closes"
+      }
+    ],
+    "frozen_on": "2026-11-29",
+    "gates": [
+      {
+        "gate": "C1-A",
+        "rule": "One observation per student x original attempt x eligible subject; history per student x subject; canonical exercise identity separate from the attempt.",
+        "status": "APPROVED",
+        "topic": "grain"
+      },
+      {
+        "gate": "C1-B",
+        "rule": "Confirmed P30 exposures update E* recency; valid or imputed durations update T when the subject association is confirmed; without an observed primary outcome alpha and V are not updated. NP5, abstentions and unobserved states keep provenance.",
+        "status": "APPROVED",
+        "topic": "exposure versus outcome"
+      },
+      {
+        "gate": "C1-C",
+        "rule": "R_UNAVAILABLE without a certified pedagogical boundary; R = 0 reserved to legitimate cold start. Audit: 0 / 1,291,189 positions computable. R removed from P.",
+        "status": "APPROVED_R_REMOVED",
+        "topic": "R and lesson boundaries"
+      },
+      {
+        "gate": "C1-D",
+        "rule": "Seconds per attempt; negative values replaced by the approved train mean in the derived overlay only; originally missing durations preserved as null; raw G6.7 values untouched.",
+        "status": "APPROVED",
+        "topic": "duration"
+      },
+      {
+        "gate": "C1-E",
+        "rule": "All attempts of a student at the same exact `days` and all sibling subjects read one shared pre-batch state; updates apply after the batch closes; tied outcomes are preserved without creating transitions of unidentifiable order.",
+        "status": "APPROVED",
+        "topic": "ties and atomicity"
+      },
+      {
+        "gate": "C1-F",
+        "rule": "Raw alternation rate is the primary V; the 2p(1-p) correction is a sensitivity analysis only.",
+        "status": "APPROVED",
+        "topic": "variability"
+      }
+    ],
+    "p_feature_symbols": [
+      "alpha",
+      "E*",
+      "V",
+      "T"
+    ],
+    "p_features": [
+      "alpha",
+      "e_star",
+      "v",
+      "t"
+    ],
+    "removed_features": [
+      {
+        "evidence": "C1-R audit: 0 of 1,291,189 Policy B train P30 positions computable under the approved rule (all R_UNAVAILABLE_NO_BOUNDARY)",
+        "historical_definition": "R = alpha_after_lesson - alpha_before_lesson of the last comparable completed lesson",
+        "name": "r",
+        "reintroduction_condition": "only through a new versioned decision with logs that certify pedagogical lesson boundaries and a new availability audit; no substitute or proxy",
+        "status": "REMOVED_FROM_ACTIVE_ARCHITECTURE",
+        "symbol": "R"
+      }
+    ],
+    "version": "c1-p-contract-v1"
+  },
+  "contract_fingerprint": "60473810d307bc07b8a4f70e70c7c378cf3ffb64e3a35aec77d4f3ac2f20c462",
+  "contract_version": "c1-p-contract-v1",
+  "evidence_sha256": {
+    "configs/default.toml": "f1d2695f9d541d97ba65ef41e80a170f87c3bc8c35dc77beb2dbc3d57b3d63bb",
+    "data/reports/c1_1_fronteiras_r_20261129.md": "23a780b8e015150ef982fcd0384ad1bcb9575386135ddda294b0316484bab35d",
+    "data/reports/c1_1_investigacao_contratual_20261129.md": "22193ff1fafdd7c28f2940c4d579e788db5d4c1ca52002124db6fbea861ddf4c",
+    "data/reports/c1_1_v_alternancia_20261129.md": "2d58e6ea1ba557999f37a58cbee74662230a738821d783399d0bb16de0e4662c",
+    "data/reports/c1_final_closure_approval_20261129.md": "fc142da4865686366aa0fa168ae90c98a1a927ae9be80329d8e1956454389782",
+    "data/reports/c1_r_availability_audit_20261129.md": "8a98a53c90eb3d46dbf6f1532033ea05a74d76c7c4f086d6380d72ab276dd0ae",
+    "data/reports/c1_temporal_observation_contract_audit_20261129.md": "13d2815635c14582f4bf966a54ecae9c8778a9633bdae04048d6b7ce11d7dbe7",
+    "docs/adr/ADR-0023-c1-p-feature-vector-without-r.md": "773d01399b885cc0aab21d7a5e2fb677119afdd70239f04af6e4660bdd818f90",
+    "src/buildarticle/data/c1/contract.py": "8781ac97e99adb164d3d2ae11f8d4260b0f722990e043b9321da1f7aec6aa554"
+  },
+  "g6_token_store_logical_sha256": "6ed4f9b25f4ba3a4deb0f828fd908ee8f29d27624962d3d9e640bb9946b52938",
+  "historical_fingerprints_verified": {
+    "data/manifests/c064_g1_selection_manifest.json": "8a6057825d4f3c2c0da9f445918ff22fca6de6cdf7607d856a785e4e866fff87",
+    "data/manifests/c064_g52r_partition_and_eligibility_manifest.json": "c1260605e31c663842e2af869dae41d519fb8c2872c7854bb21d1cf3fa87b18b",
+    "data/manifests/c064_g52r_partition_protocol_v1.json": "5ef81adb89638a534374d568fe6b7796fad3a3566464dd2fa4c4357ae95ca056",
+    "data/manifests/c064_g5_subject_eligibility_manifest.json": "9189170e4dbab266de8314d8e9f4fd3a286a31ab821d65ae91889e53dd37bfde",
+    "data/manifests/c064_g67_manifest.json": "7ba9d1209f06c9b8ffd36287fd3ae34849e4df2c11c3a8a55f62c8523dc21815",
+    "data/manifests/c064_g68_closure_manifest.json": "1eadd66a73cb6821d9dda0a5fd1a9f590f8df43a4a8b6be82479c9dbd4a12b45",
+    "data/manifests/c064_g6_phase1_closure_manifest.json": "6a9834575aaf8f808efd8f68ba37350df41366be9648b263209709d3f17a26c1",
+    "data/manifests/c064_g7_eligibility_policy_v1.json": "f15ebe779dc01fa360ca6a8511a46d5cb3201a7e61e62d596d6d724508d7432e",
+    "data/manifests/c064_g7_mask_train_primary_v1.json": "6f1bbec588312bddf9f874a127439c90911db2b1d36eb3c2abab909f5e0c66cb",
+    "data/manifests/c064_g7_researcher_approval_v1.json": "949e2195a5e2606999d03b4a95b699bd3c14098dad73715f79771df2f2b5cb1a",
+    "data/manifests/split-v1.csv": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+    "data/processed/m1_1_c064_g1/slam/events/slam_events_train.csv.gz": "d35feb2f5b94b91b595c98e3bfdc9f88ab208d1ea2cd37d7331beb87ee031ba8",
+    "data/processed/m1_1_c064_g6/restricted/g67/v1/observations.sqlite3": "ed4b562ebd75868ba2079da9239b8885cd78ae1b759afeb3a08e59f9770a45df",
+    "data/processed/m1_1_c1_1/restricted/manifest.json": "1458e3d240418cec115c08dd18103b2fdedf872893755d8ebe7700f9ecb38ae1",
+    "data/processed/m1_1_c1_1/restricted/negative_duration_overlay.csv": "7e630705548089422cf14cb472b366b89854b7eae534c66407007523ab7af7a6",
+    "data/reports/c1_r_availability_audit_20261129.json": "78b37e114e57bec5162cf9020679fef27e6b7a340b2f71e95989b0ca2095ba26",
+    "scripts/c1_r_availability_audit.py": "3285185066bbe0fa10756f1a5b8f51a454d0e92cc6b734c7726a3943ccd31959"
+  },
+  "p_features": [
+    "alpha",
+    "e_star",
+    "v",
+    "t"
+  ],
+  "policy_b_membership_gzip_sha256": "84f383e59b2d8b5ae7ecd472a18a00a31a4061d80e44af78eddcaac123280b90",
+  "removed_features": [
+    "r"
+  ],
+  "schema": "c1-closure-manifest-v1",
+  "scope_limits": [
+    "no feature values computed on real histories",
+    "no feature dataset materialized",
+    "no model trained",
+    "no project validation/test observation accessed",
+    "G6/G7 outputs and historical fingerprints unchanged"
+  ],
+  "status": "C1_COMPLETE"
+}

@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed (M1.1 C1 closure - P feature vector without R; see docs/c1_final_closure_ptbr.md, ADR-0023)
+
+- Active P feature vector frozen as `[alpha, E*, V, T]` (`locked.p_features.vector`, `buildarticle.data.c1.contract`);
+  R removed from the active architecture after the C1-R audit (0 / 1,291,189 training positions computable).
+- Removed the cold-start convention `r_before_comparable_pair` from config and schema; the schema rejects it.
+- Added `scripts/c1_freeze_contract.py` (manifest `data/manifests/c1_contract_v1.json`), `scripts/c1_verify_closure.py`
+  (independent closure QA) and `tests/test_c1_contract.py`. Historical C0.5 smoke code and G1 text unchanged.
+- Whole-config hash changed; `split-v1` validation reports its designed `CONFIG_HASH` warning, split parameters unchanged.
+
 ### Added (M1.1 Gate C0.6.4 / G4 - final annotation closure and quarantine recovery; see docs/m1_1_c064_scale_implementation.md)
 
 - `scale/recovery.py`: append-only G4 layer on the production store (`g4_recovery`, `g4_attempts`, `record_revisions`,

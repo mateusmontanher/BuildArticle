@@ -128,8 +128,10 @@ def test_locked_group_contains_only_closed_decisions() -> None:
         "labels",
         "lesson_structure",
         "online_update",
+        "p_features",
     }
     assert set(raw_default()["locked"]["lesson_structure"]) == {"m_review"}
+    assert set(raw_default()["locked"]["p_features"]) == {"vector"}
     assert set(raw_default()["locked"]["labels"]) == {
         "error_label",
         "correct_label",
@@ -154,6 +156,30 @@ def test_locked_values_from_spec() -> None:
     assert locked.lesson_structure.m_review == 5
     assert locked.online_update.sgd_steps_per_lesson == 1
     assert locked.online_update.regularise_intercept is False
+    assert locked.p_features.vector == ("alpha", "e_star", "v", "t")
+
+
+def test_p_feature_vector_matches_c1_contract_and_excludes_r() -> None:
+    from buildarticle.data.c1.contract import P_FEATURES, REMOVED_FEATURES
+
+    vector = load_config().locked.p_features.vector
+    assert vector == P_FEATURES
+    assert len(vector) == 4
+    assert not set(vector) & set(REMOVED_FEATURES)
+
+
+@pytest.mark.parametrize(
+    "vector",
+    [
+        ["alpha", "e_star", "t", "v", "r"],
+        ["alpha", "e_star", "t", "v"],
+        ["alpha", "e_star", "v", "t", "r"],
+        ["alpha", "e_star", "v"],
+    ],
+)
+def test_p_feature_vector_rejects_r_and_other_orders(vector: list[str]) -> None:
+    with pytest.raises(ValidationError):
+        parse_config(mutated("locked.p_features.vector", vector))
 
 
 def test_demo_lesson_structure_values() -> None:
@@ -247,7 +273,7 @@ def test_cold_start_conventions_and_recorded_rules() -> None:
     cold = cfg.engineering_defaults.cold_start_conventions
     assert cold.e_star_first_exposure == 0
     assert (cold.v_min_observations, cold.v_default) == (2, 0)
-    assert cold.r_before_comparable_pair == 0
+    assert "r_before_comparable_pair" not in type(cold).model_fields
     assert cold.t_imputation_fit_on == "train"
     assert cold.alpha_prior == "global_train_prior"
     nev = cfg.needs_empirical_validation
@@ -260,6 +286,11 @@ def test_cold_start_conventions_and_recorded_rules() -> None:
 def test_cold_start_conventions_cannot_be_altered_silently() -> None:
     with pytest.raises(ValidationError):
         parse_config(mutated(f"{COLD_START}.t_imputation_fit_on", "test"))
+
+
+def test_removed_r_cold_start_convention_cannot_return() -> None:
+    with pytest.raises(ValidationError):
+        parse_config(mutated(f"{COLD_START}.r_before_comparable_pair", 0))
 
 
 def test_proposed_items_cannot_be_unflagged() -> None:

@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "adr_accepted": true,
+    "bound_files_rehash": true,
+    "c1r_evidence": true,
+    "config_has_no_r_convention": true,
+    "config_vector_raw_toml": true,
+    "contract_fingerprint_rederived": true,
+    "contract_module_matches_manifest": true,
+    "gate_matrix_module": true,
+    "gate_matrix_report": true,
+    "manifest_scope_limits": true,
+    "no_active_r_component": true,
+    "readme_four_vector": true,
+    "report_status_complete": true,
+    "vector_consistent_everywhere": true
+  },
+  "details": {
+    "active_r_offenders": [],
+    "bound_files": 26,
+    "mismatched": [],
+    "report_rows": {
+      "A": "Aprovado",
+      "B": "Aprovado pelo pesquisador (29/11/2026)",
+      "C": "Aprovado; R removido de P (29/11/2026)",
+      "D": "Aprovado pelo pesquisador e revalidado",
+      "E": "Aprovado (29/11/2026)",
+      "F": "Aprovado pelo pesquisador (29/11/2026)"
+    }
+  },
+  "manifest": "data/manifests/c1_contract_v1.json",
+  "manifest_sha256": "b3e39852b0c634ade97d558dfb4259d3f0458a0eea1f4a3b5fed03ceeb217647",
+  "passed": 14,
+  "schema": "c1-closure-qa-v1",
+  "status": "PASS",
+  "total": 14
+}
