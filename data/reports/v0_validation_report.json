@@ -1,0 +1,1890 @@
+{
+ "attribution_sources": {
+  "v0_a1_annotations": 231,
+  "v0_a1_quarantined_prompts": 2,
+  "v0_attributions": 2773,
+  "v0_ledger_sha256": "5044f36e1faa4cac1d4ae83279f961ca75319669ddc71039efa1330e53707c97",
+  "v0_patterns_sha256": "4394ce99d20f315f9694f86a36042faa21895ba7f91a5b81c2c6f0f7f89cd4b4",
+  "v0_quarantined_patterns": 0
+ },
+ "cache_reuse": {
+  "a1_source_only": {
+   "attempts_without_annotation": 4,
+   "new_v0_annotations": 231,
+   "new_v0_quarantined": 2,
+   "training_cache_hits": 3574,
+   "validation_prompts": 3807
+  },
+  "g66_distinct_patterns": {
+   "ERROR_SEMANTIC:NEW_V0": 2773,
+   "ERROR_SEMANTIC:OTHER": 7681,
+   "FULLY_CORRECT_DETERMINISTIC:OTHER": 4839,
+   "NO_CANDIDATES:OTHER": 326
+  },
+  "g66_events_by_origin": {
+   "CACHE_G66_SEMANTIC": 32341,
+   "DETERMINISTIC_CORRECT": 99518,
+   "V0_SEMANTIC_ATTRIBUTION": 2971
+  },
+  "g66_pattern_events_by_route_and_cache": {
+   "ERROR_SEMANTIC:HIT": 32341,
+   "ERROR_SEMANTIC:MISS": 2971,
+   "FULLY_CORRECT_DETERMINISTIC:HIT": 99028,
+   "FULLY_CORRECT_DETERMINISTIC:MISS": 490,
+   "NO_CANDIDATES:HIT": 9404,
+   "NO_CANDIDATES:MISS": 14
+  },
+  "new_v0_semantic_patterns": 2773,
+  "outcome_reuse_rule": "only an IDENTICAL G6 pattern payload (prompt, reference tokens, this attempt's own token-error mask, candidate subjects, annotation revision) reuses an attribution; outcomes are never reused by exercise identity",
+  "p30_observations_by_attribution_origin": {
+   "CACHE_G66_SEMANTIC": 97558,
+   "DETERMINISTIC_CORRECT": 264071,
+   "V0_SEMANTIC_ATTRIBUTION": 10629
+  }
+ },
+ "feature_quality": {
+  "all_input_snapshots": {
+   "alpha": {
+    "max": 0.6570763536554293,
+    "mean": 0.08016048242850829,
+    "median": 0.0660514961929811,
+    "min": 0.0023717157854762807,
+    "n": 372258,
+    "p01": 0.005929289463690702,
+    "p25": 0.036587406189377704,
+    "p75": 0.10540259146156503,
+    "p99": 0.29654314989095865
+   },
+   "delta_days": {
+    "max": 29.0,
+    "mean": 0.4209505902187551,
+    "median": 0.009,
+    "min": 0.001,
+    "n": 359443,
+    "p01": 0.001,
+    "p25": 0.004,
+    "p75": 0.206,
+    "p99": 6.022
+   },
+   "e_star": {
+    "max": 0.9433922709835059,
+    "mean": 0.03386768721145457,
+    "median": 0.0007918545239558039,
+    "min": 0.0,
+    "n": 372258,
+    "p01": 0.0,
+    "p25": 0.0003960056722241978,
+    "p75": 0.016984742372363804,
+    "p99": 0.447158212649865
+   },
+   "history_bands_n_outcomes": {
+    "0": 13412,
+    "1-4": 33143,
+    "10-19": 42482,
+    "20-49": 83190,
+    "5-9": 29957,
+    ">=50": 170074
+   },
+   "n_exposures": {
+    "max": 769.0,
+    "mean": 71.2933852328224,
+    "median": 44.0,
+    "min": 0.0,
+    "n": 372258,
+    "p01": 0.0,
+    "p25": 13.0,
+    "p75": 98.0,
+    "p99": 403.0
+   },
+   "n_outcomes": {
+    "max": 634.0,
+    "mean": 67.66865453529542,
+    "median": 43.0,
+    "min": 0.0,
+    "n": 372258,
+    "p01": 0.0,
+    "p25": 13.0,
+    "p75": 94.0,
+    "p99": 370.0
+   },
+   "t_raw": {
+    "max": 26890.666666666668,
+    "mean": 24.05767323743986,
+    "median": 13.961538461538462,
+    "min": 1.0,
+    "n": 357395,
+    "p01": 4.333333333333333,
+    "p25": 10.0,
+    "p75": 20.159322033898306,
+    "p99": 155.702660684154
+   },
+   "v_raw": {
+    "max": 1.0,
+    "mean": 0.1396649585450694,
+    "median": 0.0625,
+    "min": 0.0,
+    "n": 355998,
+    "p01": 0.0,
+    "p25": 0.0,
+    "p75": 0.21428571428571427,
+    "p99": 1.0
+   }
+  },
+  "availability": {
+   "alpha_status": {
+    "COLD_START_PRIOR": 13412,
+    "HISTORY": 358846
+   },
+   "e_status": {
+    "FIRST_EXPOSURE": 12815,
+    "PRIOR_EXPOSURE": 359443
+   },
+   "history_status": {
+    "COMPLETE": 372258
+   },
+   "t_availability_reason": {
+    "AVAILABLE": 357395,
+    "T_UNAVAILABLE_NO_PRIOR_DURATION": 14863
+   },
+   "v_availability_reason": {
+    "AVAILABLE": 333723,
+    "COLD_START_N_LT_2": 22275,
+    "V_UNAVAILABLE_NO_IDENTIFIABLE_TRANSITION": 16260
+   }
+  },
+  "global_prior_check": {
+   "cold_start_rows": 13412,
+   "cold_start_rows_with_alpha_equal_pi_train": 13412,
+   "pi_train": 0.08538176827714611
+  },
+  "h1_eligible": {
+   "alpha": {
+    "max": 0.6570763536554293,
+    "mean": 0.07963620011376456,
+    "median": 0.06492561841696437,
+    "min": 0.0023717157854762807,
+    "n": 354946,
+    "p01": 0.0058480663203524744,
+    "p25": 0.03568983590273133,
+    "p75": 0.10483402606775899,
+    "p99": 0.29512725609238205
+   },
+   "delta_days": {
+    "max": 28.793,
+    "mean": 0.4165809579337084,
+    "median": 0.009,
+    "min": 0.001,
+    "n": 343030,
+    "p01": 0.001,
+    "p25": 0.004,
+    "p75": 0.20075000000000004,
+    "p99": 6.007
+   },
+   "e_star": {
+    "max": 0.9422199891229484,
+    "mean": 0.03357299320461202,
+    "median": 0.0007918545239558039,
+    "min": 0.0,
+    "n": 354946,
+    "p01": 0.0,
+    "p25": 0.0003960056722241978,
+    "p75": 0.016595308536452302,
+    "p99": 0.44631288380604955
+   },
+   "history_bands_n_outcomes": {
+    "0": 12402,
+    "1-4": 31619,
+    "10-19": 40911,
+    "20-49": 79710,
+    "5-9": 29071,
+    ">=50": 161233
+   },
+   "n_exposures": {
+    "max": 769.0,
+    "mean": 70.04072450457252,
+    "median": 44.0,
+    "min": 0.0,
+    "n": 354946,
+    "p01": 0.0,
+    "p25": 13.0,
+    "p75": 97.0,
+    "p99": 393.0
+   },
+   "n_outcomes": {
+    "max": 634.0,
+    "mean": 66.75928169355339,
+    "median": 42.0,
+    "min": 0.0,
+    "n": 354946,
+    "p01": 0.0,
+    "p25": 13.0,
+    "p75": 93.0,
+    "p99": 364.55
+   },
+   "t_raw": {
+    "max": 26890.666666666668,
+    "mean": 23.832685405914713,
+    "median": 13.875,
+    "min": 1.0,
+    "n": 341043,
+    "p01": 4.285714285714286,
+    "p25": 10.0,
+    "p75": 20.00900900900901,
+    "p99": 154.33333333333334
+   },
+   "v_raw": {
+    "max": 1.0,
+    "mean": 0.13865582966138418,
+    "median": 0.06060606060606061,
+    "min": 0.0,
+    "n": 339407,
+    "p01": 0.0,
+    "p25": 0.0,
+    "p75": 0.21428571428571427,
+    "p99": 1.0
+   }
+  },
+  "numeric_imputation": {
+   "both_imputed": 327,
+   "rows": 372258,
+   "t_imputed": 14863,
+   "v_imputed": 16260
+  },
+  "numeric_null_values": 0
+ },
+ "horizon_coverage_h1_eligible_anchors": {
+  "ANCHOR_INCLUSIVE_SUBSEQUENT_BATCHES_V1": {
+   "H1": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 12402
+     },
+     "1-4": {
+      "COMPLETE": 31619
+     },
+     "10-19": {
+      "COMPLETE": 40911
+     },
+     "20-49": {
+      "COMPLETE": 79710
+     },
+     "5-9": {
+      "COMPLETE": 29071
+     },
+     ">=50": {
+      "COMPLETE": 161233
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 1.0,
+     "determiners.articles": 1.0,
+     "determiners.demonstratives": 1.0,
+     "determiners.possessives": 1.0,
+     "determiners.quantity_expressions": 1.0,
+     "lexical_phraseology.formulaic_expressions": 1.0,
+     "lexical_phraseology.numbers_dates_time": 1.0,
+     "modality_mood.imperative": 1.0,
+     "negation.negative_polarity_words": 1.0,
+     "negation.sentential_negation": 1.0,
+     "noun_phrase.attributive_adjective": 1.0,
+     "noun_phrase.plural_formation": 1.0,
+     "prepositions.place_time_direction": 1.0,
+     "prepositions.verb_governed": 1.0,
+     "pronouns.object_pronouns": 1.0,
+     "pronouns.subject_pronouns": 1.0,
+     "questions.wh_questions": 1.0,
+     "questions.yes_no_questions": 1.0,
+     "tense_aspect.past_simple": 1.0,
+     "tense_aspect.present_progressive": 1.0,
+     "tense_aspect.present_simple": 1.0,
+     "verb_forms.person_number_agreement": 1.0
+    },
+    "complete_coverage": 1.0,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 1.0,
+     "mean": 1.0,
+     "median": 1.0,
+     "min": 1.0,
+     "n": 519,
+     "p01": 1.0,
+     "p25": 1.0,
+     "p75": 1.0,
+     "p99": 1.0
+    },
+    "status": {
+     "COMPLETE": 354946
+    }
+   },
+   "H10": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 4731,
+      "INCOMPLETE_HORIZON": 5771,
+      "ORDER_AMBIGUOUS": 1900
+     },
+     "1-4": {
+      "COMPLETE": 13054,
+      "INCOMPLETE_HORIZON": 13037,
+      "ORDER_AMBIGUOUS": 5528
+     },
+     "10-19": {
+      "COMPLETE": 19025,
+      "INCOMPLETE_HORIZON": 9320,
+      "ORDER_AMBIGUOUS": 12566
+     },
+     "20-49": {
+      "COMPLETE": 39158,
+      "INCOMPLETE_HORIZON": 9911,
+      "ORDER_AMBIGUOUS": 30641
+     },
+     "5-9": {
+      "COMPLETE": 12340,
+      "INCOMPLETE_HORIZON": 10433,
+      "ORDER_AMBIGUOUS": 6298
+     },
+     ">=50": {
+      "COMPLETE": 73259,
+      "INCOMPLETE_HORIZON": 19838,
+      "ORDER_AMBIGUOUS": 68136
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.0466,
+     "determiners.articles": 0.5342,
+     "determiners.demonstratives": 0.0422,
+     "determiners.possessives": 0.5735,
+     "determiners.quantity_expressions": 0.0282,
+     "lexical_phraseology.formulaic_expressions": 0.2932,
+     "lexical_phraseology.numbers_dates_time": 0.1906,
+     "modality_mood.imperative": 0.1955,
+     "negation.negative_polarity_words": 0.0088,
+     "negation.sentential_negation": 0.1581,
+     "noun_phrase.attributive_adjective": 0.1754,
+     "noun_phrase.plural_formation": 0.5817,
+     "prepositions.place_time_direction": 0.3009,
+     "prepositions.verb_governed": 0.0226,
+     "pronouns.object_pronouns": 0.2362,
+     "pronouns.subject_pronouns": 0.5178,
+     "questions.wh_questions": 0.3427,
+     "questions.yes_no_questions": 0.0828,
+     "tense_aspect.past_simple": 0.2266,
+     "tense_aspect.present_progressive": 0.0204,
+     "tense_aspect.present_simple": 0.4525,
+     "verb_forms.person_number_agreement": 0.4683
+    },
+    "complete_coverage": 0.45518754965544056,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.5764119601328903,
+     "mean": 0.44350535073410613,
+     "median": 0.4444444444444444,
+     "min": 0.17073170731707318,
+     "n": 519,
+     "p01": 0.26199593167169083,
+     "p25": 0.40675108457461556,
+     "p75": 0.4875804267525621,
+     "p99": 0.5592852795698184
+    },
+    "status": {
+     "COMPLETE": 161567,
+     "INCOMPLETE_HORIZON": 68310,
+     "ORDER_AMBIGUOUS": 125069
+    }
+   },
+   "H3": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 7180,
+      "INCOMPLETE_HORIZON": 2290,
+      "ORDER_AMBIGUOUS": 2932
+     },
+     "1-4": {
+      "COMPLETE": 21173,
+      "INCOMPLETE_HORIZON": 4288,
+      "ORDER_AMBIGUOUS": 6158
+     },
+     "10-19": {
+      "COMPLETE": 25734,
+      "INCOMPLETE_HORIZON": 3140,
+      "ORDER_AMBIGUOUS": 12037
+     },
+     "20-49": {
+      "COMPLETE": 43281,
+      "INCOMPLETE_HORIZON": 2834,
+      "ORDER_AMBIGUOUS": 33595
+     },
+     "5-9": {
+      "COMPLETE": 18991,
+      "INCOMPLETE_HORIZON": 3416,
+      "ORDER_AMBIGUOUS": 6664
+     },
+     ">=50": {
+      "COMPLETE": 77264,
+      "INCOMPLETE_HORIZON": 5743,
+      "ORDER_AMBIGUOUS": 78226
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.3543,
+     "determiners.articles": 0.6037,
+     "determiners.demonstratives": 0.3633,
+     "determiners.possessives": 0.7445,
+     "determiners.quantity_expressions": 0.4225,
+     "lexical_phraseology.formulaic_expressions": 0.5851,
+     "lexical_phraseology.numbers_dates_time": 0.508,
+     "modality_mood.imperative": 0.5356,
+     "negation.negative_polarity_words": 0.2522,
+     "negation.sentential_negation": 0.4538,
+     "noun_phrase.attributive_adjective": 0.7529,
+     "noun_phrase.plural_formation": 0.6907,
+     "prepositions.place_time_direction": 0.7409,
+     "prepositions.verb_governed": 0.2591,
+     "pronouns.object_pronouns": 0.6461,
+     "pronouns.subject_pronouns": 0.5526,
+     "questions.wh_questions": 0.6889,
+     "questions.yes_no_questions": 0.5561,
+     "tense_aspect.past_simple": 0.1811,
+     "tense_aspect.present_progressive": 0.3924,
+     "tense_aspect.present_simple": 0.4616,
+     "verb_forms.person_number_agreement": 0.4784
+    },
+    "complete_coverage": 0.5454998788548118,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.6945525291828794,
+     "mean": 0.5516304698883753,
+     "median": 0.5565749235474006,
+     "min": 0.313953488372093,
+     "n": 519,
+     "p01": 0.386900003343997,
+     "p25": 0.5120217315917235,
+     "p75": 0.5993735882644364,
+     "p99": 0.6798214285714286
+    },
+    "status": {
+     "COMPLETE": 193623,
+     "INCOMPLETE_HORIZON": 21711,
+     "ORDER_AMBIGUOUS": 139612
+    }
+   },
+   "H5": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 6292,
+      "INCOMPLETE_HORIZON": 3631,
+      "ORDER_AMBIGUOUS": 2479
+     },
+     "1-4": {
+      "COMPLETE": 18249,
+      "INCOMPLETE_HORIZON": 7321,
+      "ORDER_AMBIGUOUS": 6049
+     },
+     "10-19": {
+      "COMPLETE": 22739,
+      "INCOMPLETE_HORIZON": 5409,
+      "ORDER_AMBIGUOUS": 12763
+     },
+     "20-49": {
+      "COMPLETE": 44331,
+      "INCOMPLETE_HORIZON": 5035,
+      "ORDER_AMBIGUOUS": 30344
+     },
+     "5-9": {
+      "COMPLETE": 16417,
+      "INCOMPLETE_HORIZON": 6149,
+      "ORDER_AMBIGUOUS": 6505
+     },
+     ">=50": {
+      "COMPLETE": 80617,
+      "INCOMPLETE_HORIZON": 9944,
+      "ORDER_AMBIGUOUS": 70672
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.1958,
+     "determiners.articles": 0.5719,
+     "determiners.demonstratives": 0.1741,
+     "determiners.possessives": 0.695,
+     "determiners.quantity_expressions": 0.2039,
+     "lexical_phraseology.formulaic_expressions": 0.5454,
+     "lexical_phraseology.numbers_dates_time": 0.3657,
+     "modality_mood.imperative": 0.3894,
+     "negation.negative_polarity_words": 0.0681,
+     "negation.sentential_negation": 0.3421,
+     "noun_phrase.attributive_adjective": 0.5515,
+     "noun_phrase.plural_formation": 0.6604,
+     "prepositions.place_time_direction": 0.5941,
+     "prepositions.verb_governed": 0.1119,
+     "pronouns.object_pronouns": 0.4853,
+     "pronouns.subject_pronouns": 0.5815,
+     "questions.wh_questions": 0.5497,
+     "questions.yes_no_questions": 0.304,
+     "tense_aspect.past_simple": 0.3315,
+     "tense_aspect.present_progressive": 0.1626,
+     "tense_aspect.present_simple": 0.4912,
+     "verb_forms.person_number_agreement": 0.5017
+    },
+    "complete_coverage": 0.5314752103136815,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.6573099415204678,
+     "mean": 0.5283648750870693,
+     "median": 0.5318021201413428,
+     "min": 0.24584717607973422,
+     "n": 519,
+     "p01": 0.37466930055604336,
+     "p25": 0.4979295642534322,
+     "p75": 0.5648988884424803,
+     "p99": 0.6235134466630688
+    },
+    "status": {
+     "COMPLETE": 188645,
+     "INCOMPLETE_HORIZON": 37489,
+     "ORDER_AMBIGUOUS": 128812
+    }
+   },
+   "H6": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 5962,
+      "INCOMPLETE_HORIZON": 4135,
+      "ORDER_AMBIGUOUS": 2305
+     },
+     "1-4": {
+      "COMPLETE": 16894,
+      "INCOMPLETE_HORIZON": 8628,
+      "ORDER_AMBIGUOUS": 6097
+     },
+     "10-19": {
+      "COMPLETE": 21961,
+      "INCOMPLETE_HORIZON": 6363,
+      "ORDER_AMBIGUOUS": 12587
+     },
+     "20-49": {
+      "COMPLETE": 41716,
+      "INCOMPLETE_HORIZON": 6097,
+      "ORDER_AMBIGUOUS": 31897
+     },
+     "5-9": {
+      "COMPLETE": 15612,
+      "INCOMPLETE_HORIZON": 7288,
+      "ORDER_AMBIGUOUS": 6171
+     },
+     ">=50": {
+      "COMPLETE": 80361,
+      "INCOMPLETE_HORIZON": 11954,
+      "ORDER_AMBIGUOUS": 68918
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.1375,
+     "determiners.articles": 0.5621,
+     "determiners.demonstratives": 0.132,
+     "determiners.possessives": 0.6648,
+     "determiners.quantity_expressions": 0.1435,
+     "lexical_phraseology.formulaic_expressions": 0.4671,
+     "lexical_phraseology.numbers_dates_time": 0.333,
+     "modality_mood.imperative": 0.3885,
+     "negation.negative_polarity_words": 0.0416,
+     "negation.sentential_negation": 0.2904,
+     "noun_phrase.attributive_adjective": 0.4546,
+     "noun_phrase.plural_formation": 0.647,
+     "prepositions.place_time_direction": 0.5221,
+     "prepositions.verb_governed": 0.0818,
+     "pronouns.object_pronouns": 0.4131,
+     "pronouns.subject_pronouns": 0.553,
+     "questions.wh_questions": 0.4958,
+     "questions.yes_no_questions": 0.2284,
+     "tense_aspect.past_simple": 0.3602,
+     "tense_aspect.present_progressive": 0.106,
+     "tense_aspect.present_simple": 0.4877,
+     "verb_forms.person_number_agreement": 0.501
+    },
+    "complete_coverage": 0.5141796216889329,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.6421895861148198,
+     "mean": 0.5078204111046378,
+     "median": 0.5145348837209303,
+     "min": 0.19435215946843853,
+     "n": 519,
+     "p01": 0.3342564102564103,
+     "p25": 0.47126658014561934,
+     "p75": 0.5489916372309271,
+     "p99": 0.6071153167093177
+    },
+    "status": {
+     "COMPLETE": 182506,
+     "INCOMPLETE_HORIZON": 44465,
+     "ORDER_AMBIGUOUS": 127975
+    }
+   },
+   "H7": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 5855,
+      "INCOMPLETE_HORIZON": 4553,
+      "ORDER_AMBIGUOUS": 1994
+     },
+     "1-4": {
+      "COMPLETE": 15837,
+      "INCOMPLETE_HORIZON": 9864,
+      "ORDER_AMBIGUOUS": 5918
+     },
+     "10-19": {
+      "COMPLETE": 21260,
+      "INCOMPLETE_HORIZON": 7224,
+      "ORDER_AMBIGUOUS": 12427
+     },
+     "20-49": {
+      "COMPLETE": 40025,
+      "INCOMPLETE_HORIZON": 7095,
+      "ORDER_AMBIGUOUS": 32590
+     },
+     "5-9": {
+      "COMPLETE": 14612,
+      "INCOMPLETE_HORIZON": 8214,
+      "ORDER_AMBIGUOUS": 6245
+     },
+     ">=50": {
+      "COMPLETE": 74580,
+      "INCOMPLETE_HORIZON": 14007,
+      "ORDER_AMBIGUOUS": 72646
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.0932,
+     "determiners.articles": 0.5535,
+     "determiners.demonstratives": 0.1034,
+     "determiners.possessives": 0.6484,
+     "determiners.quantity_expressions": 0.0992,
+     "lexical_phraseology.formulaic_expressions": 0.4331,
+     "lexical_phraseology.numbers_dates_time": 0.2762,
+     "modality_mood.imperative": 0.3251,
+     "negation.negative_polarity_words": 0.0252,
+     "negation.sentential_negation": 0.2469,
+     "noun_phrase.attributive_adjective": 0.3663,
+     "noun_phrase.plural_formation": 0.6347,
+     "prepositions.place_time_direction": 0.4545,
+     "prepositions.verb_governed": 0.0566,
+     "pronouns.object_pronouns": 0.3691,
+     "pronouns.subject_pronouns": 0.5262,
+     "questions.wh_questions": 0.4547,
+     "questions.yes_no_questions": 0.1713,
+     "tense_aspect.past_simple": 0.2583,
+     "tense_aspect.present_progressive": 0.0645,
+     "tense_aspect.present_simple": 0.4552,
+     "verb_forms.person_number_agreement": 0.4693
+    },
+    "complete_coverage": 0.4850568818918934,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.6098104793756968,
+     "mean": 0.4795407026876633,
+     "median": 0.4835589941972921,
+     "min": 0.18627450980392157,
+     "n": 519,
+     "p01": 0.3064996877818636,
+     "p25": 0.4425327462273856,
+     "p75": 0.5217328489707295,
+     "p99": 0.5954393241167435
+    },
+    "status": {
+     "COMPLETE": 172169,
+     "INCOMPLETE_HORIZON": 50957,
+     "ORDER_AMBIGUOUS": 131820
+    }
+   },
+   "H8": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 5447,
+      "INCOMPLETE_HORIZON": 5000,
+      "ORDER_AMBIGUOUS": 1955
+     },
+     "1-4": {
+      "COMPLETE": 14875,
+      "INCOMPLETE_HORIZON": 11040,
+      "ORDER_AMBIGUOUS": 5704
+     },
+     "10-19": {
+      "COMPLETE": 20322,
+      "INCOMPLETE_HORIZON": 7983,
+      "ORDER_AMBIGUOUS": 12606
+     },
+     "20-49": {
+      "COMPLETE": 40472,
+      "INCOMPLETE_HORIZON": 8105,
+      "ORDER_AMBIGUOUS": 31133
+     },
+     "5-9": {
+      "COMPLETE": 13988,
+      "INCOMPLETE_HORIZON": 9030,
+      "ORDER_AMBIGUOUS": 6053
+     },
+     ">=50": {
+      "COMPLETE": 74537,
+      "INCOMPLETE_HORIZON": 16000,
+      "ORDER_AMBIGUOUS": 70696
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.0629,
+     "determiners.articles": 0.5549,
+     "determiners.demonstratives": 0.0762,
+     "determiners.possessives": 0.6206,
+     "determiners.quantity_expressions": 0.0579,
+     "lexical_phraseology.formulaic_expressions": 0.3785,
+     "lexical_phraseology.numbers_dates_time": 0.2246,
+     "modality_mood.imperative": 0.275,
+     "negation.negative_polarity_words": 0.0151,
+     "negation.sentential_negation": 0.2162,
+     "noun_phrase.attributive_adjective": 0.291,
+     "noun_phrase.plural_formation": 0.6106,
+     "prepositions.place_time_direction": 0.3968,
+     "prepositions.verb_governed": 0.039,
+     "pronouns.object_pronouns": 0.3115,
+     "pronouns.subject_pronouns": 0.5382,
+     "questions.wh_questions": 0.4189,
+     "questions.yes_no_questions": 0.1291,
+     "tense_aspect.past_simple": 0.1717,
+     "tense_aspect.present_progressive": 0.0434,
+     "tense_aspect.present_simple": 0.4592,
+     "verb_forms.person_number_agreement": 0.4724
+    },
+    "complete_coverage": 0.47793467175288634,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.6011673151750972,
+     "mean": 0.4701805029492379,
+     "median": 0.47326732673267324,
+     "min": 0.2441860465116279,
+     "n": 519,
+     "p01": 0.30703085828889193,
+     "p25": 0.4339184870638708,
+     "p75": 0.5114934612765242,
+     "p99": 0.5878280542986425
+    },
+    "status": {
+     "COMPLETE": 169641,
+     "INCOMPLETE_HORIZON": 57158,
+     "ORDER_AMBIGUOUS": 128147
+    }
+   },
+   "H9": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 5200,
+      "INCOMPLETE_HORIZON": 5404,
+      "ORDER_AMBIGUOUS": 1798
+     },
+     "1-4": {
+      "COMPLETE": 13875,
+      "INCOMPLETE_HORIZON": 12109,
+      "ORDER_AMBIGUOUS": 5635
+     },
+     "10-19": {
+      "COMPLETE": 19602,
+      "INCOMPLETE_HORIZON": 8652,
+      "ORDER_AMBIGUOUS": 12657
+     },
+     "20-49": {
+      "COMPLETE": 40630,
+      "INCOMPLETE_HORIZON": 9023,
+      "ORDER_AMBIGUOUS": 30057
+     },
+     "5-9": {
+      "COMPLETE": 13160,
+      "INCOMPLETE_HORIZON": 9788,
+      "ORDER_AMBIGUOUS": 6123
+     },
+     ">=50": {
+      "COMPLETE": 74052,
+      "INCOMPLETE_HORIZON": 17943,
+      "ORDER_AMBIGUOUS": 69238
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.0466,
+     "determiners.articles": 0.539,
+     "determiners.demonstratives": 0.0544,
+     "determiners.possessives": 0.602,
+     "determiners.quantity_expressions": 0.0378,
+     "lexical_phraseology.formulaic_expressions": 0.3416,
+     "lexical_phraseology.numbers_dates_time": 0.2044,
+     "modality_mood.imperative": 0.2362,
+     "negation.negative_polarity_words": 0.0076,
+     "negation.sentential_negation": 0.194,
+     "noun_phrase.attributive_adjective": 0.2258,
+     "noun_phrase.plural_formation": 0.5992,
+     "prepositions.place_time_direction": 0.3443,
+     "prepositions.verb_governed": 0.0302,
+     "pronouns.object_pronouns": 0.273,
+     "pronouns.subject_pronouns": 0.5242,
+     "questions.wh_questions": 0.3827,
+     "questions.yes_no_questions": 0.1041,
+     "tense_aspect.past_simple": 0.2613,
+     "tense_aspect.present_progressive": 0.0303,
+     "tense_aspect.present_simple": 0.4667,
+     "verb_forms.person_number_agreement": 0.4737
+    },
+    "complete_coverage": 0.4691389676176094,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.5875,
+     "mean": 0.46016131311985586,
+     "median": 0.463855421686747,
+     "min": 0.2159468438538206,
+     "n": 519,
+     "p01": 0.29382530311686667,
+     "p25": 0.42607181231635716,
+     "p75": 0.49895570351572543,
+     "p99": 0.5648495961243377
+    },
+    "status": {
+     "COMPLETE": 166519,
+     "INCOMPLETE_HORIZON": 62919,
+     "ORDER_AMBIGUOUS": 125508
+    }
+   }
+  },
+  "SESSION_INDEX_PARTIAL_ORDER_V1": {
+   "H1": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 12402
+     },
+     "1-4": {
+      "COMPLETE": 31619
+     },
+     "10-19": {
+      "COMPLETE": 40911
+     },
+     "20-49": {
+      "COMPLETE": 79710
+     },
+     "5-9": {
+      "COMPLETE": 29071
+     },
+     ">=50": {
+      "COMPLETE": 161233
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 1.0,
+     "determiners.articles": 1.0,
+     "determiners.demonstratives": 1.0,
+     "determiners.possessives": 1.0,
+     "determiners.quantity_expressions": 1.0,
+     "lexical_phraseology.formulaic_expressions": 1.0,
+     "lexical_phraseology.numbers_dates_time": 1.0,
+     "modality_mood.imperative": 1.0,
+     "negation.negative_polarity_words": 1.0,
+     "negation.sentential_negation": 1.0,
+     "noun_phrase.attributive_adjective": 1.0,
+     "noun_phrase.plural_formation": 1.0,
+     "prepositions.place_time_direction": 1.0,
+     "prepositions.verb_governed": 1.0,
+     "pronouns.object_pronouns": 1.0,
+     "pronouns.subject_pronouns": 1.0,
+     "questions.wh_questions": 1.0,
+     "questions.yes_no_questions": 1.0,
+     "tense_aspect.past_simple": 1.0,
+     "tense_aspect.present_progressive": 1.0,
+     "tense_aspect.present_simple": 1.0,
+     "verb_forms.person_number_agreement": 1.0
+    },
+    "complete_coverage": 1.0,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 1.0,
+     "mean": 1.0,
+     "median": 1.0,
+     "min": 1.0,
+     "n": 519,
+     "p01": 1.0,
+     "p25": 1.0,
+     "p75": 1.0,
+     "p99": 1.0
+    },
+    "status": {
+     "COMPLETE": 354946
+    }
+   },
+   "H10": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 6617,
+      "INCOMPLETE_HORIZON": 5673,
+      "ORDER_AMBIGUOUS": 112
+     },
+     "1-4": {
+      "COMPLETE": 18564,
+      "INCOMPLETE_HORIZON": 12717,
+      "ORDER_AMBIGUOUS": 338
+     },
+     "10-19": {
+      "COMPLETE": 31161,
+      "INCOMPLETE_HORIZON": 9127,
+      "ORDER_AMBIGUOUS": 623
+     },
+     "20-49": {
+      "COMPLETE": 68895,
+      "INCOMPLETE_HORIZON": 9570,
+      "ORDER_AMBIGUOUS": 1245
+     },
+     "5-9": {
+      "COMPLETE": 18584,
+      "INCOMPLETE_HORIZON": 10192,
+      "ORDER_AMBIGUOUS": 295
+     },
+     ">=50": {
+      "COMPLETE": 139931,
+      "INCOMPLETE_HORIZON": 18630,
+      "ORDER_AMBIGUOUS": 2672
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.0583,
+     "determiners.articles": 0.8926,
+     "determiners.demonstratives": 0.0476,
+     "determiners.possessives": 0.7381,
+     "determiners.quantity_expressions": 0.0332,
+     "lexical_phraseology.formulaic_expressions": 0.4336,
+     "lexical_phraseology.numbers_dates_time": 0.3552,
+     "modality_mood.imperative": 0.2548,
+     "negation.negative_polarity_words": 0.0088,
+     "negation.sentential_negation": 0.2465,
+     "noun_phrase.attributive_adjective": 0.1917,
+     "noun_phrase.plural_formation": 0.7725,
+     "prepositions.place_time_direction": 0.3448,
+     "prepositions.verb_governed": 0.0264,
+     "pronouns.object_pronouns": 0.3092,
+     "pronouns.subject_pronouns": 0.8826,
+     "questions.wh_questions": 0.4288,
+     "questions.yes_no_questions": 0.1033,
+     "tense_aspect.past_simple": 0.7115,
+     "tense_aspect.present_progressive": 0.0257,
+     "tense_aspect.present_simple": 0.9232,
+     "verb_forms.person_number_agreement": 0.9208
+    },
+    "complete_coverage": 0.7994230108241817,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.9322845417236663,
+     "mean": 0.7665550484782706,
+     "median": 0.7801801801801802,
+     "min": 0.3811074918566775,
+     "n": 519,
+     "p01": 0.4716393207366659,
+     "p25": 0.7290391207501367,
+     "p75": 0.8183402954104895,
+     "p99": 0.9161706101346921
+    },
+    "status": {
+     "COMPLETE": 283752,
+     "INCOMPLETE_HORIZON": 65909,
+     "ORDER_AMBIGUOUS": 5285
+    }
+   },
+   "H3": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 10304,
+      "INCOMPLETE_HORIZON": 2031,
+      "ORDER_AMBIGUOUS": 67
+     },
+     "1-4": {
+      "COMPLETE": 27305,
+      "INCOMPLETE_HORIZON": 4040,
+      "ORDER_AMBIGUOUS": 274
+     },
+     "10-19": {
+      "COMPLETE": 37659,
+      "INCOMPLETE_HORIZON": 2884,
+      "ORDER_AMBIGUOUS": 368
+     },
+     "20-49": {
+      "COMPLETE": 76671,
+      "INCOMPLETE_HORIZON": 2440,
+      "ORDER_AMBIGUOUS": 599
+     },
+     "5-9": {
+      "COMPLETE": 25624,
+      "INCOMPLETE_HORIZON": 3117,
+      "ORDER_AMBIGUOUS": 330
+     },
+     ">=50": {
+      "COMPLETE": 155402,
+      "INCOMPLETE_HORIZON": 4418,
+      "ORDER_AMBIGUOUS": 1413
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.4406,
+     "determiners.articles": 0.9685,
+     "determiners.demonstratives": 0.3946,
+     "determiners.possessives": 0.936,
+     "determiners.quantity_expressions": 0.5458,
+     "lexical_phraseology.formulaic_expressions": 0.8685,
+     "lexical_phraseology.numbers_dates_time": 0.7729,
+     "modality_mood.imperative": 0.7642,
+     "negation.negative_polarity_words": 0.4061,
+     "negation.sentential_negation": 0.6676,
+     "noun_phrase.attributive_adjective": 0.7852,
+     "noun_phrase.plural_formation": 0.9428,
+     "prepositions.place_time_direction": 0.8244,
+     "prepositions.verb_governed": 0.3346,
+     "pronouns.object_pronouns": 0.8059,
+     "pronouns.subject_pronouns": 0.9674,
+     "questions.wh_questions": 0.867,
+     "questions.yes_no_questions": 0.6124,
+     "tense_aspect.past_simple": 0.9154,
+     "tense_aspect.present_progressive": 0.4575,
+     "tense_aspect.present_simple": 0.9777,
+     "verb_forms.person_number_agreement": 0.977
+    },
+    "complete_coverage": 0.9380722701481352,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.9849521203830369,
+     "mean": 0.9256793181455212,
+     "median": 0.9339805825242719,
+     "min": 0.6,
+     "n": 519,
+     "p01": 0.7611239028271626,
+     "p25": 0.9161166056698036,
+     "p75": 0.9490985641800712,
+     "p99": 0.9789904337058979
+    },
+    "status": {
+     "COMPLETE": 332965,
+     "INCOMPLETE_HORIZON": 18930,
+     "ORDER_AMBIGUOUS": 3051
+    }
+   },
+   "H5": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 8819,
+      "INCOMPLETE_HORIZON": 3505,
+      "ORDER_AMBIGUOUS": 78
+     },
+     "1-4": {
+      "COMPLETE": 24193,
+      "INCOMPLETE_HORIZON": 7065,
+      "ORDER_AMBIGUOUS": 361
+     },
+     "10-19": {
+      "COMPLETE": 35255,
+      "INCOMPLETE_HORIZON": 5127,
+      "ORDER_AMBIGUOUS": 529
+     },
+     "20-49": {
+      "COMPLETE": 74113,
+      "INCOMPLETE_HORIZON": 4666,
+      "ORDER_AMBIGUOUS": 931
+     },
+     "5-9": {
+      "COMPLETE": 22991,
+      "INCOMPLETE_HORIZON": 5724,
+      "ORDER_AMBIGUOUS": 356
+     },
+     ">=50": {
+      "COMPLETE": 150431,
+      "INCOMPLETE_HORIZON": 8629,
+      "ORDER_AMBIGUOUS": 2173
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.2308,
+     "determiners.articles": 0.9431,
+     "determiners.demonstratives": 0.2054,
+     "determiners.possessives": 0.878,
+     "determiners.quantity_expressions": 0.2664,
+     "lexical_phraseology.formulaic_expressions": 0.7405,
+     "lexical_phraseology.numbers_dates_time": 0.6019,
+     "modality_mood.imperative": 0.5806,
+     "negation.negative_polarity_words": 0.111,
+     "negation.sentential_negation": 0.4655,
+     "noun_phrase.attributive_adjective": 0.5817,
+     "noun_phrase.plural_formation": 0.893,
+     "prepositions.place_time_direction": 0.6619,
+     "prepositions.verb_governed": 0.1308,
+     "pronouns.object_pronouns": 0.626,
+     "pronouns.subject_pronouns": 0.9406,
+     "questions.wh_questions": 0.738,
+     "questions.yes_no_questions": 0.3454,
+     "tense_aspect.past_simple": 0.8466,
+     "tense_aspect.present_progressive": 0.1922,
+     "tense_aspect.present_simple": 0.9597,
+     "verb_forms.person_number_agreement": 0.9586
+    },
+    "complete_coverage": 0.8897184360437925,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.9699042407660738,
+     "mean": 0.8691741114884518,
+     "median": 0.8810408921933085,
+     "min": 0.4648648648648649,
+     "n": 519,
+     "p01": 0.655860263166617,
+     "p25": 0.8504377338115623,
+     "p75": 0.9054836909442261,
+     "p99": 0.9589689263789769
+    },
+    "status": {
+     "COMPLETE": 315802,
+     "INCOMPLETE_HORIZON": 34716,
+     "ORDER_AMBIGUOUS": 4428
+    }
+   },
+   "H6": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 8266,
+      "INCOMPLETE_HORIZON": 4036,
+      "ORDER_AMBIGUOUS": 100
+     },
+     "1-4": {
+      "COMPLETE": 22863,
+      "INCOMPLETE_HORIZON": 8370,
+      "ORDER_AMBIGUOUS": 386
+     },
+     "10-19": {
+      "COMPLETE": 34280,
+      "INCOMPLETE_HORIZON": 6065,
+      "ORDER_AMBIGUOUS": 566
+     },
+     "20-49": {
+      "COMPLETE": 72963,
+      "INCOMPLETE_HORIZON": 5714,
+      "ORDER_AMBIGUOUS": 1033
+     },
+     "5-9": {
+      "COMPLETE": 21893,
+      "INCOMPLETE_HORIZON": 6858,
+      "ORDER_AMBIGUOUS": 320
+     },
+     ">=50": {
+      "COMPLETE": 148201,
+      "INCOMPLETE_HORIZON": 10670,
+      "ORDER_AMBIGUOUS": 2362
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.1632,
+     "determiners.articles": 0.9324,
+     "determiners.demonstratives": 0.151,
+     "determiners.possessives": 0.8499,
+     "determiners.quantity_expressions": 0.1838,
+     "lexical_phraseology.formulaic_expressions": 0.6784,
+     "lexical_phraseology.numbers_dates_time": 0.5354,
+     "modality_mood.imperative": 0.5025,
+     "negation.negative_polarity_words": 0.0618,
+     "negation.sentential_negation": 0.4026,
+     "noun_phrase.attributive_adjective": 0.4821,
+     "noun_phrase.plural_formation": 0.8686,
+     "prepositions.place_time_direction": 0.5858,
+     "prepositions.verb_governed": 0.0931,
+     "pronouns.object_pronouns": 0.5451,
+     "pronouns.subject_pronouns": 0.9287,
+     "questions.wh_questions": 0.6744,
+     "questions.yes_no_questions": 0.2614,
+     "tense_aspect.past_simple": 0.8169,
+     "tense_aspect.present_progressive": 0.1211,
+     "tense_aspect.present_simple": 0.9517,
+     "verb_forms.person_number_agreement": 0.9505
+    },
+    "complete_coverage": 0.8690505034568639,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.9623803009575923,
+     "mean": 0.8454480927333321,
+     "median": 0.8576104746317512,
+     "min": 0.4069767441860465,
+     "n": 519,
+     "p01": 0.6085511374425583,
+     "p25": 0.8231030873888017,
+     "p75": 0.8853279706486359,
+     "p99": 0.9499911771860171
+    },
+    "status": {
+     "COMPLETE": 308466,
+     "INCOMPLETE_HORIZON": 41713,
+     "ORDER_AMBIGUOUS": 4767
+    }
+   },
+   "H7": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 7843,
+      "INCOMPLETE_HORIZON": 4464,
+      "ORDER_AMBIGUOUS": 95
+     },
+     "1-4": {
+      "COMPLETE": 21614,
+      "INCOMPLETE_HORIZON": 9610,
+      "ORDER_AMBIGUOUS": 395
+     },
+     "10-19": {
+      "COMPLETE": 33388,
+      "INCOMPLETE_HORIZON": 6946,
+      "ORDER_AMBIGUOUS": 577
+     },
+     "20-49": {
+      "COMPLETE": 71898,
+      "INCOMPLETE_HORIZON": 6716,
+      "ORDER_AMBIGUOUS": 1096
+     },
+     "5-9": {
+      "COMPLETE": 20906,
+      "INCOMPLETE_HORIZON": 7852,
+      "ORDER_AMBIGUOUS": 313
+     },
+     ">=50": {
+      "COMPLETE": 146072,
+      "INCOMPLETE_HORIZON": 12687,
+      "ORDER_AMBIGUOUS": 2474
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.1142,
+     "determiners.articles": 0.9222,
+     "determiners.demonstratives": 0.1129,
+     "determiners.possessives": 0.8222,
+     "determiners.quantity_expressions": 0.1249,
+     "lexical_phraseology.formulaic_expressions": 0.6169,
+     "lexical_phraseology.numbers_dates_time": 0.4806,
+     "modality_mood.imperative": 0.4301,
+     "negation.negative_polarity_words": 0.0378,
+     "negation.sentential_negation": 0.353,
+     "noun_phrase.attributive_adjective": 0.3914,
+     "noun_phrase.plural_formation": 0.8444,
+     "prepositions.place_time_direction": 0.515,
+     "prepositions.verb_governed": 0.0679,
+     "pronouns.object_pronouns": 0.4716,
+     "pronouns.subject_pronouns": 0.9169,
+     "questions.wh_questions": 0.6118,
+     "questions.yes_no_questions": 0.2023,
+     "tense_aspect.past_simple": 0.7922,
+     "tense_aspect.present_progressive": 0.079,
+     "tense_aspect.present_simple": 0.9444,
+     "verb_forms.person_number_agreement": 0.943
+    },
+    "complete_coverage": 0.8500476128763248,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.9548563611491108,
+     "mean": 0.8237912877682811,
+     "median": 0.836890243902439,
+     "min": 0.38436482084690554,
+     "n": 519,
+     "p01": 0.5729245087041422,
+     "p25": 0.7977596996245307,
+     "p75": 0.8678691485102266,
+     "p99": 0.941407280058379
+    },
+    "status": {
+     "COMPLETE": 301721,
+     "INCOMPLETE_HORIZON": 48275,
+     "ORDER_AMBIGUOUS": 4950
+    }
+   },
+   "H8": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 7393,
+      "INCOMPLETE_HORIZON": 4914,
+      "ORDER_AMBIGUOUS": 95
+     },
+     "1-4": {
+      "COMPLETE": 20488,
+      "INCOMPLETE_HORIZON": 10735,
+      "ORDER_AMBIGUOUS": 396
+     },
+     "10-19": {
+      "COMPLETE": 32588,
+      "INCOMPLETE_HORIZON": 7735,
+      "ORDER_AMBIGUOUS": 588
+     },
+     "20-49": {
+      "COMPLETE": 70858,
+      "INCOMPLETE_HORIZON": 7699,
+      "ORDER_AMBIGUOUS": 1153
+     },
+     "5-9": {
+      "COMPLETE": 20020,
+      "INCOMPLETE_HORIZON": 8742,
+      "ORDER_AMBIGUOUS": 309
+     },
+     ">=50": {
+      "COMPLETE": 144005,
+      "INCOMPLETE_HORIZON": 14688,
+      "ORDER_AMBIGUOUS": 2540
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.0816,
+     "determiners.articles": 0.9124,
+     "determiners.demonstratives": 0.0844,
+     "determiners.possessives": 0.7936,
+     "determiners.quantity_expressions": 0.0796,
+     "lexical_phraseology.formulaic_expressions": 0.5552,
+     "lexical_phraseology.numbers_dates_time": 0.4324,
+     "modality_mood.imperative": 0.3636,
+     "negation.negative_polarity_words": 0.0202,
+     "negation.sentential_negation": 0.3122,
+     "noun_phrase.attributive_adjective": 0.3107,
+     "noun_phrase.plural_formation": 0.8201,
+     "prepositions.place_time_direction": 0.4504,
+     "prepositions.verb_governed": 0.0478,
+     "pronouns.object_pronouns": 0.4091,
+     "pronouns.subject_pronouns": 0.9053,
+     "questions.wh_questions": 0.5491,
+     "questions.yes_no_questions": 0.158,
+     "tense_aspect.past_simple": 0.766,
+     "tense_aspect.present_progressive": 0.052,
+     "tense_aspect.present_simple": 0.9374,
+     "verb_forms.person_number_agreement": 0.9353
+    },
+    "complete_coverage": 0.8321040383607647,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.9473324213406292,
+     "mean": 0.8033871739461811,
+     "median": 0.8178438661710037,
+     "min": 0.40365448504983387,
+     "n": 519,
+     "p01": 0.5335800482703138,
+     "p25": 0.7724637005254484,
+     "p75": 0.8505398969003369,
+     "p99": 0.9329092198406121
+    },
+    "status": {
+     "COMPLETE": 295352,
+     "INCOMPLETE_HORIZON": 54513,
+     "ORDER_AMBIGUOUS": 5081
+    }
+   },
+   "H9": {
+    "by_history_band": {
+     "0": {
+      "COMPLETE": 6988,
+      "INCOMPLETE_HORIZON": 5317,
+      "ORDER_AMBIGUOUS": 97
+     },
+     "1-4": {
+      "COMPLETE": 19487,
+      "INCOMPLETE_HORIZON": 11767,
+      "ORDER_AMBIGUOUS": 365
+     },
+     "10-19": {
+      "COMPLETE": 31853,
+      "INCOMPLETE_HORIZON": 8455,
+      "ORDER_AMBIGUOUS": 603
+     },
+     "20-49": {
+      "COMPLETE": 69849,
+      "INCOMPLETE_HORIZON": 8653,
+      "ORDER_AMBIGUOUS": 1208
+     },
+     "5-9": {
+      "COMPLETE": 19257,
+      "INCOMPLETE_HORIZON": 9519,
+      "ORDER_AMBIGUOUS": 295
+     },
+     ">=50": {
+      "COMPLETE": 141937,
+      "INCOMPLETE_HORIZON": 16675,
+      "ORDER_AMBIGUOUS": 2621
+     }
+    },
+    "by_subject_complete_coverage": {
+     "clause_structure.infinitive_gerund_complements": 0.0676,
+     "determiners.articles": 0.9025,
+     "determiners.demonstratives": 0.0626,
+     "determiners.possessives": 0.7657,
+     "determiners.quantity_expressions": 0.0498,
+     "lexical_phraseology.formulaic_expressions": 0.4938,
+     "lexical_phraseology.numbers_dates_time": 0.3921,
+     "modality_mood.imperative": 0.3054,
+     "negation.negative_polarity_words": 0.0139,
+     "negation.sentential_negation": 0.2759,
+     "noun_phrase.attributive_adjective": 0.2437,
+     "noun_phrase.plural_formation": 0.7962,
+     "prepositions.place_time_direction": 0.3942,
+     "prepositions.verb_governed": 0.0365,
+     "pronouns.object_pronouns": 0.3554,
+     "pronouns.subject_pronouns": 0.8938,
+     "questions.wh_questions": 0.4874,
+     "questions.yes_no_questions": 0.1271,
+     "tense_aspect.past_simple": 0.7387,
+     "tense_aspect.present_progressive": 0.0369,
+     "tense_aspect.present_simple": 0.9302,
+     "verb_forms.person_number_agreement": 0.928
+    },
+    "complete_coverage": 0.8152535878697041,
+    "eligible_anchors": 354946,
+    "per_student_complete_coverage": {
+     "max": 0.9398084815321477,
+     "mean": 0.7844041388489561,
+     "median": 0.7975778546712803,
+     "min": 0.3853820598006645,
+     "n": 519,
+     "p01": 0.49879056047197634,
+     "p25": 0.7496958637469586,
+     "p75": 0.8346095950947356,
+     "p99": 0.9244969965327166
+    },
+    "status": {
+     "COMPLETE": 289371,
+     "INCOMPLETE_HORIZON": 60386,
+     "ORDER_AMBIGUOUS": 5189
+    }
+   }
+  }
+ },
+ "layer_fingerprints": {
+  "evaluation_outcome_index": "797323d4d8a5e25df3a9d28b07c6f4439b859446ae6bd417331132009112a209",
+  "factual_input_snapshots": "da2a82d5de19aa2135b1f28aa4b651d58817e3e4edbc382bdf1b2a48c5c5a98c",
+  "h1_target_index": "71486501ae3e2c897f1913d26be66bafc75a85c2594b07e0e1a844b478068025",
+  "integrated_v0": "da707d31bf3895a385922ae2dbb058f9676b891bc9017bcebe20ef784fc3c9f8",
+  "numerical_input_snapshots": "acb7ec485722acfe9abf9118424ed5b4cbd01b3c3c5af6e3ec640594ff9e23ca",
+  "observation_store": "8b260657c871f5e3189bfa7b22bec63d0dd86e2fa03deaf555a2417c1d4659ba",
+  "student_subject_histories": "0552ee5aa145b6ed831e7decdd2eaee0251dea2c607b9b8f5988e11c586097c1",
+  "validation_event_ledger": "23cd3a15f8f712257ed4046f4f1fabbbfe4ff3b38f37c3a2152cd4cd25d3f9b4"
+ },
+ "p30_reserved_support_descriptive": {
+  "note": "descriptive only; the P30 mask is frozen on PROJECT_TRAIN and is not changed by validation support (evaluation axis remains CONDITIONAL_CANDIDATE)",
+  "subjects": {
+   "clause_structure.infinitive_gerund_complements": {
+    "below_30_on": [],
+    "correct": 237,
+    "errors": 192,
+    "exposures": 545,
+    "students": 177,
+    "students_with_error": 105,
+    "students_with_supervision_in_two_or_more_batches": 76,
+    "supervised": 429
+   },
+   "determiners.articles": {
+    "below_30_on": [],
+    "correct": 50922,
+    "errors": 2622,
+    "exposures": 55471,
+    "students": 519,
+    "students_with_error": 482,
+    "students_with_supervision_in_two_or_more_batches": 519,
+    "supervised": 53544
+   },
+   "determiners.demonstratives": {
+    "below_30_on": [],
+    "correct": 638,
+    "errors": 97,
+    "exposures": 909,
+    "students": 353,
+    "students_with_error": 64,
+    "students_with_supervision_in_two_or_more_batches": 151,
+    "supervised": 735
+   },
+   "determiners.possessives": {
+    "below_30_on": [],
+    "correct": 16383,
+    "errors": 1799,
+    "exposures": 18265,
+    "students": 519,
+    "students_with_error": 443,
+    "students_with_supervision_in_two_or_more_batches": 519,
+    "supervised": 18182
+   },
+   "determiners.quantity_expressions": {
+    "below_30_on": [],
+    "correct": 1734,
+    "errors": 252,
+    "exposures": 2104,
+    "students": 498,
+    "students_with_error": 157,
+    "students_with_supervision_in_two_or_more_batches": 385,
+    "supervised": 1986
+   },
+   "lexical_phraseology.formulaic_expressions": {
+    "below_30_on": [],
+    "correct": 6777,
+    "errors": 1065,
+    "exposures": 8576,
+    "students": 516,
+    "students_with_error": 425,
+    "students_with_supervision_in_two_or_more_batches": 505,
+    "supervised": 7842
+   },
+   "lexical_phraseology.numbers_dates_time": {
+    "below_30_on": [],
+    "correct": 4037,
+    "errors": 459,
+    "exposures": 4539,
+    "students": 514,
+    "students_with_error": 205,
+    "students_with_supervision_in_two_or_more_batches": 476,
+    "supervised": 4496
+   },
+   "modality_mood.imperative": {
+    "below_30_on": [],
+    "correct": 3976,
+    "errors": 490,
+    "exposures": 4474,
+    "students": 516,
+    "students_with_error": 267,
+    "students_with_supervision_in_two_or_more_batches": 498,
+    "supervised": 4466
+   },
+   "negation.negative_polarity_words": {
+    "below_30_on": [],
+    "correct": 730,
+    "errors": 63,
+    "exposures": 794,
+    "students": 256,
+    "students_with_error": 48,
+    "students_with_supervision_in_two_or_more_batches": 146,
+    "supervised": 793
+   },
+   "negation.sentential_negation": {
+    "below_30_on": [],
+    "correct": 2111,
+    "errors": 368,
+    "exposures": 2553,
+    "students": 444,
+    "students_with_error": 163,
+    "students_with_supervision_in_two_or_more_batches": 307,
+    "supervised": 2479
+   },
+   "noun_phrase.attributive_adjective": {
+    "below_30_on": [],
+    "correct": 4445,
+    "errors": 463,
+    "exposures": 5027,
+    "students": 519,
+    "students_with_error": 259,
+    "students_with_supervision_in_two_or_more_batches": 517,
+    "supervised": 4908
+   },
+   "noun_phrase.plural_formation": {
+    "below_30_on": [],
+    "correct": 18579,
+    "errors": 2642,
+    "exposures": 21998,
+    "students": 519,
+    "students_with_error": 484,
+    "students_with_supervision_in_two_or_more_batches": 519,
+    "supervised": 21221
+   },
+   "prepositions.place_time_direction": {
+    "below_30_on": [],
+    "correct": 5255,
+    "errors": 897,
+    "exposures": 6300,
+    "students": 519,
+    "students_with_error": 348,
+    "students_with_supervision_in_two_or_more_batches": 516,
+    "supervised": 6152
+   },
+   "prepositions.verb_governed": {
+    "below_30_on": [],
+    "correct": 712,
+    "errors": 83,
+    "exposures": 943,
+    "students": 361,
+    "students_with_error": 59,
+    "students_with_supervision_in_two_or_more_batches": 145,
+    "supervised": 795
+   },
+   "pronouns.object_pronouns": {
+    "below_30_on": [],
+    "correct": 4807,
+    "errors": 717,
+    "exposures": 6612,
+    "students": 519,
+    "students_with_error": 270,
+    "students_with_supervision_in_two_or_more_batches": 515,
+    "supervised": 5524
+   },
+   "pronouns.subject_pronouns": {
+    "below_30_on": [],
+    "correct": 46175,
+    "errors": 1586,
+    "exposures": 47939,
+    "students": 519,
+    "students_with_error": 423,
+    "students_with_supervision_in_two_or_more_batches": 519,
+    "supervised": 47761
+   },
+   "questions.wh_questions": {
+    "below_30_on": [],
+    "correct": 7314,
+    "errors": 686,
+    "exposures": 8032,
+    "students": 519,
+    "students_with_error": 335,
+    "students_with_supervision_in_two_or_more_batches": 518,
+    "supervised": 8000
+   },
+   "questions.yes_no_questions": {
+    "below_30_on": [],
+    "correct": 1525,
+    "errors": 962,
+    "exposures": 2753,
+    "students": 511,
+    "students_with_error": 390,
+    "students_with_supervision_in_two_or_more_batches": 452,
+    "supervised": 2487
+   },
+   "tense_aspect.past_simple": {
+    "below_30_on": [],
+    "correct": 1688,
+    "errors": 333,
+    "exposures": 2028,
+    "students": 80,
+    "students_with_error": 65,
+    "students_with_supervision_in_two_or_more_batches": 66,
+    "supervised": 2021
+   },
+   "tense_aspect.present_progressive": {
+    "below_30_on": [],
+    "correct": 1271,
+    "errors": 248,
+    "exposures": 1962,
+    "students": 508,
+    "students_with_error": 191,
+    "students_with_supervision_in_two_or_more_batches": 333,
+    "supervised": 1519
+   },
+   "tense_aspect.present_simple": {
+    "below_30_on": [],
+    "correct": 73347,
+    "errors": 8365,
+    "exposures": 82547,
+    "students": 519,
+    "students_with_error": 517,
+    "students_with_supervision_in_two_or_more_batches": 519,
+    "supervised": 81712
+   },
+   "verb_forms.person_number_agreement": {
+    "below_30_on": [],
+    "correct": 72006,
+    "errors": 5888,
+    "exposures": 87887,
+    "students": 519,
+    "students_with_error": 515,
+    "students_with_supervision_in_two_or_more_batches": 519,
+    "supervised": 77894
+   }
+  }
+ },
+ "pipeline_counts": {
+  "batches": 56732,
+  "conservative:h10:COMPLETE": 161567,
+  "conservative:h10:INCOMPLETE_HORIZON": 68310,
+  "conservative:h10:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h10:ORDER_AMBIGUOUS": 125069,
+  "conservative:h1:COMPLETE": 354946,
+  "conservative:h1:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h2:COMPLETE": 178352,
+  "conservative:h2:INCOMPLETE_HORIZON": 13103,
+  "conservative:h2:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h2:ORDER_AMBIGUOUS": 163491,
+  "conservative:h3:COMPLETE": 193623,
+  "conservative:h3:INCOMPLETE_HORIZON": 21711,
+  "conservative:h3:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h3:ORDER_AMBIGUOUS": 139612,
+  "conservative:h4:COMPLETE": 188602,
+  "conservative:h4:INCOMPLETE_HORIZON": 29867,
+  "conservative:h4:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h4:ORDER_AMBIGUOUS": 136477,
+  "conservative:h5:COMPLETE": 188645,
+  "conservative:h5:INCOMPLETE_HORIZON": 37489,
+  "conservative:h5:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h5:ORDER_AMBIGUOUS": 128812,
+  "conservative:h6:COMPLETE": 182506,
+  "conservative:h6:INCOMPLETE_HORIZON": 44465,
+  "conservative:h6:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h6:ORDER_AMBIGUOUS": 127975,
+  "conservative:h7:COMPLETE": 172169,
+  "conservative:h7:INCOMPLETE_HORIZON": 50957,
+  "conservative:h7:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h7:ORDER_AMBIGUOUS": 131820,
+  "conservative:h8:COMPLETE": 169641,
+  "conservative:h8:INCOMPLETE_HORIZON": 57158,
+  "conservative:h8:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h8:ORDER_AMBIGUOUS": 128147,
+  "conservative:h9:COMPLETE": 166519,
+  "conservative:h9:INCOMPLETE_HORIZON": 62919,
+  "conservative:h9:NOT_ELIGIBLE_ANCHOR": 17312,
+  "conservative:h9:ORDER_AMBIGUOUS": 125508,
+  "conservative:window_members": 3867367,
+  "duration:MISSING_ORIGINAL": 3126,
+  "duration:VALID": 144678,
+  "events": 147804,
+  "events_unplaced": 0,
+  "h10:COMPLETE": 283752,
+  "h10:INCOMPLETE_HORIZON": 65909,
+  "h10:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h10:ORDER_AMBIGUOUS": 5285,
+  "h1:COMPLETE": 354946,
+  "h1:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h2:COMPLETE": 343268,
+  "h2:INCOMPLETE_HORIZON": 9902,
+  "h2:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h2:ORDER_AMBIGUOUS": 1776,
+  "h3:COMPLETE": 332965,
+  "h3:INCOMPLETE_HORIZON": 18930,
+  "h3:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h3:ORDER_AMBIGUOUS": 3051,
+  "h4:COMPLETE": 323898,
+  "h4:INCOMPLETE_HORIZON": 27174,
+  "h4:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h4:ORDER_AMBIGUOUS": 3874,
+  "h5:COMPLETE": 315802,
+  "h5:INCOMPLETE_HORIZON": 34716,
+  "h5:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h5:ORDER_AMBIGUOUS": 4428,
+  "h6:COMPLETE": 308466,
+  "h6:INCOMPLETE_HORIZON": 41713,
+  "h6:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h6:ORDER_AMBIGUOUS": 4767,
+  "h7:COMPLETE": 301721,
+  "h7:INCOMPLETE_HORIZON": 48275,
+  "h7:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h7:ORDER_AMBIGUOUS": 4950,
+  "h8:COMPLETE": 295352,
+  "h8:INCOMPLETE_HORIZON": 54513,
+  "h8:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h8:ORDER_AMBIGUOUS": 5081,
+  "h9:COMPLETE": 289371,
+  "h9:INCOMPLETE_HORIZON": 60386,
+  "h9:NOT_ELIGIBLE_ANCHOR": 17312,
+  "h9:ORDER_AMBIGUOUS": 5189,
+  "input_snapshots": 372258,
+  "observations": 448923,
+  "observations_p30": 372258,
+  "origin_events:CACHE_G66_SEMANTIC": 32341,
+  "origin_events:DETERMINISTIC_CORRECT": 99518,
+  "origin_events:V0_SEMANTIC_ATTRIBUTION": 2971,
+  "p30_exposure_only:AMBIGUOUS": 2488,
+  "p30_exposure_only:UNOBSERVED": 14824,
+  "p30_exposures": 372258,
+  "p30_origin:CACHE_G66_SEMANTIC": 82121,
+  "p30_origin:DETERMINISTIC_CORRECT": 264071,
+  "p30_origin:V0_SEMANTIC_ATTRIBUTION": 8754,
+  "p30_supervised": 354946,
+  "p30_y0": 324669,
+  "p30_y1": 30277,
+  "pattern:ERROR_SEMANTIC:HIT": 32341,
+  "pattern:ERROR_SEMANTIC:MISS": 2971,
+  "pattern:FULLY_CORRECT_DETERMINISTIC:HIT": 99028,
+  "pattern:FULLY_CORRECT_DETERMINISTIC:MISS": 490,
+  "pattern:NO_CANDIDATES:HIT": 9404,
+  "pattern:NO_CANDIDATES:MISS": 14,
+  "pending_semantic_events": 0,
+  "pending_semantic_patterns": 0,
+  "pending_source_events": 0,
+  "pending_source_prompts": 0,
+  "primary_outside_p30": 3100,
+  "route:A1_SOURCE_QUARANTINED": 4,
+  "route:ERROR_SEMANTIC": 35312,
+  "route:FULLY_CORRECT_DETERMINISTIC": 99518,
+  "route:INHERITED_STRUCTURAL_QUARANTINE": 3552,
+  "route:NO_CANDIDATES": 9418,
+  "session_audit:consecutive_pairs_tied": 89934,
+  "session_audit:events_in_trusted_sessions": 147804,
+  "session_audit:sessions": 57870,
+  "session_audit:sessions:VERIFIED": 57870,
+  "session_audit:sessions_with_index_gaps": 10370,
+  "students": 519,
+  "students_with_snapshots": 519,
+  "target:H1_ELIGIBLE": 354946,
+  "target:NO_PRIMARY_OUTCOME": 17312,
+  "window_members": 3475766
+ },
+ "population": {
+  "attempts": 147804,
+  "attempts_per_student": {
+   "max": 1092.0,
+   "mean": 284.78612716763007,
+   "median": 248.0,
+   "min": 49.0,
+   "n": 519,
+   "p01": 71.36,
+   "p25": 193.5,
+   "p75": 329.5,
+   "p99": 858.04
+  },
+  "causal_batches": 56732,
+  "duration_status": {
+   "MISSING_ORIGINAL": 3126,
+   "VALID": 144678
+  },
+  "histories_exposure_only": 154,
+  "histories_with_supervised_rows": 9770,
+  "observations_event_subject": 448923,
+  "observations_outside_p30": 76665,
+  "p30_confirmed_exposures": 372258,
+  "p30_correct_y0": 324669,
+  "p30_error_y1": 30277,
+  "p30_exposure_only": {
+   "AMBIGUOUS": 2488,
+   "UNOBSERVED": 14824
+  },
+  "p30_subjects": 22,
+  "p30_supervised_outcomes": 354946,
+  "primary_outside_p30": 3100,
+  "provider_partition": {
+   "dev": 15880,
+   "test": 15999,
+   "train": 115925
+  },
+  "routes": {
+   "A1_SOURCE_QUARANTINED": 4,
+   "ERROR_SEMANTIC": 35312,
+   "FULLY_CORRECT_DETERMINISTIC": 99518,
+   "INHERITED_STRUCTURAL_QUARANTINE": 3552,
+   "NO_CANDIDATES": 9418
+  },
+  "student_subject_histories": 9924,
+  "students": 519,
+  "subjects_observed": 37,
+  "temporal_status": {
+   "PLACED": 147804
+  }
+ },
+ "revision": "v1",
+ "schema": "v0-validation-report-v1",
+ "session_order_audit": {
+  "attempts": 147804,
+  "consecutive_index_pairs": 89934,
+  "consecutive_pairs_days_increasing": 0,
+  "consecutive_pairs_same_days": 89934,
+  "distinct_days_values_per_session": {
+   "1": 57870
+  },
+  "index_order_equals_provider_file_order": "all consecutive pairs (failures would make the session untrusted; 0 untrusted)",
+  "interpretation": "days is constant inside every provider session of this release, so the clock cannot corroborate within-session order (non-informative check). Precedence rests on the provider definition (sharedtask.duolingo.com/2018: the first 8 id characters represent the session, the next 2 denote the index of this exercise within the session) and on the 100% agreement of that index with the provider file serialization.",
+  "sessions": 57870,
+  "sessions_per_exact_time_batch": {
+   "1": 56269,
+   "2": 192,
+   "3": 103,
+   "4": 64,
+   "5": 51,
+   "6": 13,
+   "7": 16,
+   "8": 15,
+   "9": 6,
+   "10": 1,
+   "11": 1,
+   "12": 1
+  },
+  "trusted_sessions": 57870
+ },
+ "status": "COMPLETE"
+}

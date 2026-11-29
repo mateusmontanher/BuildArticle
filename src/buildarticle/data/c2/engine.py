@@ -94,7 +94,8 @@ class Snapshot:
     subject_id: str
     days: Decimal
     batch_index: int
-    y: int
+    y: int | None
+    """Primary outcome; ``None`` only for exposure-only snapshots (``emit_all=True``, V0)."""
     n_exposures: int
     last_exposure_days: Decimal | None
     delta_days: float | None
@@ -126,7 +127,6 @@ class Snapshot:
 
 
 def _snapshot(state: SubjectState, exposure: Exposure, days: Decimal, batch: int) -> Snapshot:
-    assert exposure.y is not None
     delta: float | None = None
     if state.last_exposure_days is not None:
         diff = days - state.last_exposure_days
@@ -167,11 +167,18 @@ class StudentReplay:
 def replay_student(
     exposures: Iterable[Exposure],
     batch_index: Mapping[Decimal, int] | None = None,
+    *,
+    emit_all: bool = False,
 ) -> StudentReplay:
     """Replay one student's confirmed exposures through the atomic batch protocol.
 
     ``batch_index`` maps each exact ``days`` coordinate to the student's causal batch number
     (computed on the full attempt ledger); by default batches are ranked among ``exposures``.
+
+    By default (C2 training) a snapshot is emitted only for supervised exposures. With
+    ``emit_all=True`` (V0 validation) every placed exposure receives its frozen pre-batch
+    snapshot, so the set of prediction inputs never depends on outcome availability; the
+    state updates are identical in both modes.
     """
     seen: set[tuple[str, str]] = set()
     batches: dict[Decimal, list[Exposure]] = defaultdict(list)
@@ -201,7 +208,7 @@ def replay_student(
         batch = ranks[days]
         # (1)-(2) every snapshot of the batch reads the frozen pre-batch state only.
         for item in members:
-            if item.y is not None:
+            if emit_all or item.y is not None:
                 snapshots.append(_snapshot(states.get(item.subject_id, empty), item, days, batch))
         # (3) atomic post-batch update.
         outcomes: dict[str, list[int]] = defaultdict(list)

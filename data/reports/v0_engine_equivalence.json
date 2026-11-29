@@ -1,0 +1,28 @@
+{
+ "check": "v0-c2-engine-equivalence",
+ "compared": [
+  "y",
+  "alpha (global prior)",
+  "e_star",
+  "v_raw",
+  "t_raw",
+  "n_outcomes",
+  "n_errors",
+  "n_exposures",
+  "delta_days",
+  "n_outcome_groups",
+  "n_valid_transitions",
+  "n_alternations",
+  "n_tie_excluded_boundaries",
+  "n_internal_tied_outcomes",
+  "n_response_times",
+  "n_imputed_response_times"
+ ],
+ "exposure_only_snapshots_emit_all": 62932,
+ "feature_rows_compared": 1291189,
+ "original_engine": "git show ed5a718:src/buildarticle/data/c2/engine.py",
+ "result": "current engine (default and emit_all filtered) == ed5a718 engine == stored C2 feature_rows for every PROJECT_TRAIN row",
+ "status": "PASS",
+ "stored_feature_rows": 1291189,
+ "students": 1815
+}

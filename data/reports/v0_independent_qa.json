@@ -1,0 +1,165 @@
+{
+ "checks": [
+  {
+   "check": "population_519_validation_students",
+   "split_of_ledger_students": {
+    "validation": 519
+   },
+   "status": "PASS",
+   "students": 519
+  },
+  {
+   "check": "ledger_equals_g1_validation_index",
+   "index_events": 147804,
+   "ledger_events": 147804,
+   "status": "PASS"
+  },
+  {
+   "check": "inputs_students_only_validation",
+   "status": "PASS",
+   "students": 519,
+   "test_students": 0,
+   "train_students": 0
+  },
+  {
+   "check": "evaluation_students_only_validation",
+   "status": "PASS",
+   "students": 519,
+   "test_students": 0,
+   "train_students": 0
+  },
+  {
+   "check": "features_recomputed_for_every_snapshot",
+   "cold_start": 13412,
+   "extra": 0,
+   "first_exposure": 12815,
+   "max_abs_float_diff": 1.1102230246251565e-16,
+   "mismatches": 0,
+   "missing": 0,
+   "snapshots_ok": 372258,
+   "status": "PASS",
+   "t_unavailable": 14863,
+   "v_unavailable": 16260
+  },
+  {
+   "bad": 0,
+   "check": "m_h_grid_reconstruction_sample",
+   "configs": 9,
+   "sample": 5000,
+   "status": "PASS"
+  },
+  {
+   "bad": 0,
+   "check": "h1_targets_one_to_one",
+   "snapshots": 372258,
+   "status": "PASS",
+   "statuses": {
+    "H1_ELIGIBLE": 354946,
+    "NO_PRIMARY_OUTCOME": 17312
+   },
+   "targets": 372258
+  },
+  {
+   "check": "session_index_audit_recomputed",
+   "sessions": 57870,
+   "status": "PASS",
+   "trusted": 57870
+  },
+  {
+   "anchors": 372258,
+   "check": "horizon_status_recomputed_both_rules_h1_to_h10",
+   "coverage_h3_h5_h10": {
+    "ANCHOR_INCLUSIVE_SUBSEQUENT_BATCHES_V1": {
+     "h10:COMPLETE": 161567,
+     "h10:INCOMPLETE_HORIZON": 68310,
+     "h10:NOT_ELIGIBLE_ANCHOR": 17312,
+     "h10:ORDER_AMBIGUOUS": 125069,
+     "h3:COMPLETE": 193623,
+     "h3:INCOMPLETE_HORIZON": 21711,
+     "h3:NOT_ELIGIBLE_ANCHOR": 17312,
+     "h3:ORDER_AMBIGUOUS": 139612,
+     "h5:COMPLETE": 188645,
+     "h5:INCOMPLETE_HORIZON": 37489,
+     "h5:NOT_ELIGIBLE_ANCHOR": 17312,
+     "h5:ORDER_AMBIGUOUS": 128812
+    },
+    "SESSION_INDEX_PARTIAL_ORDER_V1": {
+     "h10:COMPLETE": 283752,
+     "h10:INCOMPLETE_HORIZON": 65909,
+     "h10:NOT_ELIGIBLE_ANCHOR": 17312,
+     "h10:ORDER_AMBIGUOUS": 5285,
+     "h3:COMPLETE": 332965,
+     "h3:INCOMPLETE_HORIZON": 18930,
+     "h3:NOT_ELIGIBLE_ANCHOR": 17312,
+     "h3:ORDER_AMBIGUOUS": 3051,
+     "h5:COMPLETE": 315802,
+     "h5:INCOMPLETE_HORIZON": 34716,
+     "h5:NOT_ELIGIBLE_ANCHOR": 17312,
+     "h5:ORDER_AMBIGUOUS": 4428
+    }
+   },
+   "mismatches": {
+    "ANCHOR_INCLUSIVE_SUBSEQUENT_BATCHES_V1": 0,
+    "SESSION_INDEX_PARTIAL_ORDER_V1": 0
+   },
+   "status": "PASS"
+  },
+  {
+   "check": "window_members_integrity_no_artificial_precedence",
+   "cross_pair": 0,
+   "duplicates": 0,
+   "members": 7343133,
+   "position_errors": 0,
+   "status": "PASS"
+  },
+  {
+   "check": "input_store_has_no_evaluation_columns",
+   "forbidden_present": [],
+   "status": "PASS",
+   "tables": [
+    "input_snapshots",
+    "metadata",
+    "numeric_snapshots",
+    "parameters"
+   ]
+  },
+  {
+   "check": "numeric_projection_c1_order",
+   "columns": [
+    "alpha",
+    "e_star",
+    "v",
+    "t"
+   ],
+   "status": "PASS"
+  },
+  {
+   "check": "frozen_train_parameters_applied",
+   "pi_train": 0.08538176827714611,
+   "status": "PASS",
+   "t_fill": 13.706002400960383,
+   "v_fill": 0.14190901230831393
+  },
+  {
+   "check": "training_artifacts_physical_sha256",
+   "files": 6,
+   "status": "PASS"
+  },
+  {
+   "check": "c2_training_store_logical_unchanged",
+   "logical": "7c0aedef67999a7b46184060111139d61dc5447e285b213b18ea1e410add7d97",
+   "status": "PASS"
+  },
+  {
+   "check": "g67_training_store_logical_unchanged",
+   "logical": "114c2f98b2b43ae6a82b24028e740ccfb4c780fabbfa73e9cbdf6c781bea8cdc",
+   "status": "PASS"
+  }
+ ],
+ "independence": "no import of the C2 engine, C2 feature formulas or V0 builders; the m/h grid check exercises the V0 prediction interface against own formulas",
+ "passed": 16,
+ "revision": "v1",
+ "schema": "v0-independent-qa-v1",
+ "status": "PASS",
+ "total": 16
+}

@@ -33,6 +33,7 @@ during M0, not research findings. See `docs/assumptions.md`.
 | [ADR-0022](ADR-0022-c064-student-disjoint-longitudinal-benchmark.md) | C0.6.4 student-disjoint longitudinal benchmark; provider partitions as provenance metadata (amends G1 section 9.3, clarifies ADR-0014) | Accepted (G5.2-R, researcher Gate 1, 2026-11-26) |
 | [ADR-0023](ADR-0023-c1-p-feature-vector-without-r.md) | C1 closure: P feature vector `[alpha, E*, V, T]`; R removed from the active architecture (amends ADR-0006 feature list) | Accepted (C1 closure, 2026-11-29) |
 | [ADR-0024](ADR-0024-c2-residual-feature-decisions.md) | C2 residual feature decisions: cold-start rows included, LOSO prior for training rows, train median T / mean V fills, exposure predicate | Accepted (C2, 2026-11-29) |
+| [ADR-0025](ADR-0025-v0-validation-snapshots-and-horizon-order.md) | V0 validation preparation: local processing, conditional external attribution of cache misses, session-index partial order for H > 1 windows | Accepted (V0, 2026-11-29) |
 
 Statuses in use: Proposed, Accepted (M0), Superseded. Keep the Decision and Consequences sections
 aligned with `docs/schemas.md` and `configs/default.toml`.

@@ -1,0 +1,42 @@
+{
+ "api_spend_usd": 0.0,
+ "batches_ingested": 114,
+ "batches_prepared": 114,
+ "canary": {
+  "a_labelled": 34,
+  "abstain_agree": 32,
+  "abstain_agreement": 0.9696969696969697,
+  "b_labelled": 34,
+  "both_labelled": 33,
+  "error_set_match": 10,
+  "patterns": 12,
+  "projection_identical": 44,
+  "rows": 47,
+  "state_match": 44
+ },
+ "observed_models": {
+  "claude-haiku-5-5": 114
+ },
+ "pending": 0,
+ "protocol_fingerprint": "b5eae54cefeff451431a5e4584cb21639c5cb52310f486c50bb3ddec4480da53",
+ "quarantined": 0,
+ "recorded_at_utc": "2026-11-29T22:55:10Z",
+ "schema": "v0-attribution-progress-v1",
+ "selection_patterns": 2773,
+ "totals": {
+  "accounted_nano_usd": 0,
+  "in_flight": 0,
+  "input_tokens": 0,
+  "invalid_outputs": 29,
+  "metered_nano_usd": 0,
+  "output_tokens": 0,
+  "quarantined": 0,
+  "requests": 2802,
+  "retries": 29,
+  "scope_keys": 2773,
+  "successes": 2773,
+  "technical_failures": 0,
+  "uncertain_billing": 0
+ },
+ "validated": 2773
+}

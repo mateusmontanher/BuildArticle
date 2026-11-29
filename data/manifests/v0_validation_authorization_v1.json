@@ -1,0 +1,35 @@
+{
+  "data_use": {
+    "access_regime": "RESTRICTED_LOCAL_EXPERIMENTAL",
+    "haiku_outputs_downstream_training": "UNRESOLVED (BLK-1, C2 report)",
+    "slam": "Duolingo SLAM 2018, CC BY-NC 4.0, academic non-commercial use with attribution"
+  },
+  "decision_register": {
+    "fingerprint": "be1d50b76c306020baeccb1580c6b78cfe1d8f763578189bb944cc8b8b7ab7f4",
+    "path": "data/manifests/v0_decision_register_v1.json"
+  },
+  "fingerprint": "28c2eac6912627fa727cbbc8cde7f38bddd6146ea469dfcab5def99f358ac267",
+  "population": "PROJECT_VALIDATION",
+  "recorded_on": "2026-11-29",
+  "schema": "v0-validation-authorization-v1",
+  "scope": {
+    "external_inference": "AUTHORIZED_CONDITIONAL",
+    "local_validation_outcome_decoding": "AUTHORIZED",
+    "local_validation_processing": "AUTHORIZED",
+    "model_training": "NOT_AUTHORIZED_SEPARATE_GATE",
+    "predictive_metrics": "NOT_AUTHORIZED_IN_V0",
+    "project_test_access": "FORBIDDEN",
+    "promotion_to_training_caches": "FORBIDDEN",
+    "training_use_of_validation": "NOT_AUTHORIZED",
+    "transmission_of_validation_records": "AUTHORIZED_CONDITIONAL: minimized A1 prompt text and G6.6 attribution payloads only, no student/event identifiers (decision D1)"
+  },
+  "source": "Researcher V0 mission directive issued to the execution session on 2026-11-29: 'Execute the complete V0 milestone ... The objective is to prepare the reserved validation population before training the global logistic regression P' and 'Apply the already established data preparation pipeline to PROJECT_VALIDATION'. The same directive states that external classification/attribution calls require a separate authorization with inventory, call estimate, cost ceiling and data scope.",
+  "split": {
+    "file": "data/manifests/split-v1.csv",
+    "policy": "B",
+    "seed": 20261119,
+    "sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db"
+  },
+  "storage": "data/processed/m2_validation/restricted/ (git-ignored, local only)",
+  "students": 519
+}

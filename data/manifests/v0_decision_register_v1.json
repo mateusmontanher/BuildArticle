@@ -1,0 +1,58 @@
+{
+  "decisions": {
+    "D0_local_processing": {
+      "date": "2026-11-29",
+      "scope": "local processing of PROJECT_VALIDATION records and outcomes under Policy B; PROJECT_TEST forbidden; no training; no predictive metrics",
+      "source": "Researcher V0 mission directive (execution session 2026-11-29)",
+      "status": "AUTHORIZED"
+    },
+    "D1_external_attribution": {
+      "approved_scope": {
+        "a1_source_only_prompts": 233,
+        "api_spend_ceiling_usd": 0.0,
+        "batch_size": 25,
+        "channel": "Claude Code subscription subagents (native Agent tool, model haiku; G6.6 worker g6-batch-classifier)",
+        "g66_error_patterns": 2634,
+        "plus": "G6.6 patterns that only appear after the 233 A1 annotations (dependent attempts), under the same protocol",
+        "protocols": "frozen A1 scale protocol and frozen G6.6 tranche protocol"
+      },
+      "blk1": "UNRESOLVED - downstream use of Haiku-generated labels for training P is not decided by this authorization",
+      "date": "2026-11-29",
+      "permission_verification": {
+        "channel_terms": "same official subscription route and conditions recorded for G6.6 (unmodified Claude Code, own subscription, no token extraction, usage limits respected; provider data-use setting as recorded in C0.6.4 Scale)",
+        "reserved_prompts": "the 233 A1 prompts are held-out-only (validation) prompts previously DEFERRED as phase B; this decision explicitly authorizes them for V0",
+        "slam_license": "CC BY-NC 4.0, G3.1-FC preflight VERIFIED + PROCESSING_PERMITTED (non-commercial academic annotation; attribution preserved)"
+      },
+      "requirements": [
+        "complete the A1 annotations before dependent G6.6 attribution",
+        "preserve frozen model identity, prompts, taxonomy, attribution rules, ABSTAIN policy, validation checks and retry limits",
+        "no student identifiers, event identifiers or unnecessary personal information transmitted",
+        "outputs only in the V0 restricted namespace (data/processed/m2_validation/restricted/attribution)",
+        "never promote validation annotations or attributions into training caches or datasets",
+        "do not modify frozen C2 artifacts",
+        "preserve unavailable and ambiguous outcomes where the protocol abstains",
+        "checkpointing, idempotency, provenance and resumability",
+        "on subscription limits: checkpoint and stop; no paid API, no other model",
+        "no PROJECT_TEST access; no training of P"
+      ],
+      "source": "Researcher answer to the consolidated V0 decision matrix (execution session 2026-11-29): 'V0 External Attribution - CONDITIONAL AUTHORIZATION APPROVED'",
+      "status": "AUTHORIZED_CONDITIONAL"
+    },
+    "D2_horizon_rule": {
+      "date": "2026-11-29",
+      "preconditions": [
+        "verify provider exercise-index semantics and audit index consistency against source chronology before freezing; fall back to the conservative rule for affected cases if precedence cannot be substantiated",
+        "freeze only after independent QA confirms no artificial precedence and no leakage"
+      ],
+      "primary_rule": "SESSION_INDEX_PARTIAL_ORDER_V1: exact days is the primary coordinate; inside one exact-time batch AND one provider session the provider exercise index orders outcomes only where its sequential semantics are verified; never event ids or serialization order; unresolved ties across sessions or with missing/duplicated/contradictory indices stay unordered; multilabel atomicity preserved; anchor first; same-batch successors only when precedence relative to the anchor is established; ORDER_AMBIGUOUS when membership is not unique; INCOMPLETE_HORIZON and ATTRIBUTION_PENDING distinct; no fabricated outcomes; no shortened horizons",
+      "reporting": "comparative coverage under both policies for H = 3, 5, 10 and every admissible adaptive horizon (5..10), by student, subject, historical outcome count and censoring reason",
+      "scope_restriction": "green-window materialization for H > 1 only; C1/C2 feature reconstruction, historical counters, pre-batch atomicity, frozen training artifacts and H = 1 targets/eligibility unchanged",
+      "sensitivity_control": "ANCHOR_INCLUSIVE_SUBSEQUENT_BATCHES_V1 (conservative)",
+      "source": "Researcher answer to the consolidated V0 decision matrix: 'V0 Horizon Rule - Approve conditional provider-index refinement for H > 1'",
+      "status": "APPROVED_CONDITIONAL_ON_AUDIT_AND_QA"
+    }
+  },
+  "fingerprint": "be1d50b76c306020baeccb1580c6b78cfe1d8f763578189bb944cc8b8b7ab7f4",
+  "milestone": "V0 - Validation Population Preparation & Prequential Snapshot Construction",
+  "schema": "v0-decision-register-v1"
+}
