@@ -1,0 +1,69 @@
+{
+  "axes": {
+    "BANK_AVAILABLE": {
+      "conditional": 0,
+      "included": 33
+    },
+    "DEMO_ELIGIBLE": {
+      "conditional": 21,
+      "included": 0
+    },
+    "EVALUATION_CANDIDATE": {
+      "conditional": 22,
+      "included": 22
+    },
+    "TRAIN_EXPLORATORY": {
+      "conditional": 0,
+      "included": 4
+    },
+    "TRAIN_PRIMARY": {
+      "conditional": 0,
+      "included": 22
+    }
+  },
+  "duplicate_subject_event_pairs": 0,
+  "g6_database_access": "Physical byte digest only; SQL evidence from independent source QA",
+  "g6_database_logical_sha256": "114c2f98b2b43ae6a82b24028e740ccfb4c780fabbfa73e9cbdf6c781bea8cdc",
+  "g6_database_physical_sha256": "ed4b562ebd75868ba2079da9239b8885cd78ae1b759afeb3a08e59f9770a45df",
+  "inventory": {
+    "correct": 1191423,
+    "error": 111405,
+    "events": 535638,
+    "missing": 332493,
+    "np5": 267471,
+    "patterns": 29513,
+    "primary": 1302828,
+    "raw": 1635321,
+    "students": 1815
+  },
+  "minimum_25_a2_keys": "PENDING_EXPLICIT_APPROVAL",
+  "missing_primary_by_exclusive_reason": {
+    "AMBIGUOUS": 9453,
+    "NP5_NOT_PRESERVED": 267471,
+    "UNOBSERVED": 55569
+  },
+  "np5_primary_observations": 0,
+  "p30": {
+    "correct": 1180945,
+    "error": 110244,
+    "outside_mask": 11639,
+    "retained": 1291189
+  },
+  "policy_fingerprint": "ab383e9385aae27a19e27840598b3b355329324d3ed6cd2624185c94c53c6457",
+  "quarantined_events_preserved": 12904,
+  "reserved_outcomes_accessed": false,
+  "result": "PASS",
+  "schema": "c064-g7-final-independent-qa-v1",
+  "scope": "Post-generation comparison of aggregate evidence and final artifacts",
+  "split_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+  "subjects_reconciled": 38,
+  "verified_final_artifact_sha256": {
+    "data/manifests/c064_g7_eligibility_policy_v1.json": "f15ebe779dc01fa360ca6a8511a46d5cb3201a7e61e62d596d6d724508d7432e",
+    "data/manifests/c064_g7_mask_bank_available_v1.json": "1bfbcc1a628d105d6e53cc34f356531d635bc8ef41f402ec5b8c98fac043adba",
+    "data/manifests/c064_g7_mask_demo_eligible_v1.json": "00d668f7e766edba39b3deb544fef59340d4cfa24e9a98224e9688c823ba29ae",
+    "data/manifests/c064_g7_mask_evaluation_candidate_v1.json": "de4ca0e1426407c1097dc880294eed70279a502719c7faf8ce010b60899ec92a",
+    "data/manifests/c064_g7_mask_train_exploratory_v1.json": "29c4d9ccd78ba891764a44c00877e184b176a3ff1629f669f83e567c96c64aa5",
+    "data/manifests/c064_g7_mask_train_primary_v1.json": "6f1bbec588312bddf9f874a127439c90911db2b1d36eb3c2abab909f5e0c66cb",
+    "data/reports/c064_g7_subject_eligibility_matrix_final_v1.csv": "6ae9d311871948eb272b8f5cd08b2b63b95a6bf0af891df4d989d9096ff84533"
+  }
+}

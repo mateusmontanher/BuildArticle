@@ -1,0 +1,3157 @@
+{
+  "crosswalk_sha256": "25196069077368ab5dbc79f04e7f13b2d0df6a349e48754a654f7ca36972c3ff",
+  "g52r_policy": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+  "g68_manifest": "a1f55d18644470a87f8c5c89c5ad1a2dcdc79af0b7b4742de53a144985363011",
+  "schema": "c064-g7-canonical-baseline-v1",
+  "subjects": {
+    "clause_structure.connectors": {
+      "cross_language_limitation": "connectors mostly preserved; boundary with complementizers",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Coordinated finite predicates with their own verb count (She opened the letter and left); coordinated infinitives, participles, gerunds, adjectives or nouns do not. Boundary with complementizers and relatives; if/si also trigger conditional_hypothetical.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Inventories differ, but the concept of linking two clauses is shared; complementizer cases need an explicit exclusion."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 1154,
+        "correct_patterns": 244,
+        "error_events": 166,
+        "error_patterns": 85,
+        "students_error": 121,
+        "students_with_primary_on_two_or_more_days": 263
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 1154,
+      "primary_error_events": 166,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 1358,
+      "staple_validated_prompt_keys": 164,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Boundary with complementizers and relatives; if/si also trigger conditional_hypothetical."
+      }
+    },
+    "clause_structure.existential_constructions": {
+      "cross_language_limitation": "hay <-> there is/are",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Dedicated, directly observable construction in both languages (hay / there is)."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 105,
+        "correct_patterns": 57,
+        "error_events": 40,
+        "error_patterns": 36,
+        "students_error": 32,
+        "students_with_primary_on_two_or_more_days": 21
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 105,
+      "primary_error_events": 40,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 181,
+      "staple_validated_prompt_keys": 138,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "cross_language_limitation": "infinitive complements mostly preserved; periphrases excluded",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "ir a / be going to + infinitive as a future periphrasis is an auxiliary periphrasis (like tener que), not a verb that takes a complement: it is assigned to future_reference only (Voy a comer; I am going to eat). Movement ir/go with an explicit destination or motion reading followed by a purpose infinitive (Voy a la playa a nadar; I am going to the beach to swim) is a purpose adjunct, not a complement: not assigned. The test is the governing verb, not the word ir/go: when ir/go is itself the infinitive complement of a listed verb (Quiero ir a nadar; I want to go swimming), the pattern is querer/want + infinitive and is assigned. Verb-class membership is a list, not a syntactic test; the ir a decision is closed on conceptual grounds.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Closes decision 8.2 without changing which prompts qualify: the exclusion of the future periphrasis is preserved and movement and complement readings are separated with examples."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 920,
+        "correct_patterns": 205,
+        "error_events": 802,
+        "error_patterns": 278,
+        "students_error": 404,
+        "students_with_primary_on_two_or_more_days": 334
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 920,
+      "primary_error_events": 802,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 2079,
+      "staple_validated_prompt_keys": 366,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Verb-class membership is a list, not a syntactic test; the ir a decision is closed on conceptual grounds."
+      }
+    },
+    "clause_structure.passive_voice": {
+      "cross_language_limitation": "se-passive usually rendered active in en",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Spanish se-passives receive passive_voice and not reflexive_constructions. Eventive vs stative participles can be ambiguous; se-passive vs impersonal se is a judgement call.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Both languages have a be-passive; Spanish additionally uses a se-passive, which English renders with an actual passive."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "reliability": {
+        "SLAM": "NO_REVIEW_EVIDENCE",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 0,
+      "staple_validated_prompt_keys": 70,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Eventive vs stative participles can be ambiguous; se-passive vs impersonal se is a judgement call."
+      }
+    },
+    "clause_structure.relative_clauses": {
+      "cross_language_limitation": "en zero relatives lose the marker",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "English zero relatives are intentionally not assigned; this under-detection is a documented limitation. English zero relatives are missed by design.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Same construction, but English allows a relativizer-less form that has no span anchor."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 2,
+        "correct_patterns": 1,
+        "error_events": 2,
+        "error_patterns": 2,
+        "students_error": 2,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "INSUFFICIENT_SUPPORT",
+        "category": "INSUFFICIENT_SUPPORT",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 2,
+      "primary_error_events": 2,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 4,
+      "staple_validated_prompt_keys": 21,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "English zero relatives are missed by design."
+      }
+    },
+    "determiners.articles": {
+      "cross_language_limitation": "es articles often absent in en (generic plurals, zero article)",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "conditional_on_corpus_support",
+        "documented_limitations": "Spanish articles carry gender and number; English articles do not. Only the article's presence is recorded. al/del receive both articles and preposition_article_contraction; articles inside clock-time and date expressions (Son las tres, el cinco de mayo) are labelled normally. Zero-article uses are not captured; the label is expected to be near-universal.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Article presence is directly shared. The historical 'choice including zero article' is not representable by an evidence span."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 186564,
+        "correct_patterns": 9876,
+        "error_events": 9909,
+        "error_patterns": 3003,
+        "students_error": 1685,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 186564,
+      "primary_error_events": 9909,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 203299,
+      "staple_validated_prompt_keys": 2235,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "deferred_pending_corpus_support",
+        "remaining_limitations": "Zero-article uses are not captured; the label is expected to be near-universal."
+      }
+    },
+    "determiners.demonstratives": {
+      "cross_language_limitation": "three-way vs two-way, same label",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "Spanish has a three-way distance contrast, English two-way; the label is the same.",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Identical syntactic category."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2339,
+        "correct_patterns": 311,
+        "error_events": 393,
+        "error_patterns": 118,
+        "students_error": 256,
+        "students_with_primary_on_two_or_more_days": 535
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 2339,
+      "primary_error_events": 393,
+      "reliability": {
+        "SLAM": "MINOR_CONCERNS",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 3405,
+      "staple_validated_prompt_keys": 389,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "determiners.possessives": {
+      "cross_language_limitation": "possessive determiners preserved",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Directly observable determiner class in both languages."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 59429,
+        "correct_patterns": 3658,
+        "error_events": 6448,
+        "error_patterns": 1457,
+        "students_error": 1572,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 59429,
+      "primary_error_events": 6448,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 66221,
+      "staple_validated_prompt_keys": 853,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "determiners.quantity_expressions": {
+      "cross_language_limitation": "quantifiers preserved",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "every/each/cada and todos + a time noun (every Friday, cada lunes, todos los días) are distributive quantifiers and count. another/other/otro mark an additional or different item, not an amount: not assigned (definitional choice, documented as a boundary rule).",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Same class of nominal quantifiers."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 6150,
+        "correct_patterns": 268,
+        "error_events": 975,
+        "error_patterns": 190,
+        "students_error": 580,
+        "students_with_primary_on_two_or_more_days": 1360
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 6150,
+      "primary_error_events": 975,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 7498,
+      "staple_validated_prompt_keys": 354,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "cross_language_limitation": "formula identity needs a lexical judgement",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Borderline fixed collocations are not assigned. Opaque-formula exception (the only suppression rule in this taxonomy): a prompt whose words all belong to the closed inventory below receives formulaic_expressions and no other label. The inventory is a closed list of whole strings, applied by exact membership and never extended by analogy. Spanish: Por favor, De nada, Hasta luego, Buenos días, Buenas tardes, Buenas noches. English: Good morning, Good evening, Good night, You're welcome. Every other conventional formula is analysable: it receives formulaic_expressions and also keeps every normal grammar label. This holds for formulas with a verb, a person or tense slot or an open slot (Me llamo Ana, Lo siento, Mucho gusto, How are you?, I'm sorry, Nice to meet you, See you later) and equally for formulas without a verb that are not in the inventory (Feliz cumpleaños, Hola, Gracias, Hasta mañana, Happy birthday, Hello, Thank you). Being a formula never suppresses; only membership in the inventory does. A formula inside a larger sentence suppresses nothing: in Dile buenos días a tu madre or Say good morning to her the grammar labels of the whole sentence are assigned. A prompt made only of inventory strings, with an optional vocative (a name or a title such as señor or Ana), a coordinating y/and and punctuation (Buenos días, señor; Buenas noches y hasta luego; Good morning, and good night), is still 'only formulas' and receives formulaic_expressions only, so the vocative does not yield formal_informal_address; any other word keeps its labels, so ¡Hola y adiós! (Hola and adiós are not inventory strings) is analysable. Suppression is never a pedagogical-importance veto. Single-word cries and interjections (¡Socorro!, Help!) are a documented boundary case: they may be marked uncertain by a reviewer and are not resolved by a rule. Idiom boundary is subjective; the set of formulas differs per language; one-word cries are unresolved.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "The concept (conventional formula) is shared; the exception to the no-suppression rule is a closed inventory applied by exact membership. Why these strings are frozen (justification, not an operational test): a learner cannot give them a different person, tense or number, or replace a word, and keep the meaning, so grammar labels would record structure that is not computed. History (errata N2, checked against the frozen v1 JSON, boundary_conditions of this subject): v1 names six fully opaque formulas (Por favor, De nada, Hasta luego, Buenos días, Good morning, You're welcome) without restricting the rule to whole prompts; v2 widened that inventory by four same-family greeting variants (Buenas tardes, Buenas noches, Good evening, Good night) and restricted the suppression to prompts that consist only of inventory strings; v2.1 keeps both decisions. The English exclusion list contains no Spanish examples."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 23811,
+        "correct_patterns": 251,
+        "error_events": 3597,
+        "error_patterns": 228,
+        "students_error": 1459,
+        "students_with_primary_on_two_or_more_days": 1785
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 23811,
+      "primary_error_events": 3597,
+      "reliability": {
+        "SLAM": "MINOR_CONCERNS",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 30233,
+      "staple_validated_prompt_keys": 92,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Idiom boundary is subjective; the set of formulas differs per language; one-word cries are unresolved."
+      }
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "cross_language_limitation": "numerals, dates and clock times preserved",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "Singular un/una and a/an are articles unless explicitly contrastive 'one'. Articles inside clock-time and date expressions are labelled normally. A partitive one/uno (one of my friends, uno de mis amigos, una de ellas) is the cardinal numeral and counts; the substitute pronoun one (the red one, a new one) does not. noon, midnight, mediodía and medianoche name exact clock times and count; day parts (tonight, esta noche, esta tarde, morning) do not. A weekday or month name counts only inside a dated expression (el cinco de mayo, May fifth, el lunes 5 de mayo); a bare weekday (on Friday, el lunes), with or without every/cada, is not a date.",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Numerals, dates and times are directly observable and conceptually identical."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 14148,
+        "correct_patterns": 918,
+        "error_events": 1524,
+        "error_patterns": 390,
+        "students_error": 703,
+        "students_with_primary_on_two_or_more_days": 1627
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 14148,
+      "primary_error_events": 1524,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 15821,
+      "staple_validated_prompt_keys": 363,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "modality_mood.conditional_hypothetical": {
+      "cross_language_limitation": "conditional form <-> would; podrías vs could asymmetry documented",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Polite conditional forms (me gustaría, I would like) count: the label records the form, not a hypothetical meaning. Spanish 'podrías' (conditional form) counts while English 'could' alone does not; this asymmetry is documented, not corrected. would is labelled by form, including habitual would and future-in-the-past would (Dijo que vendría; He said he would come). Politeness conditionals inflate prevalence in request sentences; could/podría asymmetry.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "The if/si clause is directly shared; the conditional form is morphological in Spanish and periphrastic (would) in English; could/podrías is asymmetric by design and politeness conditionals inflate prevalence. A2: equivalent with limitations."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 1764,
+        "correct_patterns": 34,
+        "error_events": 405,
+        "error_patterns": 28,
+        "students_error": 343,
+        "students_with_primary_on_two_or_more_days": 539
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 1764,
+      "primary_error_events": 405,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 2190,
+      "staple_validated_prompt_keys": 72,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Politeness conditionals inflate prevalence in request sentences; could/podría asymmetry."
+      }
+    },
+    "modality_mood.imperative": {
+      "cross_language_limitation": "command function is preserved",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "Negative Spanish commands are imperative, never subjunctive. A tú imperative can coincide in form with the 3sg present (abre, come) and an English imperative with the base present: sentence function decides, a command is imperative only.",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Commands are observable by verb form and sentence type in both languages."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 14454,
+        "correct_patterns": 360,
+        "error_events": 1743,
+        "error_patterns": 236,
+        "students_error": 965,
+        "students_with_primary_on_two_or_more_days": 1754
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 14454,
+      "primary_error_events": 1743,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "MINOR_CONCERNS"
+      },
+      "slam_candidate_events": 16236,
+      "staple_validated_prompt_keys": 193,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "modality_mood.modal_verbs": {
+      "cross_language_limitation": "poder/deber <-> can/must/should; tener que and conditional modals are asymmetric",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Spanish 'podría/debería' (conditional of a modal) receives modal_verbs and, by form, conditional_hypothetical; English 'could/should' receives modal_verbs only. A modal receives no tense label. need to / necesitar are lexical in both languages. Membership lists differ at the edges (be able to, hay que, deber de); lexical-vs-modal boundary is a listed rule, not a syntactic test.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Same semantic concept realised by a closed class of auxiliaries in English and lexical verbs/periphrases in Spanish."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2084,
+        "correct_patterns": 431,
+        "error_events": 279,
+        "error_patterns": 147,
+        "students_error": 160,
+        "students_with_primary_on_two_or_more_days": 257
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 2084,
+      "primary_error_events": 279,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 2466,
+      "staple_validated_prompt_keys": 369,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Membership lists differ at the edges (be able to, hay que, deber de); lexical-vs-modal boundary is a listed rule, not a syntactic test."
+      }
+    },
+    "modality_mood.subjunctive": {
+      "cross_language_limitation": "Spanish-only label; English reference has no corresponding category",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "no",
+        "documented_limitations": "The same morphology is imperative in commands and subjunctive in governed clauses. Spanish-only; absent from the English label vocabulary.",
+        "equivalence_status": "language_specific",
+        "reason": "Spanish has a productive, morphologically distinct subjunctive; English has no counterpart that a learner prompt exposes. Reusing the ID for English would claim an equivalence that does not exist."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 160,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "INSUFFICIENT_SUPPORT",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NA"
+      },
+      "slam_candidate_events": 160,
+      "staple_validated_prompt_keys": 0,
+      "taxonomy": {
+        "applicable_languages": [
+          "es"
+        ],
+        "cross_language_equivalence_status": "language_specific",
+        "recommendation_candidate": "not_candidate",
+        "remaining_limitations": "Spanish-only; absent from the English label vocabulary."
+      }
+    },
+    "negation.negative_polarity_words": {
+      "cross_language_limitation": "nadie/nunca <-> nobody/anybody/never; double negation is es-only",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "No + noun in English (I have no money) counts here, not as sentential_negation, because no operator not/n't is present. Double negation as a phenomenon is Spanish-only; presence is the only comparable fact.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "The word class is shared; negative concord is standard in Spanish and non-standard in English."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2561,
+        "correct_patterns": 132,
+        "error_events": 192,
+        "error_patterns": 43,
+        "students_error": 167,
+        "students_with_primary_on_two_or_more_days": 506
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 2561,
+      "primary_error_events": 192,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 2760,
+      "staple_validated_prompt_keys": 113,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Double negation as a phenomenon is Spanish-only; presence is the only comparable fact."
+      }
+    },
+    "negation.sentential_negation": {
+      "cross_language_limitation": "no <-> not/n't",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "A sentence such as No veo a nadie receives both this label (no) and negative_polarity_words (nadie).",
+        "equivalence_status": "shared_equivalent",
+        "reason": "The canonical example of conceptual equality with different surface mechanisms: Spanish preverbal no, English do-support + not."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 7511,
+        "correct_patterns": 1345,
+        "error_events": 1283,
+        "error_patterns": 637,
+        "students_error": 572,
+        "students_with_primary_on_two_or_more_days": 1110
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 7511,
+      "primary_error_events": 1283,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 9093,
+      "staple_validated_prompt_keys": 597,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "noun_phrase.attributive_adjective": {
+      "cross_language_limitation": "presence usually preserved; placement difficulty not observable",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "no",
+        "documented_limitations": "The label records the presence of an attributive adjective, not a position difficulty. The historical ID adjective_placement named placement while its C0.6.3 presence definition and the G2 criteria already measured presence; this ID names what is measured and is mapped to the historical ID in the migration matrix. Asymmetry kept as in v2: English something interesting is assigned, Spanish algo interesante is not. The difference is documented, not removed, because broadening the Spanish criteria would force an equivalence that the definitions do not support. Counts of this subject are not comparable across languages on that pattern. Not evidence of adjective-placement difficulty in either language. Frequent in both languages; excluded from recommendation because of interpretability, not because of frequency.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "The syntactic category is directly shared; position (the historical learning concept) is not evaluated and presence has no established pedagogical interpretation. Excluded from the shared recommendation set on interpretability grounds, not frequency. A2: equivalent with limitations."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 16215,
+        "correct_patterns": 1038,
+        "error_events": 1799,
+        "error_patterns": 463,
+        "students_error": 1013,
+        "students_with_primary_on_two_or_more_days": 1810
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 16215,
+      "primary_error_events": 1799,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 18457,
+      "staple_validated_prompt_keys": 618,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "not_candidate",
+        "remaining_limitations": "Not evidence of adjective-placement difficulty in either language. Frequent in both languages; excluded from recommendation because of interpretability, not because of frequency."
+      }
+    },
+    "noun_phrase.comparison_degree": {
+      "cross_language_limitation": "más/menos/-ísimo <-> -er/-est/more/most",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Same constructions with equivalent markers."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 201,
+        "correct_patterns": 69,
+        "error_events": 45,
+        "error_patterns": 32,
+        "students_error": 37,
+        "students_with_primary_on_two_or_more_days": 35
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 201,
+      "primary_error_events": 45,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 281,
+      "staple_validated_prompt_keys": 183,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "noun_phrase.gender_number_agreement": {
+      "cross_language_limitation": "Spanish-only concord; en has no gender concord",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "no",
+        "documented_limitations": "Article-only concord (los libros) is left to determiners.articles; predicate-adjective and participle concord with an overt controller counts. The presence of a gendered noun alone never establishes concord, and a plural form alone does not either: a modifier must overtly show the gender or number in the prompt (esta mañana, mis hermanos, todos los lunes count; mi casa, su coche, muy fácil, tres libros do not). Predicate nouns inflected for the referent's gender (Mi vecina es profesora) are lexical gender choice, not modifier concord: not assigned. Intensifier mismo/misma agreeing with a tonic pronoun whose gender is not overt (Hazlo por ti mismo) is a documented boundary case: do not assign. Compound-tense participles (habían comido) are invariable parts of the verb form and are not concord evidence. Spanish-only. Any remaining instability affects the raw Spanish annotation index only and not the shared recommendation vocabulary. Boundary cases (mismo with a tonic pronoun, apocopated forms) stay uncertain.",
+        "equivalence_status": "language_specific",
+        "reason": "G3 adjudication: explicit inclusion and exclusion rules replace the G2 wording ('inflecting possessive/demonstrative/quantifier') that left the overt-marking requirement implicit and produced the 6/15 split between passes. Spanish-only; not a shared recommendation subject."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 82355,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NA"
+      },
+      "slam_candidate_events": 82355,
+      "staple_validated_prompt_keys": 0,
+      "taxonomy": {
+        "applicable_languages": [
+          "es"
+        ],
+        "cross_language_equivalence_status": "language_specific",
+        "recommendation_candidate": "not_candidate",
+        "remaining_limitations": "Spanish-only. Any remaining instability affects the raw Spanish annotation index only and not the shared recommendation vocabulary. Boundary cases (mismo with a tonic pronoun, apocopated forms) stay uncertain."
+      }
+    },
+    "noun_phrase.plural_formation": {
+      "cross_language_limitation": "plural nouns usually preserved (mass-noun exceptions)",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "conditional_on_corpus_support",
+        "documented_limitations": "",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Overt noun plural marking is directly observable and conceptually identical."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 66739,
+        "correct_patterns": 2933,
+        "error_events": 9840,
+        "error_patterns": 1571,
+        "students_error": 1720,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 66739,
+      "primary_error_events": 9840,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "MINOR_CONCERNS"
+      },
+      "slam_candidate_events": 79457,
+      "staple_validated_prompt_keys": 934,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "deferred_pending_corpus_support",
+        "remaining_limitations": ""
+      }
+    },
+    "prepositions.place_time_direction": {
+      "cross_language_limitation": "spatial/temporal prepositions usually preserved (choice differs)",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "in/en + a geographic place counts even when the phrase restricts a comparison or superlative (the tallest building in the city, the best school in the country). from/de/desde marking the origin of a motion or origin verb (She comes from Chile, Vengo de Chile) is spatial and counts. among/entre in the sense of group membership or ranking (among the best schools) is not spatial, temporal or directional by itself.",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Same semantic class with different inventories."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 19455,
+        "correct_patterns": 1731,
+        "error_events": 3454,
+        "error_patterns": 1005,
+        "students_error": 1248,
+        "students_with_primary_on_two_or_more_days": 1799
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 19455,
+      "primary_error_events": 3454,
+      "reliability": {
+        "SLAM": "MINOR_CONCERNS",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 23455,
+      "staple_validated_prompt_keys": 1057,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "prepositions.preposition_article_contraction": {
+      "cross_language_limitation": "al/del contraction has no en counterpart",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "no",
+        "documented_limitations": "Spanish-only.",
+        "equivalence_status": "language_specific",
+        "reason": "Obligatory al/del fusion is a Spanish phenomenon."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 2970,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NA"
+      },
+      "slam_candidate_events": 2970,
+      "staple_validated_prompt_keys": 0,
+      "taxonomy": {
+        "applicable_languages": [
+          "es"
+        ],
+        "cross_language_equivalence_status": "language_specific",
+        "recommendation_candidate": "not_candidate",
+        "remaining_limitations": "Spanish-only."
+      }
+    },
+    "prepositions.verb_governed": {
+      "cross_language_limitation": "governed vs spatial preposition needs a lexical judgement",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Separating a governed preposition from a spatial one needs a lexical judgement; uncertain cases are not assigned. Empezar a / acabar de / tratar de + infinitive may receive both verb_governed and infinitive_gerund_complements (legitimate multilabel overlap). Lexically driven; low expected reliability at the boundary. Spanish labels the governed linker of verb periphrases (empezar a + infinitive); the English infinitive marker to is never labelled.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Lexical government exists in both languages but the pairs differ, Spanish also labels the governed linker of verb periphrases and the recipient a, English never labels the infinitive marker to, and the boundary with spatial prepositions is lexical. The weakest shared subject; expected low reliability at the boundary. A2: equivalent with limitations."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 2702,
+        "correct_patterns": 277,
+        "error_events": 283,
+        "error_patterns": 126,
+        "students_error": 206,
+        "students_with_primary_on_two_or_more_days": 553
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 2702,
+      "primary_error_events": 283,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "MINOR_CONCERNS"
+      },
+      "slam_candidate_events": 3535,
+      "staple_validated_prompt_keys": 315,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Lexically driven; low expected reliability at the boundary. Spanish labels the governed linker of verb periphrases (empezar a + infinitive); the English infinitive marker to is never labelled."
+      }
+    },
+    "pronouns.formal_informal_address": {
+      "cross_language_limitation": "tú/usted collapses into you",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "no",
+        "documented_limitations": "Any tú-form verb ending (vives, tienes), tú-form clitic (te, ti) or tú imperative (ven, siéntate, dime) counts as informal address even without an overt tú. Spanish-only.",
+        "equivalence_status": "language_specific",
+        "reason": "The G2 criteria listed pronouns, verb endings and addressed possessives but not tú clitics or enclitic imperatives, so an unambiguous informal address (an enclitic tú imperative) was missed by the classifier twice. Evidence rule extended; the shared concept is unchanged."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 36305,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "reliability": {
+        "SLAM": "MINOR_CONCERNS",
+        "STAPLE": "NA"
+      },
+      "slam_candidate_events": 36305,
+      "staple_validated_prompt_keys": 0,
+      "taxonomy": {
+        "applicable_languages": [
+          "es"
+        ],
+        "cross_language_equivalence_status": "language_specific",
+        "recommendation_candidate": "not_candidate",
+        "remaining_limitations": "Spanish-only."
+      }
+    },
+    "pronouns.object_pronouns": {
+      "cross_language_limitation": "clitic <-> object pronoun; leísmo/duplication asymmetric",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "The object pronoun of a preposition is excluded in both languages for symmetry. Judge each pronoun token on its own and in the prompt's language only. A token co-referent with the subject belongs to reflexive_constructions and is not counted here; a token that is not co-referent counts here and not as a reflexive (me in Ella me da el libro, lo in No lo veo, se standing for le/les in Se lo dije, him in She called him). One prompt may contain both kinds of token and then receives both labels (Se lo comió todo; She hurt herself and called him). Clitic doubling and leísmo have no English counterpart.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Same function, different mechanism: preverbal or enclitic clitics versus free post-verbal pronouns."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 17100,
+        "correct_patterns": 939,
+        "error_events": 2618,
+        "error_patterns": 579,
+        "students_error": 951,
+        "students_with_primary_on_two_or_more_days": 1788
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 17100,
+      "primary_error_events": 2618,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 23806,
+      "staple_validated_prompt_keys": 255,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Clitic doubling and leísmo have no English counterpart."
+      }
+    },
+    "pronouns.reflexive_constructions": {
+      "cross_language_limitation": "many pronominal verbs lose the reflexive in en (me llamo -> my name is)",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Many Spanish pronominal verbs (levantarse, llamarse) have no reflexive form in English; presence is judged in the source prompt only. Judge each clitic token on its own. A clitic me/te/se/nos/os co-referent with the subject counts here, also when it is a dative-of-interest clitic (Ana no se había comprado nada; Me comí la pizza), and then it is not counted as an object pronoun. A different token of the same prompt that is not co-referent with the subject (lo in Se lo comió todo) is judged under object_pronouns, so one prompt can receive both labels. Impersonal and passive se still do not count. English has no dative-of-interest clitic; judge -self/-selves and each other in the English prompt only. A prompt that contains both a reflexive and a non-co-referent object pronoun receives both labels (She hurt herself and called him). Spanish se with non-reflexive meanings (arrepentirse) is included; English prevalence is much lower.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "The concept (pronoun co-referent with the subject) is shared; Spanish pronominal verbs are far more productive."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 3532,
+        "correct_patterns": 117,
+        "error_events": 11,
+        "error_patterns": 8,
+        "students_error": 5,
+        "students_with_primary_on_two_or_more_days": 821
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 3532,
+      "primary_error_events": 11,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 4993,
+      "staple_validated_prompt_keys": 32,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Spanish se with non-reflexive meanings (arrepentirse) is included; English prevalence is much lower."
+      }
+    },
+    "pronouns.subject_pronouns": {
+      "cross_language_limitation": "en subject pronoun is obligatory; es overt pronoun is marked: presence differs",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "conditional_on_corpus_support",
+        "documented_limitations": "English requires an overt subject; Spanish uses it for emphasis or contrast, so the same meaning can legitimately differ in presence. Presence is obligatory in English and marked in Spanish; null subjects cannot be evidenced; expected to be near-universal in English.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Overt subject pronouns are obligatory in English and pragmatically marked in Spanish, so presence has a different diagnostic value; null subjects are invisible. Raw annotation is valid; recommendation eligibility is decided only after full-corpus annotation. A2: not equivalent for recommendation."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 167589,
+        "correct_patterns": 7908,
+        "error_events": 5641,
+        "error_patterns": 1723,
+        "students_error": 1518,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 167589,
+      "primary_error_events": 5641,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "MINOR_CONCERNS"
+      },
+      "slam_candidate_events": 173988,
+      "staple_validated_prompt_keys": 2935,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "deferred_pending_corpus_support",
+        "remaining_limitations": "Presence is obligatory in English and marked in Spanish; null subjects cannot be evidenced; expected to be near-universal in English."
+      }
+    },
+    "questions.wh_questions": {
+      "cross_language_limitation": "interrogative word preserved",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "Prompts may lack question marks or capitalization; the interrogative word and sentence type decide.",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Same sentence type and word class."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 26428,
+        "correct_patterns": 1275,
+        "error_events": 2769,
+        "error_patterns": 421,
+        "students_error": 1187,
+        "students_with_primary_on_two_or_more_days": 1806
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 26428,
+      "primary_error_events": 2769,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 29305,
+      "staple_validated_prompt_keys": 530,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": ""
+      }
+    },
+    "questions.yes_no_questions": {
+      "cross_language_limitation": "en inversion is overt; es marking weak without punctuation",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "Without punctuation, a Spanish yes/no question has no formal marker; evidence is restricted to what the prompt shows. Weak formal marking in Spanish when punctuation is missing.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Same sentence type; English is marked by inversion/do-support, Spanish mainly by punctuation and intonation."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 5696,
+        "correct_patterns": 775,
+        "error_events": 3654,
+        "error_patterns": 602,
+        "students_error": 1351,
+        "students_with_primary_on_two_or_more_days": 1611
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 5696,
+      "primary_error_events": 3654,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 10258,
+      "staple_validated_prompt_keys": 600,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Weak formal marking in Spanish when punctuation is missing."
+      }
+    },
+    "tense_aspect.future_reference": {
+      "cross_language_limitation": "ir a / futuro <-> will / going to; es present-for-future may be rendered otherwise",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "will is excluded from modal_verbs by a scoping decision (that label covers ability, permission, obligation, advice and possibility), not because will is not a modal auxiliary. ir a / be going to + infinitive is an auxiliary periphrasis, not a main verb that takes a complement. Assignment is by form: a futuro simple, will/shall or ir a / be going to + infinitive is assigned whatever its reading (conjectural Serán las tres, volitional or request will in Will you help me?, hortative vamos a); a present form with a future time word is not assigned. The label records the future form: conjectural futuro (Serán las tres), volitional or request will (Will you help?) and hortative vamos a are assigned by form. Form equivalence only; usage differs.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Both languages have a synthetic or auxiliary future and a going-to periphrasis; observable by form."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 458,
+        "correct_patterns": 195,
+        "error_events": 70,
+        "error_patterns": 59,
+        "students_error": 23,
+        "students_with_primary_on_two_or_more_days": 23
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 458,
+      "primary_error_events": 70,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 583,
+      "staple_validated_prompt_keys": 306,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "The label records the future form: conjectural futuro (Serán las tres), volitional or request will (Will you help?) and hortative vamos a are assigned by form. Form equivalence only; usage differs."
+      }
+    },
+    "tense_aspect.past_imperfective": {
+      "cross_language_limitation": "imperfecto is usually rendered as simple past (distinction lost); assessable only with was/were+V-ing or used to",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "conditional_on_corpus_support",
+        "documented_limitations": "Spanish imperfecto of ser/estar (era, estaba) counts; the label follows the form in the source prompt, whatever a translation would use. Spanish imperfecto is far more frequent and unmarked than the English periphrases; apparent prevalence differences are partly structural.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Spanish has one obligatory inflection (imperfecto) for background/habitual pasts; English marks the concept only with was/were + V-ing or used to and gives 'She was tired' to past_simple, so the same situation gets different labels. Conceptual equivalence holds at form level only; A2 rates it not equivalent for recommendation, which is kept as an open condition (use per language, do not transfer practice between languages on this ID)."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 376,
+        "correct_patterns": 52,
+        "error_events": 51,
+        "error_patterns": 25,
+        "students_error": 43,
+        "students_with_primary_on_two_or_more_days": 77
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 376,
+      "primary_error_events": 51,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 600,
+      "staple_validated_prompt_keys": 67,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "Spanish imperfecto is far more frequent and unmarked than the English periphrases; apparent prevalence differences are partly structural."
+      }
+    },
+    "tense_aspect.past_simple": {
+      "cross_language_limitation": "indefinido <-> simple past, but en simple past also renders imperfecto",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes_with_limitations",
+        "documented_limitations": "English simple past is aspectually unmarked: 'When I was young I lived in Madrid' receives past_simple only, because the form, not the habitual reading, is the evidence. Spanish indefinido of ser/estar (fue, estuve) counts; imperfecto (era, estaba) does not. English did-support (Did you see the film? I did not go) counts: the past marking sits on did, which is a separate word but the only past form of that verb group. English simple past is a superset of the Spanish indefinido (it also covers readings that Spanish expresses with the imperfecto); counts are not comparable across languages and practice recommendations must not be transferred between languages on this ID alone.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Both languages have a one-word past form and the label is decided by form alone; English simple past is a superset of the Spanish indefinido (it also covers readings Spanish gives to the imperfecto). A2: equivalent with limitations; counts must not be pooled across languages."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 5977,
+        "correct_patterns": 791,
+        "error_events": 1137,
+        "error_patterns": 393,
+        "students_error": 226,
+        "students_with_primary_on_two_or_more_days": 235
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 5977,
+      "primary_error_events": 1137,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 7145,
+      "staple_validated_prompt_keys": 795,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "candidate_with_limitations",
+        "remaining_limitations": "English simple past is a superset of the Spanish indefinido (it also covers readings that Spanish expresses with the imperfecto); counts are not comparable across languages and practice recommendations must not be transferred between languages on this ID alone."
+      }
+    },
+    "tense_aspect.present_perfect": {
+      "cross_language_limitation": "haber+participio <-> have+participle (variety differences documented)",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "Form equivalence only: the alternation between perfecto compuesto and indefinido differs by Spanish variety and from the English present perfect.",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Identical auxiliary + participle construction in both languages."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 802,
+        "correct_patterns": 159,
+        "error_events": 92,
+        "error_patterns": 64,
+        "students_error": 45,
+        "students_with_primary_on_two_or_more_days": 66
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "BANK_ONLY",
+        "evaluation": "INSUFFICIENT_SUPPORT",
+        "training": "INSUFFICIENT_SUPPORT"
+      },
+      "primary_correct_events": 802,
+      "primary_error_events": 92,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 1073,
+      "staple_validated_prompt_keys": 228,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": "Form equivalence only: the alternation between perfecto compuesto and indefinido differs by Spanish variety and from the English present perfect."
+      }
+    },
+    "tense_aspect.present_progressive": {
+      "cross_language_limitation": "estar+gerundio <-> be+V-ing",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "yes",
+        "documented_limitations": "Spanish present-tense sentences with an ongoing reading are not progressive; only the overt estar + gerundio construction counts. English be + V-ing counts even with a future time word (I am leaving tomorrow): the construction, not the in-progress reading, is the evidence. Form equivalence only: usage and learner difficulty differ (the English progressive is obligatory for actions in progress, the Spanish present is the normal choice).",
+        "equivalence_status": "shared_equivalent",
+        "reason": "Same periphrastic construction in both languages; observable by form."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 4756,
+        "correct_patterns": 381,
+        "error_events": 951,
+        "error_patterns": 239,
+        "students_error": 615,
+        "students_with_primary_on_two_or_more_days": 1194
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 4756,
+      "primary_error_events": 951,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 7122,
+      "staple_validated_prompt_keys": 245,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_equivalent",
+        "recommendation_candidate": "candidate",
+        "remaining_limitations": "Form equivalence only: usage and learner difficulty differ (the English progressive is obligatory for actions in progress, the Spanish present is the normal choice)."
+      }
+    },
+    "tense_aspect.present_simple": {
+      "cross_language_limitation": "es present often maps to en present, but also to progressive/future readings",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "conditional_on_corpus_support",
+        "documented_limitations": "Tense labels (present_simple, past_simple, past_imperfective) are assigned to lexical and copular verbs, never to modals and never to the auxiliary of a periphrasis or compound form. Puedo cantar / I can sing, Tengo que estudiar / Tuvo que estudiar: modal_verbs only. A finite copula in the present (es, está, soy, is, am, are) is a verb in the simple present and counts: the label does not require a non-copular verb. Distinguish four cases: finite copula (assign: Ella es alta; Él está cansado; She is tall), auxiliary of a progressive, perfect or passive (do not assign: Estoy leyendo; Ha comido; She is being helped), modal (do not assign) and future periphrasis ir a / be going to (do not assign). The tense is decided by the verb form in the prompt (morphology), never by the meaning of the sentence: Mañana viajo / I leave tomorrow count because the form is a simple present; a sentence whose only be is the auxiliary of a progressive does not. Querer, saber, tener, gustar and want, like, know are lexical verbs and count. Do-support with a lexical verb (does he work?, we do not know) counts as the simple present of that verb. Possessive have got (I have got a car) receives no tense label: a documented gap. Time reading is not distinguished; modal-only prompts get no tense label; near-universal in both languages (expected). Whether this subject is eligible for recommendation is decided only after full-corpus annotation.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "Form-based in both languages. Spanish presente also covers ongoing and near-future readings that English expresses with other forms, so the label records the verb form only. Copulas: the historical C0.6.3 presence text excluded copulas here but included be in past_simple; review A2 required one uniform rule, so copulas count in all three simple tenses and modals in none. The G2 taxonomy v1, v2 and v2.1 all count finite copulas (v1 already did, via 'be/ser/estar included'): relative to v1 and v2 this subject is an identity, relative to C0.6.3 it is a broadening."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 267336,
+        "correct_patterns": 13640,
+        "error_events": 30230,
+        "error_patterns": 6446,
+        "students_error": 1808,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 267336,
+      "primary_error_events": 30230,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "NO_MATERIAL_CONCERN"
+      },
+      "slam_candidate_events": 300527,
+      "staple_validated_prompt_keys": 2558,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "deferred_pending_corpus_support",
+        "remaining_limitations": "Time reading is not distinguished; modal-only prompts get no tense label; near-universal in both languages (expected). Whether this subject is eligible for recommendation is decided only after full-corpus annotation."
+      }
+    },
+    "verb_forms.copula_selection": {
+      "cross_language_limitation": "ser/estar contrast collapses into be",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "no",
+        "documented_limitations": "The concept is selection between copular constructions (ser/estar). estar + gerundio, haber + participio and ser + participio (eventive passive) are auxiliary constructions; where this taxonomy has a label for them (present_progressive, present_perfect, passive_voice) that label carries the evidence, and they are never assigned here. Progressive or perfect forms outside those labels (estuvo durmiendo) are a documented gap, not a copula. A copular ser/estar usually co-occurs with a tense, mood or future/conditional label chosen by its form (es, fue, era, será, sería, sea); this is legitimate multilabel overlap. Non-finite copular ser/estar (Quiero ser médico; siendo amable) is a copula and counts. This is not an auxiliary-presence label and the taxonomy defines no shared auxiliary-presence label. Spanish-only and excluded from the shared recommendation vocabulary. Presence of copular ser/estar does not show that the sentence is a pedagogical ser/estar contrast.",
+        "equivalence_status": "language_specific",
+        "reason": "G3 adjudication: the G2 label mixed copular selection (ser/estar), auxiliary presence (estar progressive, haber perfect, ser passive) and verb morphology. The label is narrowed to the Spanish ser/estar copula and renamed so the ID no longer claims auxiliary selection; no auxiliary-presence label is introduced."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "100": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "20": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "30": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        },
+        "50": {
+          "correct_events": false,
+          "correct_patterns": false,
+          "error_events": false,
+          "error_patterns": false,
+          "students_error": false,
+          "students_with_primary_on_two_or_more_days": false
+        }
+      },
+      "metrics": {
+        "correct_events": 0,
+        "correct_patterns": 0,
+        "error_events": 0,
+        "error_patterns": 0,
+        "students_error": 0,
+        "students_with_primary_on_two_or_more_days": 0
+      },
+      "np5": 145681,
+      "preliminary": {
+        "bank": "NOT_APPLICABLE",
+        "category": "CANDIDATE_SLAM_ONLY",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 0,
+      "primary_error_events": 0,
+      "reliability": {
+        "SLAM": "MINOR_CONCERNS",
+        "STAPLE": "NA"
+      },
+      "slam_candidate_events": 145681,
+      "staple_validated_prompt_keys": 0,
+      "taxonomy": {
+        "applicable_languages": [
+          "es"
+        ],
+        "cross_language_equivalence_status": "language_specific",
+        "recommendation_candidate": "not_candidate",
+        "remaining_limitations": "Spanish-only and excluded from the shared recommendation vocabulary. Presence of copular ser/estar does not show that the sentence is a pedagogical ser/estar contrast."
+      }
+    },
+    "verb_forms.person_number_agreement": {
+      "cross_language_limitation": "near-universal in es; overt in en only for -s, be, have",
+      "crosswalk": {
+        "cross_language_recommendation_candidate": "conditional_on_corpus_support",
+        "documented_limitations": "Spanish prompts with a finite verb nearly always qualify; English prompts qualify only when an overt agreement form occurs. Near-universal in Spanish and sparse in English, so prevalence is mostly typological; recommendation eligibility must be decided after classification.",
+        "equivalence_status": "shared_with_defined_limitations",
+        "reason": "The concept (overt subject-verb marking) is shared, but it is a full near-universal paradigm in Spanish and sporadic in English (-s, be, have, do). Prevalence is typological. A2: not equivalent for recommendation. Eligibility is decided only after full-corpus annotation."
+      },
+      "exploratory_minimums_by_metric": {
+        "10": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "100": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "20": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "30": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        },
+        "50": {
+          "correct_events": true,
+          "correct_patterns": true,
+          "error_events": true,
+          "error_patterns": true,
+          "students_error": true,
+          "students_with_primary_on_two_or_more_days": true
+        }
+      },
+      "metrics": {
+        "correct_events": 263065,
+        "correct_patterns": 12423,
+        "error_events": 21002,
+        "error_patterns": 4924,
+        "students_error": 1796,
+        "students_with_primary_on_two_or_more_days": 1815
+      },
+      "np5": 0,
+      "preliminary": {
+        "bank": "CANDIDATE",
+        "category": "CANDIDATE_SHARED",
+        "evaluation": "CANDIDATE",
+        "training": "CANDIDATE"
+      },
+      "primary_correct_events": 263065,
+      "primary_error_events": 21002,
+      "reliability": {
+        "SLAM": "NO_MATERIAL_CONCERN",
+        "STAPLE": "MINOR_CONCERNS"
+      },
+      "slam_candidate_events": 320421,
+      "staple_validated_prompt_keys": 2350,
+      "taxonomy": {
+        "applicable_languages": [
+          "es",
+          "en"
+        ],
+        "cross_language_equivalence_status": "shared_with_defined_limitations",
+        "recommendation_candidate": "deferred_pending_corpus_support",
+        "remaining_limitations": "Near-universal in Spanish and sparse in English, so prevalence is mostly typological; recommendation eligibility must be decided after classification."
+      }
+    }
+  }
+}

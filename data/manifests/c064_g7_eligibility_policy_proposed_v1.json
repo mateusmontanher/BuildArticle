@@ -1,0 +1,182 @@
+{
+  "aggregate_reports_sha256": {
+    "data/reports/c064_g7_bank_compatibility.csv": "3d99ab94e61cfe882af01980137cf05e046d1fa2d9f12d71321c5e9db8b45b34",
+    "data/reports/c064_g7_concentration_diagnostics.csv": "cf78e3051e716ebe0e8a4b2f0f034e57fbf3d06909d82d4ed1304160717da697",
+    "data/reports/c064_g7_independent_source_qa.json": "3d85f8955effe2dfd826eb0354f13f7ed421f3624cbd75d21499d3bdc090943d",
+    "data/reports/c064_g7_subject_eligibility_matrix.csv": "6125e703cc95e633860f6b5198c3e8285e8658f591da427dbafa8b0822686899",
+    "data/reports/c064_g7_support_matrix.csv": "be4a574aad62fffccc47d06aa67a3e8658a20ec258e1635dc814dbcade590078",
+    "data/reports/c064_g7_support_sensitivity.csv": "aaf3e0a52e0f7deeb9afb68fb8c76368fd0789d4d5811f81cb53be3e719b939c"
+  },
+  "concentration_flags": {
+    "E30": [
+      "determiners.demonstratives",
+      "negation.negative_polarity_words",
+      "tense_aspect.present_progressive"
+    ],
+    "P30": [
+      "determiners.demonstratives",
+      "negation.negative_polarity_words",
+      "tense_aspect.present_progressive"
+    ]
+  },
+  "inputs": {
+    "canonical_matrix_sha256": "428c451e9eb3315038e784316e0d3bcc105d7f70259f04271876a866ff5832e7",
+    "crosswalk_sha256": "25196069077368ab5dbc79f04e7f13b2d0df6a349e48754a654f7ca36972c3ff",
+    "g52r_policy_fingerprint": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+    "g67_database_logical_sha256": "114c2f98b2b43ae6a82b24028e740ccfb4c780fabbfa73e9cbdf6c781bea8cdc",
+    "g68_manifest_fingerprint": "a1f55d18644470a87f8c5c89c5ad1a2dcdc79af0b7b4742de53a144985363011",
+    "source_only_annotation_fingerprints": {
+      "A1": {
+        "prompts": 5098,
+        "record_fingerprint": "ae0485ab0bdb2ae2a1e9068886617a1e1a422cab400baa80d4c66e184dcd073e",
+        "subject_set_fingerprint": "a204078ca849d3ccff75edc94deb73fbc72f50c42be33807ce3df80627cd1a85"
+      },
+      "A2": {
+        "prompts": 5000,
+        "record_fingerprint": "0fb13b65eff83958beadd3a5f0951270b8f851bb62432a70a5e57b0a0284272c",
+        "subject_set_fingerprint": "69e7e47c08b1fb550f96231e3370b7517eb947e350c8fa50487edc7d4238c59a"
+      },
+      "database_logical_fingerprint": "38bc173b3b537be87708935cdd08c03d044118ced6adff39f1d615f3b4d2e928",
+      "record_revisions": 145
+    }
+  },
+  "masks": {
+    "BANK_AVAILABLE": {
+      "count": 32,
+      "path": "data/manifests/c064_g7_mask_bank_available_proposed_v1.json",
+      "sha256": "ad892a8df45f8b9e6d3011d8ecd2d194fdaaa0c44a775e36718e6d91ffb0e429"
+    },
+    "DEMO_ELIGIBLE": {
+      "count": 21,
+      "path": "data/manifests/c064_g7_mask_demo_eligible_proposed_v1.json",
+      "sha256": "edaa0cab219885c7e2123e10c980d23b619a1a074dd67d5edfd6ac4be5d1edf6"
+    },
+    "EVALUATION_CANDIDATE": {
+      "count": 22,
+      "path": "data/manifests/c064_g7_mask_evaluation_candidate_proposed_v1.json",
+      "sha256": "21ca97b06534e5ee777a87b57be5efe1d148405d08ec0d9f6fed376d0d73368b"
+    },
+    "TRAIN_EXPLORATORY": {
+      "count": 4,
+      "path": "data/manifests/c064_g7_mask_train_exploratory_proposed_v1.json",
+      "sha256": "4a91210cafa7f739c51792121e0a4f8671e25b06e13b9138881290a0dc4e346c"
+    },
+    "TRAIN_PRIMARY": {
+      "count": 22,
+      "path": "data/manifests/c064_g7_mask_train_primary_proposed_v1.json",
+      "sha256": "855a0b0f0ad85392ddfd0306f18b906444bf707f99f9bf9c7c1ce41b9fd0ebed"
+    }
+  },
+  "proposal_fingerprint": "0845d6da40d14bc262b275db5ee9c7ea5a5195431ae277255b1de247de0fd7c3",
+  "provider_training_authorization": "UNRESOLVED",
+  "recommended_scenario": "P30",
+  "researcher_approval": null,
+  "rules": {
+    "BANK_AVAILABLE": "Applicable in English, >=25 validated A2 canonical prompt keys and no STAPLE semantic-review block",
+    "DEMO_ELIGIBLE": "TRAIN_PRIMARY AND approved crosswalk AND usable bank",
+    "E30": "All six primary metrics >= 30; expansion requires explicit G5.2-R amendment",
+    "EVALUATION_CANDIDATE": "TRAIN_PRIMARY and G5.2-R evaluation candidacy; future protocol and reserved support pending",
+    "P30": "G5.2-R training candidate AND all six primary metrics >= 30",
+    "TRAIN_EXPLORATORY": "E30 minus P30",
+    "TRAIN_PRIMARY": "P30; NP5 remains outside primary supervision",
+    "error_concentration_flag": "Pattern or student inverse Simpson <20 or top-1 >25%; descriptive only",
+    "primary_observability": "Apply existing G6 primary mask independently"
+  },
+  "scenario_impact": {
+    "E30": {
+      "distinct_events": 484998,
+      "distinct_patterns": 28744,
+      "students_with_eligible_observations": 1815,
+      "students_without_eligible_observations": 0,
+      "subject_event_observations_by_route_class": {
+        "ERROR_SEMANTIC|y=0": 224194,
+        "ERROR_SEMANTIC|y=1": 110826,
+        "FULLY_CORRECT_DETERMINISTIC|y=0": 960992
+      }
+    },
+    "P30": {
+      "distinct_events": 484927,
+      "distinct_patterns": 28696,
+      "students_with_eligible_observations": 1815,
+      "students_without_eligible_observations": 0,
+      "subject_event_observations_by_route_class": {
+        "ERROR_SEMANTIC|y=0": 223085,
+        "ERROR_SEMANTIC|y=1": 110244,
+        "FULLY_CORRECT_DETERMINISTIC|y=0": 957860
+      }
+    }
+  },
+  "scenarios": {
+    "E": {
+      "correct": 1185186,
+      "error": 110826,
+      "subjects": [
+        "clause_structure.connectors",
+        "clause_structure.infinitive_gerund_complements",
+        "determiners.articles",
+        "determiners.demonstratives",
+        "determiners.possessives",
+        "determiners.quantity_expressions",
+        "lexical_phraseology.formulaic_expressions",
+        "lexical_phraseology.numbers_dates_time",
+        "modality_mood.imperative",
+        "modality_mood.modal_verbs",
+        "negation.negative_polarity_words",
+        "negation.sentential_negation",
+        "noun_phrase.attributive_adjective",
+        "noun_phrase.comparison_degree",
+        "noun_phrase.plural_formation",
+        "prepositions.place_time_direction",
+        "prepositions.verb_governed",
+        "pronouns.object_pronouns",
+        "pronouns.subject_pronouns",
+        "questions.wh_questions",
+        "questions.yes_no_questions",
+        "tense_aspect.past_simple",
+        "tense_aspect.present_perfect",
+        "tense_aspect.present_progressive",
+        "tense_aspect.present_simple",
+        "verb_forms.person_number_agreement"
+      ]
+    },
+    "P": {
+      "correct": 1180945,
+      "error": 110244,
+      "subjects": [
+        "clause_structure.infinitive_gerund_complements",
+        "determiners.articles",
+        "determiners.demonstratives",
+        "determiners.possessives",
+        "determiners.quantity_expressions",
+        "lexical_phraseology.formulaic_expressions",
+        "lexical_phraseology.numbers_dates_time",
+        "modality_mood.imperative",
+        "negation.negative_polarity_words",
+        "negation.sentential_negation",
+        "noun_phrase.attributive_adjective",
+        "noun_phrase.plural_formation",
+        "prepositions.place_time_direction",
+        "prepositions.verb_governed",
+        "pronouns.object_pronouns",
+        "pronouns.subject_pronouns",
+        "questions.wh_questions",
+        "questions.yes_no_questions",
+        "tense_aspect.past_simple",
+        "tense_aspect.present_progressive",
+        "tense_aspect.present_simple",
+        "verb_forms.person_number_agreement"
+      ]
+    }
+  },
+  "schema": "c064-g7-eligibility-policy-proposed-v1",
+  "scope": "Restricted experimental Policy B project-train and source-only A2",
+  "status": "PROPOSED_NOT_FROZEN",
+  "support_metric_order": [
+    "correct_patterns",
+    "error_patterns",
+    "correct_events",
+    "error_events",
+    "students_error",
+    "students_with_primary_on_two_or_more_days"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "impact": {
+    "baseline_primary": 1302828,
+    "correct": 1180945,
+    "distinct_events": 484927,
+    "distinct_patterns": 28696,
+    "error": 110244,
+    "events_in_inventory": 535638,
+    "preserved_outside_mask": 11639,
+    "retained_primary": 1291189,
+    "students_in_inventory": 1815,
+    "students_with_eligible_observations": 1815,
+    "students_without_eligible_observations": 0,
+    "subject_event_observations_by_route_class": {
+      "ERROR_SEMANTIC|y=0": 223085,
+      "ERROR_SEMANTIC|y=1": 110244,
+      "FULLY_CORRECT_DETERMINISTIC|y=0": 957860
+    }
+  },
+  "independent_axes": {
+    "bank": "Observed validated A2 keys present; no minimum-size policy applied",
+    "demo": "Conditional candidates only; semantic crosswalk and bank usability required",
+    "evaluation": "Conditional candidates; future protocol and reserved support pending",
+    "minimum_25_a2_keys": "PROPOSED_PENDING_EXPLICIT_APPROVAL"
+  },
+  "inputs": {
+    "aggregate_reports_sha256": {
+      "data/reports/c064_g7_bank_compatibility.csv": "3d99ab94e61cfe882af01980137cf05e046d1fa2d9f12d71321c5e9db8b45b34",
+      "data/reports/c064_g7_concentration_diagnostics.csv": "cf78e3051e716ebe0e8a4b2f0f034e57fbf3d06909d82d4ed1304160717da697",
+      "data/reports/c064_g7_independent_source_qa.json": "3d85f8955effe2dfd826eb0354f13f7ed421f3624cbd75d21499d3bdc090943d",
+      "data/reports/c064_g7_subject_eligibility_matrix.csv": "6125e703cc95e633860f6b5198c3e8285e8658f591da427dbafa8b0822686899",
+      "data/reports/c064_g7_support_matrix.csv": "be4a574aad62fffccc47d06aa67a3e8658a20ec258e1635dc814dbcade590078",
+      "data/reports/c064_g7_support_sensitivity.csv": "aaf3e0a52e0f7deeb9afb68fb8c76368fd0789d4d5811f81cb53be3e719b939c"
+    },
+    "canonical_matrix_sha256": "428c451e9eb3315038e784316e0d3bcc105d7f70259f04271876a866ff5832e7",
+    "crosswalk_sha256": "25196069077368ab5dbc79f04e7f13b2d0df6a349e48754a654f7ca36972c3ff",
+    "g52r_policy_fingerprint": "d4c76ae133ae70048e6081cf7367f50a877e68bf0a4cd8fd34505b0e34b8fce1",
+    "g67_database_logical_sha256": "114c2f98b2b43ae6a82b24028e740ccfb4c780fabbfa73e9cbdf6c781bea8cdc",
+    "g68_manifest_fingerprint": "a1f55d18644470a87f8c5c89c5ad1a2dcdc79af0b7b4742de53a144985363011",
+    "proposal_fingerprint": "0845d6da40d14bc262b275db5ee9c7ea5a5195431ae277255b1de247de0fd7c3",
+    "proposal_sha256": "8f92c6242a79260b1d4ebc4f6d87b21ad25c1aecb1a3f046ac0f4afe26f2cd35",
+    "source_only_annotation_fingerprints": {
+      "A1": {
+        "prompts": 5098,
+        "record_fingerprint": "ae0485ab0bdb2ae2a1e9068886617a1e1a422cab400baa80d4c66e184dcd073e",
+        "subject_set_fingerprint": "a204078ca849d3ccff75edc94deb73fbc72f50c42be33807ce3df80627cd1a85"
+      },
+      "A2": {
+        "prompts": 5000,
+        "record_fingerprint": "0fb13b65eff83958beadd3a5f0951270b8f851bb62432a70a5e57b0a0284272c",
+        "subject_set_fingerprint": "69e7e47c08b1fb550f96231e3370b7517eb947e350c8fa50487edc7d4238c59a"
+      },
+      "database_logical_fingerprint": "38bc173b3b537be87708935cdd08c03d044118ced6adff39f1d615f3b4d2e928",
+      "record_revisions": 145
+    }
+  },
+  "masks": {
+    "BANK_AVAILABLE": {
+      "conditional": 0,
+      "included": 33,
+      "path": "data/manifests/c064_g7_mask_bank_available_v1.json",
+      "sha256": "1bfbcc1a628d105d6e53cc34f356531d635bc8ef41f402ec5b8c98fac043adba"
+    },
+    "DEMO_ELIGIBLE": {
+      "conditional": 21,
+      "included": 0,
+      "path": "data/manifests/c064_g7_mask_demo_eligible_v1.json",
+      "sha256": "00d668f7e766edba39b3deb544fef59340d4cfa24e9a98224e9688c823ba29ae"
+    },
+    "EVALUATION_CANDIDATE": {
+      "conditional": 22,
+      "included": 22,
+      "path": "data/manifests/c064_g7_mask_evaluation_candidate_v1.json",
+      "sha256": "de4ca0e1426407c1097dc880294eed70279a502719c7faf8ce010b60899ec92a"
+    },
+    "TRAIN_EXPLORATORY": {
+      "conditional": 0,
+      "included": 4,
+      "path": "data/manifests/c064_g7_mask_train_exploratory_v1.json",
+      "sha256": "29c4d9ccd78ba891764a44c00877e184b176a3ff1629f669f83e567c96c64aa5"
+    },
+    "TRAIN_PRIMARY": {
+      "conditional": 0,
+      "included": 22,
+      "path": "data/manifests/c064_g7_mask_train_primary_v1.json",
+      "sha256": "6f1bbec588312bddf9f874a127439c90911db2b1d36eb3c2abab909f5e0c66cb"
+    }
+  },
+  "matrix": {
+    "path": "data/reports/c064_g7_subject_eligibility_matrix_final_v1.csv",
+    "sha256": "6ae9d311871948eb272b8f5cd08b2b63b95a6bf0af891df4d989d9096ff84533"
+  },
+  "policy": {
+    "concentration": {
+      "subjects": [
+        "determiners.demonstratives",
+        "negation.negative_polarity_words",
+        "tense_aspect.present_progressive"
+      ],
+      "use": "DESCRIPTIVE_ONLY"
+    },
+    "e30_exploratory": [
+      "clause_structure.connectors",
+      "modality_mood.modal_verbs",
+      "noun_phrase.comparison_degree",
+      "tense_aspect.present_perfect"
+    ],
+    "excluded_from_train_primary": {
+      "clause_structure.connectors": "G52R_BANK_ONLY",
+      "clause_structure.existential_constructions": "G52R_BANK_ONLY; SUPPORT_LT_30: students_with_primary_on_two_or_more_days=21",
+      "clause_structure.passive_voice": "G52R_BANK_ONLY; SUPPORT_LT_30: correct_patterns=0, error_patterns=0, correct_events=0, error_events=0, students_error=0, students_with_primary_on_two_or_more_days=0",
+      "clause_structure.relative_clauses": "G52R_INSUFFICIENT_SUPPORT; SUPPORT_LT_30: correct_patterns=1, error_patterns=2, correct_events=2, error_events=2, students_error=2, students_with_primary_on_two_or_more_days=0",
+      "modality_mood.conditional_hypothetical": "G52R_BANK_ONLY; SUPPORT_LT_30: error_patterns=28",
+      "modality_mood.modal_verbs": "G52R_BANK_ONLY",
+      "modality_mood.subjunctive": "NP5",
+      "noun_phrase.comparison_degree": "G52R_BANK_ONLY",
+      "noun_phrase.gender_number_agreement": "NP5",
+      "prepositions.preposition_article_contraction": "NP5",
+      "pronouns.formal_informal_address": "NP5",
+      "pronouns.reflexive_constructions": "SUPPORT_LT_30: error_patterns=8, error_events=11, students_error=5",
+      "tense_aspect.future_reference": "G52R_BANK_ONLY; SUPPORT_LT_30: students_error=23, students_with_primary_on_two_or_more_days=23",
+      "tense_aspect.past_imperfective": "G52R_BANK_ONLY; SUPPORT_LT_30: error_patterns=25",
+      "tense_aspect.present_perfect": "G52R_BANK_ONLY",
+      "verb_forms.copula_selection": "NP5"
+    },
+    "existing_primary_observability_mask_required": true,
+    "id": "P30",
+    "np5_primary_excluded": true,
+    "preliminary_training_gate": "G5.2-R",
+    "thresholds_inclusive": {
+      "correct_events": 30,
+      "correct_patterns": 30,
+      "error_events": 30,
+      "error_patterns": 30,
+      "students_error": 30,
+      "students_with_primary_on_two_or_more_days": 30
+    },
+    "train_primary": [
+      "clause_structure.infinitive_gerund_complements",
+      "determiners.articles",
+      "determiners.demonstratives",
+      "determiners.possessives",
+      "determiners.quantity_expressions",
+      "lexical_phraseology.formulaic_expressions",
+      "lexical_phraseology.numbers_dates_time",
+      "modality_mood.imperative",
+      "negation.negative_polarity_words",
+      "negation.sentential_negation",
+      "noun_phrase.attributive_adjective",
+      "noun_phrase.plural_formation",
+      "prepositions.place_time_direction",
+      "prepositions.verb_governed",
+      "pronouns.object_pronouns",
+      "pronouns.subject_pronouns",
+      "questions.wh_questions",
+      "questions.yes_no_questions",
+      "tense_aspect.past_simple",
+      "tense_aspect.present_progressive",
+      "tense_aspect.present_simple",
+      "verb_forms.person_number_agreement"
+    ]
+  },
+  "policy_fingerprint": "ab383e9385aae27a19e27840598b3b355329324d3ed6cd2624185c94c53c6457",
+  "primary_policy_status": "FROZEN",
+  "provider_training_authorization": "UNRESOLVED",
+  "researcher_approval": {
+    "approval_date": "2026-11-29",
+    "approval_date_timezone": "America/Sao_Paulo",
+    "approved_proposal_fingerprint": "0845d6da40d14bc262b275db5ee9c7ea5a5195431ae277255b1de247de0fd7c3",
+    "authority": "Researcher Gate, explicit user instruction in the G7 finalization request",
+    "concentration": "DESCRIPTIVE_ONLY",
+    "decision": "A_P30",
+    "e30_delta": "EXPLORATORY_ONLY",
+    "minimum_25_a2_keys": "PENDING_EXPLICIT_APPROVAL",
+    "np5": "PRESERVED_OUTSIDE_PRIMARY_SUPERVISION",
+    "schema": "c064-g7-researcher-approval-v1",
+    "verbatim": "O pesquisador aprovou expressamente a abordagem **A — P30**, com as flags de concentração mantidas exclusivamente como indicadores descritivos."
+  },
+  "researcher_approval_sha256": "949e2195a5e2606999d03b4a95b699bd3c14098dad73715f79771df2f2b5cb1a",
+  "restricted_dataset_status": "LOCAL_EXPERIMENTAL",
+  "schema": "c064-g7-eligibility-policy-v1"
+}

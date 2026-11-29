@@ -1,0 +1,13 @@
+{
+  "schema": "c064-g7-researcher-approval-v1",
+  "decision": "A_P30",
+  "approval_date": "2026-11-29",
+  "approval_date_timezone": "America/Sao_Paulo",
+  "authority": "Researcher Gate, explicit user instruction in the G7 finalization request",
+  "verbatim": "O pesquisador aprovou expressamente a abordagem **A — P30**, com as flags de concentração mantidas exclusivamente como indicadores descritivos.",
+  "approved_proposal_fingerprint": "0845d6da40d14bc262b275db5ee9c7ea5a5195431ae277255b1de247de0fd7c3",
+  "concentration": "DESCRIPTIVE_ONLY",
+  "e30_delta": "EXPLORATORY_ONLY",
+  "np5": "PRESERVED_OUTSIDE_PRIMARY_SUPERVISION",
+  "minimum_25_a2_keys": "PENDING_EXPLICIT_APPROVAL"
+}

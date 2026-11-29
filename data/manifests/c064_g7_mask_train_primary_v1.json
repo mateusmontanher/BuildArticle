@@ -1,0 +1,184 @@
+{
+  "axis": "TRAIN_PRIMARY",
+  "conditional_subject_ids": [],
+  "included_subject_ids": [
+    "clause_structure.infinitive_gerund_complements",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.imperative",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.attributive_adjective",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "schema": "c064-g7-final-subject-mask-v1",
+  "selected_status": "ELIGIBLE",
+  "subjects": {
+    "clause_structure.connectors": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "INELIGIBLE"
+    },
+    "clause_structure.existential_constructions": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: students_with_primary_on_two_or_more_days=21",
+      "status": "INELIGIBLE"
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "clause_structure.passive_voice": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: correct_patterns=0, error_patterns=0, correct_events=0, error_events=0, students_error=0, students_with_primary_on_two_or_more_days=0",
+      "status": "INELIGIBLE"
+    },
+    "clause_structure.relative_clauses": {
+      "reason": "G52R_INSUFFICIENT_SUPPORT; SUPPORT_LT_30: correct_patterns=1, error_patterns=2, correct_events=2, error_events=2, students_error=2, students_with_primary_on_two_or_more_days=0",
+      "status": "INELIGIBLE"
+    },
+    "determiners.articles": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "determiners.demonstratives": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "determiners.possessives": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "determiners.quantity_expressions": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "modality_mood.conditional_hypothetical": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: error_patterns=28",
+      "status": "INELIGIBLE"
+    },
+    "modality_mood.imperative": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "modality_mood.modal_verbs": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "INELIGIBLE"
+    },
+    "modality_mood.subjunctive": {
+      "reason": "NP5",
+      "status": "INELIGIBLE"
+    },
+    "negation.negative_polarity_words": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "negation.sentential_negation": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "noun_phrase.attributive_adjective": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "noun_phrase.comparison_degree": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "INELIGIBLE"
+    },
+    "noun_phrase.gender_number_agreement": {
+      "reason": "NP5",
+      "status": "INELIGIBLE"
+    },
+    "noun_phrase.plural_formation": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "prepositions.place_time_direction": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "prepositions.preposition_article_contraction": {
+      "reason": "NP5",
+      "status": "INELIGIBLE"
+    },
+    "prepositions.verb_governed": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "pronouns.formal_informal_address": {
+      "reason": "NP5",
+      "status": "INELIGIBLE"
+    },
+    "pronouns.object_pronouns": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "pronouns.reflexive_constructions": {
+      "reason": "SUPPORT_LT_30: error_patterns=8, error_events=11, students_error=5",
+      "status": "INELIGIBLE"
+    },
+    "pronouns.subject_pronouns": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "questions.wh_questions": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "questions.yes_no_questions": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "tense_aspect.future_reference": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: students_error=23, students_with_primary_on_two_or_more_days=23",
+      "status": "INELIGIBLE"
+    },
+    "tense_aspect.past_imperfective": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: error_patterns=25",
+      "status": "INELIGIBLE"
+    },
+    "tense_aspect.past_simple": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "tense_aspect.present_perfect": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "INELIGIBLE"
+    },
+    "tense_aspect.present_progressive": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "tense_aspect.present_simple": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    },
+    "verb_forms.copula_selection": {
+      "reason": "NP5",
+      "status": "INELIGIBLE"
+    },
+    "verb_forms.person_number_agreement": {
+      "reason": "G52R_CANDIDATE_AND_MEETS_ALL_SIX",
+      "status": "ELIGIBLE"
+    }
+  }
+}

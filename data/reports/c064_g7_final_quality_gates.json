@@ -1,0 +1,21 @@
+{
+  "schema": "c064-g7-final-quality-gates-v1",
+  "pytest": {"result": "PASS", "passed": 1832, "g7_boundary_cases": 10},
+  "ruff_lint": {"result": "PASS"},
+  "mypy_strict": {"result": "PASS", "source_files": 535},
+  "uv_lock_check": {"result": "PASS", "offline_cache": true, "packages": 60, "initial_online_attempt": "GitHub release asset connection timed out"},
+  "ruff_format": {
+    "result": "PASS_WITH_INHERITED_EXCEPTION",
+    "raw_exit_code": 1,
+    "baselines_with_documented_checkout_eol_overlay": {
+      "2516a5eb6f23794ca2c1171bcf902f765519610f": 124,
+      "58d231e04163eaff8291f222e89c98eaf8f0124c": 124
+    },
+    "current_diagnostics": 124,
+    "new_diagnostics": 0,
+    "exception_source": "data/reports/c064_g68_format_exception.json"
+  },
+  "source_qa": {"result": "PASS", "matches_historical_qa_byte_for_content": true, "subject_metrics": 228},
+  "post_generation_independent_qa": {"result": "PASS", "sha256": "de9d0cf596e6c72b958dc5ca13c2bbb2a56c81e2c66ad3e0c548be6d35b5db2a"},
+  "idempotence": {"result": "PASS", "same_bytes": ["policy", "matrix", "five masks", "post-generation QA"]}
+}

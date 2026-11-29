@@ -1,0 +1,207 @@
+{
+  "axis": "EVALUATION_CANDIDATE",
+  "conditional_subject_ids": [
+    "clause_structure.infinitive_gerund_complements",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.imperative",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.attributive_adjective",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "included_subject_ids": [
+    "clause_structure.infinitive_gerund_complements",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.imperative",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.attributive_adjective",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "schema": "c064-g7-final-subject-mask-v1",
+  "selected_status": "CONDITIONAL_CANDIDATE",
+  "subjects": {
+    "clause_structure.connectors": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "NOT_CANDIDATE"
+    },
+    "clause_structure.existential_constructions": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: students_with_primary_on_two_or_more_days=21",
+      "status": "NOT_CANDIDATE"
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "clause_structure.passive_voice": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: correct_patterns=0, error_patterns=0, correct_events=0, error_events=0, students_error=0, students_with_primary_on_two_or_more_days=0",
+      "status": "NOT_CANDIDATE"
+    },
+    "clause_structure.relative_clauses": {
+      "reason": "G52R_INSUFFICIENT_SUPPORT; SUPPORT_LT_30: correct_patterns=1, error_patterns=2, correct_events=2, error_events=2, students_error=2, students_with_primary_on_two_or_more_days=0",
+      "status": "NOT_CANDIDATE"
+    },
+    "determiners.articles": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "determiners.demonstratives": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "determiners.possessives": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "determiners.quantity_expressions": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "modality_mood.conditional_hypothetical": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: error_patterns=28",
+      "status": "NOT_CANDIDATE"
+    },
+    "modality_mood.imperative": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "modality_mood.modal_verbs": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "NOT_CANDIDATE"
+    },
+    "modality_mood.subjunctive": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "negation.negative_polarity_words": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "negation.sentential_negation": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "noun_phrase.attributive_adjective": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "noun_phrase.comparison_degree": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "NOT_CANDIDATE"
+    },
+    "noun_phrase.gender_number_agreement": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "noun_phrase.plural_formation": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "prepositions.place_time_direction": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "prepositions.preposition_article_contraction": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "prepositions.verb_governed": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "pronouns.formal_informal_address": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "pronouns.object_pronouns": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "pronouns.reflexive_constructions": {
+      "reason": "SUPPORT_LT_30: error_patterns=8, error_events=11, students_error=5",
+      "status": "NOT_CANDIDATE"
+    },
+    "pronouns.subject_pronouns": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "questions.wh_questions": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "questions.yes_no_questions": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "tense_aspect.future_reference": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: students_error=23, students_with_primary_on_two_or_more_days=23",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.past_imperfective": {
+      "reason": "G52R_BANK_ONLY; SUPPORT_LT_30: error_patterns=25",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.past_simple": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "tense_aspect.present_perfect": {
+      "reason": "G52R_BANK_ONLY",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.present_progressive": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "tense_aspect.present_simple": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    },
+    "verb_forms.copula_selection": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "verb_forms.person_number_agreement": {
+      "reason": "FUTURE_EVALUATION_PROTOCOL_REQUIRED",
+      "status": "CONDITIONAL_CANDIDATE"
+    }
+  }
+}

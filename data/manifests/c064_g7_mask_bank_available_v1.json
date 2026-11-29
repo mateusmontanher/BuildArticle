@@ -1,0 +1,195 @@
+{
+  "axis": "BANK_AVAILABLE",
+  "conditional_subject_ids": [],
+  "included_subject_ids": [
+    "clause_structure.connectors",
+    "clause_structure.existential_constructions",
+    "clause_structure.infinitive_gerund_complements",
+    "clause_structure.passive_voice",
+    "clause_structure.relative_clauses",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.conditional_hypothetical",
+    "modality_mood.imperative",
+    "modality_mood.modal_verbs",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.attributive_adjective",
+    "noun_phrase.comparison_degree",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.reflexive_constructions",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.future_reference",
+    "tense_aspect.past_imperfective",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_perfect",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "schema": "c064-g7-final-subject-mask-v1",
+  "selected_status": "AVAILABLE",
+  "subjects": {
+    "clause_structure.connectors": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "clause_structure.existential_constructions": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "clause_structure.passive_voice": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "clause_structure.relative_clauses": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "determiners.articles": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "determiners.demonstratives": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "determiners.possessives": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "determiners.quantity_expressions": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "modality_mood.conditional_hypothetical": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "modality_mood.imperative": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "modality_mood.modal_verbs": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "modality_mood.subjunctive": {
+      "reason": "NOT_APPLICABLE",
+      "status": "UNAVAILABLE"
+    },
+    "negation.negative_polarity_words": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "negation.sentential_negation": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "noun_phrase.attributive_adjective": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "noun_phrase.comparison_degree": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "noun_phrase.gender_number_agreement": {
+      "reason": "NOT_APPLICABLE",
+      "status": "UNAVAILABLE"
+    },
+    "noun_phrase.plural_formation": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "prepositions.place_time_direction": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "prepositions.preposition_article_contraction": {
+      "reason": "NOT_APPLICABLE",
+      "status": "UNAVAILABLE"
+    },
+    "prepositions.verb_governed": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "pronouns.formal_informal_address": {
+      "reason": "NOT_APPLICABLE",
+      "status": "UNAVAILABLE"
+    },
+    "pronouns.object_pronouns": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "pronouns.reflexive_constructions": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "pronouns.subject_pronouns": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "questions.wh_questions": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "questions.yes_no_questions": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "tense_aspect.future_reference": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "tense_aspect.past_imperfective": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "tense_aspect.past_simple": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "tense_aspect.present_perfect": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "tense_aspect.present_progressive": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "tense_aspect.present_simple": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    },
+    "verb_forms.copula_selection": {
+      "reason": "NOT_APPLICABLE",
+      "status": "UNAVAILABLE"
+    },
+    "verb_forms.person_number_agreement": {
+      "reason": "VALIDATED_SOURCE_ONLY_KEYS_PRESENT",
+      "status": "AVAILABLE"
+    }
+  }
+}

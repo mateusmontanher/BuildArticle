@@ -1,0 +1,183 @@
+{
+  "axis": "DEMO_ELIGIBLE",
+  "conditional_subject_ids": [
+    "clause_structure.infinitive_gerund_complements",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.imperative",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "included_subject_ids": [],
+  "schema": "c064-g7-final-subject-mask-v1",
+  "selected_status": "ELIGIBLE",
+  "subjects": {
+    "clause_structure.connectors": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "clause_structure.existential_constructions": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "clause_structure.passive_voice": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "clause_structure.relative_clauses": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "determiners.articles": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "determiners.demonstratives": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "determiners.possessives": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "determiners.quantity_expressions": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "modality_mood.conditional_hypothetical": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "modality_mood.imperative": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "modality_mood.modal_verbs": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "modality_mood.subjunctive": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "negation.negative_polarity_words": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "negation.sentential_negation": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "noun_phrase.attributive_adjective": {
+      "reason": "EXCLUDED_FROM_SHARED_VOCABULARY",
+      "status": "INELIGIBLE"
+    },
+    "noun_phrase.comparison_degree": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "noun_phrase.gender_number_agreement": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "noun_phrase.plural_formation": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "prepositions.place_time_direction": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "prepositions.preposition_article_contraction": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "prepositions.verb_governed": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "pronouns.formal_informal_address": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "pronouns.object_pronouns": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "pronouns.reflexive_constructions": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "pronouns.subject_pronouns": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "questions.wh_questions": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "questions.yes_no_questions": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "tense_aspect.future_reference": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "tense_aspect.past_imperfective": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "tense_aspect.past_simple": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "tense_aspect.present_perfect": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "tense_aspect.present_progressive": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "tense_aspect.present_simple": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    },
+    "verb_forms.copula_selection": {
+      "reason": "TRAIN_PRIMARY_REQUIRED",
+      "status": "INELIGIBLE"
+    },
+    "verb_forms.person_number_agreement": {
+      "reason": "PENDING_BANK_CRITERION_AND_PEDAGOGICAL_REVIEW",
+      "status": "CONDITIONAL"
+    }
+  }
+}

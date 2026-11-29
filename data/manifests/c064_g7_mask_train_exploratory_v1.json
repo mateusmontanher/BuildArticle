@@ -1,0 +1,166 @@
+{
+  "axis": "TRAIN_EXPLORATORY",
+  "conditional_subject_ids": [],
+  "included_subject_ids": [
+    "clause_structure.connectors",
+    "modality_mood.modal_verbs",
+    "noun_phrase.comparison_degree",
+    "tense_aspect.present_perfect"
+  ],
+  "schema": "c064-g7-final-subject-mask-v1",
+  "selected_status": "EXPLORATORY_CANDIDATE",
+  "subjects": {
+    "clause_structure.connectors": {
+      "reason": "E30_DELTA_REVIEW_ONLY",
+      "status": "EXPLORATORY_CANDIDATE"
+    },
+    "clause_structure.existential_constructions": {
+      "reason": "SUPPORT_LT_30: students_with_primary_on_two_or_more_days=21",
+      "status": "NOT_CANDIDATE"
+    },
+    "clause_structure.infinitive_gerund_complements": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "clause_structure.passive_voice": {
+      "reason": "SUPPORT_LT_30: correct_patterns=0, error_patterns=0, correct_events=0, error_events=0, students_error=0, students_with_primary_on_two_or_more_days=0",
+      "status": "NOT_CANDIDATE"
+    },
+    "clause_structure.relative_clauses": {
+      "reason": "SUPPORT_LT_30: correct_patterns=1, error_patterns=2, correct_events=2, error_events=2, students_error=2, students_with_primary_on_two_or_more_days=0",
+      "status": "NOT_CANDIDATE"
+    },
+    "determiners.articles": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "determiners.demonstratives": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "determiners.possessives": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "determiners.quantity_expressions": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "lexical_phraseology.formulaic_expressions": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "lexical_phraseology.numbers_dates_time": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "modality_mood.conditional_hypothetical": {
+      "reason": "SUPPORT_LT_30: error_patterns=28",
+      "status": "NOT_CANDIDATE"
+    },
+    "modality_mood.imperative": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "modality_mood.modal_verbs": {
+      "reason": "E30_DELTA_REVIEW_ONLY",
+      "status": "EXPLORATORY_CANDIDATE"
+    },
+    "modality_mood.subjunctive": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "negation.negative_polarity_words": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "negation.sentential_negation": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "noun_phrase.attributive_adjective": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "noun_phrase.comparison_degree": {
+      "reason": "E30_DELTA_REVIEW_ONLY",
+      "status": "EXPLORATORY_CANDIDATE"
+    },
+    "noun_phrase.gender_number_agreement": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "noun_phrase.plural_formation": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "prepositions.place_time_direction": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "prepositions.preposition_article_contraction": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "prepositions.verb_governed": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "pronouns.formal_informal_address": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "pronouns.object_pronouns": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "pronouns.reflexive_constructions": {
+      "reason": "SUPPORT_LT_30: error_patterns=8, error_events=11, students_error=5",
+      "status": "NOT_CANDIDATE"
+    },
+    "pronouns.subject_pronouns": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "questions.wh_questions": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "questions.yes_no_questions": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.future_reference": {
+      "reason": "SUPPORT_LT_30: students_error=23, students_with_primary_on_two_or_more_days=23",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.past_imperfective": {
+      "reason": "SUPPORT_LT_30: error_patterns=25",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.past_simple": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.present_perfect": {
+      "reason": "E30_DELTA_REVIEW_ONLY",
+      "status": "EXPLORATORY_CANDIDATE"
+    },
+    "tense_aspect.present_progressive": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "tense_aspect.present_simple": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    },
+    "verb_forms.copula_selection": {
+      "reason": "NP5",
+      "status": "NOT_CANDIDATE"
+    },
+    "verb_forms.person_number_agreement": {
+      "reason": "ALREADY_P30",
+      "status": "NOT_CANDIDATE"
+    }
+  }
+}

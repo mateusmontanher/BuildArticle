@@ -1,0 +1,659 @@
+{
+  "database_logical_sha256": "114c2f98b2b43ae6a82b24028e740ccfb4c780fabbfa73e9cbdf6c781bea8cdc",
+  "database_physical_sha256": "ed4b562ebd75868ba2079da9239b8885cd78ae1b759afeb3a08e59f9770a45df",
+  "duplicate_subject_event_pairs": 0,
+  "foreign_key_violations": 0,
+  "grid": {
+    "10": {
+      "E": {
+        "correct": 1187889,
+        "error": 111392,
+        "subjects": [
+          "clause_structure.connectors",
+          "clause_structure.existential_constructions",
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.conditional_hypothetical",
+          "modality_mood.imperative",
+          "modality_mood.modal_verbs",
+          "negation.negative_polarity_words",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.comparison_degree",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.future_reference",
+          "tense_aspect.past_imperfective",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_perfect",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      },
+      "P": {
+        "correct": 1180945,
+        "error": 110244,
+        "subjects": [
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "negation.negative_polarity_words",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      }
+    },
+    "100": {
+      "E": {
+        "correct": 1180468,
+        "error": 110331,
+        "subjects": [
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "modality_mood.modal_verbs",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      },
+      "P": {
+        "correct": 1178384,
+        "error": 110052,
+        "subjects": [
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      }
+    },
+    "20": {
+      "E": {
+        "correct": 1187889,
+        "error": 111392,
+        "subjects": [
+          "clause_structure.connectors",
+          "clause_structure.existential_constructions",
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.conditional_hypothetical",
+          "modality_mood.imperative",
+          "modality_mood.modal_verbs",
+          "negation.negative_polarity_words",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.comparison_degree",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.future_reference",
+          "tense_aspect.past_imperfective",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_perfect",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      },
+      "P": {
+        "correct": 1180945,
+        "error": 110244,
+        "subjects": [
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "negation.negative_polarity_words",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      }
+    },
+    "30": {
+      "E": {
+        "correct": 1185186,
+        "error": 110826,
+        "subjects": [
+          "clause_structure.connectors",
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "modality_mood.modal_verbs",
+          "negation.negative_polarity_words",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.comparison_degree",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_perfect",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      },
+      "P": {
+        "correct": 1180945,
+        "error": 110244,
+        "subjects": [
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "negation.negative_polarity_words",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      }
+    },
+    "50": {
+      "E": {
+        "correct": 1181622,
+        "error": 110497,
+        "subjects": [
+          "clause_structure.connectors",
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "modality_mood.modal_verbs",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      },
+      "P": {
+        "correct": 1178384,
+        "error": 110052,
+        "subjects": [
+          "clause_structure.infinitive_gerund_complements",
+          "determiners.articles",
+          "determiners.demonstratives",
+          "determiners.possessives",
+          "determiners.quantity_expressions",
+          "lexical_phraseology.formulaic_expressions",
+          "lexical_phraseology.numbers_dates_time",
+          "modality_mood.imperative",
+          "negation.sentential_negation",
+          "noun_phrase.attributive_adjective",
+          "noun_phrase.plural_formation",
+          "prepositions.place_time_direction",
+          "prepositions.verb_governed",
+          "pronouns.object_pronouns",
+          "pronouns.subject_pronouns",
+          "questions.wh_questions",
+          "questions.yes_no_questions",
+          "tense_aspect.past_simple",
+          "tense_aspect.present_progressive",
+          "tense_aspect.present_simple",
+          "verb_forms.person_number_agreement"
+        ]
+      }
+    }
+  },
+  "np5_primary_observations": 0,
+  "raw_observations": 1635321,
+  "scenario_impact": {
+    "E30": {
+      "distinct_events": 484998,
+      "distinct_patterns": 28744,
+      "students_with_eligible_observations": 1815,
+      "students_without_eligible_observations": 0,
+      "subject_event_observations_by_route_class": {
+        "ERROR_SEMANTIC|y=0": 224194,
+        "ERROR_SEMANTIC|y=1": 110826,
+        "FULLY_CORRECT_DETERMINISTIC|y=0": 960992
+      }
+    },
+    "P30": {
+      "distinct_events": 484927,
+      "distinct_patterns": 28696,
+      "students_with_eligible_observations": 1815,
+      "students_without_eligible_observations": 0,
+      "subject_event_observations_by_route_class": {
+        "ERROR_SEMANTIC|y=0": 223085,
+        "ERROR_SEMANTIC|y=1": 110244,
+        "FULLY_CORRECT_DETERMINISTIC|y=0": 957860
+      }
+    }
+  },
+  "schema": "c064-g7-independent-source-qa-v1",
+  "split_sha256": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+  "subjects": {
+    "clause_structure.connectors": [
+      244,
+      85,
+      1154,
+      166,
+      121,
+      263
+    ],
+    "clause_structure.existential_constructions": [
+      57,
+      36,
+      105,
+      40,
+      32,
+      21
+    ],
+    "clause_structure.infinitive_gerund_complements": [
+      205,
+      278,
+      920,
+      802,
+      404,
+      334
+    ],
+    "clause_structure.passive_voice": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "clause_structure.relative_clauses": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      0
+    ],
+    "determiners.articles": [
+      9876,
+      3003,
+      186564,
+      9909,
+      1685,
+      1815
+    ],
+    "determiners.demonstratives": [
+      311,
+      118,
+      2339,
+      393,
+      256,
+      535
+    ],
+    "determiners.possessives": [
+      3658,
+      1457,
+      59429,
+      6448,
+      1572,
+      1815
+    ],
+    "determiners.quantity_expressions": [
+      268,
+      190,
+      6150,
+      975,
+      580,
+      1360
+    ],
+    "lexical_phraseology.formulaic_expressions": [
+      251,
+      228,
+      23811,
+      3597,
+      1459,
+      1785
+    ],
+    "lexical_phraseology.numbers_dates_time": [
+      918,
+      390,
+      14148,
+      1524,
+      703,
+      1627
+    ],
+    "modality_mood.conditional_hypothetical": [
+      34,
+      28,
+      1764,
+      405,
+      343,
+      539
+    ],
+    "modality_mood.imperative": [
+      360,
+      236,
+      14454,
+      1743,
+      965,
+      1754
+    ],
+    "modality_mood.modal_verbs": [
+      431,
+      147,
+      2084,
+      279,
+      160,
+      257
+    ],
+    "modality_mood.subjunctive": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "negation.negative_polarity_words": [
+      132,
+      43,
+      2561,
+      192,
+      167,
+      506
+    ],
+    "negation.sentential_negation": [
+      1345,
+      637,
+      7511,
+      1283,
+      572,
+      1110
+    ],
+    "noun_phrase.attributive_adjective": [
+      1038,
+      463,
+      16215,
+      1799,
+      1013,
+      1810
+    ],
+    "noun_phrase.comparison_degree": [
+      69,
+      32,
+      201,
+      45,
+      37,
+      35
+    ],
+    "noun_phrase.gender_number_agreement": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "noun_phrase.plural_formation": [
+      2933,
+      1571,
+      66739,
+      9840,
+      1720,
+      1815
+    ],
+    "prepositions.place_time_direction": [
+      1731,
+      1005,
+      19455,
+      3454,
+      1248,
+      1799
+    ],
+    "prepositions.preposition_article_contraction": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prepositions.verb_governed": [
+      277,
+      126,
+      2702,
+      283,
+      206,
+      553
+    ],
+    "pronouns.formal_informal_address": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pronouns.object_pronouns": [
+      939,
+      579,
+      17100,
+      2618,
+      951,
+      1788
+    ],
+    "pronouns.reflexive_constructions": [
+      117,
+      8,
+      3532,
+      11,
+      5,
+      821
+    ],
+    "pronouns.subject_pronouns": [
+      7908,
+      1723,
+      167589,
+      5641,
+      1518,
+      1815
+    ],
+    "questions.wh_questions": [
+      1275,
+      421,
+      26428,
+      2769,
+      1187,
+      1806
+    ],
+    "questions.yes_no_questions": [
+      775,
+      602,
+      5696,
+      3654,
+      1351,
+      1611
+    ],
+    "tense_aspect.future_reference": [
+      195,
+      59,
+      458,
+      70,
+      23,
+      23
+    ],
+    "tense_aspect.past_imperfective": [
+      52,
+      25,
+      376,
+      51,
+      43,
+      77
+    ],
+    "tense_aspect.past_simple": [
+      791,
+      393,
+      5977,
+      1137,
+      226,
+      235
+    ],
+    "tense_aspect.present_perfect": [
+      159,
+      64,
+      802,
+      92,
+      45,
+      66
+    ],
+    "tense_aspect.present_progressive": [
+      381,
+      239,
+      4756,
+      951,
+      615,
+      1194
+    ],
+    "tense_aspect.present_simple": [
+      13640,
+      6446,
+      267336,
+      30230,
+      1808,
+      1815
+    ],
+    "verb_forms.copula_selection": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "verb_forms.person_number_agreement": [
+      12423,
+      4924,
+      263065,
+      21002,
+      1796,
+      1815
+    ]
+  },
+  "support_order": [
+    "correct_patterns",
+    "error_patterns",
+    "correct_events",
+    "error_events",
+    "students_error",
+    "students_with_primary_on_two_or_more_days"
+  ]
+}
