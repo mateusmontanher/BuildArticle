@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "batches": 203570,
+    "duration:IMPUTED_NEGATIVE_C1_1": 15,
+    "duration:MISSING_ORIGINAL": 12796,
+    "duration:VALID": 522827,
+    "events": 535638,
+    "events_unplaced": 0,
+    "feature_rows": 1291189,
+    "observations": 1635321,
+    "outside_p30": 281200,
+    "p30_exposure_only:AMBIGUOUS": 9036,
+    "p30_exposure_only:UNOBSERVED": 53896,
+    "p30_exposures": 1354121,
+    "p30_exposures_unplaced": 0,
+    "p30_primary": 1291189,
+    "pairs": 34709,
+    "pairs_with_rows": 34249,
+    "primary_observations": 1302828,
+    "primary_outside_p30": 11639,
+    "route:ERROR_SEMANTIC": 128219,
+    "route:FULLY_CORRECT_DETERMINISTIC": 360869,
+    "route:INHERITED_STRUCTURAL_QUARANTINE": 12904,
+    "route:NO_CANDIDATES": 33646,
+    "students": 1815,
+    "students_with_rows": 1815,
+    "unplaced_supervised": 0
+  },
+  "immutable_inputs_after_runs": {
+    "data/manifests/c064_g68_closure_manifest.json": "1eadd66a73cb6821d9dda0a5fd1a9f590f8df43a4a8b6be82479c9dbd4a12b45",
+    "data/manifests/c064_g7_eligibility_policy_v1.json": "f15ebe779dc01fa360ca6a8511a46d5cb3201a7e61e62d596d6d724508d7432e",
+    "data/manifests/c064_g7_mask_train_primary_v1.json": "6f1bbec588312bddf9f874a127439c90911db2b1d36eb3c2abab909f5e0c66cb",
+    "data/manifests/c1_contract_v1.json": "b3e39852b0c634ade97d558dfb4259d3f0458a0eea1f4a3b5fed03ceeb217647",
+    "data/manifests/split-v1.csv": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+    "data/processed/m1_1_c064_g6/restricted/g67/v1/observations.sqlite3": "ed4b562ebd75868ba2079da9239b8885cd78ae1b759afeb3a08e59f9770a45df",
+    "data/processed/m1_1_c1_1/restricted/manifest.json": "1458e3d240418cec115c08dd18103b2fdedf872893755d8ebe7700f9ecb38ae1",
+    "data/processed/m1_1_c1_1/restricted/negative_duration_overlay.csv": "7e630705548089422cf14cb472b366b89854b7eae534c66407007523ab7af7a6"
+  },
+  "precision": {
+    "days": "exact decimals of the source text; one rounding per difference",
+    "durations": "exact fractions, one rounding to IEEE-754 double per value",
+    "fills": "math.fsum (correctly rounded) / n",
+    "fingerprint_serialisation": "JSON with shortest round-trip float repr",
+    "priors_and_c1_1_mean": "exact rationals, one rounding",
+    "qa_tolerance_abs": 1e-09
+  },
+  "result": "PASS",
+  "runs": [
+    {
+      "fingerprints": {
+        "factual_logical_sha256": "0da3d70a08477eeab64ff4469b74d5b84034d16a2ef1f486690727e37bda1316",
+        "logical_sha256": "7c0aedef67999a7b46184060111139d61dc5447e285b213b18ea1e410add7d97",
+        "model_logical_sha256": "c916bd399f98e7c003178e434c8f954aa3b4ad6bc8d2994f9c1a2956a82d3397"
+      },
+      "reproduced_existing_revision": "false",
+      "seconds": 451.4
+    },
+    {
+      "fingerprints": {
+        "factual_logical_sha256": "0da3d70a08477eeab64ff4469b74d5b84034d16a2ef1f486690727e37bda1316",
+        "logical_sha256": "7c0aedef67999a7b46184060111139d61dc5447e285b213b18ea1e410add7d97",
+        "model_logical_sha256": "c916bd399f98e7c003178e434c8f954aa3b4ad6bc8d2994f9c1a2956a82d3397"
+      },
+      "reproduced_existing_revision": "true",
+      "seconds": 431.4
+    }
+  ],
+  "schema": "c2-reproducibility-v1"
+}

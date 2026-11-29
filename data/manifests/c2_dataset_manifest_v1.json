@@ -1,0 +1,129 @@
+{
+  "c1_contract_fingerprint": "60473810d307bc07b8a4f70e70c7c378cf3ffb64e3a35aec77d4f3ac2f20c462",
+  "c2_version": "c2-features-v1",
+  "counts": {
+    "batches": 203570,
+    "duration:IMPUTED_NEGATIVE_C1_1": 15,
+    "duration:MISSING_ORIGINAL": 12796,
+    "duration:VALID": 522827,
+    "events": 535638,
+    "events_unplaced": 0,
+    "feature_rows": 1291189,
+    "observations": 1635321,
+    "outside_p30": 281200,
+    "p30_exposure_only:AMBIGUOUS": 9036,
+    "p30_exposure_only:UNOBSERVED": 53896,
+    "p30_exposures": 1354121,
+    "p30_exposures_unplaced": 0,
+    "p30_primary": 1291189,
+    "pairs": 34709,
+    "pairs_with_rows": 34249,
+    "primary_observations": 1302828,
+    "primary_outside_p30": 11639,
+    "route:ERROR_SEMANTIC": 128219,
+    "route:FULLY_CORRECT_DETERMINISTIC": 360869,
+    "route:INHERITED_STRUCTURAL_QUARANTINE": 12904,
+    "route:NO_CANDIDATES": 33646,
+    "students": 1815,
+    "students_with_rows": 1815,
+    "unplaced_supervised": 0
+  },
+  "dataset": {
+    "correct_y0": 1180945,
+    "errors_y1": 110244,
+    "p30_exposures": 1354121,
+    "pair_manifest_chain_sha256": "18ab9ee97aad397ac553629ef673559764942a9dca961a1505912fa62fa66745",
+    "rows_in_pair_datasets": 1291189,
+    "student_subject_datasets_with_rows": 34249,
+    "student_subject_histories": 34709,
+    "students": 1815,
+    "subjects": 22,
+    "supervised_rows": 1291189,
+    "t_imputed_rows": 57181,
+    "v_imputed_rows": 56640
+  },
+  "decisions_sha256": "893c81b2b0192070708879b17484fdc7d28128c4c299f0d9424b4d99f8082637",
+  "evidence_sha256": {
+    "data/reports/c2_independent_qa.json": "25da0f2c04c66b6a9f1992a73605770d1d6aff7ff62e5a91ff48b8de95e1b950",
+    "data/reports/c2_reproducibility.json": "f9eeb6df00ae8438b8db5137d0f3cb2bd564954e25e02bf95725bcb62564b835"
+  },
+  "feature_contract_version": "c1-p-contract-v1",
+  "g67_logical_sha256": "114c2f98b2b43ae6a82b24028e740ccfb4c780fabbfa73e9cbdf6c781bea8cdc",
+  "inputs": {
+    "data/manifests/c064_g68_closure_manifest.json": "1eadd66a73cb6821d9dda0a5fd1a9f590f8df43a4a8b6be82479c9dbd4a12b45",
+    "data/manifests/c064_g7_eligibility_policy_v1.json": "f15ebe779dc01fa360ca6a8511a46d5cb3201a7e61e62d596d6d724508d7432e",
+    "data/manifests/c064_g7_mask_train_primary_v1.json": "6f1bbec588312bddf9f874a127439c90911db2b1d36eb3c2abab909f5e0c66cb",
+    "data/manifests/c1_contract_v1.json": "b3e39852b0c634ade97d558dfb4259d3f0458a0eea1f4a3b5fed03ceeb217647",
+    "data/manifests/split-v1.csv": "6f86705cbd1c97854d1f5a402d9a0bbb83640f0186d4f41343f4bc87757491db",
+    "data/processed/m1_1_c064_g6/restricted/g67/v1/observations.sqlite3": "ed4b562ebd75868ba2079da9239b8885cd78ae1b759afeb3a08e59f9770a45df",
+    "data/processed/m1_1_c1_1/restricted/manifest.json": "1458e3d240418cec115c08dd18103b2fdedf872893755d8ebe7700f9ecb38ae1",
+    "data/processed/m1_1_c1_1/restricted/negative_duration_overlay.csv": "7e630705548089422cf14cb472b366b89854b7eae534c66407007523ab7af7a6"
+  },
+  "model_features": [
+    "alpha",
+    "e_star",
+    "v",
+    "t"
+  ],
+  "p30_policy_fingerprint": "ab383e9385aae27a19e27840598b3b355329324d3ed6cd2624185c94c53c6457",
+  "preprocessing": {
+    "alpha_column": "alpha_loso",
+    "decisions": {
+      "alpha_prior_training_rows": "LEAVE_ONE_STUDENT_OUT",
+      "approved_on": "2026-11-29",
+      "exposure_predicate": "G67_OBSERVATION_IN_P30_PLACED",
+      "first_supervised_observation": "INCLUDE_COLD_START",
+      "source": "Researcher single approval matrix answered in the C2 execution session (2026-11-29); impact measured on the factual layer before approval.",
+      "t_unavailable_projection": "TRAIN_MEDIAN_OF_AVAILABLE",
+      "v_unavailable_projection": "TRAIN_MEAN_OF_AVAILABLE"
+    },
+    "half_life_days": 7.0,
+    "model_features": [
+      "alpha",
+      "e_star",
+      "v",
+      "t"
+    ],
+    "pi_train": 0.08538176827714611,
+    "pi_train_errors": 110244,
+    "pi_train_outcomes": 1291189,
+    "prior_strength_m": 5.0,
+    "scaling": "NONE (natural units; scaling belongs to the training stage, fit on train)",
+    "t_imputation": {
+      "fill_value": 13.706002400960383,
+      "fit_population": "PROJECT_TRAIN P30 supervised feature rows with an available value",
+      "n_fit_values": 1234008,
+      "statistic": "median"
+    },
+    "v_imputation": {
+      "fill_value": 0.14190901230831393,
+      "fit_population": "PROJECT_TRAIN P30 supervised feature rows with an available value",
+      "n_fit_values": 1161100,
+      "statistic": "mean"
+    }
+  },
+  "schema": "c2-dataset-manifest-v1",
+  "scope_limits": [
+    "no model trained, calibrated, scaled or evaluated",
+    "no PROJECT_VALIDATION/PROJECT_TEST record accessed",
+    "no external inference or transmission",
+    "G1-G7 and C1 artifacts unchanged"
+  ],
+  "status": "C2_COMPLETE",
+  "store": {
+    "access": "RESTRICTED_LOCAL_EXPERIMENTAL",
+    "factual_logical_sha256": "0da3d70a08477eeab64ff4469b74d5b84034d16a2ef1f486690727e37bda1316",
+    "git": "ignored (restricted local data)",
+    "logical_sha256": "7c0aedef67999a7b46184060111139d61dc5447e285b213b18ea1e410add7d97",
+    "model_logical_sha256": "c916bd399f98e7c003178e434c8f954aa3b4ad6bc8d2994f9c1a2956a82d3397",
+    "path": "data/processed/m1_1_c2/restricted/v1/c2_features.sqlite3",
+    "source_fingerprint": "86827315060d52677df93b2bdc9dd433d6602a8df59ea30322e0ad47556462ea"
+  },
+  "student_prior_loso": {
+    "max": 0.0856079713142157,
+    "min": 0.08502386172294353,
+    "students": 1815
+  },
+  "target": "y (1 = error, 0 = correct), stored in model_y, never in X",
+  "training_authorization": "NOT_AUTHORIZED_SEPARATE_GATE"
+}

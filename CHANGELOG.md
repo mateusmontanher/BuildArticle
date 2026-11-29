@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (M1.1 C2 - feature engineering and student-subject datasets; see docs/c2_closure_ptbr.md, ADR-0024)
+
+- `buildarticle.data.c2`: fail-closed input access (`access`), pure feature formulas (`features`), atomic causal
+  batch state engine (`engine`), train-only priors and fills (`preprocessing`), decision gating (`decisions`),
+  materializer (`materialize`) and local retrieval/export interface (`store`).
+- Restricted store `data/processed/m1_1_c2/restricted/v1/c2_features.sqlite3` (git-ignored): event ledger,
+  student x subject exposure/supervised histories, factual feature datasets D(u,c), per-pair manifests and the
+  model-ready global matrix `[alpha, e_star, v, t]` with `y` stored separately.
+- Residual decisions (single researcher matrix): cold-start rows included, leave-one-student-out prior for training
+  rows, train median T / train mean V fills, exposure predicate. Register `data/manifests/c2_residual_decisions_v1.json`.
+- Independent QA `scripts/c2_independent_qa.py` (SQL window re-derivation of every row from G6.7),
+  `scripts/c2_reproducibility.py`, `scripts/c2_freeze_manifest.py`, `scripts/c2_bundle.py`; tests
+  `tests/test_c2_engine.py`, `tests/test_c2_pipeline.py`. No model trained; training authorization remains separate.
+
 ### Changed (M1.1 C1 closure - P feature vector without R; see docs/c1_final_closure_ptbr.md, ADR-0023)
 
 - Active P feature vector frozen as `[alpha, E*, V, T]` (`locked.p_features.vector`, `buildarticle.data.c1.contract`);

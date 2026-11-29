@@ -1,0 +1,35 @@
+{
+  "approved_on": "2026-11-29",
+  "decisions": {
+    "alpha_prior_training_rows": "LEAVE_ONE_STUDENT_OUT",
+    "exposure_predicate": "G67_OBSERVATION_IN_P30_PLACED",
+    "first_supervised_observation": "INCLUDE_COLD_START",
+    "t_unavailable_projection": "TRAIN_MEDIAN_OF_AVAILABLE",
+    "v_unavailable_projection": "TRAIN_MEAN_OF_AVAILABLE"
+  },
+  "register": {
+    "A_first_supervised_observation": {
+      "decision": "Include every causally positionable supervised observation, including the 43,524 rows with no prior primary outcome (34,249 first rows + 9,275 tied in the same first batch), with the C1 cold-start conventions.",
+      "status": "APPROVED"
+    },
+    "B_alpha_prior": {
+      "decision": "Training rows use pi_-u = (E - E_u) / (N - N_u) over PROJECT_TRAIN P30 primary outcomes (E = 110,244, N = 1,291,189). The global pi_train = 110,244 / 1,291,189 stays frozen for validation, test and deployment. Both alpha variants are kept in the factual layer.",
+      "status": "APPROVED"
+    },
+    "C_numeric_projection": {
+      "decision": "Model projection only: unavailable T gets the PROJECT_TRAIN median of available T feature values (full precision); V_UNAVAILABLE gets the PROJECT_TRAIN mean of V over rows with n >= 2 and at least one valid transition (cold-start zeros excluded). V = 0 for n < 2 is the approved C1 value and is never imputed. NULL + reason stay in the factual layer; availability flags stay outside X; no row is discarded for unavailable T or V. Parameters are frozen for validation, test and deployment; any future internal cross-validation refits them on its own fitting partition only. The C1.1 negative raw-duration overlay is independent of this rule.",
+      "status": "APPROVED"
+    },
+    "D_temporal_adjacency": {
+      "decision": "Already settled by C1-E (batch = student x exact days, shared pre-batch state) and C1-F (transition only between consecutive single-outcome groups); verified, not reopened.",
+      "status": "SETTLED_BY_C1"
+    },
+    "E_exposure_predicate": {
+      "decision": "Confirmed exposure = frozen G6.7 observation row (validated A1 source-only prompt link of a non-quarantined attempt, exposure = 1) with subject in P30 and a temporal position. The 62,932 exposure-only rows (53,896 UNOBSERVED, 9,036 AMBIGUOUS) update E* recency and T (only with an eligible duration), never alpha, V or transitions, and create no supervised row. Confirmed exposure is evidence of interaction with a subject, not of correctness, mastery or learning.",
+      "status": "APPROVED"
+    }
+  },
+  "schema": "c2-residual-decisions-v1",
+  "source": "Researcher single approval matrix answered in the C2 execution session (2026-11-29); impact measured on the factual layer before approval.",
+  "status": "APPROVED"
+}

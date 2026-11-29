@@ -37,7 +37,9 @@ and `data/processed/` (git-ignored), with small evidence under `data/manifests/`
 `[alpha, E*, V, T]` gives the error risk P; one SGD step per lesson personalises it. The vector is
 frozen by the C1 closure (ADR-0023, `buildarticle.data.c1.contract`). The historical fifth
 feature R (lesson variation of alpha) is removed from the active architecture: no training
-position can compute it without certified lesson boundaries.
+position can compute it without certified lesson boundaries. The C2 closure materialized the
+training dataset of P (restricted, local; `buildarticle.data.c2`, `docs/c2_closure_ptbr.md`).
+Training itself has not started and needs separate authorization.
 Questions are chosen by `Q(c,k) = P_c / (1 + beta*k)`.
 
 **Transformer knowledge tracing (`transformer_kt`).** A small causal Transformer reads the

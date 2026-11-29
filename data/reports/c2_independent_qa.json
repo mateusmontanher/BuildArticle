@@ -1,0 +1,193 @@
+{
+  "c2_factual_logical_sha256": "0da3d70a08477eeab64ff4469b74d5b84034d16a2ef1f486690727e37bda1316",
+  "c2_model_logical_sha256": "c916bd399f98e7c003178e434c8f954aa3b4ad6bc8d2994f9c1a2956a82d3397",
+  "c2_store_logical_sha256": "7c0aedef67999a7b46184060111139d61dc5447e285b213b18ea1e410add7d97",
+  "checks": [
+    {
+      "check": "immutable inputs unchanged (physical SHA-256)",
+      "files": 8,
+      "result": "PASS"
+    },
+    {
+      "check": "C2 store status COMPLETE and bound to the frozen inputs",
+      "result": "PASS",
+      "status": "COMPLETE"
+    },
+    {
+      "check": "split isolation: every C2 event/student is PROJECT_TRAIN under Policy B",
+      "events": 535638,
+      "result": "PASS",
+      "split_counts_en_es": {
+        "test": 259,
+        "train": 1815,
+        "validation": 519
+      },
+      "students": 1815,
+      "validation_or_test_students_present": 0
+    },
+    {
+      "c2": {
+        "attempts": 535638,
+        "no_candidate_events": 33646,
+        "observations": 1635321,
+        "p30_correct": 1180945,
+        "p30_error": 110244,
+        "p30_exposures": 1354121,
+        "p30_primary": 1291189,
+        "primary_outside_p30": 11639,
+        "quarantined_events": 12904,
+        "students": 1815,
+        "without_primary": 332493
+      },
+      "check": "cardinality reconciliation G6.8/G7 source = C2 = frozen baseline",
+      "expected": {
+        "attempts": 535638,
+        "no_candidate_events": 33646,
+        "observations": 1635321,
+        "p30_correct": 1180945,
+        "p30_error": 110244,
+        "p30_primary": 1291189,
+        "primary_outside_p30": 11639,
+        "quarantined_events": 12904,
+        "students": 1815,
+        "without_primary": 332493
+      },
+      "result": "PASS",
+      "source": {
+        "attempts": 535638,
+        "no_candidate_events": 33646,
+        "observations": 1635321,
+        "p30_correct": 1180945,
+        "p30_error": 110244,
+        "p30_exposures": 1354121,
+        "p30_primary": 1291189,
+        "primary_outside_p30": 11639,
+        "quarantined_events": 12904,
+        "students": 1815,
+        "without_primary": 332493
+      }
+    },
+    {
+      "c2": {
+        "AMBIGUOUS": 9036,
+        "UNOBSERVED": 53896
+      },
+      "check": "exposure-only P30 observations verified at source (approved predicate)",
+      "result": "PASS",
+      "source": {
+        "AMBIGUOUS": 9036,
+        "UNOBSERVED": 53896
+      }
+    },
+    {
+      "check": "durations, temporal positions and causal batches reconcile",
+      "durations": {
+        "IMPUTED_NEGATIVE_C1_1": 15,
+        "MISSING_ORIGINAL": 12796,
+        "VALID": 522827
+      },
+      "non_p30_without_primary_np5_and_other": [
+        267471,
+        2090
+      ],
+      "p30_exposure_only_by_raw_state": {
+        "AMBIGUOUS": 9036,
+        "UNOBSERVED": 53896
+      },
+      "result": "PASS",
+      "student_day_batches": 203570,
+      "unplaced_events": 0
+    },
+    {
+      "check": "independent SQL re-derivation reproduces every supervised feature row",
+      "max_abs_error": {
+        "alpha": 0.0,
+        "alpha_loso": 0.0,
+        "e_star": 3.3306690738754696e-16,
+        "t_rel": 2.2200541749382523e-16,
+        "v": 0.0
+      },
+      "mismatches": {},
+      "missing_in_c2": 0,
+      "result": "PASS",
+      "rows_compared": 1291189,
+      "tolerance_abs": 1e-09
+    },
+    {
+      "batches_with_divergent_features": 0,
+      "check": "atomic batches: same student/subject/batch rows share one pre-batch state",
+      "result": "PASS",
+      "rows_with_non_prior_last_exposure": 0,
+      "tied_same_subject_batches": 311888
+    },
+    {
+      "check": "global matrix = disjoint union of the student x subject datasets",
+      "duplicate_keys": 0,
+      "model_rows": 1291189,
+      "pair_hash_mismatches": 0,
+      "pairs": 34709,
+      "pairs_in_source": 34709,
+      "result": "PASS",
+      "row_order_violations": 0,
+      "rows_in_pairs": 1291189,
+      "union_sha256": "a06c5af92686db6fb002d8e12ba5cf32ceeffe9697ff849599be8948ea27f507"
+    },
+    {
+      "alpha_column": "alpha_loso",
+      "bound_violations": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "check": "model projection: 4 finite columns in C1 order, binary y, approved train-only fills",
+      "cold_start_v_zero_changed": 0,
+      "columns": [
+        "alpha",
+        "e_star",
+        "v",
+        "t"
+      ],
+      "decisions": {
+        "alpha_prior_training_rows": "LEAVE_ONE_STUDENT_OUT",
+        "exposure_predicate": "G67_OBSERVATION_IN_P30_PLACED",
+        "first_supervised_observation": "INCLUDE_COLD_START",
+        "t_unavailable_projection": "TRAIN_MEDIAN_OF_AVAILABLE",
+        "v_unavailable_projection": "TRAIN_MEAN_OF_AVAILABLE"
+      },
+      "model_rows": 1291189,
+      "pi_train": 0.08538176827714611,
+      "projection_mismatches": 0,
+      "result": "PASS",
+      "t_fill": 13.706002400960383,
+      "t_fill_rule": "TRAIN_MEDIAN_OF_AVAILABLE",
+      "t_fit_n": 1234008,
+      "t_imputed_rows": 57181,
+      "v_fill": 0.14190901230831393,
+      "v_fill_rule": "TRAIN_MEAN_OF_AVAILABLE",
+      "v_fit_n": 1161100,
+      "v_imputed_rows": 56640,
+      "y_counts": {
+        "0": 1180945,
+        "1": 110244
+      }
+    },
+    {
+      "check": "preprocessing isolation: priors and fills fitted on PROJECT_TRAIN only",
+      "loso_mismatches": 0,
+      "note": "pi_-u excludes every outcome of u; fills use PROJECT_TRAIN feature rows only",
+      "result": "PASS",
+      "students_checked": 1815
+    },
+    {
+      "check": "restricted stores are git-ignored and untracked",
+      "result": "PASS",
+      "tracked_processed_files": 0
+    }
+  ],
+  "independence": "SQL window re-derivation from G6.7; no C2 engine/materializer import",
+  "result": "PASS",
+  "schema": "c2-independent-qa-v1"
+}

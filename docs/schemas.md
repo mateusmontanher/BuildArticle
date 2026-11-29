@@ -213,6 +213,10 @@ has no field here: it is model-specific, and a free-form payload would defeat th
 no-outcome guarantee. M3 must decide where it is persisted (e.g. a per-model record that
 references `snapshot_id`). For the classical P, C1 froze its content as the four features
 `[alpha, E*, V, T]` (ADR-0023, `buildarticle.data.c1.contract`); R is not part of it.
+C2 materializes the offline training values of that vector in the restricted SQLite store
+described in `docs/c2_feature_engineering_ptbr.md` (`feature_rows` factual layer,
+`model_x`/`model_y` projection; ADR-0024). That store is a training dataset, not a
+`PredictionSnapshot`.
 
 ### `ModelRun` (§14.4)
 
