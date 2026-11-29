@@ -51,9 +51,9 @@
   },
   "evidence_sha256": {
     "data/manifests/v0_decision_register_v1.json": "f7a01f4cf472c055afd90a3a15fd582b13168d0e2fbc580350d18e416b3d7be1",
-    "data/manifests/v0_g66_execution_protocol.json": "71f0b058c5e66412c5071e28f521ca23c91b4f0bc4211732c19374314f698d6c",
+    "data/manifests/v0_g66_execution_protocol.json": "837db995a649c7ef48c294a47f8b82ebeeed44de27dd424ed00c9bd5ad83d3eb",
     "data/manifests/v0_validation_authorization_v1.json": "ae5fbcc97238171b157a5289fe99b56f586e19df5b59e1fc7903f1f5f746366e",
-    "data/reports/v0_attribution_progress.json": "5021fe96264a7e2b6e72c0c85b85e3b7ec9c886289e5d051e819076cb838720f",
+    "data/reports/v0_attribution_progress.json": "f79bdd04b4bedb0d68de36e5486a35117e088259de8db4c2df7e529342f824b5",
     "data/reports/v0_engine_equivalence.json": "81915f2b3f733ec7c577affa740886d5c433cabce5deb99718c4c1c8e88a985e",
     "data/reports/v0_independent_qa.json": "0bec399520c8b856a705034b623c5133e3f59fd3bc186d22bfddef8529570ab1",
     "data/reports/v0_validation_report.json": "6b70cbe4ca3d3c3567b16068bd31c613c2f0c161bc8cafe3b6f4fdabab952ffd",

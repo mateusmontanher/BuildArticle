@@ -256,7 +256,9 @@ def g66_freeze() -> None:
             raise SystemExit("REFUSED: a different V0 G6.6 protocol is already frozen")
         print(json.dumps({"frozen": old["fingerprint"], "unchanged": True}))
         return
-    PROTOCOL.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    PROTOCOL.write_text(
+        json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    )
     print(json.dumps({"frozen": doc["fingerprint"]}))
 
 
@@ -466,7 +468,9 @@ def g66_status(write: bool = True) -> dict[str, Any]:
         "recorded_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     if write:
-        PROGRESS.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        PROGRESS.write_text(
+            json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+        )
     return doc
 
 
