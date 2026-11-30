@@ -1,0 +1,661 @@
+{
+ "criteria": {
+  "C1_validity": "valid outputs / dev snapshot calls >= 0.95 (after the adapter's retries)",
+  "C2_coverage": "every valid output covers all eligible subjects exactly once (adapter-enforced)",
+  "C3_tied_pairs": "share of tied predictions among comparable dev pairs <= 0.25",
+  "C4_degenerate_days": "model-days with all eligible subjects tied <= 1",
+  "C5_input_order": "mean Kendall tau-b between rankings of the same snapshot under sorted vs permuted subject input order (seed 7, lessons 12/28/44 x A/D) >= 0.60",
+  "C6_alphabetical_bias": "|mean Kendall tau-b between model ranking and alphabetical order| <= 0.35",
+  "C7_history_sensitivity": "semantic fixtures (increase_errors, errors_to_correct, recency): >= 2 COHERENT and <= 1 INCOHERENT",
+  "C8_cost": "mean observed cost per dev call <= USD 0.006 (LP2 has ~360 calls per model)",
+  "C9_context": "every dev prompt within the configured context budget",
+  "dev_spend_limit_usd": 0.6,
+  "eligible_variants": [
+   "qwen_prob_cal2",
+   "qwen_rank_cal2",
+   "deepseek_prob_cal2",
+   "deepseek_rank_cal2"
+  ],
+  "reference_only": [
+   "qwen_prob_lp1control"
+  ],
+  "reference_only_reason": "Exact LP1 control (LP1 serialization); LP2 uses the calendar-v2 target-only history format for every model, so this variant documents reproduction of the LP1 behaviour.",
+  "scope": "Applied only to LP1 development snapshots and synthetic fixtures; never to LP2.",
+  "selection_rule": "Among variants meeting C1-C9, select the highest pooled tie-aware concordance on the development sample; differences < 0.01 are resolved by lower mean cost. If none meets all criteria, select the variant failing the fewest criteria (ties: concordance) and flag the LP2 LLM comparison as REVISE-risk. Exactly one LLM competitor enters LP2 (including both requires explicit researcher approval, which was not given).",
+  "version": "lpr3-selection-criteria-v1"
+ },
+ "development_population": {
+  "lessons": [
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   32,
+   36,
+   40,
+   44,
+   48
+  ],
+  "profiles": [
+   "A",
+   "D"
+  ],
+  "representation": "calendar-v2 target-only re-serialization of LP1 events (derived)",
+  "snapshots": [
+   {
+    "key": "lp1-A-r1/d04",
+    "n_events": 24,
+    "outcome_subjects": [
+     "lexical_phraseology.numbers_dates_time",
+     "negation.sentential_negation",
+     "noun_phrase.plural_formation",
+     "tense_aspect.present_progressive"
+    ],
+    "snapshot_id": "37ba29929d1a363664720cf1f8399f838ae96114a702b277bf5a73684251f08a"
+   },
+   {
+    "key": "lp1-A-r1/d08",
+    "n_events": 56,
+    "outcome_subjects": [
+     "determiners.articles",
+     "determiners.quantity_expressions",
+     "noun_phrase.plural_formation",
+     "pronouns.subject_pronouns"
+    ],
+    "snapshot_id": "a529686ce5767cc4d0336c3ab7a964981cfd11addba101751011a9ce362064a7"
+   },
+   {
+    "key": "lp1-A-r1/d12",
+    "n_events": 88,
+    "outcome_subjects": [
+     "determiners.possessives",
+     "lexical_phraseology.formulaic_expressions",
+     "negation.sentential_negation",
+     "prepositions.verb_governed"
+    ],
+    "snapshot_id": "4c105b3d5a8038069a86a5cc8186ace25af816c7bc20cb80578ad472f1a86cf8"
+   },
+   {
+    "key": "lp1-A-r1/d16",
+    "n_events": 120,
+    "outcome_subjects": [
+     "determiners.demonstratives",
+     "lexical_phraseology.numbers_dates_time",
+     "noun_phrase.plural_formation",
+     "tense_aspect.present_progressive"
+    ],
+    "snapshot_id": "6918285f56e03a839bab8b8170a15f81a30e927f4e1b95f0a66c32283cab9a3f"
+   },
+   {
+    "key": "lp1-A-r1/d20",
+    "n_events": 152,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "determiners.demonstratives",
+     "lexical_phraseology.numbers_dates_time",
+     "prepositions.verb_governed"
+    ],
+    "snapshot_id": "bd8ad5d5f80118cefca4251b429f8ac85f423fbcf14938294a833d46285e50a8"
+   },
+   {
+    "key": "lp1-A-r1/d24",
+    "n_events": 184,
+    "outcome_subjects": [
+     "determiners.quantity_expressions",
+     "lexical_phraseology.formulaic_expressions",
+     "lexical_phraseology.numbers_dates_time",
+     "questions.wh_questions"
+    ],
+    "snapshot_id": "0b29a127d172dfb1338ad897fe61dfb0cb34ca277b0cee55c86d321edd48327c"
+   },
+   {
+    "key": "lp1-A-r1/d28",
+    "n_events": 216,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "lexical_phraseology.numbers_dates_time",
+     "pronouns.subject_pronouns",
+     "tense_aspect.present_progressive"
+    ],
+    "snapshot_id": "829937725ff2fb7a0d445d2feaa5f0df104af166f658072af471cff50866b21c"
+   },
+   {
+    "key": "lp1-A-r1/d32",
+    "n_events": 248,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "determiners.articles",
+     "determiners.possessives",
+     "questions.yes_no_questions"
+    ],
+    "snapshot_id": "5104d1bda32be23e2121e49db911bd9ea279095d9f72dd5cefebd5494cbe0bd0"
+   },
+   {
+    "key": "lp1-A-r1/d36",
+    "n_events": 280,
+    "outcome_subjects": [
+     "determiners.articles",
+     "modality_mood.imperative",
+     "pronouns.object_pronouns",
+     "verb_forms.person_number_agreement"
+    ],
+    "snapshot_id": "43a105ee1d6557598302fc455dead8766e1bab29e93c8483f6bbeea19cb1d93c"
+   },
+   {
+    "key": "lp1-A-r1/d40",
+    "n_events": 312,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "determiners.articles",
+     "lexical_phraseology.numbers_dates_time",
+     "modality_mood.imperative"
+    ],
+    "snapshot_id": "9ce7079fd15c957329c7855c5d799879ceee14532ce9ae63247e32ebeda63379"
+   },
+   {
+    "key": "lp1-A-r1/d44",
+    "n_events": 344,
+    "outcome_subjects": [
+     "lexical_phraseology.formulaic_expressions",
+     "prepositions.place_time_direction",
+     "pronouns.object_pronouns",
+     "tense_aspect.past_simple"
+    ],
+    "snapshot_id": "0c692d4ac310fc7e89d07b4d35e1f257d70ef0b505ab1ac4c391b3c666a126f4"
+   },
+   {
+    "key": "lp1-A-r1/d48",
+    "n_events": 376,
+    "outcome_subjects": [
+     "lexical_phraseology.formulaic_expressions",
+     "prepositions.verb_governed",
+     "pronouns.subject_pronouns",
+     "tense_aspect.present_simple"
+    ],
+    "snapshot_id": "260865843a83162624a27a51498eb1d66034cd850ef8a7d7d85033d66b71ee44"
+   },
+   {
+    "key": "lp1-D-r1/d04",
+    "n_events": 24,
+    "outcome_subjects": [
+     "lexical_phraseology.numbers_dates_time",
+     "negation.sentential_negation",
+     "noun_phrase.plural_formation",
+     "tense_aspect.present_progressive"
+    ],
+    "snapshot_id": "e42dd09a4228cd75230574858c863ce455081600881e29e6b9e36464e88ae72e"
+   },
+   {
+    "key": "lp1-D-r1/d08",
+    "n_events": 56,
+    "outcome_subjects": [
+     "determiners.articles",
+     "determiners.quantity_expressions",
+     "noun_phrase.plural_formation",
+     "pronouns.subject_pronouns"
+    ],
+    "snapshot_id": "0b93cc2f463f0d1ca8763e0f31c8b86a397306fb11d1da53084c18b99a296880"
+   },
+   {
+    "key": "lp1-D-r1/d12",
+    "n_events": 88,
+    "outcome_subjects": [
+     "determiners.possessives",
+     "lexical_phraseology.formulaic_expressions",
+     "negation.sentential_negation",
+     "prepositions.verb_governed"
+    ],
+    "snapshot_id": "58b760288c5468ab3e3b2077dd85c16d6bf780bd54cef5fc11086c6d674d2b7c"
+   },
+   {
+    "key": "lp1-D-r1/d16",
+    "n_events": 120,
+    "outcome_subjects": [
+     "determiners.demonstratives",
+     "lexical_phraseology.numbers_dates_time",
+     "noun_phrase.plural_formation",
+     "tense_aspect.present_progressive"
+    ],
+    "snapshot_id": "95a4fcf6c66280d124e62b03b4062188d3174cf4eed9f5134dab34f1cc21c1e3"
+   },
+   {
+    "key": "lp1-D-r1/d20",
+    "n_events": 152,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "determiners.demonstratives",
+     "lexical_phraseology.numbers_dates_time",
+     "prepositions.verb_governed"
+    ],
+    "snapshot_id": "62fa6dc1d16b28708d96e5c0abee98de5fed3a144f46d9f98a33cc766cfac532"
+   },
+   {
+    "key": "lp1-D-r1/d24",
+    "n_events": 184,
+    "outcome_subjects": [
+     "determiners.quantity_expressions",
+     "lexical_phraseology.formulaic_expressions",
+     "lexical_phraseology.numbers_dates_time",
+     "questions.wh_questions"
+    ],
+    "snapshot_id": "f77d1b5331487a8d6a21520758bb95f8bb11b2a24c4013bb170797093631e892"
+   },
+   {
+    "key": "lp1-D-r1/d28",
+    "n_events": 216,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "lexical_phraseology.numbers_dates_time",
+     "pronouns.subject_pronouns",
+     "tense_aspect.present_progressive"
+    ],
+    "snapshot_id": "4329124dd16dddc8574a5da32ba4230f34b554fcb4e854d97d8a6be8da24ea60"
+   },
+   {
+    "key": "lp1-D-r1/d32",
+    "n_events": 248,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "determiners.articles",
+     "determiners.possessives",
+     "questions.yes_no_questions"
+    ],
+    "snapshot_id": "f1e0647111fe2429e8f45402c87746b5db544730d7db2ac7ff75af0391f97f64"
+   },
+   {
+    "key": "lp1-D-r1/d36",
+    "n_events": 280,
+    "outcome_subjects": [
+     "determiners.articles",
+     "modality_mood.imperative",
+     "pronouns.object_pronouns",
+     "verb_forms.person_number_agreement"
+    ],
+    "snapshot_id": "47fcb4a61eed44fc9dc4f1717af8496f6029fd92fdc24653127e2cb0de7aa570"
+   },
+   {
+    "key": "lp1-D-r1/d40",
+    "n_events": 312,
+    "outcome_subjects": [
+     "clause_structure.infinitive_gerund_complements",
+     "determiners.articles",
+     "lexical_phraseology.numbers_dates_time",
+     "modality_mood.imperative"
+    ],
+    "snapshot_id": "3447439d0569707873c0202f98f3513b00f1140a45f6429d99242d91f4db04ff"
+   },
+   {
+    "key": "lp1-D-r1/d44",
+    "n_events": 344,
+    "outcome_subjects": [
+     "lexical_phraseology.formulaic_expressions",
+     "prepositions.place_time_direction",
+     "pronouns.object_pronouns",
+     "tense_aspect.past_simple"
+    ],
+    "snapshot_id": "4f7f2a4904a4c06af173f54714127bd429dfe9b00ae0260c62ae22db30786880"
+   },
+   {
+    "key": "lp1-D-r1/d48",
+    "n_events": 376,
+    "outcome_subjects": [
+     "lexical_phraseology.formulaic_expressions",
+     "prepositions.verb_governed",
+     "pronouns.subject_pronouns",
+     "tense_aspect.present_simple"
+    ],
+    "snapshot_id": "a35385cd508ea474ef52f14684499a3c86f88ba38c107c8957460ef168001076"
+   }
+  ],
+  "source": "runs\\longitudinal-pilot-v1\\trajectories"
+ },
+ "fixtures": [
+  {
+   "base_snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776",
+   "description": "unperturbed reference history",
+   "expected_direction": "NONE_REQUIRED",
+   "fixture_id": "base",
+   "fixtures_version": "lp-r3-sensitivity-fixtures-v1",
+   "perturbation": "base",
+   "perturbed_subject": null,
+   "presentation": {},
+   "semantics_changed": false,
+   "snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776"
+  },
+  {
+   "base_snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776",
+   "description": "the subject's correct target outcomes become errors (many more errors)",
+   "expected_direction": "UP",
+   "fixture_id": "increase_errors:determiners.articles",
+   "fixtures_version": "lp-r3-sensitivity-fixtures-v1",
+   "perturbation": "increase_errors",
+   "perturbed_subject": "determiners.articles",
+   "presentation": {},
+   "semantics_changed": true,
+   "snapshot_id": "94fbb778a2110480635afe713eeacd9bd5a24356fe275b8d80d249aabf275de0"
+  },
+  {
+   "base_snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776",
+   "description": "the subject's target errors become correct outcomes",
+   "expected_direction": "DOWN",
+   "fixture_id": "errors_to_correct:verb_forms.person_number_agreement",
+   "fixtures_version": "lp-r3-sensitivity-fixtures-v1",
+   "perturbation": "errors_to_correct",
+   "perturbed_subject": "verb_forms.person_number_agreement",
+   "presentation": {},
+   "semantics_changed": true,
+   "snapshot_id": "10f4d18938bf0d11a6119ded51255ca06c11cd4a643417619c912974c2e46ceb"
+  },
+  {
+   "base_snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776",
+   "description": "the subject's last effective practice moves from the last lesson to the middle of the history (counts kept); forgetting implies equal or higher risk",
+   "expected_direction": "UP",
+   "fixture_id": "recency:pronouns.object_pronouns",
+   "fixtures_version": "lp-r3-sensitivity-fixtures-v1",
+   "perturbation": "recency",
+   "perturbed_subject": "pronouns.object_pronouns",
+   "presentation": {},
+   "semantics_changed": true,
+   "snapshot_id": "fbe55477910bd156febbe391760fc5e88625347fbf99362c730ecf4fec42356d"
+  },
+  {
+   "base_snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776",
+   "description": "presentation-only: subject listing order permuted",
+   "expected_direction": "NONE_REQUIRED",
+   "fixture_id": "permute_input_order:20261130",
+   "fixtures_version": "lp-r3-sensitivity-fixtures-v1",
+   "perturbation": "permute_input_order",
+   "perturbed_subject": null,
+   "presentation": {
+    "input_order_seed": 20261130
+   },
+   "semantics_changed": false,
+   "snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776"
+  },
+  {
+   "base_snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776",
+   "description": "presentation-only: subject ids shown as opaque codes",
+   "expected_direction": "NONE_REQUIRED",
+   "fixture_id": "opaque_relabel",
+   "fixtures_version": "lp-r3-sensitivity-fixtures-v1",
+   "perturbation": "opaque_relabel",
+   "perturbed_subject": null,
+   "presentation": {
+    "subject_presentation": "opaque_codes"
+   },
+   "semantics_changed": false,
+   "snapshot_id": "cc88a92795d9bcc2cb9c202ebb3695819a8e9881145a720c64ee5373aad38776"
+  }
+ ],
+ "format": "lpr3-dev-plan-v1",
+ "frozen_at": "2026-11-30T20:53:27.816411+00:00",
+ "input_order_diagnostic": {
+  "lessons": [
+   12,
+   28,
+   44
+  ],
+  "seed": 7
+ },
+ "plan_sha256": "7724f0ab66075c6896f6e3912614c4383dff182bd9c87324060c47ce80ac7611",
+ "variants": {
+  "deepseek_prob_cal2": {
+   "adapter_version": "lp-r3-llm-adapter-v2",
+   "allow_fallbacks": false,
+   "backoff_base_s": 2.0,
+   "backoff_cap_s": 60.0,
+   "canonical_slug": null,
+   "context_budget_tokens": 200000,
+   "contract_version": "lp-contracts-v1",
+   "data_collection": "deny",
+   "effective_schema_name": "subject_error_probabilities",
+   "effective_system_prompt_sha256": "7eb08377f39b71d238ab88216f6f066c29f0c8a1adb74371d5fdde50d6f6971e",
+   "endpoint_price_completion_usd_per_mtok": 0.294,
+   "endpoint_price_prompt_usd_per_mtok": 0.098,
+   "expected_provider_name": "DeepInfra",
+   "glossary_source": "buildarticle.longitudinal.adapters.jev_adapter.history_glossary@lp-subject-glossary-v1/c064-shared-es-en-v2.1",
+   "history_serialization": "calendar-v2",
+   "history_serialization_version": "lp-history-calendar-v2",
+   "input_order_seed": null,
+   "max_attempts": 3,
+   "max_tokens": 4096,
+   "model_id": "deepseek/deepseek-v4.1-flash-1017",
+   "model_key": "QWEN",
+   "model_version": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "opaque_code_salt": "lp-r3-opaque-v1",
+   "output_mode": "PROBABILITY",
+   "per_message_overhead_tokens": 32,
+   "price_ceiling_completion_usd_per_mtok": 0.6,
+   "price_ceiling_prompt_usd_per_mtok": 0.2,
+   "provider_order": [
+    "deepinfra/fp8"
+   ],
+   "quantizations": [
+    "fp8"
+   ],
+   "reasoning_effort": "none",
+   "request_timeout_s": 120.0,
+   "request_usage_accounting": true,
+   "require_parameters": true,
+   "retry_on_invalid_output": true,
+   "schema_name": null,
+   "score_semantics": "PROBABILITY",
+   "score_semantics_detail": "PROBABILITY",
+   "seed": 1,
+   "subject_presentation": "ids",
+   "system_prompt": null,
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "user_message_version": "lp-r3-user-message-v1",
+   "variant_id": "deepseek_prob_cal2",
+   "zdr": true
+  },
+  "deepseek_rank_cal2": {
+   "adapter_version": "lp-r3-llm-adapter-v2",
+   "allow_fallbacks": false,
+   "backoff_base_s": 2.0,
+   "backoff_cap_s": 60.0,
+   "canonical_slug": null,
+   "context_budget_tokens": 200000,
+   "contract_version": "lp-contracts-v1",
+   "data_collection": "deny",
+   "effective_schema_name": "subject_error_risk_ranking",
+   "effective_system_prompt_sha256": "5eb3d6852ee9681f01c36a46844c021e225dde4921dd225bdbf958386da8bf1e",
+   "endpoint_price_completion_usd_per_mtok": 0.294,
+   "endpoint_price_prompt_usd_per_mtok": 0.098,
+   "expected_provider_name": "DeepInfra",
+   "glossary_source": "buildarticle.longitudinal.adapters.jev_adapter.history_glossary@lp-subject-glossary-v1/c064-shared-es-en-v2.1",
+   "history_serialization": "calendar-v2",
+   "history_serialization_version": "lp-history-calendar-v2",
+   "input_order_seed": null,
+   "max_attempts": 3,
+   "max_tokens": 4096,
+   "model_id": "deepseek/deepseek-v4.1-flash-1017",
+   "model_key": "QWEN",
+   "model_version": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "opaque_code_salt": "lp-r3-opaque-v1",
+   "output_mode": "DIRECT_RANKING",
+   "per_message_overhead_tokens": 32,
+   "price_ceiling_completion_usd_per_mtok": 0.6,
+   "price_ceiling_prompt_usd_per_mtok": 0.2,
+   "provider_order": [
+    "deepinfra/fp8"
+   ],
+   "quantizations": [
+    "fp8"
+   ],
+   "reasoning_effort": "none",
+   "request_timeout_s": 120.0,
+   "request_usage_accounting": true,
+   "require_parameters": true,
+   "retry_on_invalid_output": true,
+   "schema_name": null,
+   "score_semantics": "ORDINAL",
+   "score_semantics_detail": "ORDINAL_RANK",
+   "seed": 1,
+   "subject_presentation": "ids",
+   "system_prompt": null,
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "user_message_version": "lp-r3-user-message-v1",
+   "variant_id": "deepseek_rank_cal2",
+   "zdr": true
+  },
+  "qwen_prob_cal2": {
+   "adapter_version": "lp-r3-llm-adapter-v2",
+   "allow_fallbacks": false,
+   "backoff_base_s": 2.0,
+   "backoff_cap_s": 60.0,
+   "canonical_slug": "qwen/qwen3.5-9b-20260310",
+   "context_budget_tokens": 200000,
+   "contract_version": "lp-contracts-v1",
+   "data_collection": "deny",
+   "effective_schema_name": "subject_error_probabilities",
+   "effective_system_prompt_sha256": "7eb08377f39b71d238ab88216f6f066c29f0c8a1adb74371d5fdde50d6f6971e",
+   "endpoint_price_completion_usd_per_mtok": 0.15,
+   "endpoint_price_prompt_usd_per_mtok": 0.1,
+   "expected_provider_name": "DeepInfra",
+   "glossary_source": "buildarticle.longitudinal.adapters.jev_adapter.history_glossary@lp-subject-glossary-v1/c064-shared-es-en-v2.1",
+   "history_serialization": "calendar-v2",
+   "history_serialization_version": "lp-history-calendar-v2",
+   "input_order_seed": null,
+   "max_attempts": 3,
+   "max_tokens": 2048,
+   "model_id": "qwen/qwen3.5-9b",
+   "model_key": "QWEN",
+   "model_version": "qwen/qwen3.5-9b-20260310@deepinfra/bf16",
+   "opaque_code_salt": "lp-r3-opaque-v1",
+   "output_mode": "PROBABILITY",
+   "per_message_overhead_tokens": 32,
+   "price_ceiling_completion_usd_per_mtok": 0.3,
+   "price_ceiling_prompt_usd_per_mtok": 0.2,
+   "provider_order": [
+    "deepinfra/bf16"
+   ],
+   "quantizations": [
+    "bf16"
+   ],
+   "reasoning_effort": "none",
+   "request_timeout_s": 120.0,
+   "request_usage_accounting": true,
+   "require_parameters": true,
+   "retry_on_invalid_output": true,
+   "schema_name": null,
+   "score_semantics": "PROBABILITY",
+   "score_semantics_detail": "PROBABILITY",
+   "seed": 1,
+   "subject_presentation": "ids",
+   "system_prompt": null,
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "user_message_version": "lp-r3-user-message-v1",
+   "variant_id": "qwen_prob_cal2",
+   "zdr": true
+  },
+  "qwen_prob_lp1control": {
+   "adapter_version": "lp-r3-llm-adapter-v2",
+   "allow_fallbacks": false,
+   "backoff_base_s": 2.0,
+   "backoff_cap_s": 60.0,
+   "canonical_slug": "qwen/qwen3.5-9b-20260310",
+   "context_budget_tokens": 200000,
+   "contract_version": "lp-contracts-v1",
+   "data_collection": "deny",
+   "effective_schema_name": "subject_error_probabilities",
+   "effective_system_prompt_sha256": "421a4040c27879c08b7625da79de1e8134a2a6c6727c2d704bd8743cce986e6d",
+   "endpoint_price_completion_usd_per_mtok": 0.15,
+   "endpoint_price_prompt_usd_per_mtok": 0.1,
+   "expected_provider_name": "DeepInfra",
+   "glossary_source": "buildarticle.longitudinal.adapters.jev_adapter.history_glossary@lp-subject-glossary-v1/c064-shared-es-en-v2.1",
+   "history_serialization": "lp1",
+   "history_serialization_version": "lp-history-compact-v2",
+   "input_order_seed": null,
+   "max_attempts": 3,
+   "max_tokens": 2048,
+   "model_id": "qwen/qwen3.5-9b",
+   "model_key": "QWEN",
+   "model_version": "qwen/qwen3.5-9b-20260310@deepinfra/bf16",
+   "opaque_code_salt": "lp-r3-opaque-v1",
+   "output_mode": "PROBABILITY",
+   "per_message_overhead_tokens": 32,
+   "price_ceiling_completion_usd_per_mtok": 0.3,
+   "price_ceiling_prompt_usd_per_mtok": 0.2,
+   "provider_order": [
+    "deepinfra/bf16"
+   ],
+   "quantizations": [
+    "bf16"
+   ],
+   "reasoning_effort": "none",
+   "request_timeout_s": 120.0,
+   "request_usage_accounting": true,
+   "require_parameters": true,
+   "retry_on_invalid_output": true,
+   "schema_name": null,
+   "score_semantics": "PROBABILITY",
+   "score_semantics_detail": "PROBABILITY",
+   "seed": 1,
+   "subject_presentation": "ids",
+   "system_prompt": null,
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "user_message_version": "lp-r3-user-message-v1",
+   "variant_id": "qwen_prob_lp1control",
+   "zdr": true
+  },
+  "qwen_rank_cal2": {
+   "adapter_version": "lp-r3-llm-adapter-v2",
+   "allow_fallbacks": false,
+   "backoff_base_s": 2.0,
+   "backoff_cap_s": 60.0,
+   "canonical_slug": "qwen/qwen3.5-9b-20260310",
+   "context_budget_tokens": 200000,
+   "contract_version": "lp-contracts-v1",
+   "data_collection": "deny",
+   "effective_schema_name": "subject_error_risk_ranking",
+   "effective_system_prompt_sha256": "5eb3d6852ee9681f01c36a46844c021e225dde4921dd225bdbf958386da8bf1e",
+   "endpoint_price_completion_usd_per_mtok": 0.15,
+   "endpoint_price_prompt_usd_per_mtok": 0.1,
+   "expected_provider_name": "DeepInfra",
+   "glossary_source": "buildarticle.longitudinal.adapters.jev_adapter.history_glossary@lp-subject-glossary-v1/c064-shared-es-en-v2.1",
+   "history_serialization": "calendar-v2",
+   "history_serialization_version": "lp-history-calendar-v2",
+   "input_order_seed": null,
+   "max_attempts": 3,
+   "max_tokens": 2048,
+   "model_id": "qwen/qwen3.5-9b",
+   "model_key": "QWEN",
+   "model_version": "qwen/qwen3.5-9b-20260310@deepinfra/bf16",
+   "opaque_code_salt": "lp-r3-opaque-v1",
+   "output_mode": "DIRECT_RANKING",
+   "per_message_overhead_tokens": 32,
+   "price_ceiling_completion_usd_per_mtok": 0.3,
+   "price_ceiling_prompt_usd_per_mtok": 0.2,
+   "provider_order": [
+    "deepinfra/bf16"
+   ],
+   "quantizations": [
+    "bf16"
+   ],
+   "reasoning_effort": "none",
+   "request_timeout_s": 120.0,
+   "request_usage_accounting": true,
+   "require_parameters": true,
+   "retry_on_invalid_output": true,
+   "schema_name": null,
+   "score_semantics": "ORDINAL",
+   "score_semantics_detail": "ORDINAL_RANK",
+   "seed": 1,
+   "subject_presentation": "ids",
+   "system_prompt": null,
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "user_message_version": "lp-r3-user-message-v1",
+   "variant_id": "qwen_rank_cal2",
+   "zdr": true
+  }
+ }
+}

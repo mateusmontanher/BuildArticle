@@ -1,0 +1,148 @@
+{
+  "version": "lp-profiles-v2",
+  "status": "PROPOSED_NOT_FROZEN",
+  "documentation": {
+    "purpose": "LP-R / LP2 simulated-learner profiles A (regular retention) and D (lower retention). Derived from lp-profiles-v1; changes are listed in documentation.lp_r_changes. SIMULATOR-PRIVATE.",
+    "state_model": "lp-simulator-state-v1: recall = floor + (mastery - floor) * 2^(-gap/half_life); p_correct = sigmoid(logit(item_recall) + length term + day noise + item noise); post-lesson gains, consolidation and half-life updates from CORRECTED outcomes only.",
+    "grounding_sources": [
+      "PROJECT_TRAIN aggregate (docs/c2_closure_ptbr.md, ADR-0024): token-subject error prevalence pi_train = 110,244/1,291,189 = 0.0854; per-student-subject smoothed error rate p25 0.036, median 0.064, p75 0.103, p95 0.202; error by prior outcomes on the subject 0 -> 11.0%, 1-4 -> 11.5%, 5-9 -> 10.1%, 10-19 -> 9.4%, 20-49 -> 8.1%, >=50 -> 7.6%; response-time feature T median 13.71 s, p25 10.17 s, p75 19.68 s, p95 44.3 s, p99 258 s.",
+      "PROJECT_VALIDATION observed-count strata in runs/p-m2m3-final-v1/scientific.json (restricted, git-ignored; values deliberately not copied here) were consulted only qualitatively: the same monotone decline of error with prior subject outcomes and a very wide between-subject prevalence spread."
+    ],
+    "not_used": "No P equation, coefficient, prediction or probability is used as ground truth; P's recency feature uses a fixed 7-day half-life, the simulator uses per-subject adaptive half-lives instead (deliberately not P's functional form). Reserved PROJECT_TEST never read. No tuning toward any competitor.",
+    "slam_vs_staple_gap": "SLAM is English-learner token-level tagging (error = any wrong token of the subject); the pilot uses STAPLE en_pt sentence translation (English prompt -> Portuguese typed answer) scored at exercise level against an accepted-answer set. Exercise-level errors on whole-sentence translation are necessarily more frequent than SLAM token-subject errors, so absolute SLAM prevalence (8.5%) is used only as a lower anchor; the shape facts carried over are (i) modest monotone improvement with exposure, (ii) large between-subject heterogeneity, (iii) right-skewed lognormal-like durations. SLAM durations come from mixed Duolingo exercise types; typed sentence translation is assumed somewhat slower (median ~16-18 s instead of 13.7 s).",
+    "duration_kind": "SIMULATED",
+    "lp_r_changes": [
+      "steering_mode DESCRIPTOR -> INTENDED_OUTCOME (LP-R1 6.8): code draws the intended outcome from the private probabilistic state; Haiku only materializes the answer; STAPLE correction decides the observed outcome; disagreements recorded, never regenerated or overwritten.",
+      "co_tag_update_weight 0.5 -> 0.0: target-only outcome and exposure attribution (closed researcher decision); the code path additionally ignores this weight under attribution target-only-v2.",
+      "co_tag_risk_weight: incidental difficulty policy selected by offline comparison (see LP-R1 report); outcome/exposure attribution stays target-only.",
+      "retention dynamics: see documentation.retention_v2 after the offline diagnostics."
+    ],
+    "retention_v2": "D retention parameters were selected among 7 candidates (runs/longitudinal-pilot-v2/simulator_diagnostics/candidate_c1..c7.json) by the simulator's own C4 structure (I_forgetting, F_D, D-vs-A overall error), never by any predictor output. A is unchanged from v1."
+  },
+  "shared": {
+    "steering_mode": "INTENDED_OUTCOME",
+    "longitudinal_memory": "NONE",
+    "feedback_on_error": true,
+    "co_tag_update_weight": 0.0,
+    "co_tag_risk_weight": 0.0,
+    "length_logit_slope": -0.3,
+    "item_difficulty_sd_logit": 0.6,
+    "reference_prompt_words": 7,
+    "p_correct_min": 0.03,
+    "p_correct_max": 0.97,
+    "descriptor_bands": {
+      "solid": 0.85,
+      "partial": 0.65,
+      "fragile": 0.4
+    },
+    "documentation": {
+      "steering_mode": "INTENDED_OUTCOME (frozen for LP2): code draws intended correctness u < p_correct; the model renders it; observed outcome = STAPLE correction.",
+      "longitudinal_memory": "NONE = the model sees no summary of earlier lessons (the private state already carries memory). LAST_LESSON_SUMMARY = minimal per-subject right/total of the previous lesson. DECISION NEEDED.",
+      "feedback_on_error": "true = after an error the learner is shown a correct answer (app-like); selects gain_error_with_feedback.",
+      "co_tags": "Secondary tags never receive outcome or practice updates (target-only-v2). co_tag_risk_weight > 0 lets weak secondary constructions add incidental difficulty to the exercise; it does not attribute the outcome to them.",
+      "length_logit_slope": "Longer English prompts are harder: logit shift -0.3 per unit of log(words / 7).",
+      "item_difficulty_sd_logit": "Persistent exercise difficulty (sd 0.6 logit) keyed on exercise_id only, so the same exercise is equally hard in every trajectory; keeps a realistic error floor for sentence translation even at high mastery.",
+      "descriptor_bands": "p_correct >= 0.85 solid; >= 0.65 partial; >= 0.40 fragile; else mostly-forgotten."
+    }
+  },
+  "profiles": {
+    "A": {
+      "label": "regular learner",
+      "persona_text": "You are an adult whose first language is English. You have been learning Portuguese with a language-learning app for a few months, on your own, and you type every answer yourself without looking anything up.",
+      "initial_mastery": {
+        "mean": 0.7,
+        "subject_sd_logit": 0.7,
+        "min": 0.2,
+        "max": 0.95
+      },
+      "learning": {
+        "gain_correct": 0.06,
+        "gain_error_with_feedback": 0.04,
+        "gain_error_without_feedback": 0.01,
+        "gain_not_assessable": 0.01,
+        "consolidation_rate": 0.3
+      },
+      "retention": {
+        "initial_half_life_days": 8.0,
+        "subject_sd_log_half_life": 0.3,
+        "stability_growth_on_success": 2.0,
+        "massed_growth_share": 0.3,
+        "lapse_factor_on_error": 0.85,
+        "min_half_life_days": 2.0,
+        "max_half_life_days": 90.0
+      },
+      "volatility": {
+        "day_sd_logit": 0.25,
+        "item_sd_logit": 0.35
+      },
+      "duration": {
+        "median_s_at_reference": 16.0,
+        "reference_prompt_chars": 30.0,
+        "prompt_length_elasticity": 0.5,
+        "weak_mastery_log_slope": 0.8,
+        "log_sd": 0.45,
+        "day_log_sd": 0.1,
+        "min_s": 2.0,
+        "max_s": 300.0
+      },
+      "documentation": {
+        "intent": "Moderate learning, stable retention, progressive improvement, plausible variability.",
+        "initial_mastery": "Initial exercise-level error ~30% (mean mastery 0.70) with per-subject spread sd 0.7 logit (roughly 15%-55% initial error across subjects), mirroring the wide SLAM per-subject heterogeneity scaled to sentence-level outcomes.",
+        "learning": "Each correct retrieval closes 6% of the remaining gap; errors with feedback 4%. Consolidation 0.30 makes most gains durable.",
+        "retention": "Initial half-life 8 days, doubling at most per well-spaced success, capped at 90 days; lapses shorten it by 15%.",
+        "volatility": "Small day effect (sd 0.25 logit) and item noise (sd 0.35).",
+        "duration": "Median 16 s for a 30-character prompt at full mastery; lognormal sd 0.45 (SLAM T IQR implies ~0.49); weaker mastery up to x2.2 slower; clipped to [2, 300] s.",
+        "intended_ranges": "Offline MOCK diagnostics (20 seeds, real STAPLE bank, V2 agenda, target-only, co_tag_risk_weight 0): overall error 0.233; gap 1 0.217, 2-3 0.218, 4-7 0.236, 8+ 0.221, first 0.32; F_A 0.010. (LP1 v1 ranges were set on a synthetic bank.)"
+      }
+    },
+    "D": {
+      "label": "lower-retention learner",
+      "persona_text": "You are an adult whose first language is English. You have been learning Portuguese with a language-learning app for a few months, on your own, and you type every answer yourself without looking anything up.",
+      "initial_mastery": {
+        "mean": 0.6,
+        "subject_sd_logit": 0.8,
+        "min": 0.15,
+        "max": 0.95
+      },
+      "learning": {
+        "gain_correct": 0.7,
+        "gain_error_with_feedback": 0.45,
+        "gain_error_without_feedback": 0.05,
+        "gain_not_assessable": 0.05,
+        "consolidation_rate": 0.02
+      },
+      "retention": {
+        "initial_half_life_days": 2.0,
+        "subject_sd_log_half_life": 0.3,
+        "stability_growth_on_success": 1.2,
+        "massed_growth_share": 0.3,
+        "lapse_factor_on_error": 0.6,
+        "min_half_life_days": 1.0,
+        "max_half_life_days": 4.0
+      },
+      "volatility": {
+        "day_sd_logit": 0.45,
+        "item_sd_logit": 0.4
+      },
+      "duration": {
+        "median_s_at_reference": 15.0,
+        "reference_prompt_chars": 30.0,
+        "prompt_length_elasticity": 0.5,
+        "weak_mastery_log_slope": 0.8,
+        "log_sd": 0.55,
+        "day_log_sd": 0.15,
+        "min_s": 2.0,
+        "max_s": 300.0
+      },
+      "documentation": {
+        "intent": "Lower retention (LP2 profile D): fast labile gains that decay within days; comparable to or better than A right after practice, clearly worse after gaps of 4+ days. Not simply a higher error rate.",
+        "initial_mastery": "Mean 0.60, sd 0.8 logit (slightly weaker consolidated prior knowledge than A).",
+        "learning": "gain_correct 0.70 / gain_error_with_feedback 0.45 close most of the gap immediately, but consolidation 0.02 keeps almost all gains labile.",
+        "retention": "Initial half-life 2 days, growth x1.2 per spaced success, capped at 4 days; lapses cut it by 40%.",
+        "volatility": "Larger day effect (sd 0.45 logit) for plausible good/bad days.",
+        "duration": "Median 15 s, more dispersed (lognormal sd 0.55, day sd 0.15).",
+        "intended_ranges": "Offline MOCK diagnostics (20 agenda/simulator seeds, real STAPLE bank, V2 agenda, target-only, co_tag_risk_weight 0): overall error 0.281 (A 0.233); gap 1 0.177, 2-3 0.285, 4-7 0.316, 8+ 0.339, first 0.419; F_D 0.132 vs F_A 0.010; I_forgetting mean 0.121 (sd 0.071 across seeds)."
+      }
+    }
+  }
+}

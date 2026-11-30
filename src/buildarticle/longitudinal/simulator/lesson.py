@@ -149,22 +149,32 @@ def _duration(
     return round(t, 1)
 
 
+def elapsed_day_of(request: LessonSimulationRequest) -> int:
+    """Calendar day of the lesson; equals the lesson index on a daily calendar."""
+    if request.elapsed_day is None:
+        return request.day
+    if type(request.elapsed_day) is not int or request.elapsed_day < request.day:
+        raise SimulatorRequestError("elapsed_day must be an integer >= lesson index")
+    return request.elapsed_day
+
+
 def prepare_lesson(profiles: ProfileSet, request: LessonSimulationRequest) -> tuple[ItemPlan, ...]:
     state = validate_request(profiles, request)
     profile = profiles.profile(request.profile_id)
     shared = profiles.shared
     items = {it.exercise_id: it for it in request.items}
-    day = request.day
+    day = request.day  # lesson index: keys the reproducible random draws
+    t_day = elapsed_day_of(request)  # calendar day: drives forgetting and target gaps
     z_day = keyed_normal("lp-sim", state.seed, state.trajectory_id, day, "day-noise")
     plans: list[ItemPlan] = []
     for slot in request.plan.slots:
         item = items[slot.exercise_id]
         target = state.subject(profile, slot.target_subject)
-        r_target = recall(target, day)
+        r_target = recall(target, t_day)
         r_item = r_target
         for tag in slot.all_tags:
             if tag != slot.target_subject:
-                r_co = recall(state.subject(profile, tag), day)
+                r_co = recall(state.subject(profile, tag), t_day)
                 r_item *= 1.0 - shared.co_tag_risk_weight * (1.0 - r_co)
         z_item = keyed_normal("lp-sim", state.seed, state.trajectory_id, day, slot.position, "item")
         x = (
@@ -183,7 +193,7 @@ def prepare_lesson(profiles: ProfileSet, request: LessonSimulationRequest) -> tu
                 exercise_id=slot.exercise_id,
                 target_subject=slot.target_subject,
                 all_tags=tuple(slot.all_tags),
-                gap_days=day - target.last_day,
+                gap_days=t_day - target.last_day,
                 first_exposure=target.attempts == 0,
                 recall_target=r_target,
                 item_recall=r_item,
@@ -244,7 +254,12 @@ def finish_lesson(
             )
         )
     after = update_after_lesson(
-        state, profile, request.day, attempts, feedback_on_error=shared.feedback_on_error
+        state,
+        profile,
+        request.day,
+        attempts,
+        feedback_on_error=shared.feedback_on_error,
+        elapsed_day=elapsed_day_of(request),
     )
     mapping: dict[str, object] = after.to_mapping()
     if attribution_version != "lp1":

@@ -340,10 +340,19 @@ def update_after_lesson(
     attempts_by_subject: Mapping[str, Sequence[Attempt]],
     *,
     feedback_on_error: bool,
+    elapsed_day: int | None = None,
 ) -> LearnerState:
-    """New state after the lesson of ``day``; subjects without attempts are unchanged."""
+    """New state after the lesson of ``day``; subjects without attempts are unchanged.
+
+    ``day`` is the lesson index (consecutive). ``elapsed_day`` (default: ``day``) is the
+    calendar day stored as each practised subject's ``last_day``; days without a lesson
+    create no attempt and no update - forgetting simply continues in calendar time.
+    """
     if day != state.day_completed + 1:
         raise ValueError(f"expected lesson day {state.day_completed + 1}, got {day}")
+    t_day = day if elapsed_day is None else elapsed_day
+    if t_day < day:
+        raise ValueError("elapsed day cannot precede the lesson index")
     subjects = dict(state.subjects)
     for sid in sorted(attempts_by_subject):
         attempts = attempts_by_subject[sid]
@@ -351,7 +360,7 @@ def update_after_lesson(
             subjects[sid] = update_subject(
                 state.subject(profile, sid),
                 profile,
-                day,
+                t_day,
                 attempts,
                 feedback_on_error=feedback_on_error,
             )

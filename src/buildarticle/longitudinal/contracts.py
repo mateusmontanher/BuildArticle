@@ -558,6 +558,10 @@ class LessonSimulationRequest:
     private_state: Mapping[str, Any]
     """Opaque simulator-private state before the lesson (never exposed to predictors)."""
     own_history: tuple[HistoricalEvent, ...]
+    elapsed_day: int | None = None
+    """LP-R calendar day of the lesson (None: daily calendar, elapsed day == lesson index).
+
+    ``day`` stays the lesson index; retention decay and target gaps use ``elapsed_day``."""
 
 
 @dataclass(frozen=True, slots=True)

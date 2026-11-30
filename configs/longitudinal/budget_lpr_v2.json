@@ -1,0 +1,9 @@
+{
+  "authorization_ref": "RESEARCHER_APPROVAL_LPR_2026-11-30_USD3",
+  "caps_usd": {
+    "JEV": 0.8,
+    "QWEN": 2.2
+  },
+  "global_cap_usd": 3.0,
+  "note": "Researcher authorization recorded in LP-R0 (docs/longitudinal/lpr_preflight_initial_ptbr.md): total ceiling USD 3 for external-model development (LP-R3) and LP2, data retention disabled at all providers (researcher declaration, not independently verified). One shared SQLite V2 ledger for every phase and every concurrent worker. Component QWEN is the LLM competitor slot (Qwen or DeepSeek). P runs locally (no paid cap). The student simulator runs as Claude Code Haiku subagents under the subscription: no API charge is reserved; its usage is recorded as UNKNOWN in the simulator attempt ledger, never as zero."
+}

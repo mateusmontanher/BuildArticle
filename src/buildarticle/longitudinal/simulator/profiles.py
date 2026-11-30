@@ -24,6 +24,15 @@ from buildarticle.longitudinal.contracts import fingerprint
 
 PROFILES_VERSION = "lp-profiles-v1"
 PROFILES_STATUS = "PROPOSED_NOT_FROZEN"
+PROFILES_V2_VERSION = "lp-profiles-v2"
+PROFILES_V2_FROZEN_STATUS = "FROZEN_LP2_V2"
+ALLOWED_VERSION_STATUS: frozenset[tuple[str, str]] = frozenset(
+    {
+        (PROFILES_VERSION, PROFILES_STATUS),
+        (PROFILES_V2_VERSION, PROFILES_STATUS),
+        (PROFILES_V2_VERSION, PROFILES_V2_FROZEN_STATUS),
+    }
+)
 EXPECTED_PROFILE_IDS: tuple[str, ...] = ("A", "D")
 DEFAULT_PROFILES_PATH = (
     Path(__file__).resolve().parents[4] / "configs" / "longitudinal" / "profiles_v1.json"
@@ -370,11 +379,9 @@ def parse_profiles(document: Mapping[str, Any]) -> ProfileSet:
         "profiles_config",
         ("version", "status", "documentation", "shared", "profiles"),
     )
-    if top["version"] != PROFILES_VERSION:
-        raise ProfileConfigError(f"version must be {PROFILES_VERSION!r}")
-    if top["status"] != PROFILES_STATUS:
+    if (top["version"], top["status"]) not in ALLOWED_VERSION_STATUS:
         raise ProfileConfigError(
-            f"status must be {PROFILES_STATUS!r} until the researcher freezes it"
+            f"(version, status) must be one of {sorted(ALLOWED_VERSION_STATUS)}"
         )
     raw_profiles = top["profiles"]
     if not isinstance(raw_profiles, dict) or tuple(sorted(raw_profiles)) != EXPECTED_PROFILE_IDS:
