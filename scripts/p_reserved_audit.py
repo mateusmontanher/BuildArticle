@@ -3,13 +3,39 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from p_experimental import read, restricted, verify_full
+from p_figures import HTML
 from p_integrity import sha
 from p_train import ROOT, dump
+
+
+def render_development(run: Path) -> Path:
+    evidence = read(run / "online_diagnostics.json")
+    groups = {k: r for k, r in evidence["day_intervals"].items() if r["outcomes"]}
+    figure = {
+        "title": "Adaptação online por tempo de observação",
+        "labels": [f"{k} dias · n={r['outcomes']}" for k, r in groups.items()],
+        "series": {
+            "FULL congelado − FULL online": [
+                r["frozen_minus_online"]["micro"][0] for r in groups.values()
+            ]
+        },
+        "intervals": [r["nominal_95"]["micro"][0] for r in groups.values()],
+        "format": ".6",
+        "note": (
+            "Log Loss micro H=1 na validação. IC95% nominal pareado por estudante. "
+            "A faixa acima de 30 dias teve zero alvos."
+        ),
+    }
+    target = run / "online_development_figure.html"
+    data = json.dumps([figure], ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")
+    target.write_text(HTML.replace("__DATA__", data), encoding="utf-8")
+    return target
 
 
 def main(run: Path) -> None:
@@ -23,6 +49,7 @@ def main(run: Path) -> None:
         "pt3_freeze.json",
         "pt3_freeze.sha256",
         "pt4_inventory.json",
+        "integrity_after.json",
         "development_paired.json",
         "ablation_manifest.json",
         "A_ONLY.json",
@@ -33,6 +60,7 @@ def main(run: Path) -> None:
         "status_ptbr.md",
     )
     files = {f"evidence/{name}": run / name for name in wanted}
+    files["evidence/online_development_figure.html"] = render_development(run)
     review = run / "consulting_report.md"
     if review.is_file():
         files["evidence/consulting_report.md"] = review
@@ -45,6 +73,7 @@ def main(run: Path) -> None:
         "scripts/p_experimental_freeze.py",
         "scripts/p_reserved_prepare.py",
         "scripts/p_reserved_audit.py",
+        "scripts/p_figures.py",
         "src/buildarticle/data/v0/access.py",
         "src/buildarticle/data/v0/materialize.py",
     ):
