@@ -108,21 +108,29 @@ class SQLiteBudgetLedger:
     def _config(db: sqlite3.Connection) -> dict[str, Any]:
         return dict(json.loads(db.execute("SELECT value FROM config WHERE id=1").fetchone()[0]))
 
-    def bind_run_configuration(self, configuration: Mapping[str, Any]) -> str:
+    def bind_run_configuration(
+        self, configuration: Mapping[str, Any], *, run_key: str = "default"
+    ) -> str:
         """Bind a run to a configuration fingerprint, rejecting changes on resume.
 
-        Only the fingerprint is persisted: callers must separately retain the
-        public freeze, and must not treat this binding as an experimental freeze.
+        One shared ledger may serve several runs (development, smoke, pilot); each run key
+        is bound independently. Only the fingerprint is persisted: callers must separately
+        retain the public freeze, and must not treat this binding as an experimental freeze.
         """
+        if not run_key:
+            raise ValueError("run_key must be non-empty")
         digest = fingerprint(dict(configuration))
         with self._transaction() as db:
             db.execute(
-                "CREATE TABLE IF NOT EXISTS run_configuration "
-                "(id INTEGER PRIMARY KEY CHECK(id=1), digest TEXT NOT NULL)"
+                "CREATE TABLE IF NOT EXISTS run_configurations "
+                "(run_key TEXT PRIMARY KEY, digest TEXT NOT NULL)"
             )
-            row = db.execute("SELECT digest FROM run_configuration WHERE id=1").fetchone()
+            row = db.execute(
+                "SELECT digest FROM run_configurations WHERE run_key=?", (run_key,)
+            ).fetchone()
             if row is None:
-                db.execute("INSERT INTO run_configuration VALUES (1, ?)", (digest,))
+                db.execute("INSERT INTO run_configurations VALUES (?, ?)", (run_key, digest))
+                self._event(db, "bind_run", run_key, {"digest": digest})
             elif row[0] != digest:
                 raise ValueError("run configuration differs from the existing V2 run")
         return digest

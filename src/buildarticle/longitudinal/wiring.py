@@ -34,6 +34,7 @@ from buildarticle.longitudinal.adapters.qwen_adapter import (
     QwenAdapter,
     QwenInferenceConfig,
 )
+from buildarticle.longitudinal.agenda_v2 import PairedAgendaSampler
 from buildarticle.longitudinal.correction import AcceptedAnswerCorrector
 from buildarticle.longitudinal.engine import WiringContext
 from buildarticle.longitudinal.sampler import ExogenousSubjectSampler, load_sampling_config
@@ -80,6 +81,11 @@ def build_bank(ctx: WiringContext) -> StapleExerciseBank:
 def build_sampler(ctx: WiringContext) -> ExogenousSubjectSampler:
     config = load_sampling_config(Path(_opt(ctx, "sampling_config", str(DEFAULT_SAMPLING))))
     return ExogenousSubjectSampler(ctx.bank, config)
+
+
+def build_agenda_v2_sampler(ctx: WiringContext) -> PairedAgendaSampler:
+    """LP2 exogenous paired agenda (A and D share the exercise sequence)."""
+    return PairedAgendaSampler(ctx.bank)
 
 
 def build_corrector(ctx: WiringContext) -> AcceptedAnswerCorrector:
@@ -170,4 +176,39 @@ def build_qwen_adapter(ctx: WiringContext) -> QwenAdapter:
         ledger=ctx.ledger,
         config=QwenInferenceConfig(calendar_serialization_v2=_calendar_v2(ctx)),
         raw_dir=ctx.run_dir / "raw" / "QWEN",
+    )
+
+
+def build_llm_v2_adapter(ctx: WiringContext) -> Any:
+    """LP2 LLM competitor (selected in LP-R3) from a frozen ``LlmAdapterConfig`` JSON."""
+    import json
+    from dataclasses import fields
+
+    from buildarticle.longitudinal.adapters.llm_v2 import (
+        LlmAdapterConfig,
+        LlmAdapterV2,
+        deterministic_mock_reply_v2,
+    )
+
+    path = _opt(ctx, "llm_config", "")
+    if not path:
+        raise ValueError("llm_config option (frozen LlmAdapterConfig JSON) is required")
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    names = {f.name for f in fields(LlmAdapterConfig)}
+    unknown = sorted(set(raw) - names)
+    if unknown:
+        raise ValueError(f"unknown LlmAdapterConfig fields {unknown}")
+    config = LlmAdapterConfig(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()})
+    live = _opt(ctx, "qwen_transport", "mock") == "live"
+    if live:
+        load_env_file()
+    transport = (
+        OpenRouterHttpTransport(live_calls_authorized=bool(_opt(ctx, "authorization_ref", "")))
+        if live
+        else MockTransport(default=deterministic_mock_reply_v2)
+    )
+    if ctx.ledger is None:
+        raise ValueError("a budget ledger is required")
+    return LlmAdapterV2(
+        transport=transport, ledger=ctx.ledger, raw_dir=ctx.run_dir / "raw" / "LLM", config=config
     )

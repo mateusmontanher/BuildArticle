@@ -4,6 +4,7 @@ This is developmental, not a frozen LP2 schedule. Exercise retrieval is delibera
 separate; callers must freeze and validate the resulting exercise agenda as well.
 """
 
+import re
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -127,3 +128,26 @@ def paired_exercise_agenda(bank: ExerciseBank, *, seed: int, replica: int = 1) -
                 LessonPlan(trajectory, day, lesson_id(trajectory, day), targets, slots)
             )
     return PairedAgenda(tuple(plans["A"]), tuple(plans["D"]), tuple(reuse))
+
+
+_PAIRED_TID = re.compile(r"^lp2-(?P<profile>[AD])-r(?P<replica>[1-9][0-9]*)$")
+
+
+class PairedAgendaSampler:
+    """``SubjectSampler`` over the V2 paired agenda: A and D share one exercise sequence.
+
+    The schedule depends only on the bank, the seed and the replica number - never on any
+    prediction, outcome, ranking, metric or simulator state.
+    """
+
+    version = "lp-agenda-v2-paired"
+
+    def __init__(self, bank: ExerciseBank) -> None:
+        self.bank = bank
+
+    def schedule(self, trajectory_id: str, seed: int) -> tuple[LessonPlan, ...]:
+        m = _PAIRED_TID.match(trajectory_id)
+        if m is None:
+            raise ValueError(f"paired agenda needs lp2-<A|D>-r<n>, got {trajectory_id!r}")
+        paired = paired_exercise_agenda(self.bank, seed=seed, replica=int(m.group("replica")))
+        return paired.plans_a if m.group("profile") == "A" else paired.plans_d

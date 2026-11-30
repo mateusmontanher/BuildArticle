@@ -249,7 +249,8 @@ def run_variant(variant: str, live: bool, ledger: SQLiteBudgetLedger) -> dict[st
     transport: Any
     if live:
         load_env_file()
-        transport = OpenRouterHttpTransport()
+        auth = str(json.loads(BUDGET.read_text("utf-8"))["authorization_ref"])
+        transport = OpenRouterHttpTransport(live_calls_authorized=bool(auth))
     else:
         transport = MockTransport(default=deterministic_mock_reply_v2)
     for task, snap, cfg, _ in _tasks(variant):

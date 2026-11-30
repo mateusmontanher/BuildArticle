@@ -76,7 +76,7 @@ FAKE_WIRING: dict[str, str] = {
     "adapter.JEV": f"{_MP}:fake_adapter_jev",
     "adapter.QWEN": f"{_MP}:fake_adapter_qwen",
 }
-_TID = re.compile(r"^lp1-(?P<profile>[A-Za-z0-9]+)-r(?P<replica>[1-9][0-9]*)$")
+_TID = re.compile(r"^lp[12]-(?P<profile>[A-Za-z0-9]+)-r(?P<replica>[1-9][0-9]*)$")
 
 
 def resolve(spec: str) -> Callable[[WiringContext], Any]:
@@ -119,7 +119,7 @@ class Wiring:
 def profile_of(tid: str) -> str:
     m = _TID.match(tid)
     if not m:
-        raise SystemExit(f"invalid trajectory id {tid!r} (expected lp1-<profile>-r<n>)")
+        raise SystemExit(f"invalid trajectory id {tid!r} (expected lp1|lp2-<profile>-r<n>)")
     return m.group("profile")
 
 
@@ -138,7 +138,10 @@ def _kv(items: Sequence[str]) -> dict[str, str]:
 
 
 def open_ledger(
-    run_dir: Path, budget_path: Path | None, version: str = "lp1"
+    run_dir: Path,
+    budget_path: Path | None,
+    version: str = "lp1",
+    ledger_dir: Path | None = None,
 ) -> JsonlBudgetLedger | SQLiteBudgetLedger:
     caps: dict[str, float] = {}
     global_cap = 0.0
@@ -146,7 +149,9 @@ def open_ledger(
         cfg = json.loads(budget_path.read_text("utf-8"))
         caps = {str(k): float(v) for k, v in dict(cfg.get("caps_usd", {})).items()}
         global_cap = float(cfg.get("global_cap_usd", 0.0))
-    ledger_dir = run_dir / "ledger"
+    if ledger_dir is not None and version != "sqlite-v2":
+        raise ValueError("a shared ledger directory is only supported for the V2 ledger")
+    ledger_dir = ledger_dir if ledger_dir is not None else run_dir / "ledger"
     legacy_usage = ledger_dir / JsonlBudgetLedger.USAGE
     # Preserve existing LP1 runs without adding new files. For new runs, claim
     # the version transactionally before either implementation creates state.
@@ -169,14 +174,32 @@ def open_ledger(
         finally:
             control.close()
     if version == "sqlite-v2":
-        if (run_dir / "ledger" / JsonlBudgetLedger.USAGE).exists():
+        if (ledger_dir / JsonlBudgetLedger.USAGE).exists():
             raise ValueError("cannot mix LP1 and V2 ledgers in one run")
-        return SQLiteBudgetLedger(
-            run_dir / "ledger" / "budget-v2.sqlite3", caps, global_cap_usd=global_cap
-        )
+        return SQLiteBudgetLedger(ledger_dir / "budget-v2.sqlite3", caps, global_cap_usd=global_cap)
     if (run_dir / "ledger" / "budget-v2.sqlite3").exists():
         raise ValueError("cannot mix LP1 and V2 ledgers in one run")
     return JsonlBudgetLedger(run_dir / "ledger", caps, global_cap_usd=global_cap)
+
+
+def verify_v2_freeze(options: Mapping[str, Any], run_dir: Path | None = None) -> str:
+    """Live V2 replay requires the immutable V2 freeze manifest with a matching byte hash.
+
+    A ``CANDIDATE`` manifest is accepted only for a smoke run directory (name ``smoke``)."""
+    import hashlib
+
+    path = options.get("freeze_manifest")
+    expected = options.get("freeze_sha256")
+    if not path or not expected:
+        raise RuntimeError("live V2 replay requires --option freeze_manifest and freeze_sha256")
+    actual = hashlib.sha256(Path(str(path)).read_bytes()).hexdigest()
+    if actual != expected:
+        raise RuntimeError("V2 freeze manifest hash mismatch; refusing live replay")
+    doc = json.loads(Path(str(path)).read_text("utf-8"))
+    smoke = run_dir is not None and run_dir.name == "smoke"
+    if doc.get("status") != "FROZEN" and not (smoke and doc.get("status") == "CANDIDATE"):
+        raise RuntimeError("V2 freeze manifest is not FROZEN")
+    return actual
 
 
 def _emit(doc: object) -> None:
@@ -201,10 +224,16 @@ def cmd_schedule(args: argparse.Namespace, w: Wiring, layout: RunLayout) -> int:
 
 
 def cmd_generate(args: argparse.Namespace, w: Wiring, layout: RunLayout) -> int:
+    lp2_external = (
+        args.simulator == "external"
+        and w.options.get("attribution_version") == "target-only-v2"
+        and args.providers == "real"
+    )
     if isinstance(w.ledger, SQLiteBudgetLedger) and not (
-        args.providers == "fake" and args.simulator == "managed-mock" and not args.wire
+        lp2_external
+        or (args.providers == "fake" and args.simulator == "managed-mock" and not args.wire)
     ):
-        raise RuntimeError("V2 simulator usage ledger is not integrated; generation is disabled")
+        raise RuntimeError("V2 generation requires target-only external or managed-mock simulator")
     tid = args.trajectory
     profile = profile_of(tid)
     bank = w.build("bank")
@@ -218,7 +247,8 @@ def cmd_generate(args: argparse.Namespace, w: Wiring, layout: RunLayout) -> int:
         if isinstance(ledger, SQLiteBudgetLedger):
             if usage.component != "SIMULATOR" or usage.category != "SHARED":
                 raise ValueError("managed simulator returned invalid usage")
-            # The guarded transport has already settled and recorded this call.
+            # Subscription subagent (no API charge reserved) or guarded transport already
+            # settled: usage evidence lives in the simulator attempt ledger/manifests.
             return
         ledger.record_usage(key, usage, meta=meta)
 
@@ -259,9 +289,7 @@ def _sealed_trajectories(layout: RunLayout) -> list[str]:
 
 def cmd_replay(args: argparse.Namespace, w: Wiring, layout: RunLayout) -> int:
     if isinstance(w.ledger, SQLiteBudgetLedger) and args.providers == "real":
-        raise RuntimeError(
-            "V2 live replay disabled until freeze and budget integration are verified"
-        )
+        verify_v2_freeze(w.options, w.run_dir)
     models = _csv(args.models)
     bad = [m for m in models if m not in MODEL_KEYS]
     if bad:
@@ -354,6 +382,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--option", action="append", default=[], metavar="KEY=VALUE")
     p.add_argument("--budget", type=Path, default=None)
     p.add_argument("--ledger-version", choices=("lp1", "sqlite-v2"), default="lp1")
+    p.add_argument("--ledger-dir", type=Path, default=None, help="shared V2 ledger directory")
     sub = p.add_subparsers(dest="command", required=True)
 
     s = sub.add_parser("schedule")
@@ -412,11 +441,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         table["initial_state"] = "buildarticle.longitudinal.wiring:build_initial_state"
     run_dir: Path = args.run_dir
-    ledger = open_ledger(run_dir, args.budget, args.ledger_version)
+    ledger = open_ledger(run_dir, args.budget, args.ledger_version, args.ledger_dir)
     options = _kv(args.option)
     if isinstance(ledger, SQLiteBudgetLedger):
         ledger.bind_run_configuration(
-            {"providers": args.providers, "wiring": table, "options": options}
+            {"providers": args.providers, "wiring": table, "options": options},
+            run_key=run_dir.as_posix(),
         )
     wiring = Wiring(table, run_dir, options, ledger)
     return COMMANDS[args.command](args, wiring, RunLayout(run_dir))

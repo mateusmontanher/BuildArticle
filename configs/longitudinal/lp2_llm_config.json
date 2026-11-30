@@ -1,0 +1,42 @@
+{
+ "allow_fallbacks": false,
+ "backoff_base_s": 2.0,
+ "backoff_cap_s": 60.0,
+ "canonical_slug": null,
+ "context_budget_tokens": 200000,
+ "data_collection": "deny",
+ "endpoint_price_completion_usd_per_mtok": 0.294,
+ "endpoint_price_prompt_usd_per_mtok": 0.098,
+ "expected_provider_name": "DeepInfra",
+ "glossary_source": "buildarticle.longitudinal.adapters.jev_adapter.history_glossary@lp-subject-glossary-v1/c064-shared-es-en-v2.1",
+ "history_serialization": "calendar-v2",
+ "input_order_seed": null,
+ "max_attempts": 3,
+ "max_tokens": 4096,
+ "model_id": "deepseek/deepseek-v4.1-flash-1017",
+ "model_key": "QWEN",
+ "opaque_code_salt": "lp-r3-opaque-v1",
+ "output_mode": "PROBABILITY",
+ "per_message_overhead_tokens": 32,
+ "price_ceiling_completion_usd_per_mtok": 0.6,
+ "price_ceiling_prompt_usd_per_mtok": 0.2,
+ "provider_order": [
+  "deepinfra/fp8"
+ ],
+ "quantizations": [
+  "fp8"
+ ],
+ "reasoning_effort": "none",
+ "request_timeout_s": 120.0,
+ "request_usage_accounting": true,
+ "require_parameters": true,
+ "retry_on_invalid_output": true,
+ "schema_name": null,
+ "seed": 1,
+ "subject_presentation": "ids",
+ "system_prompt": null,
+ "temperature": 0.0,
+ "top_p": 1.0,
+ "variant_id": "deepseek_prob_cal2",
+ "zdr": true
+}
