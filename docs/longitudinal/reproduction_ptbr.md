@@ -10,7 +10,7 @@ As respostas externas não são reproduzíveis bit a bit. O replay da avaliaçã
 .venv\Scripts\python.exe scripts\lp_p_verify.py --phase after              # fingerprints de P
 .venv\Scripts\python.exe scripts\lp_evaluate.py --run-dir runs\longitudinal-pilot-v1
 .venv\Scripts\python.exe scripts\lp_analysis.py --run-dir runs\longitudinal-pilot-v1
-.venv\Scripts\python.exe scripts\lp_independent_qa.py --run-dir runs\longitudinal-pilot-v1 --out runs\longitudinal-pilot-v1\qa\independent_qa.json
+.venv\Scripts\python.exe scripts\lp_independent_qa.py --run-dir runs\longitudinal-pilot-v1 --out $env:TEMP\independent_qa_rerun.json   # nunca sobrescrever o QA selado
 .venv\Scripts\python.exe -m pytest tests\longitudinal -q
 ```
 
