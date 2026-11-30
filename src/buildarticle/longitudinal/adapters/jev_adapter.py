@@ -423,7 +423,7 @@ class MockJevTransport:
         answers: dict[str, Any] = {}
         for qid in request["questions"]:
             sid = qid[len(QUESTION_PREFIX) :]
-            ys = [o for s, o in events if s == sid and o != "NA"]
+            ys = [int(o) for s, o in events if s == sid and o != "NA"]
             answers[qid] = {"type": "noul", "noul": round((sum(ys) + 1) / (len(ys) + 2), 6)}
         first = sorted(answers)[0] if answers else None
         if first is not None:

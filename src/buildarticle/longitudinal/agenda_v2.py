@@ -8,6 +8,7 @@ import re
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from buildarticle.longitudinal.contracts import (
     ExerciseBank,
@@ -98,7 +99,12 @@ def paired_exercise_agenda(bank: ExerciseBank, *, seed: int, replica: int = 1) -
         picks: dict[str, tuple[str, ...]] = {}
         today: set[str] = set()
         for subject in targets:
-            kwargs = {"trajectory_id": key, "lesson_id": f"{key}/d{day:02d}", "seed": seed, "n": 2}
+            kwargs: dict[str, Any] = {
+                "trajectory_id": key,
+                "lesson_id": f"{key}/d{day:02d}",
+                "seed": seed,
+                "n": 2,
+            }
             try:
                 ids = bank.retrieve(subject, exclude=sorted(used | today), **kwargs)
             except InsufficientCoverage:

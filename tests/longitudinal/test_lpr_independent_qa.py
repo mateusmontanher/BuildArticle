@@ -112,5 +112,44 @@ def test_canonical_fingerprint_is_key_order_independent() -> None:
     assert qa.canon({"b": 1, "a": "é"}) == '{"a":"é","b":1}'
 
 
-def test_post_lp2_is_an_explicit_stub(tmp_path: Path) -> None:
-    assert qa.main(["post-lp2", "--run-dir", str(tmp_path)]) == 2
+def test_post_lp2_refuses_output_inside_run(tmp_path: Path) -> None:
+    assert qa.main(["post-lp2", "--run-dir", str(tmp_path), "--out", str(tmp_path / "qa")]) == 2
+
+
+def test_response_schema_check() -> None:
+    expected = [{"position": 0, "exercise_id": "e0"}]
+    good = b'{"responses":[{"position":0,"exercise_id":"e0","response_text":"ola"}]}'
+    assert qa.response_schema_ok(good, expected) is None
+    assert qa.response_schema_ok(good.replace(b"0,", b"false,", 1), expected) == "position"
+    dup = (
+        b'{"responses":[{"position":0,"exercise_id":"e0","response_text":"a","response_text":"b"}]}'
+    )
+    assert qa.response_schema_ok(dup, expected) is not None
+    long_text = b'{"responses":[{"position":0,"exercise_id":"e0","response_text":"' + b"a" * 601
+    assert qa.response_schema_ok(long_text + b'"}]}', expected) == "response_text"
+
+
+def test_own_snapshot_id_matches_contract() -> None:
+    from buildarticle.longitudinal.contracts import HistoricalEvent, HistorySnapshot
+    from buildarticle.longitudinal.history import event_to_dict
+
+    ev = HistoricalEvent("t/d01/p00", "t", "t/d01", 1, 0, 32400, "a", ("a", "b"), "x", 1,
+                         "INCORRECT", 9.5)  # fmt: skip
+    snap = HistorySnapshot("t", 2, 86400 + 32400, ("a", "b"), (ev,))
+    assert qa.own_snapshot_id("t", 2, 86400 + 32400, ["a", "b"], [event_to_dict(ev)]) == (
+        snap.snapshot_id
+    )
+
+
+def test_own_evaluation_profiles_macro_micro() -> None:
+    rows = [
+        ("tA", "A", 1, "s1", 1, 0.9, 0.9), ("tA", "A", 1, "s2", 0, 0.1, 0.1),
+        ("tD", "D", 1, "s1", 1, 0.2, 0.2), ("tD", "D", 1, "s2", 0, 0.2, 0.2),
+        ("tD", "D", 2, "s1", 0, 0.7, 0.7), ("tD", "D", 2, "s2", 1, 0.3, 0.3),
+    ]  # fmt: skip
+    out = qa.own_evaluation(rows)
+    assert out["profiles"]["A"]["concordance"] == 1.0
+    assert out["profiles"]["D"]["concordance"] == pytest.approx(0.25)
+    assert out["macro"] == pytest.approx(0.625)
+    assert out["micro"] == pytest.approx(1.5 / 3)
+    assert out["brier"] == pytest.approx(sum((p - y) ** 2 for *_, y, _s, p in rows) / len(rows))

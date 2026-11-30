@@ -199,7 +199,8 @@ def build_llm_v2_adapter(ctx: WiringContext) -> Any:
     unknown = sorted(set(raw) - names)
     if unknown:
         raise ValueError(f"unknown LlmAdapterConfig fields {unknown}")
-    config = LlmAdapterConfig(**{k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()})
+    kwargs: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}
+    config = LlmAdapterConfig(**kwargs)
     live = _opt(ctx, "qwen_transport", "mock") == "live"
     if live:
         load_env_file()

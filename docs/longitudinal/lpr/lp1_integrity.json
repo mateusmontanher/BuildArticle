@@ -1,0 +1,78 @@
+{
+ "verified_at_qa": {
+  "defects": [],
+  "id": "1",
+  "items": [
+   {
+    "expected": "50ea97925e7367e44bc261c2e26ead18506f798c550075f29c22d7166895772e",
+    "name": "audit_bundle_sha256",
+    "observed": "50ea97925e7367e44bc261c2e26ead18506f798c550075f29c22d7166895772e",
+    "ok": true
+   },
+   {
+    "name": "bundle_sidecar_matches",
+    "ok": true,
+    "sidecar": "50ea97925e7367e44bc261c2e26ead18506f798c550075f29c22d7166895772e"
+   },
+   {
+    "expected": "62ff7dd2ac7e02d332efdf693469ed5cfa95e5eba2a3a6cae0d182ac88ec9554",
+    "name": "freeze_file_sha256",
+    "observed": "62ff7dd2ac7e02d332efdf693469ed5cfa95e5eba2a3a6cae0d182ac88ec9554",
+    "ok": true
+   },
+   {
+    "name": "freeze_copy_in_run_byte_identical",
+    "ok": true,
+    "run_copy_sha256": "62ff7dd2ac7e02d332efdf693469ed5cfa95e5eba2a3a6cae0d182ac88ec9554"
+   },
+   {
+    "declared": "9ed355c359c9f63c6ef9fd23ca3b195529f78ae10de50cd083ec87a29852cd19",
+    "field": "models.P.model_sha256",
+    "name": "p_model_sha256_vs_freeze_and_expected",
+    "observed": "9ed355c359c9f63c6ef9fd23ca3b195529f78ae10de50cd083ec87a29852cd19",
+    "ok": true
+   },
+   {
+    "declared": "908d6c1f66e140d5b41ca9d4a859830210532fab01df903402b5f6c2e66ccef8",
+    "field": "models.P.manifest_sha256",
+    "name": "p_manifest_sha256_vs_freeze_and_expected",
+    "observed": "908d6c1f66e140d5b41ca9d4a859830210532fab01df903402b5f6c2e66ccef8",
+    "ok": true
+   },
+   {
+    "execution_ledger_seal_id": "c86a2bdd4caf2412578c36d7db41a6491973607923531fb9e8729b6dd328be9b",
+    "n_days": 50,
+    "n_events": 400,
+    "name": "seal_lp1-A-r1",
+    "ok": true,
+    "own_recomputation_equals_seal": true,
+    "repo_verify_seal_ok": true,
+    "seal_id": "c86a2bdd4caf2412578c36d7db41a6491973607923531fb9e8729b6dd328be9b"
+   },
+   {
+    "execution_ledger_seal_id": "8fb5aaf1cef583a04c38c50a141b42bb5fdb7f14f72a0454a7e1895468271253",
+    "n_days": 50,
+    "n_events": 400,
+    "name": "seal_lp1-D-r1",
+    "ok": true,
+    "own_recomputation_equals_seal": true,
+    "repo_verify_seal_ok": true,
+    "seal_id": "8fb5aaf1cef583a04c38c50a141b42bb5fdb7f14f72a0454a7e1895468271253"
+   }
+  ],
+  "n_failed": 0,
+  "n_items": 8,
+  "n_not_verifiable": 0,
+  "notes": [
+   "Freeze logical fingerprint 70e7c740... not recomputed: its canonical body is not documented (fingerprint of the document without the 'fingerprint' key differs)."
+  ],
+  "seconds": 0.08,
+  "status": "PASS",
+  "title": "LP1 integrity (bundle, freeze, seals, P checkpoint)"
+ },
+ "recomputed_now": {
+  "lp1_bundle_sha256": "50ea97925e7367e44bc261c2e26ead18506f798c550075f29c22d7166895772e",
+  "lp1_freeze_sha256": "62ff7dd2ac7e02d332efdf693469ed5cfa95e5eba2a3a6cae0d182ac88ec9554",
+  "expected_bundle_sha256": "50ea97925e7367e44bc261c2e26ead18506f798c550075f29c22d7166895772e"
+ }
+}

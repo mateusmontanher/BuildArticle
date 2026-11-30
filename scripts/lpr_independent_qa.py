@@ -257,6 +257,7 @@ class Check:
         self.items: list[dict[str, Any]] = []
         self.defects: list[dict[str, Any]] = []
         self.notes: list[str] = []
+        self.forced: str | None = None
 
     def expect(self, name: str, ok: bool, **evidence: Any) -> bool:
         self.items.append({"name": name, "ok": bool(ok), **evidence})
@@ -278,6 +279,8 @@ class Check:
             status = NV
         else:
             status = PASS
+        if self.forced is not None and status != FAIL:
+            status = self.forced
         return {
             "id": self.cid,
             "title": self.title,
@@ -1986,6 +1989,1428 @@ def check_12_jev_ordinal() -> dict[str, Any]:
 
 
 # ============================================================================================
+# POST-LP2 verification (run on a sealed LP2 run; every expected value recomputed here)
+# ============================================================================================
+
+LP2_FREEZE = ROOT / "data" / "manifests" / "lp2_freeze_v2.json"
+OUT_POST = V2_RUN / "qa" / "post_lp2"
+LP2_MODELS = ("P", "JEV", "QWEN")
+BASELINE_NAMES = ("B0_null", "B1_prevalence", "B2_frequency", "B3_alpha")
+WINDOW_NAMES = ("days_5", "days_10", "days_20", "full")
+METRIC_TOL = 1e-9
+
+
+def elapsed_of(t_seconds: int) -> int:
+    return int(t_seconds) // SECONDS_PER_DAY + 1
+
+
+def own_snapshot_id(
+    tid: str, lesson: int, t_pred: int, subjects: Sequence[str], events: Sequence[Mapping[str, Any]]
+) -> str:
+    """Snapshot identity rebuilt from raw event dicts (contract ``lp-contracts-v1``)."""
+    return fp(
+        {
+            "contract": "lp-contracts-v1",
+            "trajectory_id": tid,
+            "as_of_day": lesson,
+            "prediction_t_seconds": t_pred,
+            "eligible_subject_ids": list(subjects),
+            "events": [dict(e) for e in events],
+        }
+    )
+
+
+def own_seal(tdir: Path, stored: Mapping[str, Any]) -> dict[str, Any]:
+    rows = _jsonl(tdir / "events.jsonl")
+    by_day: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        by_day[int(r["day"])].append(r)
+    tid = tdir.name
+    body = {
+        "seal_version": stored.get("seal_version"),
+        "contract": stored.get("contract"),
+        "trajectory_id": tid,
+        "n_days": max(by_day),
+        "n_events": len(rows),
+        "meta_sha256": sha256_file(tdir / "meta.json"),
+        "events_sha256": sha256_file(tdir / "events.jsonl"),
+        "lessons": [
+            {"day": d, "lesson_id": f"{tid}/d{d:02d}", "n_events": len(ev), "sha256": fp(ev)}
+            for d, ev in sorted(by_day.items())
+        ],
+    }
+    return {**body, "seal_id": fp(body)}
+
+
+def response_schema_ok(raw: bytes, expected: Sequence[Mapping[str, Any]]) -> str | None:
+    """Own strict simulator-response schema check; returns a reason or None."""
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return "not UTF-8"
+    if text.startswith("﻿"):
+        return "BOM"
+
+    def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        if len({k for k, _ in pairs}) != len(pairs):
+            raise ValueError("duplicate key")
+        return dict(pairs)
+
+    try:
+        doc = json.loads(text, object_pairs_hook=unique)
+    except ValueError as exc:
+        return f"json: {exc}"
+    if not isinstance(doc, dict) or set(doc) != {"responses"}:
+        return "top level"
+    rows = doc["responses"]
+    if not isinstance(rows, list) or len(rows) != len(expected):
+        return "count"
+    for want, row in zip(expected, rows, strict=True):
+        if not isinstance(row, dict) or set(row) != {"position", "exercise_id", "response_text"}:
+            return "entry keys"
+        pos = row["position"]
+        if type(pos) is not int or pos != want["position"]:
+            return "position"
+        if row["exercise_id"] != want["exercise_id"]:
+            return "exercise_id"
+        txt = row["response_text"]
+        if not isinstance(txt, str) or not txt.strip() or len(txt) > 600:
+            return "response_text"
+        if any(ord(ch) < 32 or ord(ch) == 127 for ch in txt):
+            return "control char"
+    return None
+
+
+class Lp2:
+    """Read-only view of an LP2 run directory plus its freeze."""
+
+    def __init__(
+        self, run: Path, freeze_path: Path = LP2_FREEZE, models: Sequence[str] = LP2_MODELS
+    ) -> None:
+        self.run = run
+        self.freeze: dict[str, Any] = json.loads(freeze_path.read_text("utf-8"))
+        self.tids: list[str] = list(self.freeze["lp2"]["trajectories"])
+        self.meta: dict[str, dict[str, Any]] = {}
+        self.events: dict[str, list[dict[str, Any]]] = {}
+        self.profile: dict[str, str] = {}
+        self.subjects: dict[str, list[str]] = {}
+        for tid in self.tids:
+            tdir = run / "trajectories" / tid
+            self.meta[tid] = json.loads((tdir / "meta.json").read_text("utf-8"))
+            self.events[tid] = sorted(
+                _jsonl(tdir / "events.jsonl"), key=lambda e: (int(e["day"]), int(e["position"]))
+            )
+            self.profile[tid] = str(self.meta[tid]["profile_id"])
+            self.subjects[tid] = list(self.meta[tid]["eligible_subject_ids"])
+        self.n_lessons = {t: max(int(e["day"]) for e in self.events[t]) for t in self.tids}
+        self.lines: dict[str, dict[str, list[dict[str, Any]]]] = {
+            m: {t: self._pred_lines(m, t) for t in self.tids} for m in models
+        }
+        mpath = run / "analysis" / "metrics.json"
+        self.metrics: dict[str, Any] | None = (
+            json.loads(mpath.read_text("utf-8")) if mpath.exists() else None
+        )
+        self.anchors = [int(a) for a in self.freeze["historical_ablation"]["anchor_lessons"]]
+        self.windows = [int(w) for w in self.freeze["historical_ablation"]["calendar_windows_days"]]
+
+    def _pred_lines(self, model: str, tid: str) -> list[dict[str, Any]]:
+        path = self.run / "predictions" / model / f"{tid}.jsonl"
+        return _jsonl(path) if path.exists() else []
+
+    def record(self, model: str, tid: str, lesson: int) -> dict[str, Any] | None:
+        recs = [x["record"] for x in self.lines[model][tid] if int(x["record"]["day"]) == lesson]
+        ok = [r for r in recs if r["status"] == "OK"]
+        return ok[-1] if ok else (recs[-1] if recs else None)
+
+    def lesson(self, tid: str, lesson: int) -> list[dict[str, Any]]:
+        return [e for e in self.events[tid] if int(e["day"]) == lesson]
+
+    def prefix(self, tid: str, lesson: int) -> list[dict[str, Any]]:
+        return [e for e in self.events[tid] if int(e["day"]) < lesson]
+
+    def pred_t(self, tid: str, lesson: int) -> int:
+        return day_start(elapsed_of(min(int(e["t_seconds"]) for e in self.lesson(tid, lesson))))
+
+    def window_members(self, tid: str, lesson: int, days: int) -> list[dict[str, Any]]:
+        d = elapsed_of(self.pred_t(tid, lesson))
+        return [
+            e for e in self.prefix(tid, lesson) if d - days <= elapsed_of(e["t_seconds"]) <= d - 1
+        ]
+
+    def ablation_record(self, tid: str, lesson: int, days: int, model: str) -> Any:
+        path = self.run / "ablation" / tid / f"L{lesson:02d}" / f"w{days:02d}" / f"{model}.json"
+        return json.loads(path.read_text("utf-8")) if path.exists() else None
+
+
+def _record_scores(rec: Mapping[str, Any]) -> tuple[dict[str, float], dict[str, float] | None]:
+    raw = {str(k): float(v) for k, v in (rec.get("raw_scores") or {}).items()}
+    probs = rec.get("risk_by_subject") if rec.get("score_semantics") == "PROBABILITY" else None
+    return raw, ({str(k): float(v) for k, v in probs.items()} if probs else None)
+
+
+def _own_baselines(
+    prefix: Sequence[Mapping[str, Any]], subjects: Sequence[str]
+) -> dict[str, tuple[dict[str, float], dict[str, float] | None]]:
+    b = my_baselines([(e["target_subject"], e["y"]) for e in prefix], subjects)
+    return {
+        "B0_null": (b["null"], None),
+        "B1_prevalence": (b["prevalence"], b["prevalence"]),
+        "B2_frequency": (b["frequency"], b["frequency"]),
+        "B3_alpha": (b["alpha"], b["alpha"]),
+    }
+
+
+Row = tuple[str, str, int, str, int | None, float, float | None]
+
+
+def own_evaluation(rows: Sequence[Row]) -> dict[str, Any]:
+    """Tie-aware subject-day concordance + clipped LL / Brier; profile, macro and micro."""
+    cells: dict[tuple[str, int], dict[str, list[Any]]] = defaultdict(dict)
+    prof_of: dict[str, str] = {}
+    for tid, prof, lesson, subj, y, score, _p in rows:
+        prof_of[tid] = prof
+        cell = cells[(tid, lesson)].setdefault(subj, [score, []])
+        if cell[0] != score:
+            raise ValueError("inconsistent subject-day score")
+        cell[1].append(y)
+    per_prof: dict[str, list[float]] = defaultdict(lambda: [0.0, 0, 0])
+    for (tid, _lesson), subj in cells.items():
+        cr, pr, pt, _ = tie_aware_concordance(
+            {s: v[1] for s, v in subj.items()}, {s: v[0] for s, v in subj.items()}
+        )
+        acc = per_prof[prof_of[tid]]
+        acc[0] += cr
+        acc[1] += pr
+        acc[2] += pt
+    out: dict[str, Any] = {
+        "profiles": {
+            p: {"credit": v[0], "pairs": v[1], "ties": v[2], "concordance": v[0] / v[1]}
+            for p, v in sorted(per_prof.items())
+            if v[1]
+        }
+    }
+    vals = [v["concordance"] for v in out["profiles"].values()]
+    out["macro"] = sum(vals) / len(vals) if vals else None
+    tot_c, tot_p = sum(v[0] for v in per_prof.values()), sum(v[1] for v in per_prof.values())
+    out["micro"] = tot_c / tot_p if tot_p else None
+    out["pairs"] = tot_p
+    pts = [(prof, p, y) for _t, prof, _l, _s, y, _sc, p in rows if y is not None]
+    if pts and all(p is not None for _, p, _ in pts):
+        out["log_loss"] = sum(log_loss_value(p, y) for _, p, y in pts) / len(pts)
+        out["brier"] = sum((p - y) ** 2 for _, p, y in pts) / len(pts)
+        for prof in sorted({x[0] for x in pts}):
+            sel = [(p, y) for pr, p, y in pts if pr == prof]
+            out["profiles"].setdefault(prof, {})["log_loss"] = sum(
+                log_loss_value(p, y) for p, y in sel
+            ) / len(sel)
+            out["profiles"][prof]["brier"] = sum((p - y) ** 2 for p, y in sel) / len(sel)
+    return out
+
+
+def _cmp(c: Check, name: str, own: Any, theirs: Any, tol: float = METRIC_TOL, **ev: Any) -> None:
+    ok = (own is None and theirs is None) or (
+        own is not None and theirs is not None and abs(float(own) - float(theirs)) <= tol
+    )
+    c.expect(name, ok, own=own, analysis=theirs, **ev)
+
+
+# -- check 1 -----------------------------------------------------------------------------------
+
+
+def post_1_freeze(r: Lp2) -> dict[str, Any]:
+    from buildarticle.longitudinal.history import TrajectoryStore
+
+    c = Check("1", "Freeze integrity, pre-execution commit, schedule and seals")
+    h = sha256_file(LP2_FREEZE)
+    side = LP2_FREEZE.with_name(LP2_FREEZE.name + ".sha256").read_text("utf-8").split()[0]
+    c.expect("freeze_sha256_matches_sidecar", h == side, sha256=h, sidecar=side)
+    added = _git(
+        "log", "--diff-filter=A", "--format=%H %cI", "--", "data/manifests/lp2_freeze_v2.json"
+    ).splitlines()
+    if not added:
+        c.expect("freeze_committed", False, note="no commit adds the freeze file")
+        return c.result()
+    commit, ctime = added[-1].split()
+    blob = subprocess.run(
+        ["git", "show", f"{commit}:data/manifests/lp2_freeze_v2.json"],
+        cwd=ROOT,
+        capture_output=True,
+        check=False,
+    ).stdout
+    later = _git("log", "--format=%H", f"{commit}..HEAD", "--", "data/manifests/lp2_freeze_v2.json")
+    sim_rows = _jsonl(r.run / "simulator_attempts" / "ledger.jsonl")
+    first_dispatch = min(x["at"] for x in sim_rows if x["event"] == "dispatched")
+    abl_times = [
+        json.loads(p.read_text("utf-8")).get("at")
+        for p in (r.run / "ablation").rglob("*.json")
+        if p.name in ("P.json", "JEV.json", "QWEN.json")
+    ]
+    first_abl = min((t for t in abl_times if t), default=None)
+    t_commit = datetime.fromisoformat(ctime)
+    c.expect(
+        "freeze_committed_before_first_dispatch",
+        hashlib.sha256(blob).hexdigest() == h
+        and not later.strip()
+        and t_commit < datetime.fromisoformat(first_dispatch)
+        and datetime.fromisoformat(r.freeze["created_at"]) < datetime.fromisoformat(first_dispatch)
+        and (first_abl is None or t_commit < datetime.fromisoformat(first_abl)),
+        commit=commit,
+        commit_time=ctime,
+        committed_blob_equals_file=hashlib.sha256(blob).hexdigest() == h,
+        later_commits_touching_freeze=later.split(),
+        first_simulator_dispatch=first_dispatch,
+        first_ablation_prediction=first_abl,
+        freeze_created_at=r.freeze["created_at"],
+    )
+    sched = json.loads((r.run / "schedule" / "schedule_v1.json").read_text("utf-8"))
+    sfp = json.loads((r.run / "schedule" / "schedule_v1.fingerprint.json").read_text("utf-8"))
+    own = fp(sched)
+    per_tid = {t: fp(sched["trajectories"][t]) for t in r.tids}
+    c.expect(
+        "schedule_fingerprint",
+        own == sfp["schedule_sha256"] == r.freeze["agenda"]["schedule_sha256"]
+        and all(per_tid[t] == r.meta[t]["schedule_fingerprint"] for t in r.tids),
+        own=own,
+        run_file=sfp["schedule_sha256"],
+        freeze=r.freeze["agenda"]["schedule_sha256"],
+        per_trajectory=per_tid,
+    )
+    prof_path = ROOT / r.freeze["profiles"]["path"]
+    c.expect(
+        "profiles_file_matches_freeze",
+        sha256_file(prof_path) == r.freeze["profiles"]["file_sha256"]
+        and json.loads(prof_path.read_text("utf-8")) == r.freeze["profiles"]["document"],
+        file_sha256=sha256_file(prof_path),
+    )
+    for tid in r.tids:
+        tdir = r.run / "trajectories" / tid
+        stored = json.loads((tdir / "seal.json").read_text("utf-8"))
+        try:
+            ok_repo = TrajectoryStore.open(tdir).verify_seal() == stored
+        except Exception:  # noqa: BLE001
+            ok_repo = False
+        mine = own_seal(tdir, stored)
+        c.expect(
+            f"seal_{tid}",
+            ok_repo and mine == stored and stored["n_days"] == 50,
+            seal_id=stored.get("seal_id"),
+            repo_verify=ok_repo,
+            own_recomputation=mine == stored,
+            n_days=stored.get("n_days"),
+            n_events=stored.get("n_events"),
+        )
+    return c.result()
+
+
+# -- check 2 -----------------------------------------------------------------------------------
+
+
+def post_2_schedule(r: Lp2) -> dict[str, Any]:
+    from buildarticle.longitudinal import agenda_v2, staple
+
+    c = Check("2", "Exogenous schedule executed as frozen")
+    sched = json.loads((r.run / "schedule" / "schedule_v1.json").read_text("utf-8"))
+    a_tid, d_tid = (t for p in ("A", "D") for t in r.tids if r.profile[t] == p)
+    mism_ad, mism_plan, shape_bad = [], [], []
+    for lesson in range(1, 51):
+        keys = {
+            t: [
+                (int(e["position"]), e["target_subject"], e["exercise_id"], tuple(e["all_tags"]))
+                for e in r.lesson(t, lesson)
+            ]
+            for t in (a_tid, d_tid)
+        }
+        if keys[a_tid] != keys[d_tid]:
+            mism_ad.append(lesson)
+        for t in (a_tid, d_tid):
+            plan = sched["trajectories"][t][lesson - 1]
+            eligible = set(r.subjects[t])
+            # public history keeps only eligible tags (frozen history.public_tags rule)
+            slots = [
+                (
+                    s["position"],
+                    s["target_subject"],
+                    s["exercise_id"],
+                    tuple(sorted(set(s["all_tags"]) & eligible)),
+                )
+                for s in plan["slots"]
+            ]
+            if slots != keys[t] or plan["day"] != lesson:
+                mism_plan.append(f"{t}/{lesson}")
+            targets = [k[1] for k in keys[t]]
+            counts = {s: targets.count(s) for s in set(targets)}
+            if (
+                len(keys[t]) != 8
+                or len(counts) != 4
+                or set(counts.values()) != {2}
+                or set(counts) != set(plan["sampled_subjects"])
+                or len({k[2] for k in keys[t]}) != 8
+            ):
+                shape_bad.append(f"{t}/{lesson}")
+    c.expect("A_D_events_identical", not mism_ad, mismatching_lessons=mism_ad)
+    c.expect(
+        "events_equal_frozen_schedule",
+        not mism_plan,
+        mismatches=mism_plan[:10],
+        tag_rule="event all_tags == schedule all_tags restricted to eligible subjects",
+        public_tags_rule=r.freeze.get("historical_serialization", {}),
+    )
+    c.expect("4_targets_x_2_exercises_distinct", not shape_bad, bad=shape_bad[:10])
+    bank = staple.load_bank(LP1_RUN / "bank")
+    pa = agenda_v2.paired_exercise_agenda(
+        bank, seed=int(r.freeze["agenda"]["seed"]), replica=int(r.freeze["agenda"]["replica"])
+    )
+    regen = [
+        [(s.position, s.target_subject, s.exercise_id, tuple(s.all_tags)) for s in p.slots]
+        for p in pa.plans_a
+    ]
+    stored = [
+        [
+            (s["position"], s["target_subject"], s["exercise_id"], tuple(s["all_tags"]))
+            for s in p["slots"]
+        ]
+        for p in sched["trajectories"][a_tid]
+    ]
+    c.expect(
+        "schedule_regenerates_from_bank_seed_replica",
+        regen == stored and bank.bank_fingerprint == r.meta[a_tid]["bank_fingerprint"],
+        bank_fingerprint=bank.bank_fingerprint,
+    )
+    return c.result()
+
+
+# -- check 3 -----------------------------------------------------------------------------------
+
+
+def post_3_states(r: Lp2) -> dict[str, Any]:
+    c = Check("3", "Target-only state transitions in the executed run")
+    doc = r.freeze["profiles"]["document"]
+    feedback = bool(doc["shared"]["feedback_on_error"])
+    for tid in r.tids:
+        params = doc["profiles"][r.profile[tid]]
+        sdir = r.run / "simulator" / tid
+        s0 = json.loads((sdir / "state_d00.json").read_text("utf-8"))["subjects"]
+        prev = s0
+        targeted: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        max_diff, bad_untouched, bad_never, bad_targeted, bad_meta = 0.0, [], [], [], []
+        for lesson in range(1, r.n_lessons[tid] + 1):
+            st = json.loads((sdir / f"state_d{lesson:02d}.json").read_text("utf-8"))
+            if st.get("day_completed") != lesson or st.get("attribution_version") != (
+                "target-only-v2"
+            ):
+                bad_meta.append(lesson)
+            cur = st["subjects"]
+            evs = r.lesson(tid, lesson)
+            t_day = elapsed_of(evs[0]["t_seconds"])
+            outs: dict[str, list[str]] = defaultdict(list)
+            for e in evs:
+                if e["y"] is not None:
+                    outs[e["target_subject"]].append("INCORRECT" if e["y"] else "CORRECT")
+                    targeted[e["target_subject"]].append((t_day, int(e["y"])))
+            for s in sorted(set(cur) | set(prev)):
+                if s in outs:
+                    exp = expected_subject_update(prev[s], params, t_day, outs[s], feedback)
+                    for k, v in exp.items():
+                        max_diff = max(max_diff, abs(float(cur[s][k]) - float(v)))
+                elif cur.get(s) != prev.get(s):
+                    bad_untouched.append(f"{lesson}/{s}")
+            for s in cur:
+                if s not in targeted and cur[s] != s0.get(s):
+                    bad_never.append(f"{lesson}/{s}")
+                elif s in targeted:
+                    hist = targeted[s]
+                    if (
+                        cur[s]["last_day"] != hist[-1][0]
+                        or cur[s]["attempts"] != len(hist)
+                        or cur[s]["errors"] != sum(y for _, y in hist)
+                    ):
+                        bad_targeted.append(f"{lesson}/{s}")
+            prev = cur
+        c.expect(
+            f"state_transitions_{tid}",
+            max_diff <= 1e-12
+            and not (bad_untouched or bad_never or bad_targeted or bad_meta)
+            and set(s0) == set(r.subjects[tid]),
+            lessons=r.n_lessons[tid],
+            max_abs_diff_vs_own_update=max_diff,
+            untouched_changed=bad_untouched[:10],
+            never_targeted_changed=bad_never[:10],
+            targeted_counter_or_last_day_mismatch=bad_targeted[:10],
+            day_or_attribution_mismatch=bad_meta,
+            subjects_never_targeted=sorted(set(s0) - set(targeted)),
+        )
+    return c.result()
+
+
+# -- check 4 -----------------------------------------------------------------------------------
+
+
+def post_4_attempts(r: Lp2) -> dict[str, Any]:
+    from buildarticle.longitudinal.simulator.attempt_manifest_v2 import validate_attempt_manifest
+
+    c = Check("4", "Simulator attempt ledger completeness")
+    lpath = r.run / "simulator_attempts" / "ledger.jsonl"
+    raw_lines = [x for x in lpath.read_text("utf-8").splitlines() if x.strip()]
+    rows = [json.loads(x) for x in raw_lines]
+    dup_lines = len(raw_lines) - len(set(raw_lines))
+    max_attempts = int(r.freeze["simulator"]["attempt_policy"]["max_attempts_per_lesson"])
+    problems: list[str] = []
+    n_attempts, n_rejected, rejected_detail = 0, 0, []
+    for tid in r.tids:
+        sdir = r.run / "simulator" / tid
+        for lesson in range(1, r.n_lessons[tid] + 1):
+            tag = f"{tid}/d{lesson:02d}"
+            req_path, resp_path = (
+                sdir / f"d{lesson:02d}_request.json",
+                sdir / f"d{lesson:02d}_response.json",
+            )
+            req = json.loads(req_path.read_text("utf-8"))
+            resp = resp_path.read_bytes()
+            rsha = hashlib.sha256(resp).hexdigest()
+            mine = [x for x in rows if x.get("trajectory_id") == tid and x.get("day") == lesson]
+            disp = [x for x in mine if x["event"] == "dispatched"]
+            acc = [x for x in mine if x["event"] == "response_accepted"]
+            rej = [x for x in mine if x["event"] == "response_rejected"]
+            other = {x["event"] for x in mine} - {
+                "dispatched", "response_accepted", "response_rejected", "harness_usage"
+            }  # fmt: skip
+            n_attempts += len(disp)
+            n_rejected += len(rej)
+            if len(acc) != 1 or other or len(disp) > max_attempts:
+                problems.append(f"{tag}: accepted={len(acc)} other={sorted(other)} n={len(disp)}")
+                continue
+            if acc[0]["response_sha256"] != rsha or acc[0]["attempt"] != max(
+                x["attempt"] for x in disp
+            ):
+                problems.append(f"{tag}: accepted sha/attempt mismatch")
+            if any(x["request_core_sha256"] != req["request_core_sha256"] for x in disp):
+                problems.append(f"{tag}: dispatched request differs")
+            if disp[-1].get("request_file_sha256") != sha256_file(req_path):
+                problems.append(f"{tag}: request file changed after dispatch")
+            if response_schema_ok(resp, req["expected"]) is not None:
+                problems.append(f"{tag}: accepted response fails own schema check")
+            for x in rej:
+                kept = sdir / str(x.get("preserved_as", ""))
+                reason = (
+                    response_schema_ok(kept.read_bytes(), req["expected"])
+                    if kept.is_file()
+                    else "missing"
+                )
+                rejected_detail.append(
+                    {"lesson": tag, "status": x.get("status"), "own_reason": reason}
+                )
+                if x.get("status") != "schema_error" or reason is None or reason == "missing":
+                    problems.append(f"{tag}: rejection not explained by schema ({reason})")
+            man_path = sdir / f"d{lesson:02d}_attempts.json"
+            man = json.loads(man_path.read_text("utf-8"))
+            atts = man.get("attempts", [])
+            own_ok = (
+                man.get("version") == "lp-simulator-attempts-v2"
+                and man.get("complete") is True
+                and man.get("request_sha256") == req["request_core_sha256"]
+                and [a["number"] for a in atts] == list(range(1, len(disp) + 1))
+                and atts[-1]["status"] == "accepted"
+                and atts[-1]["response_sha256"] == rsha
+                and all(a["status"] != "accepted" for a in atts[:-1])
+            )
+            try:
+                validate_attempt_manifest(
+                    man_path, request_sha256=req["request_core_sha256"], response_sha256=rsha
+                )
+                repo_ok = True
+            except ValueError:
+                repo_ok = False
+            if not (own_ok and repo_ok):
+                problems.append(f"{tag}: attempts manifest invalid (own={own_ok}, repo={repo_ok})")
+    c.expect(
+        "every_lesson_dispatched_accepted_and_manifested",
+        not problems,
+        lessons=sum(r.n_lessons.values()),
+        attempts=n_attempts,
+        rejected=n_rejected,
+        problems=problems[:15],
+    )
+    c.expect(
+        "no_outcome_motivated_retries",
+        all(d["own_reason"] not in (None, "missing") for d in rejected_detail),
+        rejections=rejected_detail,
+    )
+    if dup_lines:
+        c.notes.append(f"simulator ledger has {dup_lines} exact duplicate line(s) (harness_usage)")
+    # intended vs observed, and private trace consistent with public history
+    dis: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    trace_bad = 0
+    for tid in r.tids:
+        ev = {(int(e["day"]), int(e["position"])): e for e in r.events[tid]}
+        for lesson in range(1, r.n_lessons[tid] + 1):
+            st = json.loads(
+                (r.run / "simulator" / tid / f"state_d{lesson:02d}.json").read_text("utf-8")
+            )
+            for t in st["last_lesson_trace"]:
+                e = ev[(int(t["day"]), int(t["position"]))]
+                if t["y"] != e["y"] or t["target_subject"] != e["target_subject"]:
+                    trace_bad += 1
+                if t["y"] is not None:
+                    dis[r.profile[tid]][1] += 1
+                    dis[r.profile[tid]][0] += int(bool(t["intended_correct"]) != (t["y"] == 0))
+    c.expect("private_trace_matches_public_outcomes", trace_bad == 0, mismatches=trace_bad)
+    ev_dis = {
+        p: {"disagreements": v[0], "assessable": v[1], "rate": v[0] / v[1]} for p, v in dis.items()
+    }
+    if r.metrics is None:
+        c.not_verifiable(
+            "intended_observed_vs_analysis", "analysis/metrics.json absent", own=ev_dis
+        )
+    else:
+        theirs = {
+            p: r.metrics["c4_v2"]["profiles"][p]["intended_observed_disagreements"] for p in dis
+        }
+        c.expect(
+            "intended_observed_vs_analysis",
+            all(theirs[p] == dis[p][0] for p in dis),
+            own=ev_dis,
+            analysis=theirs,
+        )
+    return c.result()
+
+
+# -- check 5 -----------------------------------------------------------------------------------
+
+
+def _history_from_request(kind: str, body: Mapping[str, Any]) -> dict[str, Any]:
+    if kind == "JEV":
+        return dict(body["state"]["history"])
+    user = body["messages"][1]["content"]
+    part = user.split("OBSERVED HISTORY (JSON, format ", 1)[1].split("\n", 1)[1]
+    return dict(json.loads(part.split("\n\n", 1)[0]))
+
+
+def post_5_causal(r: Lp2) -> dict[str, Any]:
+    from buildarticle.longitudinal.history import HistoryAccess, TrajectoryStore
+
+    c = Check("5", "Causal prefix of every model input")
+    coverage, bad_ids, n_records = {}, [], 0
+    for tid in r.tids:
+        access = HistoryAccess(TrajectoryStore.open(r.run / "trajectories" / tid))
+        own_ids = {
+            L: own_snapshot_id(tid, L, r.pred_t(tid, L), r.subjects[tid], r.prefix(tid, L))
+            for L in range(1, r.n_lessons[tid] + 1)
+        }
+        repo_ids = {L: access.snapshot(L).snapshot_id for L in own_ids}
+        if repo_ids != own_ids:
+            bad_ids.append(f"{tid}: HistoryAccess differs from own recomputation")
+        for m in LP2_MODELS:
+            ok_days = set()
+            for line in r.lines[m][tid]:
+                rec = line["record"]
+                n_records += 1
+                L = int(rec["day"])
+                if rec["snapshot_id"] != own_ids.get(L):
+                    bad_ids.append(f"{m}/{tid}/L{L}")
+                if rec["status"] == "OK":
+                    ok_days.add(L)
+            coverage[f"{m}/{tid}"] = {"lines": len(r.lines[m][tid]), "ok_lessons": len(ok_days)}
+    complete = all(v["ok_lessons"] == 50 for v in coverage.values())
+    c.expect(
+        "prediction_snapshot_ids_equal_own_prefix", not bad_ids, records=n_records, bad=bad_ids[:10]
+    )
+    if not complete:
+        c.expect("full_history_coverage_50_per_model", False, coverage=coverage)
+    else:
+        c.expect("full_history_coverage_50_per_model", True, coverage=coverage)
+    classes, problems, _ = raw_request_audit(r, r.run / "raw", ("JEV", "LLM"))
+    c.expect(
+        "raw_external_inputs_causal",
+        not problems,
+        request_classes=dict(sorted(classes.items())),
+        problems=problems[:10],
+    )
+    return c.result()
+
+
+def raw_request_audit(
+    r: Lp2, raw_root: Path, kinds: Sequence[str]
+) -> tuple[dict[str, int], list[str], int]:
+    """Every stored external request: events strictly before the prediction instant and equal
+    to the full prefix or to one frozen calendar window. Returns (classes, problems, n_legend)."""
+    alias = {
+        "student-" + hashlib.sha256(("lp1-alias:" + t).encode()).hexdigest()[:10]: t for t in r.tids
+    }
+    by_t = {t: {int(e["t_seconds"]): e for e in r.events[t]} for t in r.tids}
+    classes: dict[str, int] = defaultdict(int)
+    problems: list[str] = []
+    n_legend = 0
+    for kind in kinds:
+        for path in sorted((raw_root / kind / "requests").glob("*.json")):
+            body = json.loads(path.read_text("utf-8"))
+            hist = _history_from_request(kind, body)
+            n_legend += int("1 = ERROR" in json.dumps(hist.get("legend", {}), ensure_ascii=False))
+            tid = alias.get(hist.get("student", ""))
+            if tid is None:
+                problems.append(f"{kind}/{path.name}: unknown student alias")
+                continue
+            L, T = int(hist["prediction_lesson_index"]), int(hist["prediction_timestamp_seconds"])
+            codes = hist["subject_codes"]
+            stamps = set()
+            for les in hist["lessons"]:
+                if les["lesson_index"] >= L or les["elapsed_day"] >= hist["prediction_elapsed_day"]:
+                    problems.append(f"{kind}/{path.name}: lesson at/after prediction")
+                for ev in les["events"]:
+                    ts = int(ev["timestamp_seconds"])
+                    e = by_t[tid].get(ts)
+                    if (
+                        ts >= T
+                        or e is None
+                        or e["y"] != ev["outcome"]
+                        or codes[ev["target"]] != e["target_subject"]
+                    ):
+                        problems.append(f"{kind}/{path.name}: event {ts} not a valid prefix event")
+                    stamps.add(ts)
+            if r.pred_t(tid, L) != T:
+                problems.append(f"{kind}/{path.name}: prediction instant differs")
+            if stamps == {int(e["t_seconds"]) for e in r.prefix(tid, L)}:
+                classes[f"{kind}/full"] += 1
+            else:
+                hit = [
+                    w
+                    for w in r.windows
+                    if stamps == {int(e["t_seconds"]) for e in r.window_members(tid, L, w)}
+                ]
+                if hit and L in r.anchors:
+                    classes[f"{kind}/window_{hit[0]}"] += 1
+                else:
+                    problems.append(f"{kind}/{path.name}: history neither prefix nor window")
+    return dict(classes), problems, n_legend
+
+
+# -- check 6 -----------------------------------------------------------------------------------
+
+
+def post_6_ablation(r: Lp2) -> dict[str, Any]:
+    c = Check("6", "Ablation window isolation")
+    problems: list[str] = []
+    files = defaultdict(int)
+    for tid in r.tids:
+        for L in r.anchors:
+            adir = r.run / "ablation" / tid / f"L{L:02d}"
+            tg = json.loads((adir / "targets.json").read_text("utf-8"))
+            d, t_pred = elapsed_of(r.pred_t(tid, L)), r.pred_t(tid, L)
+            prefix = r.prefix(tid, L)
+            own_targets = [
+                {"event_id": e["event_id"], "subject_id": e["target_subject"],
+                 "t_seconds": int(e["t_seconds"]), "y": e["y"]}
+                for e in r.lesson(tid, L)
+            ]  # fmt: skip
+            full_id = own_snapshot_id(tid, L, t_pred, r.subjects[tid], prefix)
+            if (
+                tg["targets"] != own_targets
+                or tg["full_prefix_event_ids"] != [e["event_id"] for e in prefix]
+                or tg["full_prefix_snapshot_id"] != full_id
+                or tg["elapsed_day"] != d
+                or tg["prediction_t_seconds"] != t_pred
+                or tg["lesson_index"] != L
+            ):
+                problems.append(f"{tid}/L{L}: targets.json differs from own recomputation")
+            for m in LP2_MODELS:
+                rec = r.record(m, tid, L)
+                if rec is not None and rec["snapshot_id"] != full_id:
+                    problems.append(f"{tid}/L{L}: main {m} snapshot differs from full control")
+            target_ids = {t["event_id"] for t in own_targets}
+            for w in r.windows:
+                wdir = adir / f"w{w:02d}"
+                win = json.loads((wdir / "window.json").read_text("utf-8"))
+                members = r.window_members(tid, L, w)
+                ids = [e["event_id"] for e in members]
+                sid = own_snapshot_id(tid, L, t_pred, r.subjects[tid], members)
+                if (
+                    win["member_event_ids"] != ids
+                    or win["n_events"] != len(ids)
+                    or list(win["admissible_elapsed_days"]) != [d - w, d - 1]
+                    or win["snapshot_id"] != sid
+                    or win["days"] != w
+                    or target_ids & set(win["member_event_ids"])
+                ):
+                    problems.append(f"{tid}/L{L}/w{w}: window differs from own recomputation")
+                for m in LP2_MODELS:
+                    doc = r.ablation_record(tid, L, w, m)
+                    if doc is None:
+                        continue
+                    files[m] += 1
+                    if doc["snapshot_id"] != sid or doc["record"]["snapshot_id"] != sid:
+                        problems.append(f"{tid}/L{L}/w{w}/{m}: snapshot differs from window")
+    complete = all(files[m] == 36 for m in LP2_MODELS)
+    c.expect("windows_targets_and_inputs_isolated", not problems, problems=problems[:15])
+    c.expect("ablation_files_36_per_model", complete, files=dict(files))
+    return c.result()
+
+
+# -- checks 7 / 8 ------------------------------------------------------------------------------
+
+
+def _main_rows(r: Lp2) -> dict[str, list[Row]]:
+    rows: dict[str, list[Row]] = defaultdict(list)
+    for tid in r.tids:
+        prof = r.profile[tid]
+        for L in range(1, r.n_lessons[tid] + 1):
+            evs = r.lesson(tid, L)
+            scored = dict(_own_baselines(r.prefix(tid, L), r.subjects[tid]))
+            for m in LP2_MODELS:
+                rec = r.record(m, tid, L)
+                if rec is not None and rec["status"] == "OK":
+                    scored[m] = _record_scores(rec)
+            for name, (sc, pr) in scored.items():
+                for e in evs:
+                    s = e["target_subject"]
+                    rows[name].append(
+                        (tid, prof, L, s, e["y"], sc[s], None if pr is None else pr[s])
+                    )
+    return rows
+
+
+def _check_frozen_baseline_params(c: Check, r: Lp2) -> None:
+    b = r.freeze["baselines"]
+    c.expect(
+        "frozen_baseline_parameters_equal_script",
+        float(b["B2_frequency"]["strength"]) == B2_K
+        and float(b["B3_alpha"]["m"]) == B3_M
+        and float(b["B3_alpha"]["prior"]) == PRIOR_P,
+        freeze=b,
+    )
+
+
+def post_7_metrics(r: Lp2) -> dict[str, Any]:
+    c = Check("7", "Independent recomputation of primary and probabilistic metrics")
+    _check_frozen_baseline_params(c, r)
+    rows = _main_rows(r)
+    own = {name: own_evaluation(rows[name]) for name in (*LP2_MODELS, *BASELINE_NAMES)}
+    summary = {
+        name: {
+            "micro": v["micro"],
+            "macro": v["macro"],
+            "pairs": v["pairs"],
+            **{f"conc_{p}": x.get("concordance") for p, x in v["profiles"].items()},
+            "log_loss": v.get("log_loss"),
+            "brier": v.get("brier"),
+        }
+        for name, v in own.items()
+    }
+    c.expect(
+        "own_recomputation_complete",
+        all(len(rows[m]) == len(rows["B0_null"]) for m in LP2_MODELS),
+        rows_per_model={k: len(v) for k, v in rows.items()},
+        own=summary,
+    )
+    if r.metrics is None:
+        c.not_verifiable("comparison_with_analysis", "analysis/metrics.json absent")
+        c.forced = NV
+        return c.result()
+    for name, v in own.items():
+        m = r.metrics["main"][name]
+        conc = m["concordance"]
+        _cmp(c, f"{name}_micro", v["micro"], conc["micro"])
+        _cmp(c, f"{name}_macro", v["macro"], conc["macro"])
+        for p in ("A", "D"):
+            _cmp(
+                c,
+                f"{name}_{p}",
+                v["profiles"][p]["concordance"],
+                conc["profile_contributions"][p]["pooled_within_profile"],
+                pairs=v["profiles"][p]["pairs"],
+            )
+        prob = m["probabilistic"]
+        if name == "JEV" or name == "B0_null":
+            c.expect(
+                f"{name}_probabilistic_not_applicable",
+                prob.get("status") == "NOT_APPLICABLE" and "log_loss" not in v,
+                analysis_status=prob.get("status"),
+            )
+            continue
+        _cmp(c, f"{name}_log_loss", v.get("log_loss"), prob.get("log_loss"))
+        _cmp(c, f"{name}_brier", v.get("brier"), prob.get("brier"))
+        for p in ("A", "D"):
+            agg = m["probabilistic_aggregation"]["profile_macro"][p]
+            _cmp(c, f"{name}_{p}_log_loss", v["profiles"][p]["log_loss"], agg["log_loss"])
+            _cmp(c, f"{name}_{p}_brier", v["profiles"][p]["brier"], agg["brier"])
+    return c.result()
+
+
+def post_8_ablation_metrics(r: Lp2) -> dict[str, Any]:
+    c = Check("8", "Ablation metric recomputation per window and model")
+    own: dict[str, dict[str, Any]] = {}
+    missing: dict[str, int] = defaultdict(int)
+    for wname in WINDOW_NAMES:
+        rows: dict[str, list[Row]] = defaultdict(list)
+        for tid in r.tids:
+            prof = r.profile[tid]
+            for L in r.anchors:
+                if wname == "full":
+                    prefix = r.prefix(tid, L)
+                else:
+                    prefix = r.window_members(tid, L, int(wname.split("_")[1]))
+                scored = dict(_own_baselines(prefix, r.subjects[tid]))
+                for m in LP2_MODELS:
+                    if wname == "full":
+                        rec = r.record(m, tid, L)
+                    else:
+                        doc = r.ablation_record(tid, L, int(wname.split("_")[1]), m)
+                        rec = None if doc is None else doc["record"]
+                    if rec is None or rec["status"] != "OK":
+                        missing[f"{wname}/{m}"] += 1
+                        continue
+                    scored[m] = _record_scores(rec)
+                for name, (sc, pr) in scored.items():
+                    for e in r.lesson(tid, L):
+                        s = e["target_subject"]
+                        rows[name].append(
+                            (tid, prof, L, s, e["y"], sc[s], None if pr is None else pr[s])
+                        )
+        own[wname] = {
+            name: own_evaluation(rows[name])["micro"] if rows[name] else None
+            for name in (*LP2_MODELS, *BASELINE_NAMES)
+        }
+    c.expect("own_ablation_recomputation", not missing, missing=dict(missing), own=own)
+    if r.metrics is None:
+        c.not_verifiable("comparison_with_analysis", "analysis/metrics.json absent")
+        c.forced = NV
+        return c.result()
+    for wname, per in own.items():
+        for name, value in per.items():
+            ev = r.metrics["historical_ablation"]["windows"][wname][name]["evaluation"]
+            _cmp(
+                c,
+                f"{wname}/{name}_micro",
+                value,
+                None if ev is None else ev["concordance"]["micro"],
+            )
+    return c.result()
+
+
+# -- check 9 -----------------------------------------------------------------------------------
+
+
+def own_c4(r: Lp2) -> dict[str, Any]:
+    cfg = r.freeze["c4_v2"]
+    lo, hi = (int(x) for x in cfg["short_gap_days"])
+    long_min, min_cell = int(cfg["long_gap_min_days"]), int(cfg["min_assessable_per_cell"])
+    recs: list[tuple[str, int, int | None, int | None, int]] = []
+    for tid in r.tids:
+        last: dict[str, int] = {}
+        depth: dict[str, int] = defaultdict(int)
+        for L in range(1, r.n_lessons[tid] + 1):
+            evs = r.lesson(tid, L)
+            d = elapsed_of(evs[0]["t_seconds"])
+            for e in evs:
+                s = e["target_subject"]
+                recs.append(
+                    (r.profile[tid], L, None if s not in last else d - last[s], e["y"], depth[s])
+                )
+            for e in evs:
+                if e["y"] is not None:
+                    last[e["target_subject"]] = d
+                    depth[e["target_subject"]] += 1
+
+    def rate(sel: list[tuple[str, int, int | None, int | None, int]]) -> tuple[float | None, int]:
+        ys = [x[3] for x in sel if x[3] is not None]
+        return (sum(ys) / len(ys) if ys else None), len(ys)
+
+    out: dict[str, Any] = {"profiles": {}}
+    support = True
+    for p in ("A", "D"):
+        sub = [x for x in recs if x[0] == p]
+        short = [x for x in sub if x[2] is not None and lo <= x[2] <= hi]
+        long_ = [x for x in sub if x[2] is not None and x[2] >= long_min]
+        first = [x for x in sub if x[2] is None]
+        (rs, ns), (rl, nl), (rf, nf) = rate(short), rate(long_), rate(first)
+        support &= min(ns, nl) >= min_cell
+        strata = {}
+        for period in ("1-25", "26-50"):
+            for dep in ("1-3", "4+"):
+
+                def keep(x: Any, period: str = period, dep: str = dep) -> bool:
+                    return (x[1] <= 25) == (period == "1-25") and (x[4] <= 3) == (dep == "1-3")
+
+                s_r, _ = rate([x for x in short if keep(x)])
+                l_r, _ = rate([x for x in long_ if keep(x)])
+                strata[f"{period}|{dep}"] = None if s_r is None or l_r is None else l_r - s_r
+        out["profiles"][p] = {
+            "short_rate": rs, "short_n": ns, "long_rate": rl, "long_n": nl,
+            "first_rate": rf, "first_n": nf, "overall": rate(sub),
+            "F": None if rs is None or rl is None else rl - rs, "strata": strata,
+        }  # fmt: skip
+    fa, fd = out["profiles"]["A"]["F"], out["profiles"]["D"]["F"]
+    inter = None if fa is None or fd is None else fd - fa
+    diffs = [
+        out["profiles"]["D"]["strata"][k] - out["profiles"]["A"]["strata"][k]
+        for k in out["profiles"]["A"]["strata"]
+        if out["profiles"]["A"]["strata"][k] is not None
+        and out["profiles"]["D"]["strata"][k] is not None
+    ]
+    strat = sum(diffs) / len(diffs) if diffs else None
+    if not support or inter is None:
+        verdict = "NOT_EVALUABLE"
+    elif (
+        inter >= float(cfg["min_relevant_interaction"])
+        and fd is not None
+        and fd >= float(cfg["min_F_D"])
+        and strat is not None
+        and strat > 0
+    ):
+        verdict = "MET"
+    elif inter < 0 or (fd is not None and fd <= 0):
+        verdict = "NOT_MET"
+    else:
+        verdict = "INCONCLUSIVE"
+    out.update(
+        {"F_A": fa, "F_D": fd, "I": inter, "I_stratified": strat, "support_ok": support,
+         "verdict": verdict, "rule": cfg["verdict_rule"]}
+    )  # fmt: skip
+    return out
+
+
+def post_9_c4(r: Lp2) -> dict[str, Any]:
+    c = Check("9", "C4-V2 forgetting contrast and frozen verdict")
+    own = own_c4(r)
+    ranges = r.freeze["c4_v2"]["plausible_prevalence_ranges"]
+    c.expect(
+        "own_c4_computed",
+        own["F_A"] is not None and own["F_D"] is not None,
+        **{k: v for k, v in own.items() if k != "rule"},
+        prevalence_in_plausible_range={
+            p: ranges[p][0] <= own["profiles"][p]["overall"][0] <= ranges[p][1] for p in ranges
+        },
+    )
+    if r.metrics is None:
+        c.not_verifiable("comparison_with_analysis", "analysis/metrics.json absent")
+        c.forced = NV
+        return c.result()
+    m = r.metrics["c4_v2"]
+    _cmp(c, "F_A", own["F_A"], m["F_A"])
+    _cmp(c, "F_D", own["F_D"], m["F_D"])
+    _cmp(c, "I_forgetting", own["I"], m["I_forgetting"])
+    _cmp(c, "I_stratified", own["I_stratified"], m["I_stratified_period_x_depth"])
+    for p in ("A", "D"):
+        mp_ = m["profiles"][p]
+        o = own["profiles"][p]
+        c.expect(
+            f"support_{p}",
+            (o["short_n"], o["long_n"], o["first_n"])
+            == (mp_["short"]["n"], mp_["long"]["n"], mp_["first_exposure"]["n"]),
+            own=[o["short_n"], o["long_n"], o["first_n"]],
+            analysis=[mp_["short"]["n"], mp_["long"]["n"], mp_["first_exposure"]["n"]],
+        )
+    c.expect(
+        "verdict",
+        own["verdict"] == m["verdict"] and own["support_ok"] == m["support_ok"],
+        own=own["verdict"],
+        analysis=m["verdict"],
+    )
+    return c.result()
+
+
+# -- check 10 ----------------------------------------------------------------------------------
+
+
+def _cost(rec: Mapping[str, Any]) -> float | None:
+    u = rec.get("usage") or {}
+    if u.get("cost_usd_observed") is not None:
+        return float(u["cost_usd_observed"])
+    if u.get("cost_usd_estimated") is not None:
+        return float(u["cost_usd_estimated"])
+    return None
+
+
+def post_10_costs(r: Lp2) -> dict[str, Any]:
+    import sqlite3
+
+    c = Check("10", "Shared cost ledger consistency")
+    path = Path(ROOT / r.freeze["budget"]["ledger_path"])
+    db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        rows = db.execute(
+            "SELECT key, component, reserved, status, charged FROM reservations"
+        ).fetchall()
+        cfg = json.loads(db.execute("SELECT value FROM config WHERE id=1").fetchone()[0])
+        binds = dict(
+            db.execute("SELECT key, MIN(at) FROM events WHERE kind='bind_run' GROUP BY key")
+        )
+        reserve_at = dict(
+            db.execute("SELECT key, MIN(at) FROM events WHERE kind='reserve' GROUP BY key")
+        )
+    finally:
+        db.close()
+    # Each bound run directory: the snapshot ids and trajectories its records can claim.
+    run_snaps: dict[str, set[str]] = {}
+    run_tids: dict[str, set[str]] = {}
+    run_records: dict[str, list[tuple[str, Mapping[str, Any]]]] = {}
+    for rk in binds:
+        rdir = ROOT / rk
+        label = rdir.name
+        snaps: set[str] = set()
+        recs: list[tuple[str, Mapping[str, Any]]] = []
+        tids: set[str] = set()
+        for pf in sorted((rdir / "predictions").glob("*/*.jsonl")):
+            for line in _jsonl(pf):
+                snaps.add(line["record"]["snapshot_id"])
+                recs.append((pf.parent.name, line["record"]))
+                tids.add(line["record"]["trajectory_id"])
+        for pf in (
+            sorted((rdir / "ablation").rglob("*.json")) if (rdir / "ablation").exists() else []
+        ):
+            if pf.name in ("JEV.json", "QWEN.json", "P.json"):
+                doc = json.loads(pf.read_text("utf-8"))
+                snaps.add(doc["snapshot_id"])
+                recs.append((pf.stem, doc["record"]))
+        tdirs = (
+            sorted((rdir / "trajectories").iterdir()) if (rdir / "trajectories").exists() else []
+        )
+        for tdir in tdirs:  # also every prefix of the run's own trajectories (smoke has no records)
+            meta = json.loads((tdir / "meta.json").read_text("utf-8"))
+            evs = sorted(
+                _jsonl(tdir / "events.jsonl"), key=lambda e: (int(e["day"]), int(e["position"]))
+            )
+            tids.add(tdir.name)
+            for L in range(1, max((int(e["day"]) for e in evs), default=0) + 2):
+                pre = [e for e in evs if int(e["day"]) < L]
+                subj = meta["eligible_subject_ids"]
+                snaps.add(own_snapshot_id(tdir.name, L, day_start(L), subj, pre))
+                for n in range(1, L if not recs else 1):  # record-less runs (smoke): all windows
+                    win = [e for e in pre if elapsed_of(e["t_seconds"]) >= L - n]
+                    snaps.add(own_snapshot_id(tdir.name, L, day_start(L), subj, win))
+        run_snaps[label], run_tids[label], run_records[label] = snaps, tids, recs
+    bind_label = {Path(rk).name: at for rk, at in binds.items()}
+
+    def latest_bound(cands: Sequence[str], at: str | None) -> str:
+        ok = [x for x in cands if at is None or bind_label[x] <= at]
+        return max(ok, key=lambda x: bind_label[x]) if ok else "unattributed"
+
+    def attribute(key: str, comp: str) -> str:
+        parts = key.split("/")
+        at = reserve_at.get(key)
+        if comp == "QWEN" and len(parts) > 2:
+            tid = parts[2]
+            if tid.startswith(("lp1-", "lpr3-")):
+                return f"llm_dev/{parts[1]}"
+            return latest_bound([x for x in run_tids if tid in run_tids[x]], at)
+        if comp == "JEV" and len(parts) > 1:
+            return latest_bound([x for x in run_snaps if parts[1] in run_snaps[x]], at)
+        return "unattributed"
+
+    c.notes.append(
+        "Attribution: QWEN keys by trajectory id (lp1-/lpr3- = llm_dev variant); JEV keys by "
+        "snapshot id, and when several bound runs share it (V2 and the V2.1 copy), by the most "
+        "recent run binding not later than the reservation time (second resolution)."
+    )
+
+    ledger: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0.0, 0, 0])
+    open_keys, committed = [], 0
+    for key, comp, reserved, status, charged in rows:
+        run = attribute(key, comp)
+        acc = ledger[(run, comp)]
+        if status == "settled":
+            acc[0] += charged / 1e9
+            acc[1] += 1
+            committed += charged
+        elif status == "reserved":
+            acc[2] += 1
+            open_keys.append(key)
+            committed += reserved
+    records: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0.0, 0, 0])
+    for label, recs in run_records.items():
+        for model, rec in recs:
+            if model not in ("JEV", "QWEN"):
+                continue
+            cost = _cost(rec)
+            acc = records[(label, model)]
+            acc[1] += 1
+            if cost is None:
+                acc[2] += 1
+            else:
+                acc[0] += cost
+    for vdir in sorted((V2_RUN / "llm_dev").iterdir()):
+        pf = vdir / "predictions.jsonl"
+        if not pf.exists():
+            continue
+        for line in _jsonl(pf):
+            cost = _cost(line["record"])
+            acc = records[(f"llm_dev/{vdir.name}", "QWEN")]
+            acc[1] += 1
+            if cost is None:
+                acc[2] += 1
+            else:
+                acc[0] += cost
+    table = {}
+    for key in sorted(set(ledger) | set(records)):
+        lg, rc = ledger.get(key, [0.0, 0, 0]), records.get(key)
+        table[f"{key[0]}|{key[1]}"] = {
+            "ledger_settled_usd": lg[0],
+            "ledger_settled_n": lg[1],
+            "ledger_open_n": lg[2],
+            "records_usd": None if rc is None else rc[0],
+            "records_n": None if rc is None else rc[1],
+            "records_unknown_cost_n": None if rc is None else rc[2],
+        }
+    mismatch = [
+        k
+        for k, v in table.items()
+        if v["records_usd"] is not None
+        and abs(v["ledger_settled_usd"] - v["records_usd"]) > 1e-9 * max(1, v["ledger_settled_n"])
+    ]
+    c.expect("ledger_vs_record_costs_per_run", not mismatch, mismatches=mismatch, table=table)
+    no_records = [k for k, v in table.items() if v["records_usd"] is None]
+    if no_records:
+        c.notes.append("Ledger-only (no prediction records to reconcile): " + ", ".join(no_records))
+    c.expect("no_open_reservations", not open_keys, open_keys=open_keys)
+    caps = {k: v / 1e9 for k, v in cfg["caps"].items() if v}
+    per_comp = defaultdict(float)
+    for (_run, comp), v in ledger.items():
+        per_comp[comp] += v[0]
+    c.expect(
+        "committed_within_caps",
+        committed <= int(cfg["global"]) <= 3_000_000_000
+        and all(per_comp[k] <= caps[k] + 1e-12 for k in per_comp),
+        global_committed_usd=committed / 1e9,
+        global_cap_usd=int(cfg["global"]) / 1e9,
+        settled_by_component=dict(per_comp),
+        caps=caps,
+    )
+    return c.result()
+
+
+# -- check 11 ----------------------------------------------------------------------------------
+
+
+def post_11_parallel(r: Lp2) -> dict[str, Any]:
+    from buildarticle.longitudinal.adapters.p_adapter import PAdapter
+    from buildarticle.longitudinal.history import HistoryAccess, TrajectoryStore
+
+    c = Check("11", "P sequential re-run equals stored parallel replay")
+    adapter = PAdapter(attribution_version="target-only-v2", measure_memory=False)
+    a_tid, d_tid = (t for p in ("A", "D") for t in r.tids if r.profile[t] == p)
+    picks = [(a_tid, L) for L in (1, 10, 20, 30, 50)] + [(d_tid, L) for L in (5, 15, 25, 40, 50)]
+    results = {}
+    ok_all = True
+    for tid, L in picks:
+        snap = HistoryAccess(TrajectoryStore.open(r.run / "trajectories" / tid)).snapshot(L)
+        rec = adapter.predict(snap)
+        stored = r.record("P", tid, L)
+        same = (
+            stored is not None
+            and rec.status == "OK"
+            and rec.snapshot_id == stored["snapshot_id"]
+            and dict(rec.raw_scores or {}) == {k: float(v) for k, v in stored["raw_scores"].items()}
+            and list(rec.ordered_subject_ids) == list(stored["ordered_subject_ids"])
+        )
+        ok_all &= same
+        results[f"{tid}/L{L}"] = same
+    c.expect("bit_identical_raw_scores", ok_all, snapshots=results)
+    return c.result()
+
+
+# -- check 12 ----------------------------------------------------------------------------------
+
+LP2_FREEZE_V21 = ROOT / "data" / "manifests" / "lp2_freeze_v2_1_jev.json"
+
+
+def _jev_rows(q: Lp2, r: Lp2) -> list[Row]:
+    rows: list[Row] = []
+    for tid in r.tids:
+        for L in range(1, r.n_lessons[tid] + 1):
+            rec = q.record("JEV", tid, L)
+            if rec is None or rec["status"] != "OK":
+                continue
+            sc, pr = _record_scores(rec)
+            for e in r.lesson(tid, L):
+                s = e["target_subject"]
+                rows.append(
+                    (tid, r.profile[tid], L, s, e["y"], sc[s], None if pr is None else pr[s])
+                )
+    return rows
+
+
+def post_12_jev_v21(r: Lp2) -> dict[str, Any]:
+    import sqlite3
+
+    c = Check("12", "Post-hoc Jev V2.1 rerun on copied sealed trajectories")
+    if not LP2_FREEZE_V21.exists():
+        c.not_verifiable("v21_freeze_present", f"missing {LP2_FREEZE_V21}")
+        return c.result()
+    v21 = json.loads(LP2_FREEZE_V21.read_text("utf-8"))
+    rd = ROOT / v21["lp2"]["run_dir"]
+    h = sha256_file(LP2_FREEZE_V21)
+    side = LP2_FREEZE_V21.with_name(LP2_FREEZE_V21.name + ".sha256").read_text("utf-8").split()[0]
+    added = _git(
+        "log", "--diff-filter=A", "--format=%H %cI", "--", "data/manifests/lp2_freeze_v2_1_jev.json"
+    ).splitlines()
+    commit, ctime = added[-1].split() if added else (None, None)
+    ledger_path = ROOT / r.freeze["budget"]["ledger_path"]
+    db = sqlite3.connect(ledger_path.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        bind = db.execute(
+            "SELECT MIN(at) FROM events WHERE kind='bind_run' AND key=?", (v21["lp2"]["run_dir"],)
+        ).fetchone()[0]
+    finally:
+        db.close()
+    bind_dt = None if bind is None else datetime.fromisoformat(bind).replace(tzinfo=UTC)
+    c.expect(
+        "v21_freeze_integrity_and_timing",
+        h == side
+        and v21.get("parent_freeze_sha256") == sha256_file(LP2_FREEZE)
+        and v21.get("post_hoc") is True
+        and ctime is not None
+        and bind_dt is not None
+        and datetime.fromisoformat(ctime) < bind_dt,
+        sha256=h,
+        sidecar=side,
+        parent_matches_v2=v21.get("parent_freeze_sha256") == sha256_file(LP2_FREEZE),
+        post_hoc=v21.get("post_hoc"),
+        commit=commit,
+        commit_time=ctime,
+        v21_run_bound_in_ledger_at_utc=bind,
+        label=v21.get("labels"),
+    )
+    # (a) copied trajectories byte-identical and seals verify
+    ident: dict[str, Any] = {}
+    for tid in r.tids:
+        a, b = r.run / "trajectories" / tid, rd / "trajectories" / tid
+        same = {
+            fn: (b / fn).exists() and sha256_file(a / fn) == sha256_file(b / fn)
+            for fn in ("events.jsonl", "meta.json", "seal.json")
+        }
+        stored = json.loads((b / "seal.json").read_text("utf-8"))
+        ident[tid] = {
+            **same,
+            "own_seal_ok": own_seal(b, stored) == stored,
+            "seal_id": stored["seal_id"],
+        }
+    c.expect(
+        "copied_trajectories_byte_identical",
+        all(all(v for k, v in x.items() if k != "seal_id") for x in ident.values()),
+        trajectories=ident,
+    )
+    # (b) identical snapshot ids (main + ablation), coverage, ordinal semantics
+    q = Lp2(rd, LP2_FREEZE_V21, models=("JEV",))
+    bad, sem_bad, cov = [], 0, {}
+    for tid in r.tids:
+        own_ids = {
+            L: own_snapshot_id(tid, L, r.pred_t(tid, L), r.subjects[tid], r.prefix(tid, L))
+            for L in range(1, r.n_lessons[tid] + 1)
+        }
+        ok_days = set()
+        for line in q.lines["JEV"][tid]:
+            rec = line["record"]
+            L = int(rec["day"])
+            v2 = r.record("JEV", tid, L)
+            if (
+                rec["snapshot_id"] != own_ids[L]
+                or v2 is None
+                or v2["snapshot_id"] != rec["snapshot_id"]
+            ):
+                bad.append(f"{tid}/L{L}")
+            if rec["score_semantics"] != "ORDINAL" or rec["risk_by_subject"] is not None:
+                sem_bad += 1
+            if rec["status"] == "OK":
+                ok_days.add(L)
+        cov[tid] = len(ok_days)
+    abl_files, abl_bad = 0, []
+    for tid in r.tids:
+        for L in r.anchors:
+            for w in r.windows:
+                doc = q.ablation_record(tid, L, w, "JEV")
+                if doc is None:
+                    continue
+                abl_files += 1
+                members = r.window_members(tid, L, w)
+                sid = own_snapshot_id(tid, L, r.pred_t(tid, L), r.subjects[tid], members)
+                if doc["snapshot_id"] != sid or doc["record"]["snapshot_id"] != sid:
+                    abl_bad.append(f"{tid}/L{L}/w{w}")
+    c.expect(
+        "v21_snapshot_ids_identical_to_v2",
+        not bad and not abl_bad and all(v == 50 for v in cov.values()) and abl_files == 36,
+        full_history_ok_lessons=cov,
+        ablation_files=abl_files,
+        mismatching=bad[:10] + abl_bad[:10],
+    )
+    c.expect("v21_jev_ordinal_no_probabilities", sem_bad == 0, violations=sem_bad)
+    classes, problems, n_legend = raw_request_audit(r, rd / "raw", ("JEV",))
+    n_req = sum(classes.values()) + len(problems)
+    c.expect(
+        "v21_raw_requests_causal_and_carry_outcome_legend",
+        not problems and n_legend == n_req and n_req > 0,
+        request_classes=classes,
+        requests_with_outcome_legend=n_legend,
+        problems=problems[:10],
+    )
+    # (c) V2.1 Jev concordance recomputed, V2 Jev kept alongside
+    v21_eval = own_evaluation(_jev_rows(q, r))
+    v2_eval = own_evaluation(_jev_rows(r, r))
+
+    def brief(ev: Mapping[str, Any]) -> dict[str, Any]:
+        return {
+            "micro": ev["micro"],
+            "macro": ev["macro"],
+            "pairs": ev["pairs"],
+            **{p: ev["profiles"][p]["concordance"] for p in ev["profiles"]},
+        }
+
+    c.expect(
+        "own_v21_and_v2_jev_concordance",
+        v21_eval["pairs"] == v2_eval["pairs"] > 0,
+        v21=brief(v21_eval),
+        v2_as_measured=brief(v2_eval),
+    )
+    mpath = rd / "analysis" / "metrics.json"
+    if not mpath.exists():
+        c.not_verifiable("v21_vs_analysis", f"missing {mpath}")
+        return c.result()
+    m = json.loads(mpath.read_text("utf-8"))
+    conc = m["main"]["JEV"]["concordance"]
+    _cmp(c, "v21_JEV_micro", v21_eval["micro"], conc["micro"])
+    _cmp(c, "v21_JEV_macro", v21_eval["macro"], conc["macro"])
+    for p in ("A", "D"):
+        _cmp(
+            c,
+            f"v21_JEV_{p}",
+            v21_eval["profiles"][p]["concordance"],
+            conc["profile_contributions"][p]["pooled_within_profile"],
+        )
+    for w in r.windows:
+        rows: list[Row] = []
+        for tid in r.tids:
+            for L in r.anchors:
+                doc = q.ablation_record(tid, L, w, "JEV")
+                if doc is None or doc["record"]["status"] != "OK":
+                    continue
+                sc, _ = _record_scores(doc["record"])
+                for e in r.lesson(tid, L):
+                    s = e["target_subject"]
+                    rows.append((tid, r.profile[tid], L, s, e["y"], sc[s], None))
+        ev = m["historical_ablation"]["windows"][f"days_{w}"]["JEV"]["evaluation"]
+        _cmp(
+            c,
+            f"v21_days_{w}/JEV_micro",
+            own_evaluation(rows)["micro"] if rows else None,
+            None if ev is None else ev["concordance"]["micro"],
+        )
+    return c.result()
+
+
+POST_LP2_CHECKS: tuple[Callable[[Lp2], dict[str, Any]], ...] = (
+    post_1_freeze,
+    post_2_schedule,
+    post_3_states,
+    post_4_attempts,
+    post_5_causal,
+    post_6_ablation,
+    post_7_metrics,
+    post_8_ablation_metrics,
+    post_9_c4,
+    post_10_costs,
+    post_11_parallel,
+    post_12_jev_v21,
+)
+
+
+# ============================================================================================
 # Driver
 # ============================================================================================
 
@@ -2014,12 +3439,12 @@ def _git(*args: str) -> str:
         return ""
 
 
-def run_checks(checks: Sequence[Callable[[], dict[str, Any]]]) -> list[dict[str, Any]]:
+def run_checks(checks: Sequence[Callable[..., dict[str, Any]]], *args: Any) -> list[dict[str, Any]]:
     out = []
     for fn in checks:
         t0 = time.perf_counter()
         try:
-            res = fn()
+            res = fn(*args)
         except Exception as exc:  # noqa: BLE001
             cid = fn.__name__.split("_")[1]
             res = {
@@ -2059,7 +3484,7 @@ STATUS_PT = {PASS: "APROVADO", FAIL: "REPROVADO", NV: "NÃO VERIFICÁVEL"}
 
 def render_markdown(report: Mapping[str, Any]) -> str:
     lines = [
-        "# LP-R — QA independente (WQA), etapa pré-freeze",
+        f"# LP-R — QA independente (WQA), etapa {report.get('stage_title_ptbr', 'pré-freeze')}",
         "",
         f"Gerado em {report['generated_utc']} sobre o HEAD `{report['git_head'][:12]}` "
         "(árvore de trabalho com alterações não commitadas; ver JSON). Todas as expectativas "
@@ -2097,19 +3522,42 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         lines.append(
             f"  Entrada que falha: `{json.dumps(d['failing_input'], ensure_ascii=False)[:300]}`"
         )
-    g = report["lp1_read_only_guard"]
-    lines += [
-        "",
-        "## Guarda de somente-leitura do LP1",
-        "",
-        "Hash da árvore `runs/longitudinal-pilot-v1` antes/depois: "
-        f"`{g['before']['sha256'][:16]}` / `{g['after']['sha256'][:16]}` "
-        f"({g['before']['files']} arquivos) — "
-        f"{'inalterada' if g['unchanged'] else 'ALTERADA'}.",
-        "",
-        "Este relatório não constitui freeze nem autorização para LP2.",
-    ]
+    for label, g in report["read_only_guards"].items():
+        lines += [
+            "",
+            f"## Guarda de somente-leitura: `{label}`",
+            "",
+            f"Hash da árvore antes/depois: `{g['before']['sha256'][:16]}` / "
+            f"`{g['after']['sha256'][:16]}` ({g['before']['files']} arquivos) — "
+            f"{'inalterada' if g['unchanged'] else 'ALTERADA'}.",
+        ]
+    lines += ["", report.get("closing_ptbr", "")]
     return "\n".join(lines) + "\n"
+
+
+def _write_report(out: Path, report: dict[str, Any]) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "qa_report.json").write_text(
+        json.dumps(report, indent=1, sort_keys=True, ensure_ascii=False, default=str) + "\n",
+        encoding="utf-8",
+    )
+    (out / "qa_report.md").write_text(render_markdown(report), encoding="utf-8")
+
+
+def _report_header(stage: str) -> dict[str, Any]:
+    return {
+        "schema": SCHEMA,
+        "stage": stage,
+        "generated_utc": datetime.now(UTC).replace(microsecond=0).isoformat(),
+        "git_head": _git("rev-parse", "HEAD"),
+        "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
+        "git_status_porcelain": _git("status", "--porcelain", "--untracked-files=no").splitlines(),
+        "python": sys.version.split()[0],
+        "independence": (
+            "expected values computed by formulas in this script; repository code used only to "
+            "load data and build the objects under test"
+        ),
+    }
 
 
 def cmd_pre_freeze(out: Path) -> int:
@@ -2122,38 +3570,63 @@ def cmd_pre_freeze(out: Path) -> int:
     after = tree_hash(LP1_RUN)
     summary = {s: sum(1 for c in checks if c["status"] == s) for s in (PASS, FAIL, NV)}
     report = {
-        "schema": SCHEMA,
-        "stage": "pre-freeze",
-        "generated_utc": datetime.now(UTC).replace(microsecond=0).isoformat(),
-        "git_head": _git("rev-parse", "HEAD"),
-        "git_branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
-        "git_status_porcelain": _git("status", "--porcelain", "--untracked-files=no").splitlines(),
-        "python": sys.version.split()[0],
-        "independence": (
-            "expected values computed by formulas in this script; repository code used only to "
-            "load data and build the objects under test"
-        ),
-        "lp1_read_only_guard": {"before": before, "after": after, "unchanged": before == after},
+        **_report_header("pre-freeze"),
+        "read_only_guards": {
+            "runs/longitudinal-pilot-v1": {
+                "before": before,
+                "after": after,
+                "unchanged": before == after,
+            }
+        },
+        "closing_ptbr": "Este relatório não constitui freeze nem autorização para LP2.",
         "summary": summary,
         "checks": checks,
     }
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "qa_report.json").write_text(
-        json.dumps(report, indent=1, sort_keys=True, ensure_ascii=False, default=str) + "\n",
-        encoding="utf-8",
-    )
-    (out / "qa_report.md").write_text(render_markdown(report), encoding="utf-8")
+    _write_report(out, report)
     print(json.dumps({"summary": summary, "lp1_unchanged": before == after, "out": str(out)}))
     return 0 if summary[FAIL] == 0 and before == after else 1
 
 
-def cmd_post_lp2(run_dir: Path) -> int:
-    """STUB - to be completed when the supervisor authorizes post-LP2 verification."""
-    print(
-        f"post-lp2 for {run_dir}: NOT IMPLEMENTED (stub awaiting supervisor request)",
-        file=sys.stderr,
-    )
-    return 2
+def cmd_post_lp2(run_dir: Path, out: Path = OUT_POST) -> int:
+    """Post-LP2 verification of a sealed run (read-only); writes qa_report.{json,md}."""
+    run_dir, out = run_dir.resolve(), out.resolve()
+    if out.is_relative_to(run_dir) or out.is_relative_to((ROOT / "data").resolve()):
+        print("refusing to write inside the analysed run or data/", file=sys.stderr)
+        return 2
+    guarded = [run_dir, LP1_RUN]
+    if LP2_FREEZE_V21.exists():
+        v21_dir = ROOT / json.loads(LP2_FREEZE_V21.read_text("utf-8"))["lp2"]["run_dir"]
+        if v21_dir.exists():
+            guarded.append(v21_dir)
+    guards_before = {str(p): tree_hash(p) for p in guarded}
+    lp2 = Lp2(run_dir)
+    checks = run_checks(POST_LP2_CHECKS, lp2)
+    guards = {
+        Path(p).relative_to(ROOT).as_posix(): {
+            "before": b,
+            "after": tree_hash(Path(p)),
+            "unchanged": b == tree_hash(Path(p)),
+        }
+        for p, b in guards_before.items()
+    }
+    summary = {s: sum(1 for c in checks if c["status"] == s) for s in (PASS, FAIL, NV)}
+    report = {
+        **_report_header("post-lp2"),
+        "stage_title_ptbr": "pós-LP2",
+        "run_dir": run_dir.relative_to(ROOT).as_posix(),
+        "freeze": {"path": "data/manifests/lp2_freeze_v2.json", "sha256": sha256_file(LP2_FREEZE)},
+        "analysis_metrics_present": lp2.metrics is not None,
+        "read_only_guards": guards,
+        "closing_ptbr": (
+            "Verificação descritiva; uma trajetória por perfil. Este relatório não autoriza L6."
+        ),
+        "summary": summary,
+        "checks": checks,
+    }
+    _write_report(out, report)
+    unchanged = all(g["unchanged"] for g in guards.values())
+    print(json.dumps({"summary": summary, "inputs_unchanged": unchanged, "out": str(out)}))
+    return 0 if summary[FAIL] == 0 and unchanged else 1
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -2161,12 +3634,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     pre = sub.add_parser("pre-freeze", help="run the pre-freeze verification checks")
     pre.add_argument("--out", type=Path, default=OUT_PRE)
-    post = sub.add_parser("post-lp2", help="STUB: post-LP2 verification (not implemented yet)")
+    post = sub.add_parser("post-lp2", help="verify a sealed LP2 run (read-only)")
     post.add_argument("--run-dir", type=Path, required=True)
+    post.add_argument("--out", type=Path, default=OUT_POST)
     args = parser.parse_args(argv)
     if args.command == "pre-freeze":
         return cmd_pre_freeze(args.out)
-    return cmd_post_lp2(args.run_dir)
+    return cmd_post_lp2(args.run_dir, args.out)
 
 
 if __name__ == "__main__":
