@@ -425,15 +425,17 @@ class V0Attributions:
     ledger_sha256: str | None
 
 
-def load_v0_attributions(root: Path = ROOT) -> V0Attributions:
+def load_v0_attributions(
+    root: Path = ROOT, *, directory: Path | None = None, reported_model: str = "haiku"
+) -> V0Attributions:
     """Validated V0 G6.6 outputs (frozen protocol), validated again against each pattern."""
     import pickle
 
     from buildarticle.data.c064.g6 import ledger
     from buildarticle.data.c064.g6.contract import parse_output, validate_output
 
-    path = root / V0_G66_LEDGER
-    patterns_path = root / V0_G66_PATTERNS
+    path = root / V0_G66_LEDGER if directory is None else directory / "ledger_production.sqlite3"
+    patterns_path = root / V0_G66_PATTERNS if directory is None else directory / "patterns.pkl"
     if not path.is_file():
         return V0Attributions({}, frozenset(), None, None)
     with patterns_path.open("rb") as handle:
@@ -448,7 +450,7 @@ def load_v0_attributions(root: Path = ROOT) -> V0Attributions:
         models.discard("<synthetic>")
         if any(not m.startswith("claude-haiku") for m in models):
             raise AccessError("V0 attribution model identity is not claude-haiku")
-        model = models.pop() if len(models) == 1 else "haiku"
+        model = models.pop() if len(models) == 1 else reported_model
         outputs: dict[str, tuple[Any, str, str]] = {}
         for pid, raw, prompt in db.execute(
             "SELECT cache_key, raw_response, prompt_version FROM g6_attempts "

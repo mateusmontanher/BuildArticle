@@ -88,9 +88,16 @@ def collect(
 
 def main() -> None:
     out = Path(sys.argv[1])
-    cfg = json.loads((out / "configuration.json").read_text())
-    primary = json.loads((out / "primary.json").read_text())
-    with PredictionInputs() as inputs:
+    reserved = sys.argv[2:] == ["--reserved"]
+    if reserved:
+        cfg = json.loads((out / "pt3_freeze.json").read_text())["protocol"]
+        selected, archive = "FULL_FROZEN", "reserved_predictions.npz"
+        directory = out / "project_test_final"
+    else:
+        cfg = json.loads((out / "configuration.json").read_text())
+        selected = json.loads((out / "primary.json").read_text())["selected"]
+        archive, directory = "predictions.npz", None
+    with PredictionInputs(directory) as inputs:
         metadata = inputs.db.execute(
             "SELECT snapshot_id,student_id,subject_id,days,causal_batch_index,event_id "
             "FROM input_snapshots ORDER BY snapshot_key"
@@ -98,19 +105,19 @@ def main() -> None:
     ids = [r[0] for r in metadata]
     days = np.asarray([r[3] for r in metadata])
     batches = np.asarray([r[4] for r in metadata])
-    with ObservableHistory() as history:
+    with ObservableHistory(directory) as history:
         prompt_keys = dict(history.db.execute("SELECT event_id,prompt_key FROM event_ledger"))
     items = [prompt_keys[r[5]] for r in metadata]
     _, students = np.unique([r[1] for r in metadata], return_inverse=True)
     _, subjects = np.unique([r[2] for r in metadata], return_inverse=True)
-    with np.load(out / "predictions.npz") as data:
+    with np.load(out / archive) as data:
         np.testing.assert_array_equal(ids, data["snapshot_id"])
-        p = data[primary["selected"]]
-    with ValidationEvaluation() as evaluation:
+        p = data[selected]
+    with ValidationEvaluation(directory) as evaluation:
         targets = evaluation.h1_targets()
         origin = np.asarray([sid in targets for sid in ids])
         adaptive = np.fromiter(map(contract.adaptive_horizon, p), dtype=np.int64)
-        budget = round(float(adaptive[origin].mean()))
+        budget = 9 if reserved else round(float(adaptive[origin].mean()))
         horizons = [3, 5, 10, budget]
         labels = ["H3", "H5", "H10", "budget", "adaptive"]
         all_rules = {}
@@ -196,7 +203,7 @@ def main() -> None:
             ),
         }
     dump(
-        out / "longitudinal.json",
+        out / ("reserved_longitudinal.json" if reserved else "longitudinal.json"),
         {
             "budget": budget,
             "origin_count": int(origin.sum()),
@@ -209,7 +216,10 @@ def main() -> None:
         },
     )
     np.savez_compressed(
-        out / "horizon_evidence.npz", allow_pickle=False, snapshot_id=np.asarray(ids), **statistics
+        out / ("reserved_horizon_evidence.npz" if reserved else "horizon_evidence.npz"),
+        allow_pickle=False,
+        snapshot_id=np.asarray(ids),
+        **statistics,
     )
 
 

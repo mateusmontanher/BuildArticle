@@ -31,7 +31,7 @@ def g66_batch_count(patterns: int) -> int:
     return batches
 
 
-def prepare(run: Path, *, after_a1: bool = False) -> None:
+def prepare(run: Path, *, after_a1: bool = False, final: bool = False) -> None:
     manifest = run / "pt3_freeze.json"
     digest = sha(manifest)
     freeze = read(manifest)
@@ -72,7 +72,7 @@ def prepare(run: Path, *, after_a1: bool = False) -> None:
         raise ValueError("Frozen V0 G6.6 cache disagrees with closure")
     annotations = access.load_a1_annotations(include_validation=True)
     a1_quarantined = access.load_v0_a1_quarantined()
-    external = read(run / "external_approval.json") if after_a1 else None
+    external = read(run / "external_approval.json") if after_a1 or final else None
     if external:
         if (
             external["inventory_sha256"] != sha(run / "pt4_inventory.json")
@@ -107,6 +107,36 @@ def prepare(run: Path, *, after_a1: bool = False) -> None:
     auth = access.Authorization(True, False, False, True, digest, authorization)
     p30 = c2.load_p30()
     inp = access.VerifiedInputs(auth, pinned, parameters, p30, access.load_np5(), population)
+    outputs = dict(v0_outputs.outputs)
+    quarantined_patterns = v0_outputs.quarantined
+    if final:
+        closure = read(run / "g66_external_closure.json")
+        folder = run / "reserved_attribution" / "g66"
+        status = closure["status"]
+        protocol = read(folder / "protocol.json")
+        inventory = read(run / "g66_inventory.json")
+        if (
+            closure["halt"]
+            or status["pending"]
+            or status["totals"]["in_flight"]
+            or status["batches_ingested"] != status["batches_prepared"]
+            or status["protocol_fingerprint"] != protocol["fingerprint"]
+            or sha(folder / "patterns.pkl") != inventory["patterns_sha256"]
+            or status["selection_patterns"] != inventory["patterns"]
+        ):
+            raise ValueError("Reserved G6.6 has not closed")
+        reserved_g66 = access.load_v0_attributions(
+            directory=folder, reported_model="claude-haiku-5-5"
+        )
+        if (
+            len(reserved_g66.outputs) != status["validated"]
+            or len(reserved_g66.quarantined) != status["quarantined"]
+            or reserved_g66.outputs.keys() & outputs.keys()
+            or len(reserved_g66.outputs) + len(reserved_g66.quarantined) != inventory["patterns"]
+        ):
+            raise ValueError("Reserved G6.6 ledger differs from closure")
+        outputs.update(reserved_g66.outputs)
+        quarantined_patterns |= reserved_g66.quarantined
     with outcome_guard.outcome_audit():
         obs = observations.build_observations(
             access.iter_validation_events(population),
@@ -116,8 +146,8 @@ def prepare(run: Path, *, after_a1: bool = False) -> None:
             frozenset(p30),
             inp.np5,
             parameters.negative_duration_fill,
-            attributions=v0_outputs.outputs,
-            quarantined=v0_outputs.quarantined,
+            attributions=outputs,
+            quarantined=quarantined_patterns,
             a1_quarantined=a1_quarantined,
             keep_patterns=after_a1,
         )
@@ -142,7 +172,7 @@ def prepare(run: Path, *, after_a1: bool = False) -> None:
             },
         )
         return
-    target = run / "project_test_preparation"
+    target = run / ("project_test_final" if final else "project_test_preparation")
     sources = {"test_index_sha256": sha(test_index), "pt3_sha256": digest}
     result = materialize.publish(
         target,
@@ -155,7 +185,7 @@ def prepare(run: Path, *, after_a1: bool = False) -> None:
     pattern_ceiling = pattern_n + obs.counts["pending_source_events"]
     cohorts = Counter(m.provider for m in population.events.values())
     dump(
-        run / "pt4_inventory.json",
+        run / ("pt4_final_inventory.json" if final else "pt4_inventory.json"),
         {
             "project_partition": "PROJECT_TEST",
             "students": len(population.students),
@@ -188,4 +218,8 @@ def prepare(run: Path, *, after_a1: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    prepare(restricted(Path(sys.argv[1])), after_a1=sys.argv[2:] == ["--after-a1"])
+    prepare(
+        restricted(Path(sys.argv[1])),
+        after_a1=sys.argv[2:] == ["--after-a1"],
+        final=sys.argv[2:] == ["--final"],
+    )
