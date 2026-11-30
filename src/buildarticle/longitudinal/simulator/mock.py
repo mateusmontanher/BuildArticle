@@ -28,6 +28,7 @@ from buildarticle.longitudinal.contracts import (
 )
 from buildarticle.longitudinal.simulator.lesson import (
     STATE_MODEL_VERSION,
+    check_attribution_version,
     finish_lesson,
     prepare_lesson,
 )
@@ -95,11 +96,17 @@ class MockSimulator:
 
     kind = MOCK_LABEL
 
-    def __init__(self, profiles: ProfileSet, corrector: Corrector) -> None:
+    def __init__(
+        self, profiles: ProfileSet, corrector: Corrector, *, attribution_version: str = "lp1"
+    ) -> None:
+        if attribution_version not in ("lp1", "target-only-v2"):
+            raise ValueError("unknown attribution version")
         self.profiles = profiles
         self.corrector = corrector
+        self.attribution_version = attribution_version
 
     def simulate(self, request: LessonSimulationRequest) -> LessonSimulationResult:
+        check_attribution_version(request, self.attribution_version)
         plans = prepare_lesson(self.profiles, request)
         items = {it.exercise_id: it for it in request.items}
         seed = request.private_state["seed"]
@@ -123,7 +130,9 @@ class MockSimulator:
                 SimulatedResponse(plan.position, plan.exercise_id, text, plan.duration_s)
             )
             corrections[plan.position] = self.corrector.correct(item, text)
-        state_after, _ = finish_lesson(self.profiles, request, plans, corrections)
+        state_after, _ = finish_lesson(
+            self.profiles, request, plans, corrections, attribution_version=self.attribution_version
+        )
         provenance: dict[str, Any] = {
             "simulator": MOCK_LABEL,
             "model_claimed": "none (MOCK, deterministic code rendering)",
@@ -132,6 +141,8 @@ class MockSimulator:
             "correction_version": self.corrector.version,
             "duration_kind": "SIMULATED",
         }
+        if self.attribution_version != "lp1":
+            provenance["attribution_version"] = self.attribution_version
         return LessonSimulationResult(
             trajectory_id=request.trajectory_id,
             day=request.day,

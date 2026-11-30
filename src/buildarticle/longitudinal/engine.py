@@ -79,6 +79,7 @@ from buildarticle.longitudinal.ledger import (
     read_ledger_entries,
     usage_from_dict,
 )
+from buildarticle.longitudinal.ledger_v2 import SQLiteBudgetLedger, read_budget_summary
 
 ENGINE_VERSION = "lp-engine-v1"
 SCHEDULE_VERSION = "lp-schedule-v1"
@@ -1125,6 +1126,7 @@ def build_execution_ledger(
     )
     budget_path = layout.ledger_dir / JsonlBudgetLedger.BUDGET
     budget = json.loads(budget_path.read_text("utf-8")) if budget_path.exists() else None
+    sqlite_v2 = (layout.ledger_dir / "budget-v2.sqlite3").exists()
     return {
         "version": ENGINE_VERSION,
         "contract": CONTRACT_VERSION,
@@ -1132,6 +1134,9 @@ def build_execution_ledger(
         "ledger_usage_by_component": aggregate_usage(ledger_entries, ("component",)),
         "ledger_competitor_vs_shared": competitor_vs_shared(ledger_entries),
         "budget": budget,
+        "budget_ledger_v2": (
+            read_budget_summary(layout.ledger_dir / "budget-v2.sqlite3") if sqlite_v2 else None
+        ),
         "remaining_budget_usd": (
             {c: v["remaining_usd"] for c, v in budget["components"].items()} if budget else None
         ),
@@ -1160,6 +1165,6 @@ class WiringContext:
     run_dir: Path
     options: Mapping[str, Any] = field(default_factory=dict)
     bank: Any = None
-    ledger: JsonlBudgetLedger | None = None
+    ledger: JsonlBudgetLedger | SQLiteBudgetLedger | None = None
     profile_id: str | None = None
     trajectory_id: str | None = None

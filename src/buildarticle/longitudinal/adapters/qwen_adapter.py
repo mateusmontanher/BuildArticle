@@ -57,6 +57,7 @@ from buildarticle.longitudinal.contracts import (
     lesson_start_seconds,
     order_by_risk,
     serialize_history,
+    serialize_history_calendar_v2,
 )
 
 ADAPTER_VERSION = "lp-qwen-adapter-v1"
@@ -107,6 +108,7 @@ class QwenInferenceConfig:
     """
 
     model_id: str = "qwen/qwen3.5-9b"
+    calendar_serialization_v2: bool = False
     canonical_slug: str = "qwen/qwen3.5-9b-20260310"
     provider_order: tuple[str, ...] = ("deepinfra/bf16",)
     expected_provider_name: str = "DeepInfra"
@@ -176,6 +178,8 @@ class QwenInferenceConfig:
 
     def document(self) -> dict[str, Any]:
         doc = asdict(self)
+        if not self.calendar_serialization_v2:
+            doc.pop("calendar_serialization_v2")
         doc.update(
             {
                 "adapter_version": ADAPTER_VERSION,
@@ -187,6 +191,8 @@ class QwenInferenceConfig:
                 "score_semantics": "PROBABILITY",
             }
         )
+        if self.calendar_serialization_v2:
+            doc["history_serialization_version"] = "lp-history-calendar-v2"
         return doc
 
     def fingerprint(self) -> str:
@@ -296,10 +302,24 @@ def build_request_payload(
     return {
         "model": config.model_id,
         "messages": [
-            {"role": "system", "content": config.system_prompt},
+            {
+                "role": "system",
+                "content": (
+                    config.system_prompt.replace("prediction_day", "prediction_elapsed_day")
+                    + "\nLesson indices and elapsed days are distinct; outcomes and practice "
+                    "belong only to the target, secondary tags are metadata."
+                    if config.calendar_serialization_v2
+                    else config.system_prompt
+                ),
+            },
             {
                 "role": "user",
-                "content": render_user_message(serialize_history(snapshot), glossary),
+                "content": render_user_message(
+                    serialize_history_calendar_v2(snapshot)
+                    if config.calendar_serialization_v2
+                    else serialize_history(snapshot),
+                    glossary,
+                ),
             },
         ],
         "temperature": config.temperature,

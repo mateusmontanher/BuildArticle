@@ -9,6 +9,7 @@ Every factory takes one ``engine.WiringContext``. Options (``--option KEY=VALUE`
 * ``authorization_ref`` - researcher approval reference; required for paid Jev/Qwen calls
 * ``jev_transport`` / ``qwen_transport`` - ``mock`` (default) or ``live``
 * ``p_measure_memory`` - ``0``/``1`` (default 0: tracemalloc distorts latency, W3 note)
+* ``attribution_version`` - ``lp1`` (default) or ``target-only-v2`` for P and simulator
 
 Live transports also need the provider keys in the process environment; ``load_env_file``
 reads ``.env`` without printing anything.
@@ -31,6 +32,7 @@ from buildarticle.longitudinal.adapters.qwen_adapter import (
     MockTransport,
     OpenRouterHttpTransport,
     QwenAdapter,
+    QwenInferenceConfig,
 )
 from buildarticle.longitudinal.correction import AcceptedAnswerCorrector
 from buildarticle.longitudinal.engine import WiringContext
@@ -85,11 +87,19 @@ def build_corrector(ctx: WiringContext) -> AcceptedAnswerCorrector:
 
 
 def build_mock_simulator(ctx: WiringContext) -> MockSimulator:
-    return MockSimulator(_profiles(ctx), AcceptedAnswerCorrector())
+    return MockSimulator(
+        _profiles(ctx),
+        AcceptedAnswerCorrector(),
+        attribution_version=_opt(ctx, "attribution_version", "lp1"),
+    )
 
 
 def build_external_simulator(ctx: WiringContext) -> ExternalFileSimulator:
-    return ExternalFileSimulator(_profiles(ctx), AcceptedAnswerCorrector())
+    return ExternalFileSimulator(
+        _profiles(ctx),
+        AcceptedAnswerCorrector(),
+        attribution_version=_opt(ctx, "attribution_version", "lp1"),
+    )
 
 
 def build_initial_state(ctx: WiringContext) -> dict[str, Any]:
@@ -103,11 +113,30 @@ def build_initial_state(ctx: WiringContext) -> dict[str, Any]:
         subject_ids=ctx.bank.eligible_subjects(),
         profile_fingerprint=profiles.fingerprint,
     )
-    return dict(state.to_mapping())
+    mapping = dict(state.to_mapping())
+    version = _opt(ctx, "attribution_version", "lp1")
+    if version not in ("lp1", "target-only-v2"):
+        raise ValueError("unknown attribution version")
+    if version != "lp1":
+        mapping["attribution_version"] = version
+    return mapping
 
 
 def build_p_adapter(ctx: WiringContext) -> PAdapter:
-    return PAdapter(measure_memory=_opt(ctx, "p_measure_memory", "0") == "1")
+    return PAdapter(
+        measure_memory=_opt(ctx, "p_measure_memory", "0") == "1",
+        attribution_version=_opt(ctx, "attribution_version", "lp1"),
+    )
+
+
+def _calendar_v2(ctx: WiringContext) -> bool:
+    version = _opt(ctx, "history_serialization", "lp1")
+    attribution = _opt(ctx, "attribution_version", "lp1")
+    if version not in ("lp1", "calendar-v2"):
+        raise ValueError("unknown history serialization")
+    if (version == "calendar-v2") != (attribution == "target-only-v2"):
+        raise ValueError("calendar-v2 and target-only-v2 must be selected together")
+    return version == "calendar-v2"
 
 
 def build_jev_adapter(ctx: WiringContext) -> JevAdapter:
@@ -117,6 +146,7 @@ def build_jev_adapter(ctx: WiringContext) -> JevAdapter:
     if live:
         load_env_file()
     config = JevConfig(
+        calendar_serialization_v2=_calendar_v2(ctx),
         authorization_ref=_opt(ctx, "authorization_ref", "") if live else "",
         raw_dir=str(ctx.run_dir / "raw" / "JEV"),
     )
@@ -135,4 +165,9 @@ def build_qwen_adapter(ctx: WiringContext) -> QwenAdapter:
         if live
         else MockTransport()
     )
-    return QwenAdapter(transport=transport, ledger=ctx.ledger, raw_dir=ctx.run_dir / "raw" / "QWEN")
+    return QwenAdapter(
+        transport=transport,
+        ledger=ctx.ledger,
+        config=QwenInferenceConfig(calendar_serialization_v2=_calendar_v2(ctx)),
+        raw_dir=ctx.run_dir / "raw" / "QWEN",
+    )

@@ -1,0 +1,29 @@
+# LP-R0 — registro inicial de preflight
+
+Este registro é parcial e não constitui freeze nem autorização para LP2.
+
+- Revisão inicial: `0e10464d4ccedcad4124d27789530752d2e5f0a6`; branch `lp-r-remediation`.
+- Bundle LP1: SHA-256 `50ea97925e7367e44bc261c2e26ead18506f798c550075f29c22d7166895772e`, igual ao valor esperado.
+- Arquivo do freeze: SHA-256 `62ff7dd2ac7e02d332efdf693469ed5cfa95e5eba2a3a6cae0d182ac88ec9554`; fingerprint lógico declarado `70e7c740adef8dd4e91434f0687b56c7d4b1dfa7a6cc2da47cf4061c36741b8d`. Os dois arquivos de freeze foram informados como byte-idênticos pela inspeção independente.
+- O checkpoint P e seu manifesto foram verificados contra o freeze: `9ed355c359c9f63c6ef9fd23ca3b195529f78ae10de50cd083ec87a29852cd19` e `908d6c1f66e140d5b41ca9d4a859830210532fab01df903402b5f6c2e66ccef8`.
+- Achados HIGH originais: H1 desempate, H2 C4 definido posteriormente, H3 ausência de baselines, H4 ausência de contraste de retenção, H5 degeneração Qwen. Nenhum foi ainda considerado resolvido.
+- Inspeção: `simulator/lesson.py` atualiza co-tags no estado privado; `adapters/p_adapter.py` cria exposições secundárias; contratos e simulador confundem índice de lição e tempo. A métrica em `evaluation.py` usa posição após desempate por ID. Jev é ordinal por padrão, mas não imposto pela configuração.
+- O ledger existente usa `threading.Lock` por instância e estado em memória. Não foi demonstrada segurança entre instâncias ou processos; não autorizar chamadas concorrentes pagas independentes com esse mecanismo até corrigir ou garantir um único coordenador e verificar o limite global.
+- A investigação de integridade verificou também os 95 arquivos vinculados ao manifesto de avaliação. Recalculou a concordância tie-aware diretamente das associações: P `0,6301546392`, Jev `0,6005154639` e Qwen `0,5141752577`, cada um com 388 pares. A baseline retrospectiva ainda não foi recalculada nessa investigação.
+- Não executar scripts de avaliação diretamente no run original: inspeção identificou risco de sobrescrita. Preservar os resultados originais e identificar separadamente os cálculos corrigidos.
+- O pesquisador autorizou teto total de US$ 3 para desenvolvimento com modelos externos e LP2 e informou que desativou a retenção de dados em todos os provedores, autorizando o prosseguimento. Essa configuração é declaração do pesquisador, não uma verificação técnica independente. Nenhuma chamada de inferência foi realizada nesta etapa; o ledger compartilhado ainda precisa ser validado antes de chamadas concorrentes.
+- Três investigações de leitura ocorreram em paralelo: integridade, simulador e avaliação. Não houve implementação, QA, freeze V2, LP2 ou L6 nesta etapa.
+
+## Progresso local subsequente
+
+Há primitivas V2 para atribuição target-only, calendário, janelas, métricas, diagnósticos C4 e orçamento transacional, além de wiring de mocks. A suíte longitudinal passou com 296 testes e Ruff passou. Esses resultados não estabelecem prontidão para LP2: faltam integração completa, validação do freeze e QA independente. A revisão identificou que a serialização LP1 de Jev/Qwen confunde índice de lição com dia decorrido em calendários irregulares; este problema continua aberto. O ledger V2 ainda não está integrado ao engine ou ao simulador. Não foram feitas chamadas externas nem gastos.
+
+Uma agenda candidata sintética, seed 42 e 21 subjects, produziu 200 ocorrências e suporte de gaps 21 primeiras, 28 de 1 dia, 63 de 2–3, 55 de 4–7 e 33 de 8 ou mais dias. A cobertura variou de 4 a 17 ocorrências por subject. Esse desequilíbrio exige investigação; não é uma agenda aprovada nem um diagnóstico com o banco STAPLE.
+
+Na continuação, foram adicionados fluxo de avaliação por âncora, serialização temporal V2 com seleção explícita nos adapters e runner SQLite V2 para replay com mocks. A suíte longitudinal passou com 304 testes. O engine e freeze ainda precisam persistir e validar as opções temporais, a avaliação ainda não está conectada ao replay e faltam ledger de tentativas, relatórios e QA independente. Geração e provedores reais no runner SQLite V2 permanecem bloqueados. A prevenção de mistura de ledgers não é atômica entre processos: usar diretório dedicado e corrigir antes de execução paga. Nenhum experimento externo foi realizado.
+
+Diagnóstico exploratório posterior, com perfis existentes, 20 seeds, três acertos controlados e proxy `1-recall`: risco médio A 0,3151 no gap 1 e 0,3211 no gap 8; D 0,2436 e 0,3534. Trata-se de curva matemática controlada, não probabilidade completa de item, outcome observado ou teste C4. A agenda candidata revisada com STAPLE e seed 1 teve cobertura 9–12 aulas por subject e suporte de todos os bins; não foi congelada. O ledger passou a recusar reuso de chave e runners atualizados coordenam versão por SQLite em filesystem local; transporte real e QA integrada seguem pendentes.
+
+Atualização: runners atualizados fazem seleção transacional de versão de ledger e vinculam por fingerprint a configuração operacional; processos anteriores que ignorem a seleção permanecem fora dessa garantia. O relatório SQLite mostra reservas e valores liquidados. O simulador externo V2 exige manifesto de tentativas com hashes, identidades, tempos, estado e uso/custo conhecido ou desconhecido. A declaração de completude é feita pelo operador: ela não prova que todas as chamadas externas tenham sido registradas nem impede chamadas antes de reservar orçamento. O transporte atual é externo ao processo e não oferece ponto de interceptação comprovado; por isso geração paga V2 continua bloqueada até haver transporte integrado com reserva antes de cada chamada e reconciliação das falhas.
+
+Pendências incluem leitura integral e reconciliação da documentação, matriz completa, contratos, implementação, testes, diagnósticos, decisão de parâmetros, autorização de gasto, freeze, execução e revisão independente. O diretório de trabalho já continha artefatos não rastreados, preservados.

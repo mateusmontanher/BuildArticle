@@ -187,7 +187,7 @@ class LearnerState:
             "day_completed",
             "subjects",
         }
-        extra = set(mapping) - keys - {"last_lesson_trace"}
+        extra = set(mapping) - keys - {"last_lesson_trace", "attribution_version"}
         if extra or not keys <= set(mapping):
             raise ValueError(f"invalid private state keys (extra {sorted(extra)})")
         if mapping["format"] != STATE_FORMAT or mapping["visibility"] != PRIVATE_VISIBILITY:

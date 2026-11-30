@@ -205,8 +205,12 @@ def days_coordinate(t_seconds: int) -> Decimal:
         return Decimal(t_seconds) / Decimal(SECONDS_PER_DAY)
 
 
-def exposures_from_history(snapshot: HistorySnapshot) -> list[Exposure]:
+def exposures_from_history(
+    snapshot: HistorySnapshot, *, attribution_version: str = "lp1"
+) -> list[Exposure]:
     """Map the public history to C2 engine exposures (mapping ``lp-p-event-mapping-v1``)."""
+    if attribution_version not in ("lp1", "target-only-v2"):
+        raise ValueError("unknown attribution version")
     eligible = set(snapshot.eligible_subject_ids)
     out: list[Exposure] = []
     for event in snapshot.events:
@@ -217,19 +221,24 @@ def exposures_from_history(snapshot: HistorySnapshot) -> list[Exposure]:
             )
         if event.event_id == PROBE_EVENT_ID:
             raise PredictionInstantViolation("event id collides with the prediction probe")
+        if attribution_version == "target-only-v2" and event.y is None:
+            continue
         days = days_coordinate(event.t_seconds)
         out.append(
             Exposure(event.event_id, event.target_subject, days, event.duration_s, False, event.y)
         )
-        for tag in event.all_tags:
-            if tag != event.target_subject and tag in eligible:
-                out.append(Exposure(event.event_id, tag, days, event.duration_s, False, None))
+        if attribution_version == "lp1":
+            for tag in event.all_tags:
+                if tag != event.target_subject and tag in eligible:
+                    out.append(Exposure(event.event_id, tag, days, event.duration_s, False, None))
     return out
 
 
-def prediction_instant_states(snapshot: HistorySnapshot) -> dict[str, Snapshot]:
+def prediction_instant_states(
+    snapshot: HistorySnapshot, *, attribution_version: str = "lp1"
+) -> dict[str, Snapshot]:
     """Frozen C2 engine state of every eligible subject at ``snapshot.prediction_t_seconds``."""
-    exposures = exposures_from_history(snapshot)
+    exposures = exposures_from_history(snapshot, attribution_version=attribution_version)
     instant = days_coordinate(snapshot.prediction_t_seconds)
     probes = [
         Exposure(PROBE_EVENT_ID, subject, instant, None, False, None)
@@ -332,10 +341,16 @@ class SnapshotTrace:
         return asdict(self)
 
 
-def _last_exposure_seconds(snapshot: HistorySnapshot) -> dict[str, int]:
+def _last_exposure_seconds(
+    snapshot: HistorySnapshot, *, attribution_version: str = "lp1"
+) -> dict[str, int]:
     eligible = set(snapshot.eligible_subject_ids)
     last: dict[str, int] = {}
     for e in snapshot.events:
+        if attribution_version == "target-only-v2":
+            if e.y is not None:
+                last[e.target_subject] = max(last.get(e.target_subject, e.t_seconds), e.t_seconds)
+            continue
         for tag in e.all_tags:
             if tag == e.target_subject or tag in eligible:
                 last[tag] = max(last.get(tag, e.t_seconds), e.t_seconds)
@@ -350,16 +365,25 @@ def _last_exposure_seconds(snapshot: HistorySnapshot) -> dict[str, int]:
 class PAdapter:
     """``PredictorAdapter`` for the frozen global P (no fitting, no online adaptation)."""
 
-    def __init__(self, model: FrozenModel | None = None, *, measure_memory: bool = True) -> None:
+    def __init__(
+        self,
+        model: FrozenModel | None = None,
+        *,
+        measure_memory: bool = True,
+        attribution_version: str = "lp1",
+    ) -> None:
+        if attribution_version not in ("lp1", "target-only-v2"):
+            raise ValueError("unknown attribution version")
         self.model: FrozenModel = model if model is not None else load_frozen_model()
         self.model_key: ModelKey = "P"
         self.model_id: str = self.model.model_id
         self.model_version: str = self.model.sha256
         self.measure_memory = measure_memory
+        self.attribution_version = attribution_version
 
     def config_document(self) -> dict[str, Any]:
         m = self.model
-        return {
+        doc: dict[str, Any] = {
             "adapter_version": ADAPTER_VERSION,
             "contract_version": CONTRACT_VERSION,
             "model_key": "P",
@@ -393,6 +417,16 @@ class PAdapter:
             "online_adaptation": "NONE",
             "score_semantics": "PROBABILITY",
         }
+        if self.attribution_version == "target-only-v2":
+            doc["event_mapping"] = {
+                "version": "target-only-v2",
+                "days": f"Decimal(t_seconds)/{SECONDS_PER_DAY} at {DAYS_PRECISION} digits",
+                "target_subject": "valid binary outcome only",
+                "co_tagged_eligible_subjects": "metadata only",
+                "not_assessable": "no practice or outcome",
+                "prediction_instant": "snapshot.prediction_t_seconds (probe exposure)",
+            }
+        return doc
 
     def config_fingerprint(self) -> str:
         return fingerprint(self.config_document())
@@ -401,13 +435,13 @@ class PAdapter:
     def trace(self, snapshot: HistorySnapshot) -> SnapshotTrace:
         """Per-subject raw X, filled X, z, logit and p (same code path as :meth:`predict`)."""
         model = self.model
-        states = prediction_instant_states(snapshot)
+        states = prediction_instant_states(snapshot, attribution_version=self.attribution_version)
         values = raw_features(states, model)
         subjects = list(snapshot.eligible_subject_ids)
         filled = [fill(values[s]) for s in subjects]
         z = standardize(_matrix([f[0] for f in filled]), model)
         logit, p = infer(z, model)
-        last_t = _last_exposure_seconds(snapshot)
+        last_t = _last_exposure_seconds(snapshot, attribution_version=self.attribution_version)
         rows: list[SubjectTrace] = []
         for i, s in enumerate(subjects):
             st, fv = states[s], values[s]
@@ -526,7 +560,7 @@ class PAdapter:
     def _score(self, snapshot: HistorySnapshot, phases: dict[str, float]) -> dict[str, float]:
         model = self.model
         tick = time.perf_counter()
-        states = prediction_instant_states(snapshot)
+        states = prediction_instant_states(snapshot, attribution_version=self.attribution_version)
         values = raw_features(states, model)
         phases["feature_reconstruction"] = (time.perf_counter() - tick) * 1e3
 

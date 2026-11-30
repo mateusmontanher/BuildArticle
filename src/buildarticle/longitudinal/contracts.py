@@ -320,6 +320,65 @@ def serialize_history(snapshot: HistorySnapshot) -> str:
     )
 
 
+def serialize_history_calendar_v2(snapshot: HistorySnapshot) -> str:
+    """Serialize a causal prefix with distinct lesson and elapsed-day coordinates.
+
+    Timestamps are seconds from the trajectory epoch. No within-lesson start time is
+    inferred from a lesson index; exact event timestamps are retained instead.
+    """
+    if snapshot.prediction_t_seconds < 0:
+        raise ValueError("negative prediction timestamp")
+    codes = subject_codes(
+        snapshot.eligible_subject_ids, [t for e in snapshot.events for t in e.all_tags]
+    )
+    lessons: dict[int, list[HistoricalEvent]] = {}
+    seen: set[str] = set()
+    previous = -1
+    for event in snapshot.events:
+        if event.event_id in seen or event.t_seconds <= previous:
+            raise ValueError("duplicate or nonchronological event")
+        if event.t_seconds >= snapshot.prediction_t_seconds or event.t_seconds < 0:
+            raise ValueError("event outside prediction prefix")
+        seen.add(event.event_id)
+        previous = event.t_seconds
+        lessons.setdefault(event.day, []).append(event)
+    serialized = []
+    for index, events in sorted(lessons.items()):
+        days = {e.t_seconds // SECONDS_PER_DAY + 1 for e in events}
+        if len(days) != 1:
+            raise ValueError("lesson spans calendar days")
+        serialized.append(
+            {
+                "lesson_index": index,
+                "elapsed_day": days.pop(),
+                "events": [
+                    {
+                        "timestamp_seconds": e.t_seconds,
+                        "target": codes[e.target_subject],
+                        "outcome": e.y,
+                        "duration_seconds": e.duration_s,
+                        "secondary_tags": [codes[t] for t in e.all_tags if t != e.target_subject],
+                    }
+                    for e in events
+                ],
+            }
+        )
+    return canonical_json(
+        {
+            "format": "lp-history-calendar-v2",
+            "student": student_alias(snapshot.trajectory_id),
+            "prediction_lesson_index": snapshot.as_of_day,
+            "prediction_elapsed_day": snapshot.prediction_t_seconds // SECONDS_PER_DAY + 1,
+            "prediction_timestamp_seconds": snapshot.prediction_t_seconds,
+            "subject_codes": {c: s for s, c in codes.items()},
+            "lessons": serialized,
+            "semantics": (
+                "outcome and effective practice apply only to target; secondary tags are metadata"
+            ),
+        }
+    )
+
+
 def serialize_history_v1(snapshot: HistorySnapshot) -> str:
     """Superseded v1 serialization (kept for the smoke-test record; not used by adapters)."""
     events = [

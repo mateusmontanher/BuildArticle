@@ -48,6 +48,14 @@ class SimulatorRequestError(ValueError):
     """The lesson request is inconsistent with the simulator state or plan."""
 
 
+def check_attribution_version(request: LessonSimulationRequest, version: str) -> None:
+    """Prevent a persisted trajectory from switching its practice attribution policy."""
+    if version not in ("lp1", "target-only-v2"):
+        raise ValueError("unknown attribution version")
+    if request.private_state.get("attribution_version", "lp1") != version:
+        raise SimulatorRequestError("private state attribution version mismatch")
+
+
 @dataclass(frozen=True, slots=True)
 class ItemPlan:
     """SIMULATOR-PRIVATE pre-lesson plan of one slot."""
@@ -193,8 +201,11 @@ def finish_lesson(
     request: LessonSimulationRequest,
     plans: Sequence[ItemPlan],
     corrections: Mapping[int, CorrectionResult],
+    *,
+    attribution_version: str = "lp1",
 ) -> tuple[dict[str, object], tuple[TraceRecord, ...]]:
     """Private state after the lesson (from CORRECTED outcomes) and the lesson trace."""
+    check_attribution_version(request, attribution_version)
     state = validate_request(profiles, request)
     profile = profiles.profile(request.profile_id)
     shared = profiles.shared
@@ -204,8 +215,11 @@ def finish_lesson(
     trace: list[TraceRecord] = []
     for plan in plans:
         outcome = corrections[plan.position].outcome_status
-        attempts.setdefault(plan.target_subject, []).append(Attempt(1.0, outcome))
-        if shared.co_tag_update_weight > 0:
+        if outcome not in ("CORRECT", "INCORRECT", "NOT_ASSESSABLE"):
+            raise SimulatorRequestError("invalid corrected outcome")
+        if attribution_version == "lp1" or outcome != "NOT_ASSESSABLE":
+            attempts.setdefault(plan.target_subject, []).append(Attempt(1.0, outcome))
+        if attribution_version == "lp1" and shared.co_tag_update_weight > 0:
             for tag in plan.all_tags:
                 if tag != plan.target_subject:
                     attempts.setdefault(tag, []).append(
@@ -233,6 +247,8 @@ def finish_lesson(
         state, profile, request.day, attempts, feedback_on_error=shared.feedback_on_error
     )
     mapping: dict[str, object] = after.to_mapping()
+    if attribution_version != "lp1":
+        mapping["attribution_version"] = attribution_version
     mapping["last_lesson_trace"] = [asdict(t) for t in trace]
     return mapping, tuple(trace)
 

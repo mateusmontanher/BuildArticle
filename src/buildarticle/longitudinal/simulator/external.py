@@ -34,9 +34,11 @@ from buildarticle.longitudinal.contracts import (
     fingerprint,
     sha256_text,
 )
+from buildarticle.longitudinal.simulator.attempt_manifest_v2 import validate_attempt_manifest
 from buildarticle.longitudinal.simulator.lesson import (
     STATE_MODEL_VERSION,
     ItemPlan,
+    check_attribution_version,
     finish_lesson,
     prepare_lesson,
 )
@@ -92,10 +94,14 @@ class ExternalFileSimulator:
         corrector: Corrector,
         *,
         model_claimed: str = DEFAULT_MODEL_CLAIMED,
+        attribution_version: str = "lp1",
     ) -> None:
+        if attribution_version not in ("lp1", "target-only-v2"):
+            raise ValueError("unknown attribution version")
         self.profiles = profiles
         self.corrector = corrector
         self.model_claimed = model_claimed
+        self.attribution_version = attribution_version
 
     # ---------------------------------------------------------------- request side
 
@@ -121,6 +127,7 @@ class ExternalFileSimulator:
 
     def request_core(self, request: LessonSimulationRequest) -> dict[str, Any]:
         """Path-independent request content (hashed as ``request_core_sha256``)."""
+        check_attribution_version(request, self.attribution_version)
         shared = self.profiles.shared
         plans = prepare_lesson(self.profiles, request)
         persona = self.profiles.profile(request.profile_id).persona_text
@@ -129,7 +136,7 @@ class ExternalFileSimulator:
             if shared.longitudinal_memory == "LAST_LESSON_SUMMARY"
             else None
         )
-        return {
+        core: dict[str, Any] = {
             "format": REQUEST_FORMAT,
             "prompt_version": PROMPT_VERSION,
             "prompt_sha256": prompt_sha256(shared.steering_mode),
@@ -142,6 +149,9 @@ class ExternalFileSimulator:
             ),
             "expected": [{"position": p.position, "exercise_id": p.exercise_id} for p in plans],
         }
+        if self.attribution_version != "lp1":
+            core["attribution_version"] = self.attribution_version
+        return core
 
     def write_request(self, request: LessonSimulationRequest, directory: Path | str) -> Path:
         """Write ``dNN_request.json`` into ``directory`` and return its path."""
@@ -219,6 +229,16 @@ class ExternalFileSimulator:
         parsed = self.parse_response_text(text, request)
         core = self.request_core(request)
         core_sha = fingerprint(core)
+        attempt_manifest_sha: str | None = None
+        if self.attribution_version == "target-only-v2":
+            try:
+                attempt_manifest_sha = validate_attempt_manifest(
+                    response_path.parent / f"d{request.day:02d}_attempts.json",
+                    request_sha256=core_sha,
+                    response_sha256=sha256_text(text),
+                )
+            except ValueError as exc:
+                raise SimulatorResponseError(str(exc)) from exc
         request_file = response_path.parent / request_filename(request.day)
         request_file_sha: str | None = None
         if request_file.exists():
@@ -240,7 +260,9 @@ class ExternalFileSimulator:
             )
             for plan, (_, _, resp) in zip(plans, parsed, strict=True)
         )
-        state_after, trace = finish_lesson(self.profiles, request, plans, corrections)
+        state_after, trace = finish_lesson(
+            self.profiles, request, plans, corrections, attribution_version=self.attribution_version
+        )
         intended_agreement = sum(
             1 for t in trace if t.y is not None and (t.y == 0) == t.intended_correct
         )
@@ -261,6 +283,9 @@ class ExternalFileSimulator:
             "assessable_matching_intended": intended_agreement,
             "n_responses": len(responses),
         }
+        if self.attribution_version != "lp1":
+            provenance["attribution_version"] = self.attribution_version
+            provenance["attempt_manifest_sha256"] = attempt_manifest_sha
         usage = UsageRecord(
             component="SIMULATOR",
             category="SHARED",

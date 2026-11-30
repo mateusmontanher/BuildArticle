@@ -61,6 +61,7 @@ from buildarticle.longitudinal.contracts import (
     lesson_start_seconds,
     order_by_risk,
     serialize_history,
+    serialize_history_calendar_v2,
     trajectory_id,
 )
 
@@ -155,6 +156,7 @@ Batching = Literal["SINGLE_REQUEST", "PER_SUBJECT"]
 
 @dataclass(frozen=True, slots=True)
 class JevConfig:
+    calendar_serialization_v2: bool = False
     request_model: str = PINNED_MODEL
     accepted_reply_models: tuple[str, ...] = (PINNED_MODEL,)
     score_semantics: ScoreSemantics = "ORDINAL"
@@ -187,6 +189,8 @@ class JevConfig:
 
     def fingerprint(self) -> str:
         body = asdict(self)
+        if not self.calendar_serialization_v2:
+            body.pop("calendar_serialization_v2")
         body.pop("raw_dir")
         body.pop("authorization_ref")
         return fingerprint(
@@ -236,15 +240,20 @@ def next_error_question(subject_id: str, name: str) -> dict[str, Any]:
     }
 
 
-def build_state(snapshot: HistorySnapshot, glossary: Mapping[str, str]) -> dict[str, Any]:
-    return {"history": json.loads(serialize_history(snapshot)), "subject_glossary": dict(glossary)}
+def build_state(
+    snapshot: HistorySnapshot, glossary: Mapping[str, str], *, calendar_v2: bool = False
+) -> dict[str, Any]:
+    history = (
+        serialize_history_calendar_v2(snapshot) if calendar_v2 else serialize_history(snapshot)
+    )
+    return {"history": json.loads(history), "subject_glossary": dict(glossary)}
 
 
 def build_requests(
     snapshot: HistorySnapshot, config: JevConfig, glossary: Mapping[str, str]
 ) -> list[tuple[tuple[str, ...], bytes]]:
     """``[(subject_ids, body)]``: one body (SINGLE_REQUEST) or one per subject (PER_SUBJECT)."""
-    state = build_state(snapshot, glossary)
+    state = build_state(snapshot, glossary, calendar_v2=config.calendar_serialization_v2)
     subjects = tuple(snapshot.eligible_subject_ids)
     groups = [subjects] if config.batching == "SINGLE_REQUEST" else [(s,) for s in subjects]
     out: list[tuple[tuple[str, ...], bytes]] = []
@@ -252,6 +261,15 @@ def build_requests(
         questions = {
             question_id(s): next_error_question(s, _subject_name(glossary[s])) for s in group
         }
+        if config.calendar_serialization_v2:
+            for question in questions.values():
+                question["instructions"] = (
+                    "History contains completed lessons with lesson_index, elapsed_day and "
+                    "timestamp_seconds. Outcomes and practice apply only to each event's target; "
+                    "secondary_tags are metadata. The next lesson occurs at "
+                    "history.prediction_elapsed_day. "
+                    + question["instructions"].split("Judging only from `history`, ", 1)[1]
+                )
         body = canonical_json(
             {"model": config.request_model, "state": state, "questions": questions}
         )

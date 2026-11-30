@@ -80,6 +80,124 @@ def _write(path: Path, doc: Any) -> Path:
     return path
 
 
+def test_v2_external_requires_bound_attempt_manifest(tmp_path: Path) -> None:
+    req = _request()
+    state = dict(req.private_state)
+    state["attribution_version"] = "target-only-v2"
+    req = dataclasses.replace(req, private_state=state)
+    sim = ExternalFileSimulator(PROFILES, MockCorrector(), attribution_version="target-only-v2")
+    sim.write_request(req, tmp_path)
+    response = _write(tmp_path / response_filename(req.day), _valid_response(req))
+    with pytest.raises(SimulatorResponseError, match="manifest"):
+        sim.read_response(response, req)
+    core = json.loads((tmp_path / request_filename(req.day)).read_text(encoding="utf-8"))
+    attempt = {
+        "number": 1,
+        "provider": "mock",
+        "model": "mock",
+        "request_id": "mock-1",
+        "started_at": "2026-01-01T00:00:00+00:00",
+        "status": "accepted",
+        "response_sha256": sha256_text(response.read_text(encoding="utf-8")),
+        "input_tokens": None,
+        "output_tokens": None,
+        "cost_usd": None,
+    }
+    _write(
+        tmp_path / "d01_attempts.json",
+        {
+            "version": "lp-simulator-attempts-v2",
+            "request_sha256": core["request_core_sha256"],
+            "complete": True,
+            "attempts": [attempt],
+        },
+    )
+    result = sim.read_response(response, req)
+    assert result.provenance["attempt_manifest_sha256"]
+
+
+def test_managed_v2_simulator_uses_guarded_mock_transport(tmp_path: Path) -> None:
+    from buildarticle.longitudinal.contracts import UsageRecord
+    from buildarticle.longitudinal.ledger_v2 import SQLiteBudgetLedger, read_budget_summary
+    from buildarticle.longitudinal.simulator.guarded_transport_v2 import TransportResponse
+    from buildarticle.longitudinal.simulator.managed_transport_v2 import ManagedTransportSimulator
+
+    req = _request()
+    state = dict(req.private_state)
+    state["attribution_version"] = "target-only-v2"
+    req = dataclasses.replace(req, private_state=state)
+    ledger = SQLiteBudgetLedger(tmp_path / "ledger.sqlite", {"SIMULATOR": 1.0}, global_cap_usd=1.0)
+
+    def transport(_: str) -> TransportResponse:
+        assert ledger.remaining_usd("SIMULATOR") == pytest.approx(0.7)
+        return TransportResponse(
+            json.dumps(_valid_response(req)),
+            UsageRecord(
+                component="SIMULATOR", category="SHARED", requests=1, cost_usd_observed=0.1
+            ),
+        )
+
+    managed = ManagedTransportSimulator(
+        ExternalFileSimulator(PROFILES, MockCorrector(), attribution_version="target-only-v2"),
+        ledger,
+        tmp_path / "sessions",
+        transport,
+        provider="mock",
+        model="mock",
+        reservation_usd=0.3,
+    )
+    result = managed.simulate(req)
+    assert len(result.responses) == len(req.plan.slots)
+    assert result.provenance["attempt_manifest_sha256"]
+    assert read_budget_summary(ledger.path)["global_committed_usd"] == pytest.approx(0.1)
+    with pytest.raises(FileExistsError):
+        managed.simulate(req)
+
+
+def test_managed_v2_schema_rejection_is_not_another_call(tmp_path: Path) -> None:
+    import sqlite3
+
+    from buildarticle.longitudinal.contracts import UsageRecord
+    from buildarticle.longitudinal.ledger_v2 import SQLiteBudgetLedger
+    from buildarticle.longitudinal.simulator.guarded_transport_v2 import TransportResponse
+    from buildarticle.longitudinal.simulator.managed_transport_v2 import ManagedTransportSimulator
+
+    req = _request()
+    req = dataclasses.replace(
+        req, private_state={**req.private_state, "attribution_version": "target-only-v2"}
+    )
+    ledger = SQLiteBudgetLedger(tmp_path / "budget.sqlite", {"SIMULATOR": 1.0}, global_cap_usd=1.0)
+    calls = []
+
+    def invalid(prompt: str) -> TransportResponse:
+        calls.append(prompt)
+        return TransportResponse(
+            "{}", UsageRecord(component="SIMULATOR", category="SHARED", requests=1)
+        )
+
+    managed = ManagedTransportSimulator(
+        ExternalFileSimulator(PROFILES, MockCorrector(), attribution_version="target-only-v2"),
+        ledger,
+        tmp_path / "sessions",
+        invalid,
+        provider="mock",
+        model="mock",
+        reservation_usd=0.3,
+    )
+    with pytest.raises(SimulatorResponseError):
+        managed.simulate(req)
+    assert len(calls) == 1
+    with sqlite3.connect(ledger.path) as db:
+        events = [row[0] for row in db.execute("SELECT kind FROM events ORDER BY id")]
+    assert events == [
+        "reserve",
+        "simulator_started",
+        "settle",
+        "simulator_transport_succeeded",
+        "simulator_schema_rejected",
+    ]
+
+
 def test_request_file_content_is_blind_and_deterministic(tmp_path: Path) -> None:
     sim = ExternalFileSimulator(PROFILES, MockCorrector())
     req = _request()
