@@ -1,5 +1,8 @@
 # M2/M3 — Registro de bloqueio do treinamento de P
 
+**Registro histórico.** O pesquisador determinou a retomada após este preflight. A decisão de
+retomada e a reprodução estão em [M2/M3 — P](p_training_validation_v1_ptbr.md).
+
 ## A. Status executivo
 
 **P1 parcial. P2–P5 bloqueadas antes do ajuste.** A autorização do pesquisador em 29/11/2026 foi confirmada na especificação canônica. A execução começou no commit `585d0d50791a22bf1cb3a45644e797214807e260`.
