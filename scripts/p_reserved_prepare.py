@@ -48,6 +48,9 @@ def prepare(run: Path) -> None:
     ):
         raise PermissionError("Reserved access requires a fingerprinted authorized PT3 freeze")
     verify_full()
+    for arm, checkpoint in freeze["checkpoints"].items():
+        if arm != "FULL" and sha(run / checkpoint["path"]) != checkpoint["sha256"]:
+            raise ValueError(f"Frozen checkpoint changed: {arm}")
     for name, expected in freeze["evidence"].items():
         if sha(run / name) != expected:
             raise ValueError(f"Frozen evidence changed: {name}")
