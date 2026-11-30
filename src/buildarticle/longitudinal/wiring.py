@@ -153,6 +153,7 @@ def build_jev_adapter(ctx: WiringContext) -> JevAdapter:
         load_env_file()
     config = JevConfig(
         calendar_serialization_v2=_calendar_v2(ctx),
+        calendar_legend_v2_1=_opt(ctx, "jev_calendar_legend", "0") == "1",
         authorization_ref=_opt(ctx, "authorization_ref", "") if live else "",
         raw_dir=str(ctx.run_dir / "raw" / "JEV"),
     )

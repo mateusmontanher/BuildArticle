@@ -157,6 +157,8 @@ Batching = Literal["SINGLE_REQUEST", "PER_SUBJECT"]
 @dataclass(frozen=True, slots=True)
 class JevConfig:
     calendar_serialization_v2: bool = False
+    calendar_legend_v2_1: bool = False
+    """LP2 V2.1: add the field legend (outcome 1 = error) to the calendar-v2 Jev state."""
     request_model: str = PINNED_MODEL
     accepted_reply_models: tuple[str, ...] = (PINNED_MODEL,)
     score_semantics: ScoreSemantics = "ORDINAL"
@@ -191,6 +193,8 @@ class JevConfig:
         body = asdict(self)
         if not self.calendar_serialization_v2:
             body.pop("calendar_serialization_v2")
+        if not self.calendar_legend_v2_1:
+            body.pop("calendar_legend_v2_1")
         body.pop("raw_dir")
         body.pop("authorization_ref")
         return fingerprint(
@@ -240,20 +244,46 @@ def next_error_question(subject_id: str, name: str) -> dict[str, Any]:
     }
 
 
+CALENDAR_V2_LEGEND: dict[str, str] = {
+    "lessons": "completed lessons, oldest first",
+    "lesson_index": "1-based index of the lesson (one per completed lesson)",
+    "elapsed_day": "calendar day of the lesson since the course started (day 1)",
+    "timestamp_seconds": "seconds since the start of day 1",
+    "target": "code of the exercise's target subject (see subject_codes)",
+    "outcome": "1 = ERROR (answered incorrectly), 0 = CORRECT, null = not assessable",
+    "duration_seconds": "simulated response duration",
+    "secondary_tags": "other subjects tagged on the exercise (metadata only, no outcome)",
+    "prediction_elapsed_day": "calendar day of the next lesson to be predicted",
+}
+"""LP2 V2.1 remediation: the V2 calendar serialization omitted the outcome encoding for Jev."""
+
+
 def build_state(
-    snapshot: HistorySnapshot, glossary: Mapping[str, str], *, calendar_v2: bool = False
+    snapshot: HistorySnapshot,
+    glossary: Mapping[str, str],
+    *,
+    calendar_v2: bool = False,
+    calendar_legend: bool = False,
 ) -> dict[str, Any]:
     history = (
         serialize_history_calendar_v2(snapshot) if calendar_v2 else serialize_history(snapshot)
     )
-    return {"history": json.loads(history), "subject_glossary": dict(glossary)}
+    doc = json.loads(history)
+    if calendar_v2 and calendar_legend:
+        doc["legend"] = dict(CALENDAR_V2_LEGEND)
+    return {"history": doc, "subject_glossary": dict(glossary)}
 
 
 def build_requests(
     snapshot: HistorySnapshot, config: JevConfig, glossary: Mapping[str, str]
 ) -> list[tuple[tuple[str, ...], bytes]]:
     """``[(subject_ids, body)]``: one body (SINGLE_REQUEST) or one per subject (PER_SUBJECT)."""
-    state = build_state(snapshot, glossary, calendar_v2=config.calendar_serialization_v2)
+    state = build_state(
+        snapshot,
+        glossary,
+        calendar_v2=config.calendar_serialization_v2,
+        calendar_legend=config.calendar_legend_v2_1,
+    )
     subjects = tuple(snapshot.eligible_subject_ids)
     groups = [subjects] if config.batching == "SINGLE_REQUEST" else [(s,) for s in subjects]
     out: list[tuple[tuple[str, ...], bytes]] = []
@@ -263,11 +293,18 @@ def build_requests(
         }
         if config.calendar_serialization_v2:
             for question in questions.values():
+                legend = (
+                    "`history.legend` explains every field; an outcome of 1 is an ERROR and 0 "
+                    "is a correct answer. "
+                    if config.calendar_legend_v2_1
+                    else ""
+                )
                 question["instructions"] = (
                     "History contains completed lessons with lesson_index, elapsed_day and "
                     "timestamp_seconds. Outcomes and practice apply only to each event's target; "
                     "secondary_tags are metadata. The next lesson occurs at "
                     "history.prediction_elapsed_day. "
+                    + legend
                     + question["instructions"].split("Judging only from `history`, ", 1)[1]
                 )
         body = canonical_json(

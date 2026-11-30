@@ -133,3 +133,28 @@ def test_unexpected_transport_error_becomes_failed_record(tmp_path: Path) -> Non
     ledger = SQLiteBudgetLedger(tmp_path / "b.sqlite3", {"JEV": 1.0}, global_cap_usd=1.0)
     rec = JevAdapter(_Boom(), ledger, JevConfig(calendar_serialization_v2=True)).predict(snap)
     assert rec.status == "FAILED"
+
+
+def test_jev_calendar_v2_1_legend_states_outcome_encoding() -> None:
+    import json as _json
+
+    from buildarticle.longitudinal.adapters.jev_adapter import (
+        build_requests,
+        default_subject_ids,
+        subject_glossary,
+    )
+
+    subjects = default_subject_ids()
+    snap = HistorySnapshot("t", 2, 86400 + 32400, tuple(subjects), (_event(0, 1, subjects[0], 1),))
+    glossary = subject_glossary(tuple(subjects))
+    v2 = _json.loads(
+        build_requests(snap, JevConfig(calendar_serialization_v2=True), glossary)[0][1]
+    )
+    v21 = _json.loads(
+        build_requests(
+            snap, JevConfig(calendar_serialization_v2=True, calendar_legend_v2_1=True), glossary
+        )[0][1]
+    )
+    assert "legend" not in v2["state"]["history"]  # the frozen V2 defect is preserved as-is
+    assert "1 = ERROR" in v21["state"]["history"]["legend"]["outcome"]
+    assert all("outcome of 1 is an ERROR" in q["instructions"] for q in v21["questions"].values())
