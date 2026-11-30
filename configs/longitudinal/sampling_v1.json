@@ -1,0 +1,19 @@
+{
+  "version": "lp-sampling-v1",
+  "status": "PROPOSED_PENDING_RESEARCHER_CONFIRMATION",
+  "n_days": 50,
+  "lessons_per_day": 1,
+  "subjects_per_lesson": 4,
+  "exercises_per_subject": 2,
+  "subject_stream": "seeded concatenated permutation blocks of the eligible subjects; a subject already sampled in the day is deferred to the next position of the stream (distinct within a day, exposure counts differ by at most 1 at every day boundary)",
+  "slot_order": "interleaved",
+  "slot_order_options": {
+    "interleaved": "positions cycle over the sampled subjects (s1 s2 s3 s4 s1 s2 s3 s4)",
+    "blocked": "the two exercises of a subject are consecutive (s1 s1 s2 s2 ...)"
+  },
+  "paired_schedule": true,
+  "paired_schedule_note": "true = common random numbers: trajectories with the same replica index (lp1-<profile>-r<k>) share the identical subject and exercise schedule; false = each trajectory id has its own schedule",
+  "avoid_exercise_reuse_within_trajectory": true,
+  "reuse_fallback": "if the subject pool is exhausted by the trajectory-level exclusion, only the within-lesson exclusion is kept and the reuse is reported in the schedule diagnostics",
+  "default_seed": 20261130
+}
