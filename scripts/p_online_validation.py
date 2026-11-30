@@ -67,14 +67,12 @@ def select(
 
     candidates = list(itertools.product(cfg["eta"], cfg["lambda"]))
     with ValidationEvaluation() as evaluation:
+        # Keep the frozen index in the evaluation harness. The clone receives only the
+        # callback result for the current batch, after inserting its predictions.
+        target_index = evaluation.h1_targets()
 
         def observe(batch_ids: tuple[str, ...]) -> dict[str, int]:
-            placeholders = ",".join("?" for _ in batch_ids)
-            query = (
-                "SELECT snapshot_id,y FROM anchor_targets WHERE y IS NOT NULL "
-                f"AND snapshot_id IN ({placeholders})"
-            )
-            return dict(evaluation.db.execute(query, batch_ids))
+            return {sid: target_index[sid] for sid in batch_ids if sid in target_index}
 
         for eta, shrinkage in candidates[shard::shards]:
             record_path = run / f"val-FULL-eta{eta}-lambda{shrinkage}.json"
@@ -96,10 +94,11 @@ def select(
                     except BaseException:
                         replay.db.rollback()
                         raise
-                targets = evaluation.h1_targets()
-                keep = np.array([sid in targets for sid in ids])
-                y = np.array([targets[sid] for sid in ids if sid in targets], dtype=np.float64)
-                assert len(targets) == int(keep.sum()) == 354946
+                keep = np.array([sid in target_index for sid in ids])
+                y = np.array(
+                    [target_index[sid] for sid in ids if sid in target_index], dtype=np.float64
+                )
+                assert len(target_index) == int(keep.sum()) == 354946
                 online = losses(p[keep], y, cfg["epsilon"])
                 frozen = losses(frozen_p[keep], y, cfg["epsilon"])
                 terminal = replay.db.execute(
