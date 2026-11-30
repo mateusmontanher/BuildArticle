@@ -1,0 +1,725 @@
+{
+ "agenda": {
+  "audit_target_lessons": {
+   "gap_support": {
+    "1": 71,
+    "2-3": 17,
+    "4-7": 38,
+    "8+": 53,
+    "first": 21
+   },
+   "lessons": 50,
+   "target_lesson_exposures": {
+    "clause_structure.infinitive_gerund_complements": 9,
+    "determiners.articles": 9,
+    "determiners.demonstratives": 9,
+    "determiners.possessives": 9,
+    "determiners.quantity_expressions": 12,
+    "lexical_phraseology.formulaic_expressions": 9,
+    "lexical_phraseology.numbers_dates_time": 9,
+    "modality_mood.imperative": 9,
+    "negation.negative_polarity_words": 9,
+    "negation.sentential_negation": 9,
+    "noun_phrase.plural_formation": 9,
+    "prepositions.place_time_direction": 9,
+    "prepositions.verb_governed": 9,
+    "pronouns.object_pronouns": 12,
+    "pronouns.subject_pronouns": 12,
+    "questions.wh_questions": 11,
+    "questions.yes_no_questions": 9,
+    "tense_aspect.past_simple": 9,
+    "tense_aspect.present_progressive": 9,
+    "tense_aspect.present_simple": 9,
+    "verb_forms.person_number_agreement": 9
+   }
+  },
+  "exogeneity": "Depends only on bank, seed and replica; never on predictions, rankings, outcomes, metrics, Q or simulator state.",
+  "paired_identical": true,
+  "planned_support_outcomes_per_profile": {
+   "1": 142,
+   "2-3": 34,
+   "4-7": 76,
+   "8+": 106,
+   "first": 42
+  },
+  "replica": 1,
+  "schedule_sha256": "a52b8ce05ac6174c0e5afe39136c031015c839334c77fe4cfa31f8fcfc517d20",
+  "seed": 20261201,
+  "trajectories": [
+   "lp2-A-r1",
+   "lp2-D-r1"
+  ],
+  "version": "lp-agenda-v2-paired"
+ },
+ "bank": {
+  "dir": "runs/longitudinal-pilot-v1/bank",
+  "eligible_subjects": [
+   "clause_structure.infinitive_gerund_complements",
+   "determiners.articles",
+   "determiners.demonstratives",
+   "determiners.possessives",
+   "determiners.quantity_expressions",
+   "lexical_phraseology.formulaic_expressions",
+   "lexical_phraseology.numbers_dates_time",
+   "modality_mood.imperative",
+   "negation.negative_polarity_words",
+   "negation.sentential_negation",
+   "noun_phrase.plural_formation",
+   "prepositions.place_time_direction",
+   "prepositions.verb_governed",
+   "pronouns.object_pronouns",
+   "pronouns.subject_pronouns",
+   "questions.wh_questions",
+   "questions.yes_no_questions",
+   "tense_aspect.past_simple",
+   "tense_aspect.present_progressive",
+   "tense_aspect.present_simple",
+   "verb_forms.person_number_agreement"
+  ],
+  "fingerprint": "28ab38f7739b356bc13f33b81f065ce5edc172c0f04f1a8e99b76819ab2626c4"
+ },
+ "baselines": {
+  "B0_null": {
+   "expected_concordance": 0.5,
+   "formula": "equal scores"
+  },
+  "B1_prevalence": {
+   "formula": "(E+1)/(N+2) over the target-only assessable prefix"
+  },
+  "B2_frequency": {
+   "formula": "(e_s + k*B1)/(n_s + k), cold start = B1",
+   "strength": 5.0
+  },
+  "B3_alpha": {
+   "formula": "(e_s + m*prior)/(n_s + m), P's alpha definition",
+   "m": 10.0,
+   "prior": 0.08538176827714611
+  },
+  "E_star_only": "not evaluated (optional diagnostic)",
+  "prequential": "computed from the same prefix (or window) the models receive"
+ },
+ "budget": {
+  "authorization_ref": "RESEARCHER_APPROVAL_LPR_2026-11-30_USD3",
+  "caps_usd": {
+   "JEV": 0.8,
+   "QWEN": 2.2
+  },
+  "data_processing": "Researcher declared data retention disabled at all providers; requests use OpenRouter data_collection=deny and ZDR routing (not independently verified).",
+  "estimates_usd": {
+   "ablation": "36 calls per external model",
+   "development_experiment_observed": 0.140402756,
+   "lp2_jev_full_history": "~100 calls (see smoke cost per call)",
+   "lp2_llm_full_history": "~100 calls x ~0.0005 = ~0.05",
+   "proposed_maximum": 3.0,
+   "retry_reserve": "worst-case reservation per attempt in the ledger",
+   "simulator": "0 API (subscription)"
+  },
+  "global_cap_usd": 3.0,
+  "ledger_path": "runs/longitudinal-pilot-v2/ledger/budget-v2.sqlite3"
+ },
+ "c4_v2": {
+  "F_u": "error_rate_long_gap - error_rate_short_gap (assessable target outcomes)",
+  "I_forgetting": "F_D - F_A",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261201,
+  "diagnostic_bins": [
+   "1",
+   "2-3",
+   "4-7",
+   "8+",
+   "first"
+  ],
+  "gap_definition": "target_gap = elapsed_day(current lesson) - elapsed_day(last previous lesson with an assessable outcome on this target); current lesson excluded; both exercises of a target in a lesson share the pre-lesson gap; first exposures have no gap and are reported separately",
+  "inconclusive_interpretation": "INCONCLUSIVE means the observed contrast is positive but below the relevant size or inconsistent across strata; it is neither evidence for nor against the forgetting mechanism with one trajectory per profile",
+  "long_gap_min_days": 4,
+  "min_F_D": 0.03,
+  "min_assessable_per_cell": 60,
+  "min_relevant_interaction": 0.05,
+  "not_sufficient": "A higher overall error rate of D is never sufficient for MET",
+  "operating_characteristic_mock": "Under the frozen parameters with perfect rendering, 17/20 offline seeds MET, 3/20 INCONCLUSIVE, 0 NOT_MET (diagnostics final_cotag_0.json)",
+  "plausible_prevalence_ranges": {
+   "A": [
+    0.12,
+    0.4
+   ],
+   "D": [
+    0.15,
+    0.45
+   ]
+  },
+  "short_gap_days": [
+   1,
+   3
+  ],
+  "stratified_check": "mean over (period 1-25/26-50 x prior exposures 1-3/4+) of F_D-F_A > 0",
+  "verdict_rule": "NOT_EVALUABLE if any profile x {short,long} cell < 60 assessable outcomes; MET if I >= 0.05 and F_D >= 0.03 and stratified I > 0; NOT_MET if I < 0 or F_D <= 0; otherwise INCONCLUSIVE"
+ },
+ "calendar": {
+  "irregular_support": "implemented and tested locally (L6 readiness); not executed",
+  "lesson_start": "engine.lesson_start_seconds(day) (09:00 of the elapsed day)",
+  "lp2": "DAILY: lesson i on elapsed day i (50 lessons, 50 consecutive days)"
+ },
+ "cost_assumptions": {
+  "JEV": {
+   "price_nano_usd_per_input_token": 42
+  },
+  "LLM": {
+   "endpoint_prices_usd_per_mtok": [
+    0.098,
+    0.294
+   ],
+   "observed": "OpenRouter usage.cost when reported"
+  },
+  "P": {
+   "measured": "per-call CPU and wall time from the P adapter in a P-only process",
+   "pricing_source": "AWS EC2 c7i.large on-demand us-east-1, USD 0.08925/h for 2 vCPU (instances.vantage.sh, assumption, not re-verified)",
+   "status": "ESTIMATE (measured resources reported separately)",
+   "usd_per_cpu_second": 1.2395833333333333e-05
+  },
+  "SIMULATOR": "Claude Code subscription subagents: API charge and tokens UNKNOWN (null)"
+ },
+ "created_at": "2026-11-30T21:39:26.778347+00:00",
+ "decision_times": {
+  "freeze_created": "2026-11-30T21:13:55.669434+00:00",
+  "llm_selection": "2026-11-30T21:01:07.996570+00:00",
+  "lp_r3_dev_plan_frozen": "2026-11-30T20:53:27.816411+00:00"
+ },
+ "defect_record": {
+  "affected": [
+   "LP2 V2 Jev full-history predictions",
+   "LP2 V2 Jev ablation predictions"
+  ],
+  "component": "JEV",
+  "fix": "JevConfig.calendar_legend_v2_1 = True (field legend + explicit encoding)",
+  "observed_in_v2": "Jev micro concordance 0.419 (< 0.5 null); mean Kendall tau between Jev scores and the prequential subject error frequency (days 10-50) -0.556 (P +0.90, LLM +0.66).",
+  "root_cause": "contracts.serialize_history_calendar_v2 has no legend; the LLM received the outcome encoding in its system prompt but the Jev Noul questions did not, so Jev read 'outcome' without its 1 = error meaning. The 3-lesson smoke Jev concordance (0.36) was an early signal that was not acted upon.",
+  "unaffected": [
+   "P",
+   "LLM",
+   "baselines",
+   "simulator/trajectories",
+   "C4-V2"
+  ]
+ },
+ "failure_policies": {
+  "budget": "ledger refusal stops paid calls; report incomplete scope",
+  "material_failure": "preserve evidence, record, stop invalid part, continue valid work, require new freeze version",
+  "models": "adapter retry policy; failed model-days remain missing (coverage), never imputed",
+  "simulator": "max 3 attempts per lesson (schema/transport only); otherwise stop the trajectory and report"
+ },
+ "format": "lp2-freeze-v2.1-jev-remediation",
+ "freeze_fingerprint": "7e7ea153b1bc72a072e257fe037ba9bdf4d229f86b6e0722de497f1ed76f41f2",
+ "git_commit": "930388198e1d4f8de79f51a488f882627a8a5f25",
+ "git_dirty_paths": [
+  "?? .codex/",
+  "?? SKILL.md",
+  "?? data/reports/LONGITUDINAL_COMPARISON_PILOT_AUDIT_BUNDLE.zip",
+  "?? data/reports/LONGITUDINAL_COMPARISON_PILOT_AUDIT_BUNDLE.zip.sha256",
+  "?? data/reports/m1_1_c062_ENSEMBLE_REVIEW_BUNDLE.zip",
+  "?? data/reports/m1_1_c062_bundle_audit.json",
+  "?? data/reports/m1_1_c064_G3_1_FINAL_CLOSURE_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G4_ANNOTATION_CLOSURE_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G51R_SEMANTIC_REMEDIATION_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G5_SUBJECT_ELIGIBILITY_REVIEW_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G66_CLOSURE_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G66_MICROPILOT_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G66_TRANCHE1_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G67_MATERIALIZATION_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G68_CLOSURE_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE1_FOUNDATION_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE1_FOUNDATION_BUNDLE_V2.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE1_FOUNDATION_BUNDLE_V3.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE2_AUDIT_CHECKPOINT.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE2_FINAL_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE2_OPENAI_CALIBRATION.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE2_OPENAI_PREFLIGHT.zip",
+  "?? data/reports/m1_1_c064_G6_PHASE2_REPRODUCIBILITY_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_G7_PROPOSED_BUNDLE.zip",
+  "?? data/reports/m1_1_c064_SCALE_A1_A2_REVIEW_BUNDLE.zip",
+  "?? data/reports/m1_1_c2_FEATURE_ENGINEERING_CLOSURE_BUNDLE.zip",
+  "?? data/reports/m2_v0_VALIDATION_PREPARATION_CLOSURE_BUNDLE.zip",
+  "?? docs/c2_audit_bundle_readme.md",
+  "?? scripts/c2_audit_bundle.py",
+  "?? scripts/c2_audit_verify.py"
+ ],
+ "historical_ablation": {
+  "anchor_lessons": [
+   25,
+   30,
+   35,
+   40,
+   45,
+   50
+  ],
+  "calendar_windows_days": [
+   5,
+   10,
+   20
+  ],
+  "control": "complete admissible history = main full-history replay at the same anchor",
+  "lesson_windows_support": "last 5/10/20 lessons implemented for L6 (not executed)",
+  "same_targets": "anchor lesson outcomes, identical across windows",
+  "window_semantics": "history_windows.calendar_window: N days at elapsed day D keeps events of days D-N..D-1; the current lesson is never included"
+ },
+ "historical_serialization": "lp-history-calendar-v2 (contracts.serialize_history_calendar_v2)",
+ "jev": {
+  "config": {
+   "accepted_reply_models": [
+    "jev-1.14.0"
+   ],
+   "authorization_ref": "",
+   "batching": "SINGLE_REQUEST",
+   "calendar_legend_v2_1": true,
+   "calendar_serialization_v2": true,
+   "context_check_tokens_per_byte": 0.4,
+   "context_tokens_per_question": 32768,
+   "context_tokens_per_request": 65536,
+   "max_retries": 0,
+   "price_nano_usd_per_input_token": 42,
+   "request_model": "jev-1.14.0",
+   "reserve_overhead_tokens": 300,
+   "reserve_tokens_per_byte": 1.0,
+   "score_semantics": "ORDINAL"
+  },
+  "config_fingerprint": "a88603b8ef6c64f5c627d34f10538732b5e12c0bef29e1c07c757b32c4abd082",
+  "information": "admissible observed history (calendar-v2, target-only), no P features",
+  "model": "jev-1.14.0",
+  "primitive": "Noul (independent subject propositions, one grouped request)",
+  "score_semantics": "ORDINAL"
+ },
+ "labels": "POST-HOC: created after observing the LP2 V2 Jev result. Only the Jev input contract changes; all other frozen elements are copied unchanged. Not pre-declared.",
+ "llm": {
+  "config_document": {
+   "adapter_version": "lp-r3-llm-adapter-v2",
+   "allow_fallbacks": false,
+   "backoff_base_s": 2.0,
+   "backoff_cap_s": 60.0,
+   "canonical_slug": null,
+   "context_budget_tokens": 200000,
+   "contract_version": "lp-contracts-v1",
+   "data_collection": "deny",
+   "effective_schema_name": "subject_error_probabilities",
+   "effective_system_prompt_sha256": "7eb08377f39b71d238ab88216f6f066c29f0c8a1adb74371d5fdde50d6f6971e",
+   "endpoint_price_completion_usd_per_mtok": 0.294,
+   "endpoint_price_prompt_usd_per_mtok": 0.098,
+   "expected_provider_name": "DeepInfra",
+   "glossary_source": "buildarticle.longitudinal.adapters.jev_adapter.history_glossary@lp-subject-glossary-v1/c064-shared-es-en-v2.1",
+   "history_serialization": "calendar-v2",
+   "history_serialization_version": "lp-history-calendar-v2",
+   "input_order_seed": null,
+   "max_attempts": 3,
+   "max_tokens": 4096,
+   "model_id": "deepseek/deepseek-v4.1-flash-1017",
+   "model_key": "QWEN",
+   "model_version": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "opaque_code_salt": "lp-r3-opaque-v1",
+   "output_mode": "PROBABILITY",
+   "per_message_overhead_tokens": 32,
+   "price_ceiling_completion_usd_per_mtok": 0.6,
+   "price_ceiling_prompt_usd_per_mtok": 0.2,
+   "provider_order": [
+    "deepinfra/fp8"
+   ],
+   "quantizations": [
+    "fp8"
+   ],
+   "reasoning_effort": "none",
+   "request_timeout_s": 120.0,
+   "request_usage_accounting": true,
+   "require_parameters": true,
+   "retry_on_invalid_output": true,
+   "schema_name": null,
+   "score_semantics": "PROBABILITY",
+   "score_semantics_detail": "PROBABILITY",
+   "seed": 1,
+   "subject_presentation": "ids",
+   "system_prompt": null,
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "user_message_version": "lp-r3-user-message-v1",
+   "variant_id": "deepseek_prob_cal2",
+   "zdr": true
+  },
+  "config_file": "configs/longitudinal/lp2_llm_config.json",
+  "config_file_sha256": "79c878f538d06d643c39606a579db72e77109a59581482b1339626c59ae7cbce",
+  "config_fingerprint": "1e337abc9b19ad9080a1d8d101c08869a7d9455d451215b48a8dff4fe9174ba3",
+  "dev_plan_sha256": "7724f0ab66075c6896f6e3912614c4383dff182bd9c87324060c47ce80ac7611",
+  "engine_model_key": "QWEN (LLM slot; model deepseek/deepseek-v4.1-flash-1017)",
+  "score_semantics": "PROBABILITY",
+  "selected_variant": "deepseek_prob_cal2",
+  "selection_decision_sha256": "dfe2ca2e9bd1341f21f3a6509b634e0d8503392ffc17499f088671ba49697d7f",
+  "selection_status": "DEVIATION_FROM_PREDECLARED_FALLBACK_RULE (development data only; pending researcher ratification)"
+ },
+ "lp1_preservation": {
+  "audit_bundle": "data/reports/LONGITUDINAL_COMPARISON_PILOT_AUDIT_BUNDLE.zip",
+  "audit_bundle_sha256": "50ea97925e7367e44bc261c2e26ead18506f798c550075f29c22d7166895772e",
+  "freeze_file_sha256": "62ff7dd2ac7e02d332efdf693469ed5cfa95e5eba2a3a6cae0d182ac88ec9554",
+  "freeze_logical_fingerprint": "70e7c740adef8dd4e91434f0687b56c7d4b1dfa7a6cc2da47cf4061c36741b8d"
+ },
+ "lp2": {
+  "common_args": [
+   "--providers",
+   "real",
+   "--ledger-version",
+   "sqlite-v2",
+   "--ledger-dir",
+   "runs/longitudinal-pilot-v2/ledger",
+   "--budget",
+   "configs/longitudinal/budget_lpr_v2.json",
+   "--wire",
+   "sampler=buildarticle.longitudinal.wiring:build_agenda_v2_sampler",
+   "--wire",
+   "adapter.QWEN=buildarticle.longitudinal.wiring:build_llm_v2_adapter",
+   "--option",
+   "bank_dir=runs/longitudinal-pilot-v1/bank",
+   "--option",
+   "profiles=configs/longitudinal/profiles_v2.json",
+   "--option",
+   "attribution_version=target-only-v2",
+   "--option",
+   "history_serialization=calendar-v2",
+   "--option",
+   "sim_seed=20261201",
+   "--option",
+   "llm_config=configs/longitudinal/lp2_llm_config.json",
+   "--option",
+   "jev_transport=live",
+   "--option",
+   "qwen_transport=live",
+   "--option",
+   "authorization_ref=RESEARCHER_APPROVAL_LPR_2026-11-30_USD3",
+   "--option",
+   "jev_calendar_legend=1"
+  ],
+  "competitors": [
+   "JEV"
+  ],
+  "exercises_per_subject": 2,
+  "expected_counts": {
+   "ablation_predictions": 36,
+   "full_history_model_day_predictions": 100
+  },
+  "lessons_per_trajectory": 50,
+  "reused_sealed_trajectories_from": "runs/longitudinal-pilot-v2/lp2",
+  "run_dir": "runs/longitudinal-pilot-v2/lp2_jev_v2_1",
+  "subjects_per_lesson": 4,
+  "trajectories": [
+   "lp2-A-r1",
+   "lp2-D-r1"
+  ]
+ },
+ "metrics": {
+  "aggregation": "individual trajectory; macro by profile (equal profile weight); micro pooled sums",
+  "primary": "tie-aware pairwise subject-day concordance from raw scores / emitted ranks: observed-rate ties excluded, predicted ties 0.5, no ID tie-breaking",
+  "probabilistic_scope": "P, LLM (probability variant), B1-B3; Jev ordinal: N/A",
+  "secondary": [
+   "within-day AUC (exercise pairs from the same trajectory-day)",
+   "Kendall tau-b and Spearman rho per day (>= 3 observed subjects, non-constant)",
+   "expected Precision@2 / Recall@2 over the observed subjects (fractional ties)",
+   "log loss (clip 1e-6, raw kept), Brier, calibration (10 bins), ECE, mean p, prevalence"
+  ],
+  "statistics": "descriptive only (one trajectory per profile; no significance claims)"
+ },
+ "p_model": {
+  "C": 0.1,
+  "adapter_version": "lp-p-adapter-v1",
+  "contract_version": "lp-contracts-v1",
+  "event_mapping": {
+   "co_tagged_eligible_subjects": "metadata only",
+   "days": "Decimal(t_seconds)/86400 at 60 digits",
+   "not_assessable": "no practice or outcome",
+   "prediction_instant": "snapshot.prediction_t_seconds (probe exposure)",
+   "target_subject": "valid binary outcome only",
+   "version": "target-only-v2"
+  },
+  "feature_order": [
+   "alpha",
+   "e_star",
+   "v",
+   "t"
+  ],
+  "frozen_configuration_sha256": "50fe403c529245e7d2a232bd7e7f9b2cc5595dc0553d1a99e3d0f914fc669cd0",
+  "frozen_model_git_commit": "e770027ed79bfffdfb52f776b64dd6f513edf30b",
+  "h": 1.0,
+  "inference": "sigmoid(intercept + sum_j weights[j] * (x[j]-mean[j])/scale[j])",
+  "m": 10.0,
+  "model_id": "p-global-v1/m10-h1-c0.1",
+  "model_key": "P",
+  "model_sha256": "9ed355c359c9f63c6ef9fd23ca3b195529f78ae10de50cd083ec87a29852cd19",
+  "online_adaptation": "NONE",
+  "p_testing_closure_commit": "f3c397639d290a52d99205ebe626b34bd0f076ce",
+  "preprocessing_version": "c2-fills-train-standardization-v1",
+  "prior": {
+   "errors": 110244,
+   "outcomes": 1291189,
+   "value": 0.08538176827714611,
+   "variant": "GLOBAL_TRAIN_PRIOR"
+  },
+  "score_semantics": "PROBABILITY",
+  "t_fill": {
+   "statistic": "TRAIN_MEDIAN_OF_AVAILABLE",
+   "value": 13.706002400960383
+  },
+  "v_fill": {
+   "statistic": "TRAIN_MEAN_OF_AVAILABLE",
+   "value": 0.14190901230831393
+  }
+ },
+ "parent_freeze_fingerprint": "9f10fbab588c54b5f3f540b6c677814e147fa54c3e5ce0d07fcda38461d32c73",
+ "parent_freeze_sha256": "b59e6ff7e3d7aea10a0c2d95abe94de3b74a792e037fba90714c56997a514d17",
+ "post_hoc": true,
+ "profiles": {
+  "document": {
+   "documentation": {
+    "duration_kind": "SIMULATED",
+    "grounding_sources": [
+     "PROJECT_TRAIN aggregate (docs/c2_closure_ptbr.md, ADR-0024): token-subject error prevalence pi_train = 110,244/1,291,189 = 0.0854; per-student-subject smoothed error rate p25 0.036, median 0.064, p75 0.103, p95 0.202; error by prior outcomes on the subject 0 -> 11.0%, 1-4 -> 11.5%, 5-9 -> 10.1%, 10-19 -> 9.4%, 20-49 -> 8.1%, >=50 -> 7.6%; response-time feature T median 13.71 s, p25 10.17 s, p75 19.68 s, p95 44.3 s, p99 258 s.",
+     "PROJECT_VALIDATION observed-count strata in runs/p-m2m3-final-v1/scientific.json (restricted, git-ignored; values deliberately not copied here) were consulted only qualitatively: the same monotone decline of error with prior subject outcomes and a very wide between-subject prevalence spread."
+    ],
+    "lp_r_changes": [
+     "steering_mode DESCRIPTOR -> INTENDED_OUTCOME (LP-R1 6.8): code draws the intended outcome from the private probabilistic state; Haiku only materializes the answer; STAPLE correction decides the observed outcome; disagreements recorded, never regenerated or overwritten.",
+     "co_tag_update_weight 0.5 -> 0.0: target-only outcome and exposure attribution (closed researcher decision); the code path additionally ignores this weight under attribution target-only-v2.",
+     "co_tag_risk_weight: incidental difficulty policy selected by offline comparison (see LP-R1 report); outcome/exposure attribution stays target-only.",
+     "retention dynamics: see documentation.retention_v2 after the offline diagnostics."
+    ],
+    "not_used": "No P equation, coefficient, prediction or probability is used as ground truth; P's recency feature uses a fixed 7-day half-life, the simulator uses per-subject adaptive half-lives instead (deliberately not P's functional form). Reserved PROJECT_TEST never read. No tuning toward any competitor.",
+    "purpose": "LP-R / LP2 simulated-learner profiles A (regular retention) and D (lower retention). Derived from lp-profiles-v1; changes are listed in documentation.lp_r_changes. SIMULATOR-PRIVATE.",
+    "retention_v2": "D retention parameters were selected among 7 candidates (runs/longitudinal-pilot-v2/simulator_diagnostics/candidate_c1..c7.json) by the simulator's own C4 structure (I_forgetting, F_D, D-vs-A overall error), never by any predictor output. A is unchanged from v1.",
+    "slam_vs_staple_gap": "SLAM is English-learner token-level tagging (error = any wrong token of the subject); the pilot uses STAPLE en_pt sentence translation (English prompt -> Portuguese typed answer) scored at exercise level against an accepted-answer set. Exercise-level errors on whole-sentence translation are necessarily more frequent than SLAM token-subject errors, so absolute SLAM prevalence (8.5%) is used only as a lower anchor; the shape facts carried over are (i) modest monotone improvement with exposure, (ii) large between-subject heterogeneity, (iii) right-skewed lognormal-like durations. SLAM durations come from mixed Duolingo exercise types; typed sentence translation is assumed somewhat slower (median ~16-18 s instead of 13.7 s).",
+    "state_model": "lp-simulator-state-v1: recall = floor + (mastery - floor) * 2^(-gap/half_life); p_correct = sigmoid(logit(item_recall) + length term + day noise + item noise); post-lesson gains, consolidation and half-life updates from CORRECTED outcomes only."
+   },
+   "profiles": {
+    "A": {
+     "documentation": {
+      "duration": "Median 16 s for a 30-character prompt at full mastery; lognormal sd 0.45 (SLAM T IQR implies ~0.49); weaker mastery up to x2.2 slower; clipped to [2, 300] s.",
+      "initial_mastery": "Initial exercise-level error ~30% (mean mastery 0.70) with per-subject spread sd 0.7 logit (roughly 15%-55% initial error across subjects), mirroring the wide SLAM per-subject heterogeneity scaled to sentence-level outcomes.",
+      "intended_ranges": "Offline MOCK diagnostics (20 seeds, real STAPLE bank, V2 agenda, target-only, co_tag_risk_weight 0): overall error 0.233; gap 1 0.217, 2-3 0.218, 4-7 0.236, 8+ 0.221, first 0.32; F_A 0.010. (LP1 v1 ranges were set on a synthetic bank.)",
+      "intent": "Moderate learning, stable retention, progressive improvement, plausible variability.",
+      "learning": "Each correct retrieval closes 6% of the remaining gap; errors with feedback 4%. Consolidation 0.30 makes most gains durable.",
+      "retention": "Initial half-life 8 days, doubling at most per well-spaced success, capped at 90 days; lapses shorten it by 15%.",
+      "volatility": "Small day effect (sd 0.25 logit) and item noise (sd 0.35)."
+     },
+     "duration": {
+      "day_log_sd": 0.1,
+      "log_sd": 0.45,
+      "max_s": 300.0,
+      "median_s_at_reference": 16.0,
+      "min_s": 2.0,
+      "prompt_length_elasticity": 0.5,
+      "reference_prompt_chars": 30.0,
+      "weak_mastery_log_slope": 0.8
+     },
+     "initial_mastery": {
+      "max": 0.95,
+      "mean": 0.7,
+      "min": 0.2,
+      "subject_sd_logit": 0.7
+     },
+     "label": "regular learner",
+     "learning": {
+      "consolidation_rate": 0.3,
+      "gain_correct": 0.06,
+      "gain_error_with_feedback": 0.04,
+      "gain_error_without_feedback": 0.01,
+      "gain_not_assessable": 0.01
+     },
+     "persona_text": "You are an adult whose first language is English. You have been learning Portuguese with a language-learning app for a few months, on your own, and you type every answer yourself without looking anything up.",
+     "retention": {
+      "initial_half_life_days": 8.0,
+      "lapse_factor_on_error": 0.85,
+      "massed_growth_share": 0.3,
+      "max_half_life_days": 90.0,
+      "min_half_life_days": 2.0,
+      "stability_growth_on_success": 2.0,
+      "subject_sd_log_half_life": 0.3
+     },
+     "volatility": {
+      "day_sd_logit": 0.25,
+      "item_sd_logit": 0.35
+     }
+    },
+    "D": {
+     "documentation": {
+      "duration": "Median 15 s, more dispersed (lognormal sd 0.55, day sd 0.15).",
+      "initial_mastery": "Mean 0.60, sd 0.8 logit (slightly weaker consolidated prior knowledge than A).",
+      "intended_ranges": "Offline MOCK diagnostics (20 agenda/simulator seeds, real STAPLE bank, V2 agenda, target-only, co_tag_risk_weight 0): overall error 0.281 (A 0.233); gap 1 0.177, 2-3 0.285, 4-7 0.316, 8+ 0.339, first 0.419; F_D 0.132 vs F_A 0.010; I_forgetting mean 0.121 (sd 0.071 across seeds).",
+      "intent": "Lower retention (LP2 profile D): fast labile gains that decay within days; comparable to or better than A right after practice, clearly worse after gaps of 4+ days. Not simply a higher error rate.",
+      "learning": "gain_correct 0.70 / gain_error_with_feedback 0.45 close most of the gap immediately, but consolidation 0.02 keeps almost all gains labile.",
+      "retention": "Initial half-life 2 days, growth x1.2 per spaced success, capped at 4 days; lapses cut it by 40%.",
+      "volatility": "Larger day effect (sd 0.45 logit) for plausible good/bad days."
+     },
+     "duration": {
+      "day_log_sd": 0.15,
+      "log_sd": 0.55,
+      "max_s": 300.0,
+      "median_s_at_reference": 15.0,
+      "min_s": 2.0,
+      "prompt_length_elasticity": 0.5,
+      "reference_prompt_chars": 30.0,
+      "weak_mastery_log_slope": 0.8
+     },
+     "initial_mastery": {
+      "max": 0.95,
+      "mean": 0.6,
+      "min": 0.15,
+      "subject_sd_logit": 0.8
+     },
+     "label": "lower-retention learner",
+     "learning": {
+      "consolidation_rate": 0.02,
+      "gain_correct": 0.7,
+      "gain_error_with_feedback": 0.45,
+      "gain_error_without_feedback": 0.05,
+      "gain_not_assessable": 0.05
+     },
+     "persona_text": "You are an adult whose first language is English. You have been learning Portuguese with a language-learning app for a few months, on your own, and you type every answer yourself without looking anything up.",
+     "retention": {
+      "initial_half_life_days": 2.0,
+      "lapse_factor_on_error": 0.6,
+      "massed_growth_share": 0.3,
+      "max_half_life_days": 4.0,
+      "min_half_life_days": 1.0,
+      "stability_growth_on_success": 1.2,
+      "subject_sd_log_half_life": 0.3
+     },
+     "volatility": {
+      "day_sd_logit": 0.45,
+      "item_sd_logit": 0.4
+     }
+    }
+   },
+   "shared": {
+    "co_tag_risk_weight": 0.0,
+    "co_tag_update_weight": 0.0,
+    "descriptor_bands": {
+     "fragile": 0.4,
+     "partial": 0.65,
+     "solid": 0.85
+    },
+    "documentation": {
+     "co_tags": "Secondary tags never receive outcome or practice updates (target-only-v2). co_tag_risk_weight > 0 lets weak secondary constructions add incidental difficulty to the exercise; it does not attribute the outcome to them.",
+     "descriptor_bands": "p_correct >= 0.85 solid; >= 0.65 partial; >= 0.40 fragile; else mostly-forgotten.",
+     "feedback_on_error": "true = after an error the learner is shown a correct answer (app-like); selects gain_error_with_feedback.",
+     "item_difficulty_sd_logit": "Persistent exercise difficulty (sd 0.6 logit) keyed on exercise_id only, so the same exercise is equally hard in every trajectory; keeps a realistic error floor for sentence translation even at high mastery.",
+     "length_logit_slope": "Longer English prompts are harder: logit shift -0.3 per unit of log(words / 7).",
+     "longitudinal_memory": "NONE = the model sees no summary of earlier lessons (the private state already carries memory). LAST_LESSON_SUMMARY = minimal per-subject right/total of the previous lesson. DECISION NEEDED.",
+     "steering_mode": "INTENDED_OUTCOME (frozen for LP2): code draws intended correctness u < p_correct; the model renders it; observed outcome = STAPLE correction."
+    },
+    "feedback_on_error": true,
+    "item_difficulty_sd_logit": 0.6,
+    "length_logit_slope": -0.3,
+    "longitudinal_memory": "NONE",
+    "p_correct_max": 0.97,
+    "p_correct_min": 0.03,
+    "reference_prompt_words": 7,
+    "steering_mode": "INTENDED_OUTCOME"
+   },
+   "status": "PROPOSED_NOT_FROZEN",
+   "version": "lp-profiles-v2"
+  },
+  "file_sha256": "c833febe37156d768632f2539ef38ec7cb62be2f9f65f447250732d3756be20f",
+  "fingerprint": "174e48eb8edd6ecb41a78613d2b8318b12dfe54faeed92bd2f2899ea7cb3844d",
+  "lp2_profile_types": [
+   "A",
+   "D"
+  ],
+  "path": "configs/longitudinal/profiles_v2.json",
+  "status_in_file": "PROPOSED_NOT_FROZEN",
+  "version": "lp-profiles-v2"
+ },
+ "qa_report": {
+  "path": "runs\\longitudinal-pilot-v2\\qa\\pre_freeze\\qa_report.json",
+  "sha256": "66c62b729e819bd75f711f444e7813e61f1f5380fc8d7651d2e8054a1ff949f8",
+  "summary": {
+   "FAIL": 0,
+   "NOT_VERIFIABLE": 0,
+   "PASS": 12
+  }
+ },
+ "simulator": {
+  "attempt_policy": {
+   "ledger": "simulator_attempts/ledger.jsonl + dNN_attempts.json manifests",
+   "max_attempts_per_lesson": 3,
+   "retry_only_on": "schema/transport failure (never on outcome)"
+  },
+  "attribution": "target-only-v2",
+  "behaviour_source": "Mathematical simulator with LLM-assisted response generation: the private probabilistic state draws the intended outcome; Claude Haiku (Claude Code subagent lp-student-simulator) only materializes the Portuguese answer; the STAPLE accepted-answer correction decides the observed outcome. Intended/observed disagreements are recorded; responses are never regenerated to reach an outcome and observed correctness is never overwritten.",
+  "co_tag_difficulty_policy": {
+   "co_tag_risk_weight": 0.0,
+   "evidence": {
+    "final_cotag_0.1.json": "24565f444a4fca428d42694579c86224a81cc7b5ee1852a6b2e9ad93cc873209",
+    "final_cotag_0.25.json": "1c5fd223d63ba92db6af3f55574dc424555214bcb9f69cf17c1fc9a17ca9a3fe",
+    "final_cotag_0.json": "98037a56307ba7bdb4f0d5692a6778a68f08358bf6a20c37aee67642c10415a7"
+   },
+   "name": "NONE",
+   "rationale": "Compared 0 / 0.10 / 0.25 offline (20 seeds): product-form co-tag risk raised A's error from 0.233 to 0.294/0.376 (outside the plausible range) and diluted the target retention contrast (I 0.121 -> 0.096/0.067). Exercise-level incidental difficulty remains through the persistent per-exercise difficulty term (same for A and D) and sentence length."
+  },
+  "mode": "INTENDED_OUTCOME",
+  "mode_selection_evidence": {
+   "lp1_descriptor_evidence_sha256": "e893a11132f799133d5f318c9aaed43073c45a426f524b2f39451b0527cc8c26",
+   "summary": "LP1 DESCRIPTOR: 'solid' items 0/216 errors vs 8% model probability; overall 37.4% observed vs 30.5% model; intended/observed agreement 63%. INTENDED_OUTCOME preserves the probabilistic state dynamics."
+  },
+  "prompt_sha256_intended_outcome": "fb5090c249744549c5c1479c18465c7ec7a6c87a4b13d7fb40a4d7ba1cf8eef8",
+  "prompt_version": "lp-simulator-prompt-v1",
+  "sim_seed": 20261201,
+  "state_model_version": "lp-simulator-state-v1"
+ },
+ "smoke": {
+  "lessons": 3,
+  "run_dir": "runs/longitudinal-pilot-v2/smoke",
+  "trajectories": [
+   "lp2-A-r9",
+   "lp2-D-r9"
+  ]
+ },
+ "smoke_report": {
+  "path": "runs\\longitudinal-pilot-v2\\smoke\\smoke_report.json",
+  "sha256": "8140e4a15d497d17e9a27db5079089da3fff7185d2271df458ad2028dd147d12",
+  "summary": {
+   "failed_checks": [],
+   "note": "3 lessons per profile: informativeness and C4 support are only indicative.",
+   "passed": true,
+   "per_model": {
+    "JEV": {
+     "all_equal_days": 0,
+     "calls": 6,
+     "concordance": 0.3611111111111111,
+     "mean_cost_usd": 0.000276591,
+     "ok": 6
+    },
+    "P": {
+     "all_equal_days": 0,
+     "calls": 6,
+     "concordance": 0.8333333333333334,
+     "mean_cost_usd": null,
+     "ok": 6
+    },
+    "QWEN": {
+     "all_equal_days": 0,
+     "calls": 6,
+     "concordance": 0.6666666666666666,
+     "mean_cost_usd": 0.00021915609333333333,
+     "ok": 6
+    }
+   },
+   "simulator": {
+    "lp2-A-r9": {
+     "intended_error_rate": 0.2916666666666667,
+     "intended_observed_disagreements": 0,
+     "observed_error_rate": 0.2916666666666667
+    },
+    "lp2-D-r9": {
+     "intended_error_rate": 0.4583333333333333,
+     "intended_observed_disagreements": 1,
+     "observed_error_rate": 0.4166666666666667
+    }
+   }
+  }
+ },
+ "software": {
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "uv_lock_sha256": "6370312f90ff8d1a25b6e9b1aeb46d1128cf843c78f101ba9510df771f55a21d"
+ },
+ "status": "FROZEN"
+}
