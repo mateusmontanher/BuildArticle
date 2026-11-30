@@ -15,9 +15,10 @@ python scripts/lpr_independent_qa.py post-lp2 --run-dir runs/longitudinal-pilot-
 # diagnósticos do simulador (20 seeds, renderização mock)
 python scripts/lpr_simulator_diagnostics.py --profiles configs/longitudinal/profiles_v2.json --seeds 1-20 --co-tag-risk-weight 0 --out <arquivo>
 python scripts/lpr_simulator_mode_evidence.py --out <arquivo>
-# análise, figuras e bundle
-python scripts/lp2_analysis.py --run-dir runs/longitudinal-pilot-v2/lp2 --freeze data/manifests/lp2_freeze_v2.json --out runs/longitudinal-pilot-v2/lp2/analysis
-python scripts/lp2_figures.py --metrics runs/longitudinal-pilot-v2/lp2/analysis/metrics.json --dev runs/longitudinal-pilot-v2/llm_dev/analysis.json --selection runs/longitudinal-pilot-v2/llm_dev/selection_decision.json --parallel-log runs/longitudinal-pilot-v2/parallel/workstream_log.jsonl --out runs/longitudinal-pilot-v2/lp2/analysis/figures
+# análise e figuras: grave sempre em um diretório NOVO; nunca reescreva runs/longitudinal-pilot-v2/lp2/analysis
+# (compare depois com: python scripts/lpr_independent_qa.py post-lp2 --run-dir runs/longitudinal-pilot-v2/lp2)
+python scripts/lp2_analysis.py --run-dir runs/longitudinal-pilot-v2/lp2 --freeze data/manifests/lp2_freeze_v2.json --out <diretório novo, fora do run selado>
+python scripts/lp2_figures.py --metrics runs/longitudinal-pilot-v2/lp2/analysis/metrics.json --dev runs/longitudinal-pilot-v2/llm_dev/analysis.json --selection runs/longitudinal-pilot-v2/llm_dev/selection_decision.json --parallel-log runs/longitudinal-pilot-v2/parallel/workstream_log.jsonl --out <diretório novo>/figures
 python -m pytest tests/longitudinal -q
 ```
 

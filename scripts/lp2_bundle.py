@@ -92,7 +92,11 @@ MAP: list[tuple[str, str, bool]] = [
     ("19_scientific_metrics/jev_v2_1_supplement", f"{V2}/lp2_jev_v2_1/analysis/*.md", True),
     ("16_predictions/jev_v2_1_supplement", f"{V2}/lp2_jev_v2_1/predictions/**/*", True),
     ("16_predictions/jev_v2_1_supplement", f"{V2}/lp2_jev_v2_1/raw/**/*", True),
-    ("18_historical_information_ablation/jev_v2_1_supplement", f"{V2}/lp2_jev_v2_1/ablation/**/*", True),
+    (
+        "18_historical_information_ablation/jev_v2_1_supplement",
+        f"{V2}/lp2_jev_v2_1/ablation/**/*",
+        True,
+    ),
     ("13_experimental_freeze", "configs/longitudinal/lp2_llm_config.json", True),
     ("13_experimental_freeze", "configs/longitudinal/budget_lpr_v2.json", True),
     ("13_experimental_freeze", f"{V2}/smoke/smoke_report.json", True),
