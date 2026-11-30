@@ -33,6 +33,8 @@ def report(run: Path) -> None:
     late = after["contrasts"]["FULL_adaptation"]
     change = d["paired_late_minus_early"]["FULL"]
     clones = read(run / "reserved_clone_statistics.json")["all"]["FULL"]
+    history_change = d["paired_extensive_minus_intermediate"]["DROP_E_frozen"]
+    baseline_gain = main["arms"]["A_RAW"]["micro"][0] - main["arms"]["FULL_FROZEN"]["micro"][0]
     horizon = read(run / "reserved_longitudinal.json")
     rows = [
         "# Avaliação final reservada de P",
@@ -55,6 +57,19 @@ def report(run: Path) -> None:
             f"| {arm} | {number(s['micro'][0])} | {number(s['micro'][1])} "
             f"| {number(s['macro'][0])} |"
         )
+    rows.extend(
+        [
+            "",
+            f"O FULL congelado reduziu a Log Loss frente a Alpha bruto em {number(baseline_gain)}.",
+            "Alpha teve a maior contribuição condicional entre os atributos. "
+            "E_star ajudou em 1–19 e teve estimativa próxima de zero em 20+.",
+            f"A mudança pareada de E_star entre 20+ e 1–19 foi "
+            f"{number(history_change['micro'][0])}, "
+            f"IC95% nominal {interval(history_change['micro_nominal_95'][0])}.",
+            "Os contrastes de interação mostram que a adaptação reduziu a contribuição "
+            "condicional de Alpha nos dois estratos principais.",
+        ]
+    )
     rows.extend(
         [
             "",
@@ -87,6 +102,8 @@ def report(run: Path) -> None:
             f"ganho {number(late['micro'][0])}, IC95% {interval(late['nominal_95']['micro'][0])}.",
             f"Mudanca pareada pos menos pre, {change['students']} estudantes: "
             f"{number(change['micro'][0])}; IC95% {interval(change['micro_nominal_95'][0])}.",
+            "Os intervalos micro incluem zero no total e no contraste temporal. "
+            "O teste não estabelece que a adaptação melhora o FULL.",
             f"FULL, perda macro por estudante: {clones['improved']} melhoraram, "
             f"{clones['worsened']} pioraram e {clones['tied']} empataram.",
             "Os intervalos sao nominais e pareados por estudante. "
@@ -206,6 +223,7 @@ def main(run: Path) -> None:
         "reserved_metrics.json",
         "reserved_longitudinal.json",
         "reserved_qa.json",
+        "final_integrity.json",
         "reserved_consulting_report.md",
         "reserved_report_ptbr.md",
         "reserved_figures.html",
