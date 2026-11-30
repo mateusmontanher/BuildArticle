@@ -13,7 +13,7 @@ from p_integrity import sha
 from p_train import ROOT, dump
 
 
-def main(run: Path) -> None:
+def main(run: Path, batch_ids: list[str]) -> None:
     folder = run / "reserved_attribution" / "g66"
     evidence = read(run / "g66_inventory.json")
     approval_path = run / "external_approval.json"
@@ -40,6 +40,47 @@ def main(run: Path) -> None:
     if len(patterns) != evidence["patterns"]:
         raise ValueError("Reserved inventory does not match the staged patterns")
     order = sorted(patterns, key=lambda key: driver._h(driver.SEED, "dispatch", key))
+    if batch_ids:
+        prepared = read(run / "g66_preparation.json")
+        manifest = {batch["batch_id"]: batch for batch in prepared["batches"]}
+        frozen = read(driver.PROTOCOL)
+        protocol = frozen["protocol"]
+        if (
+            driver._canonical_fp(protocol) != frozen["fingerprint"]
+            or protocol["authorization_fingerprint"] != sha(approval_path)
+            or protocol["selection_sha256"] != sha(driver.SELECTION)
+            or protocol["pt3_sha256"] != sha(run / "pt3_freeze.json")
+        ):
+            raise ValueError("Reserved G6.6 protocol mismatch")
+        hashes = {}
+        for bid in batch_ids:
+            directory = driver.RUNS / bid
+            for name, digest in manifest[bid]["sha256"].items():
+                if sha(directory / name) != digest:
+                    raise ValueError(f"Prepared artifact changed: {bid}/{name}")
+            hashes[bid] = sha(directory / "output.jsonl")
+        results = []
+        for bid in batch_ids:
+            result = driver._ingest(bid)
+            results.append(result)
+            if result["halt"]:
+                break
+        status = driver.g66_status(write=False)
+        canary = status["canary"]
+        halt = next((r["halt"] for r in results if r["halt"]), None)
+        if canary.get("patterns", 0) >= 10 and (canary["abstain_agreement"] or 0) < 0.90:
+            halt = "Canary ABSTAIN agreement below 90%"
+        report = {
+            "outputs_sha256": hashes,
+            "results": results,
+            "status": status,
+            "halt": halt,
+            "model_reported_by_researcher": "claude-haiku-5-5",
+            "api_spend_usd_reported": 0,
+        }
+        dump(run / f"g66_ingestion_{status['batches_ingested']:03d}.json", report)
+        print(report)
+        return
     dump(driver.SELECTION, {"seed": driver.SEED, "patterns": order})
     frozen = read(ROOT / "data/manifests/v0_g66_execution_protocol.json")
     if driver._canonical_fp(frozen["protocol"]) != frozen["fingerprint"]:
@@ -85,4 +126,4 @@ def main(run: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(restricted(Path(sys.argv[1])))
+    main(restricted(Path(sys.argv[1])), sys.argv[2:])
