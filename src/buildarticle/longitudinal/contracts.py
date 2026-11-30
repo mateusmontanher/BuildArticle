@@ -252,6 +252,11 @@ def snapshot_fingerprint(snapshot: HistorySnapshot) -> str:
 HISTORY_SERIALIZATION_VERSION = "lp-history-compact-v1"
 
 
+def student_alias(trajectory: str) -> str:
+    """Opaque student label for model inputs: never reveals the profile id of the trajectory."""
+    return "student-" + sha256_text("lp1-alias:" + trajectory)[:10]
+
+
 def serialize_history(snapshot: HistorySnapshot) -> str:
     """Canonical compact representation shared verbatim by Jev and Qwen (information parity).
 
@@ -284,7 +289,7 @@ def serialize_history(snapshot: HistorySnapshot) -> str:
                 "sec": "simulated response duration in seconds",
                 "co": "other subjects also tagged on the exercise",
             },
-            "student": snapshot.trajectory_id,
+            "student": student_alias(snapshot.trajectory_id),
             "prediction_day": snapshot.as_of_day,
             "subjects": list(snapshot.eligible_subject_ids),
             "events": events,
