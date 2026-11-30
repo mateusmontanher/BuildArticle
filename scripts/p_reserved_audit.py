@@ -43,6 +43,8 @@ def main(run: Path) -> None:
     pt4 = read(run / "pt4_inventory.json")
     wanted = (
         "approval.json",
+        "external_approval.json",
+        "a1_preparation.json",
         "online_validation.json",
         "online_diagnostics.json",
         "online_independent_qa.json",
@@ -72,6 +74,7 @@ def main(run: Path) -> None:
         "scripts/p_online_qa.py",
         "scripts/p_experimental_freeze.py",
         "scripts/p_reserved_prepare.py",
+        "scripts/p_reserved_a1.py",
         "scripts/p_reserved_audit.py",
         "scripts/p_figures.py",
         "src/buildarticle/data/v0/access.py",
