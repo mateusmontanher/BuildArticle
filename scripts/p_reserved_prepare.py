@@ -1,0 +1,126 @@
+"PT4 restricted cache inventory using the existing V0 contracts and authorization."
+
+from __future__ import annotations
+
+import math
+import sys
+from collections import Counter
+from contextlib import closing
+from dataclasses import asdict
+from pathlib import Path
+
+from p_experimental import FULL_SHA, PROTOCOL, read, restricted, verify_full
+from p_integrity import sha
+from p_online_validation import UNIT
+from p_train import ROOT, dump
+from v0_freeze_manifest import a1_logical
+
+from buildarticle.data.c064 import outcome_guard
+from buildarticle.data.c2 import access as c2
+from buildarticle.data.v0 import access, materialize, observations
+
+TEST_INDEX = "data/processed/m1_1_c064_g1/slam/events/slam_events_test.csv.gz"
+
+
+def prepare(run: Path) -> None:
+    manifest = run / "pt3_freeze.json"
+    digest = sha(manifest)
+    freeze = read(manifest)
+    authorization = read(run / "approval.json")
+    if (
+        (run / "pt3_freeze.sha256").read_text(encoding="ascii").strip() != digest
+        or freeze.get("version") != "pt3-freeze-v1"
+        or freeze.get("full_sha256") != FULL_SHA
+        or freeze.get("protocol_sha256") != sha(PROTOCOL)
+        or freeze.get("unit") != UNIT
+        or freeze.get("project_test_access_at_freeze") is not False
+        or freeze.get("post_freeze_local_test_authorized") is not True
+        or freeze.get("authorization_sha256", freeze.get("approval_sha256"))
+        != sha(run / "approval.json")
+        or freeze.get("approval") != authorization
+        or authorization.get("local_reserved_processing") != "AUTHORIZED"
+    ):
+        raise PermissionError("Reserved access requires a fingerprinted authorized PT3 freeze")
+    verify_full()
+    for name, expected in freeze["evidence"].items():
+        if sha(run / name) != expected:
+            raise ValueError(f"Frozen evidence changed: {name}")
+    pinned = access.verify_pinned()
+    c2.verify_contracts()
+    parameters = access.load_frozen_parameters(verify_store=False)
+    baseline = read(ROOT / "data/manifests/v0_validation_manifest_v1.json")
+    attribution = baseline["attribution"]
+    a1_cache = ROOT / access.V0_A1_STORE
+    if a1_logical(a1_cache) != attribution["a1_v0_store"]:
+        raise ValueError("Frozen V0 A1 cache disagrees with closure")
+    v0_outputs = access.load_v0_attributions()
+    if (
+        v0_outputs.patterns_sha256 != attribution["g66_v0_patterns_sha256"]
+        or v0_outputs.ledger_sha256 != attribution["g66_v0_ledger_sha256"]
+    ):
+        raise ValueError("Frozen V0 G6.6 cache disagrees with closure")
+    annotations = access.load_a1_annotations(include_validation=True)
+    a1_quarantined = access.load_v0_a1_quarantined()
+    with closing(access.open_g67()) as g67:
+        cache = access.load_pattern_cache(g67)
+    population = access._load_index(ROOT, "test", ROOT / TEST_INDEX)
+    auth = access.Authorization(True, False, False, True, digest, authorization)
+    p30 = c2.load_p30()
+    inp = access.VerifiedInputs(auth, pinned, parameters, p30, access.load_np5(), population)
+    with outcome_guard.outcome_audit():
+        obs = observations.build_observations(
+            access.iter_validation_events(population),
+            population.events,
+            annotations,
+            cache,
+            frozenset(p30),
+            inp.np5,
+            parameters.negative_duration_fill,
+            attributions=v0_outputs.outputs,
+            quarantined=v0_outputs.quarantined,
+            a1_quarantined=a1_quarantined,
+        )
+    target = run / "project_test_preparation"
+    sources = {"test_index_sha256": sha(ROOT / TEST_INDEX), "pt3_sha256": digest}
+    result = materialize.publish(
+        target,
+        lambda staging: materialize.build(
+            staging, inp, obs, annotations, sources, partition="PROJECT_TEST"
+        ),
+    )
+    source_n = obs.counts["pending_source_prompts"]
+    pattern_n = obs.counts["pending_semantic_patterns"]
+    cohorts = Counter(m.provider for m in population.events.values())
+    dump(
+        run / "pt4_inventory.json",
+        {
+            "project_partition": "PROJECT_TEST",
+            "students": len(population.students),
+            "attempts_by_provider_split": dict(cohorts),
+            "pt3_sha256": digest,
+            "model_preprocessing": {"m": 10, "h": 1, "training_only": parameters.document()},
+            "store": asdict(result),
+            "authorized_local": True,
+            "external_calls": 0,
+            "external_inference_authorized": False,
+            "pending": {
+                "distinct_A1_prompts": source_n,
+                "A1_batches_at_25": math.ceil(source_n / 25),
+                "distinct_G66_patterns_initial": pattern_n,
+                "G66_batches_at_25_minimum": math.ceil(pattern_n / 25),
+                "G66_canary_schedule": "one reserved slot every tenth batch; retries additional",
+                "A1": "frozen A1 source-only Spanish prompts and frozen taxonomy; no outcomes",
+                "G66": "frozen G6.6 minimized pattern with token labels and candidate subjects",
+                "provider": "Claude Code native subscription agent claude-haiku-5-5",
+                "cost": "Prior native subscription protocol used USD 0 incremental API cost; "
+                "availability, permissions and cost for these batches require confirmation.",
+                "qualification": "Additional G6.6 patterns are unknown until A1 completion.",
+            },
+            "final_experiments_allowed": result.status == "COMPLETE",
+        },
+    )
+    print(result.status, len(population.students), len(population.events), source_n, pattern_n)
+
+
+if __name__ == "__main__":
+    prepare(restricted(Path(sys.argv[1])))

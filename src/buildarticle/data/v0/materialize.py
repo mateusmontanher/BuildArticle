@@ -72,6 +72,8 @@ def write_observation_store(
     ranks: dict[str, dict[Decimal, int]],
     annotations: dict[str, A1Annotation],
     p30: frozenset[str],
+    *,
+    partition: str = v0.PROJECT_VALIDATION,
 ) -> Counter[str]:
     counts: Counter[str] = Counter()
     per_event: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
@@ -97,7 +99,7 @@ def write_observation_store(
         (
             (
                 e.event_id, e.student_id, e.exercise_id, e.prompt_key, e.session_id,
-                e.exercise_index, e.source_partition, v0.PROJECT_VALIDATION, e.replay_order,
+                e.exercise_index, e.source_partition, partition, e.replay_order,
                 e.source_order, e.days, e.days_original, e.tied_with_previous,
                 0 if e.clock is None else ranks[e.student_id][e.clock],
                 "TEMPORALLY_UNPLACED" if e.clock is None else "PLACED",
@@ -322,7 +324,9 @@ def write_snapshot_stores(
 # --------------------------------------------------------------------------- publish
 
 
-def _metadata(inp: VerifiedInputs, status: str, layer: str) -> dict[str, str]:
+def _metadata(
+    inp: VerifiedInputs, status: str, layer: str, partition: str = v0.PROJECT_VALIDATION
+) -> dict[str, str]:
     return {
         "schema": f"{v0.V0_VERSION}:{layer}",
         "v0_version": v0.V0_VERSION,
@@ -335,7 +339,7 @@ def _metadata(inp: VerifiedInputs, status: str, layer: str) -> dict[str, str]:
         "c2_logical_sha256": v0.C2_LOGICAL["logical_sha256"],
         "authorization_fingerprint": inp.authorization.fingerprint,
         "pinned_inputs": json.dumps(inp.pinned, sort_keys=True),
-        "project_partition": v0.PROJECT_VALIDATION,
+        "project_partition": partition,
         "access": v0.ACCESS_REGIME,
         "training_authorization": v0.TRAINING_AUTHORIZATION,
         "model_features": json.dumps(list(v0.MODEL_FEATURES)),
@@ -371,6 +375,8 @@ def build(
     obs: ObservationSet,
     annotations: dict[str, A1Annotation],
     sources: dict[str, Any] | None = None,
+    *,
+    partition: str = v0.PROJECT_VALIDATION,
 ) -> Result:
     ledger: dict[str, LedgerEvent] = obs.ledger
     ranks = batch_indices(ledger)
@@ -382,7 +388,9 @@ def build(
         dbs["evaluation"].executescript(schema.EVALUATION_DDL)
         p30 = frozenset(inp.p30)
         with dbs["observations"]:
-            counts = write_observation_store(dbs["observations"], obs, ranks, annotations, p30)
+            counts = write_observation_store(
+                dbs["observations"], obs, ranks, annotations, p30, partition=partition
+            )
         with dbs["inputs"], dbs["evaluation"]:
             audit = audit_sessions(ledger)
             dbs["observations"].executemany(
@@ -415,7 +423,7 @@ def build(
         status = "COMPLETE" if pending == 0 else "PARTIAL_PENDING_ATTRIBUTION"
         for name, db in dbs.items():
             with db:
-                meta = _metadata(inp, status, name)
+                meta = _metadata(inp, status, name, partition)
                 meta["counts"] = json.dumps(dict(sorted(counts.items())), sort_keys=True)
                 meta["layer_fingerprints"] = json.dumps(prints, sort_keys=True)
                 meta["attribution_sources"] = json.dumps(sources or {}, sort_keys=True)

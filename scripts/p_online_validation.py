@@ -6,7 +6,6 @@ import itertools
 import json
 import sys
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 from p_clone_replay import Arm, Batch, Replay, verify
@@ -33,7 +32,13 @@ def causal_batches(
     return groups
 
 
-def select(run: Path, authorization: Path) -> None:
+def select(
+    run: Path,
+    authorization: Path,
+    *,
+    shard: int = 0,
+    shards: int = 1,
+) -> None:
     approval = read(authorization)
     if (
         approval.get("causal_update_unit") != UNIT
@@ -60,7 +65,7 @@ def select(run: Path, authorization: Path) -> None:
         for student, index, positions in causal_batches(rows)
     ]
 
-    grid: list[dict[str, Any]] = []
+    candidates = list(itertools.product(cfg["eta"], cfg["lambda"]))
     with ValidationEvaluation() as evaluation:
 
         def observe(batch_ids: tuple[str, ...]) -> dict[str, int]:
@@ -71,16 +76,26 @@ def select(run: Path, authorization: Path) -> None:
             )
             return dict(evaluation.db.execute(query, batch_ids))
 
-        for eta, shrinkage in itertools.product(cfg["eta"], cfg["lambda"]):
+        for eta, shrinkage in candidates[shard::shards]:
+            record_path = run / f"val-FULL-eta{eta}-lambda{shrinkage}.json"
+            if record_path.exists():
+                continue
             arm = Arm(
                 "FULL", tuple(full["weights"]), full["intercept"], eta, shrinkage, full["version"]
             )
             replay = Replay(run / f"val-FULL-eta{eta}-lambda{shrinkage}.sqlite3", arm)
             try:
                 p = np.empty(len(ids))
-                for batch, positions in groups:
-                    observed = replay.step(batch, observe)
-                    p[positions] = [observed[sid] for sid in batch.snapshots]
+                for _, trajectory in itertools.groupby(groups, key=lambda row: row[0].student):
+                    replay.db.execute("BEGIN IMMEDIATE")
+                    try:
+                        for batch, positions in trajectory:
+                            observed = replay.step(batch, observe)
+                            p[positions] = [observed[sid] for sid in batch.snapshots]
+                        replay.db.commit()
+                    except BaseException:
+                        replay.db.rollback()
+                        raise
                 targets = evaluation.h1_targets()
                 keep = np.array([sid in targets for sid in ids])
                 y = np.array([targets[sid] for sid in ids if sid in targets], dtype=np.float64)
@@ -105,10 +120,20 @@ def select(run: Path, authorization: Path) -> None:
                     "target_count": len(y),
                     "drift_quantiles": np.quantile(drift, [0, 0.25, 0.5, 0.75, 1]).tolist(),
                 }
-                grid.append(record)
+                dump(record_path, record)
                 print(eta, shrinkage, record["validation"]["micro"], flush=True)
             finally:
                 replay.close()
+    if shards == 1:
+        assemble(run)
+
+
+def assemble(run: Path) -> None:
+    cfg = read(PROTOCOL)
+    grid = [
+        read(run / f"val-FULL-eta{eta}-lambda{shrinkage}.json")
+        for eta, shrinkage in itertools.product(cfg["eta"], cfg["lambda"])
+    ]
     selected = min(grid, key=lambda r: (r["validation"]["micro"][0], r["eta"], r["lambda"]))
     dump(run / "online_validation.json", {"grid": grid, "selection": selected, "unit": UNIT})
 
@@ -117,5 +142,12 @@ if __name__ == "__main__":
     run = restricted(Path(sys.argv[1]))
     if len(sys.argv) == 2:
         dump(run / "synthetic_replay_qa.json", verify(run / "synthetic_replay.sqlite3"))
+    elif sys.argv[2] == "--assemble":
+        assemble(run)
+    elif len(sys.argv) == 5:
+        shard, shards = map(int, sys.argv[3:5])
+        if shards <= 0 or not 0 <= shard < shards:
+            raise ValueError("Invalid validation shard")
+        select(run, restricted(Path(sys.argv[2])), shard=shard, shards=shards)
     else:
         select(run, restricted(Path(sys.argv[2])))

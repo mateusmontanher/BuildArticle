@@ -58,6 +58,7 @@ class Replay:
                 snapshot TEXT PRIMARY KEY, student TEXT NOT NULL, batch INTEGER NOT NULL,
                 p REAL NOT NULL, FOREIGN KEY(student,batch) REFERENCES batch_journal
             );
+            CREATE INDEX IF NOT EXISTS prediction_batch ON predictions(student,batch);
         """)
         identity = json.dumps(arm.__dict__, sort_keys=True)
         self.db.execute("BEGIN IMMEDIATE")
@@ -88,7 +89,7 @@ class Replay:
         identity = hashlib.sha256(
             json.dumps(batch.snapshots).encode() + batch.z.astype("<f8").tobytes()
         ).hexdigest()
-        self.db.execute("BEGIN IMMEDIATE")
+        self.db.execute("SAVEPOINT replay_batch")
         try:
             existing = self.db.execute(
                 "SELECT input_hash FROM batch_journal WHERE student=? AND batch=?",
@@ -102,7 +103,7 @@ class Replay:
                     (batch.student, batch.index),
                 )
                 previous: dict[str, float] = dict(rows)
-                self.db.commit()
+                self.db.execute("RELEASE replay_batch")
                 return previous
             state = self.db.execute(
                 "SELECT batch,post FROM batch_journal WHERE student=? ORDER BY batch DESC LIMIT 1",
@@ -158,10 +159,11 @@ class Replay:
                     batch.index,
                 ),
             )
-            self.db.commit()
+            self.db.execute("RELEASE replay_batch")
             return result
         except BaseException:
-            self.db.rollback()
+            self.db.execute("ROLLBACK TO replay_batch")
+            self.db.execute("RELEASE replay_batch")
             raise
 
 

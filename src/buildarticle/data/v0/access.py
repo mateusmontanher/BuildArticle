@@ -247,17 +247,30 @@ def load_split(root: Path = ROOT) -> dict[str, str]:
 
 def load_population(root: Path = ROOT) -> Population:
     """Resolve PROJECT_VALIDATION students and attempts without reading any outcome."""
+    population = _load_index(root, v0.SPLIT_NAME, root / v0.G1_VALIDATION_EVENTS)
+    provider = Counter(e.provider for e in population.events.values())
+    if (
+        len(population.events) != v0.EXPECTED["events"]
+        or provider["train"] != v0.EXPECTED["provider_train"]
+        or provider["dev"] != v0.EXPECTED["provider_dev"]
+        or provider["test"] != v0.EXPECTED["provider_test"]
+    ):
+        raise AccessError("validation attempts differ from the frozen G1 aggregates")
+    return population
+
+
+def _load_index(root: Path, partition: str, path: Path) -> Population:
+    """Shared index parser. Reserved callers must enforce their own access gate first."""
     split = load_split(root)
     counts = Counter(split.values())
-    students = frozenset(s for s, p in split.items() if p == v0.SPLIT_NAME)
+    students = frozenset(s for s, p in split.items() if p == partition)
     if (
-        len(students) != v0.EXPECTED["students"]
-        or counts["train"] != v0.EXPECTED["train_students"]
+        counts["train"] != v0.EXPECTED["train_students"]
+        or counts["validation"] != v0.EXPECTED["students"]
         or counts["test"] != v0.EXPECTED["test_students"]
     ):
         raise AccessError("split-v1 population differs from the frozen Policy B counts")
     rows: list[dict[str, str]] = []
-    path = root / v0.G1_VALIDATION_EVENTS
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
         header = tuple(reader.fieldnames or ())
@@ -267,11 +280,11 @@ def load_population(root: Path = ROOT) -> Population:
             raise AccessError("G1 validation index unexpectedly carries an outcome column")
         for row in reader:
             if (
-                row["frozen_split"] != v0.SPLIT_NAME
+                row["frozen_split"] != partition
                 or row["track"] != v0.TRACK
                 or row["student_id"] not in students
             ):
-                raise AccessError("a non-validation attempt appeared in the validation index")
+                raise AccessError("an attempt is outside the indexed partition")
             rows.append({k: row[k] for k in G1_COLUMNS})
     rows.sort(key=lambda r: (r["student_id"], int(r["original_event_order"])))
     events: dict[str, EventMeta] = {}
@@ -292,15 +305,8 @@ def load_population(root: Path = ROOT) -> Population:
             row["days_tie_with_previous"] == "1",
             rank[row["student_id"]],
         )
-    provider = Counter(e.provider for e in events.values())
-    if (
-        len(events) != v0.EXPECTED["events"]
-        or {e.student_id for e in events.values()} != students
-        or provider["train"] != v0.EXPECTED["provider_train"]
-        or provider["dev"] != v0.EXPECTED["provider_dev"]
-        or provider["test"] != v0.EXPECTED["provider_test"]
-    ):
-        raise AccessError("validation attempts differ from the frozen G1 aggregates")
+    if {e.student_id for e in events.values()} != students:
+        raise AccessError("indexed attempts do not cover the frozen partition")
     return Population(students, events, dict(sorted(counts.items())))
 
 
