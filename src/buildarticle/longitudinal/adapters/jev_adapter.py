@@ -41,6 +41,7 @@ from dataclasses import asdict, dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal, Protocol
+from uuid import uuid4
 
 from buildarticle.longitudinal.contracts import (
     CONTRACT_VERSION,
@@ -64,7 +65,7 @@ from buildarticle.longitudinal.contracts import (
 )
 
 ADAPTER_VERSION = "lp-jev-adapter-v1"
-QUESTION_VERSION = "lp-jev-next-error-noul-v1"
+QUESTION_VERSION = "lp-jev-next-error-noul-v2"
 GLOSSARY_VERSION = "lp-subject-glossary-v1"
 
 # ---------------------------------------------------------------------------------------------
@@ -214,8 +215,10 @@ def next_error_question(subject_id: str, name: str) -> dict[str, Any]:
     return {
         "type": "noul",
         "instructions": (
-            "`history.events` lists every exercise this student has completed so far, oldest "
-            "first; `history.legend` explains the fields. The student's next lesson is on day "
+            "`history.lessons` lists every lesson this student has completed so far, oldest "
+            "first, with its exercises; subjects are written as short codes whose subject ids "
+            "are given in `history.subject_codes`, and `history.legend` explains the fields. "
+            "The student's next lesson is on day "
             "`history.prediction_day`. Judging only from `history`, suppose that lesson contains "
             f"an exercise whose target subject is {label}. Will the student answer that exercise "
             "incorrectly?"
@@ -350,11 +353,13 @@ class MockJevTransport:
         if fault == "invalid_json":
             return TransportReply(200, b"{not json", "mock-req")
         request = json.loads(body)
-        events = request["state"]["history"]["events"]
+        history = request["state"]["history"]
+        code_to_id = history["subject_codes"]
+        events = [(code_to_id[x[1]], x[2]) for lesson in history["lessons"] for x in lesson["x"]]
         answers: dict[str, Any] = {}
         for qid in request["questions"]:
             sid = qid[len(QUESTION_PREFIX) :]
-            ys = [e["o"] for e in events if e["s"] == sid and e["o"] != "NA"]
+            ys = [o for s, o in events if s == sid and o != "NA"]
             answers[qid] = {"type": "noul", "noul": round((sum(ys) + 1) / (len(ys) + 2), 6)}
         first = sorted(answers)[0] if answers else None
         if first is not None:
@@ -643,8 +648,9 @@ class JevAdapter:
     ) -> dict[str, float]:
         self._preserve("requests", body)
         attempt = 0
+        call = uuid4().hex[:12]  # re-running a snapshot never collides with an earlier ledger key
         while True:
-            key = f"JEV/{snapshot.snapshot_id}/{index:02d}/a{attempt}"
+            key = f"JEV/{snapshot.snapshot_id}/{index:02d}/c{call}/a{attempt}"
             usd = reserve_usd(body, self.config)
             try:
                 self.ledger.reserve("JEV", usd, key=key)

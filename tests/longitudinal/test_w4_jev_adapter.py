@@ -196,7 +196,10 @@ def test_ok_ordinal_default_keeps_raw_scores_only() -> None:
     assert "MOCK" in r.usage.cost_basis
     assert len(r.raw_response_sha256) == 1
     assert r.adapter_config_fingerprint == a.config_fingerprint()
-    assert led.log == [f"reserve:JEV/{s.snapshot_id}/00/a0", f"settle:JEV/{s.snapshot_id}/00/a0"]
+    assert len(led.log) == 2
+    assert led.log[0].startswith(f"reserve:JEV/{s.snapshot_id}/00/c")
+    assert led.log[0].endswith("/a0")
+    assert led.log[1] == "settle:" + led.log[0].split(":", 1)[1]
 
 
 def test_probability_semantics_flag() -> None:

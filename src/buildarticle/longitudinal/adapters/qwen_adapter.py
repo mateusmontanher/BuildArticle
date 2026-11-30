@@ -34,6 +34,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import uuid
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -59,7 +60,7 @@ from buildarticle.longitudinal.contracts import (
 )
 
 ADAPTER_VERSION = "lp-qwen-adapter-v1"
-PROMPT_VERSION = "lp-qwen-prompt-v1"
+PROMPT_VERSION = "lp-qwen-prompt-v2"
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 API_KEY_ENV = "OPENROUTER_API_KEY"
 DEFAULT_RAW_DIR = Path("runs/longitudinal-pilot-v1/raw/QWEN")
@@ -74,9 +75,11 @@ SYSTEM_PROMPT = (
     "You receive (1) a glossary of the grammar subjects and (2) the complete observed practice "
     "history of one simulated language learner, as compact JSON whose fields are explained in "
     "its 'legend'.\n"
-    "Task: for EACH subject listed in the history's 'subjects' array, state the probability "
-    "that the learner answers incorrectly (outcome 1 = error) an eligible exercise of that "
-    "subject in the next lesson, held on day 'prediction_day'.\n"
+    "The history writes subjects as short codes; its 'subject_codes' mapping gives the subject "
+    "id of every code, and 'lessons' lists every completed lesson, oldest first.\n"
+    "Task: for EACH subject id whose code starts with 'S' in 'subject_codes', state the "
+    "probability that the learner answers incorrectly (outcome 1 = error) an eligible exercise "
+    "of that subject in the next lesson, held on day 'prediction_day'.\n"
     "Base every estimate exclusively on the observed history and the glossary. Do not assume "
     "any information that is not present. Outcome NA means not assessable: it is neither an "
     "error nor a correct answer. A subject with little or no history still needs your best "
@@ -117,7 +120,10 @@ class QwenInferenceConfig:
     seed: int = 1
     reasoning_effort: Literal["none", "minimal", "low", "medium", "high"] = "none"
     max_tokens: int = 2048
-    context_budget_tokens: int = 65_536
+    context_budget_tokens: int = 200_000
+    """Strict byte upper bound; L2 smoke (2026-11-30) measured ~72.6k upper-bound tokens at day 50
+    on the real bank (dense co-tags), so 65,536 rejected late days. 200,000 + max_tokens still
+    fits the 262,144 window, so no truncation is ever needed (coordinator pre-freeze change)."""
     """Frozen budget on the UPPER-BOUND prompt-token measure (UTF-8 bytes + per-message
     overhead); far below the 262,144-token window so no truncation can occur."""
     per_message_overhead_tokens: int = 32
@@ -672,12 +678,13 @@ class QwenAdapter:
         last_status: PredictionStatus = "FAILED"
         last_detail: str | None = None
         retry_after: float | None = None
+        call = uuid.uuid4().hex[:12]  # re-running a snapshot never collides with old ledger keys
         for attempt in range(1, self.config.max_attempts + 1):
             if attempt > 1:
                 self._sleep(self._backoff(attempt, retry_after))
             key = (
                 f"QWEN/{snapshot.trajectory_id}/d{snapshot.as_of_day:02d}"
-                f"/{snapshot.snapshot_id[:16]}/a{attempt}"
+                f"/{snapshot.snapshot_id[:16]}/c{call}/a{attempt}"
             )
             try:
                 self._ledger.reserve("QWEN", reservation, key=key)

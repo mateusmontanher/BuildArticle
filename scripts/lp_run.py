@@ -52,15 +52,15 @@ DEFAULT_RUN_DIR = Path("runs/longitudinal-pilot-v1")
 EXIT_NEEDS_EXTERNAL = 3
 
 REAL_WIRING: dict[str, str] = {
-    "bank": "buildarticle.longitudinal.staple:build_bank",
-    "sampler": "buildarticle.longitudinal.sampler:build_sampler",
-    "corrector": "buildarticle.longitudinal.correction:build_corrector",
-    "simulator.mock": "buildarticle.longitudinal.simulator:build_mock_simulator",
-    "simulator.external": "buildarticle.longitudinal.simulator:build_external_simulator",
-    "initial_state": "buildarticle.longitudinal.simulator:build_initial_state",
-    "adapter.P": "buildarticle.longitudinal.adapters.p_adapter:build_adapter",
-    "adapter.JEV": "buildarticle.longitudinal.adapters.jev_adapter:build_adapter",
-    "adapter.QWEN": "buildarticle.longitudinal.adapters.qwen_adapter:build_adapter",
+    "bank": "buildarticle.longitudinal.wiring:build_bank",
+    "sampler": "buildarticle.longitudinal.wiring:build_sampler",
+    "corrector": "buildarticle.longitudinal.wiring:build_corrector",
+    "simulator.mock": "buildarticle.longitudinal.wiring:build_mock_simulator",
+    "simulator.external": "buildarticle.longitudinal.wiring:build_external_simulator",
+    "initial_state": "buildarticle.longitudinal.wiring:build_initial_state",
+    "adapter.P": "buildarticle.longitudinal.wiring:build_p_adapter",
+    "adapter.JEV": "buildarticle.longitudinal.wiring:build_jev_adapter",
+    "adapter.QWEN": "buildarticle.longitudinal.wiring:build_qwen_adapter",
 }
 _MP = "buildarticle.longitudinal.mock_providers"
 FAKE_WIRING: dict[str, str] = {

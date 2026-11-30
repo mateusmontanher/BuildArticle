@@ -257,12 +257,71 @@ def student_alias(trajectory: str) -> str:
     return "student-" + sha256_text("lp1-alias:" + trajectory)[:10]
 
 
+HISTORY_SERIALIZATION_VERSION_V2 = "lp-history-compact-v2"
+
+
+def subject_codes(
+    eligible_subject_ids: Sequence[str], other_tags: Sequence[str] = ()
+) -> dict[str, str]:
+    """Deterministic short codes: ``S01..`` for the sorted eligible subjects, then ``X01..`` for
+    any other tag present in the history (none in the pilot: public tags are eligible-only)."""
+    codes = {s: f"S{i:02d}" for i, s in enumerate(sorted(set(eligible_subject_ids)), start=1)}
+    extra = sorted(set(other_tags) - set(codes))
+    codes.update({s: f"X{i:02d}" for i, s in enumerate(extra, start=1)})
+    return codes
+
+
 def serialize_history(snapshot: HistorySnapshot) -> str:
     """Canonical compact representation shared verbatim by Jev and Qwen (information parity).
+
+    Version ``lp-history-compact-v2`` (L2 smoke finding, 2026-11-30): v1 repeated full subject
+    ids on every event, so a 50-day history took ~67 KB (~34k Jev tokens) and exceeded Jev's
+    32k per-question limit. v2 is lossless: the same events, grouped by lesson, with subjects
+    written as short codes defined once in ``subject_codes``.
 
     Contains only admissible public information: relative day, time of day, target subject,
     co-tags, outcome, simulated duration. No exercise text, no responses, no P features.
     """
+    codes = subject_codes(
+        snapshot.eligible_subject_ids, [t for e in snapshot.events for t in e.all_tags]
+    )
+    lessons: dict[int, list[list[Any]]] = {}
+    for e in snapshot.events:
+        co = [codes[t] for t in e.all_tags if t != e.target_subject]
+        lessons.setdefault(e.day, []).append(
+            [
+                round((e.t_seconds - lesson_start_seconds(e.day)) / 60.0, 2),
+                codes[e.target_subject],
+                e.y if e.y is not None else "NA",
+                round(e.duration_s, 1),
+                co,
+            ]
+        )
+    return canonical_json(
+        {
+            "format": HISTORY_SERIALIZATION_VERSION_V2,
+            "legend": {
+                "subject_codes": "code -> canonical subject id",
+                "lessons": (
+                    "one entry per completed lesson (1 lesson per simulated day), oldest first"
+                ),
+                "d": "simulated day of the lesson",
+                "x": (
+                    "exercises in order; each is [minutes since lesson start, target subject "
+                    "code, outcome (1 = error, 0 = correct, NA = not assessable), simulated "
+                    "response seconds, [other subject codes also tagged on the exercise]]"
+                ),
+            },
+            "student": student_alias(snapshot.trajectory_id),
+            "prediction_day": snapshot.as_of_day,
+            "subject_codes": {c: s for s, c in codes.items()},
+            "lessons": [{"d": d, "x": lessons[d]} for d in sorted(lessons)],
+        }
+    )
+
+
+def serialize_history_v1(snapshot: HistorySnapshot) -> str:
+    """Superseded v1 serialization (kept for the smoke-test record; not used by adapters)."""
     events = [
         {
             "d": e.day,

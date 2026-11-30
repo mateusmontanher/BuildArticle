@@ -1,0 +1,8 @@
+{
+  "caps_usd": {
+    "JEV": 10.0,
+    "QWEN": 10.0
+  },
+  "global_cap_usd": 20.0,
+  "note": "MOCK smoke only: mock transports make no network call and spend nothing; caps exist only so the adapters' worst-case reservations can be exercised. Amounts in this ledger are hypothetical estimates, never real spend."
+}
