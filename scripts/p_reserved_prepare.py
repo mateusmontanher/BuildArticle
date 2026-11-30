@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import math
 import sys
 from collections import Counter
@@ -17,9 +19,7 @@ from v0_freeze_manifest import a1_logical
 
 from buildarticle.data.c064 import outcome_guard
 from buildarticle.data.c2 import access as c2
-from buildarticle.data.v0 import access, materialize, observations
-
-TEST_INDEX = "data/processed/m1_1_c064_g1/slam/events/slam_events_test.csv.gz"
+from buildarticle.data.v0 import access, contract, materialize, observations
 
 
 def prepare(run: Path) -> None:
@@ -35,8 +35,7 @@ def prepare(run: Path) -> None:
         or freeze.get("unit") != UNIT
         or freeze.get("project_test_access_at_freeze") is not False
         or freeze.get("post_freeze_local_test_authorized") is not True
-        or freeze.get("authorization_sha256", freeze.get("approval_sha256"))
-        != sha(run / "approval.json")
+        or freeze.get("approval_sha256") != sha(run / "approval.json")
         or freeze.get("approval") != authorization
         or authorization.get("local_reserved_processing") != "AUTHORIZED"
     ):
@@ -63,7 +62,16 @@ def prepare(run: Path) -> None:
     a1_quarantined = access.load_v0_a1_quarantined()
     with closing(access.open_g67()) as g67:
         cache = access.load_pattern_cache(g67)
-    population = access._load_index(ROOT, "test", ROOT / TEST_INDEX)
+    test_index = ROOT / contract.G1_TEST_EVENTS
+    g1 = read(ROOT / "data/manifests/c064_g1_selection_manifest.json")
+    sealed = g1["artifact_semantic_fingerprints"]["slam_events_test"]
+    with gzip.open(test_index, "rb") as stream:
+        index_semantic_sha = hashlib.sha256(stream.read()).hexdigest()
+    if index_semantic_sha != sealed["semantic_sha256"]:
+        raise ValueError("Reserved G1 index differs from its frozen semantic fingerprint")
+    population = access._load_index(ROOT, "test", test_index)
+    if len(population.events) != sealed["rows"]:
+        raise ValueError("Reserved G1 index attempt count differs from its frozen fingerprint")
     auth = access.Authorization(True, False, False, True, digest, authorization)
     p30 = c2.load_p30()
     inp = access.VerifiedInputs(auth, pinned, parameters, p30, access.load_np5(), population)
@@ -81,7 +89,7 @@ def prepare(run: Path) -> None:
             a1_quarantined=a1_quarantined,
         )
     target = run / "project_test_preparation"
-    sources = {"test_index_sha256": sha(ROOT / TEST_INDEX), "pt3_sha256": digest}
+    sources = {"test_index_sha256": sha(test_index), "pt3_sha256": digest}
     result = materialize.publish(
         target,
         lambda staging: materialize.build(
@@ -90,6 +98,9 @@ def prepare(run: Path) -> None:
     )
     source_n = obs.counts["pending_source_prompts"]
     pattern_n = obs.counts["pending_semantic_patterns"]
+    g66_batches = math.ceil(pattern_n / 25)
+    while g66_batches * 25 - g66_batches // 10 < pattern_n:
+        g66_batches += 1
     cohorts = Counter(m.provider for m in population.events.values())
     dump(
         run / "pt4_inventory.json",
@@ -107,7 +118,7 @@ def prepare(run: Path) -> None:
                 "distinct_A1_prompts": source_n,
                 "A1_batches_at_25": math.ceil(source_n / 25),
                 "distinct_G66_patterns_initial": pattern_n,
-                "G66_batches_at_25_minimum": math.ceil(pattern_n / 25),
+                "G66_batches_at_25_minimum": g66_batches,
                 "G66_canary_schedule": "one reserved slot every tenth batch; retries additional",
                 "A1": "frozen A1 source-only Spanish prompts and frozen taxonomy; no outcomes",
                 "G66": "frozen G6.6 minimized pattern with token labels and candidate subjects",
