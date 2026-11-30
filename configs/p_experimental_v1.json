@@ -1,0 +1,31 @@
+{
+  "version": "p-experimental-v1",
+  "fit": {"m": 10, "h": 1, "C": 0.1},
+  "features": {
+    "FULL": ["alpha", "e_star", "v", "t"],
+    "DROP_A": ["e_star", "v", "t"],
+    "DROP_E": ["alpha", "v", "t"],
+    "DROP_V": ["alpha", "e_star", "t"],
+    "DROP_T": ["alpha", "e_star", "v"],
+    "A_ONLY": ["alpha"]
+  },
+  "regimes": ["FROZEN", "ONLINE"],
+  "reference": "A_RAW",
+  "eta": [0.001, 0.01, 0.05],
+  "lambda": [0.01, 0.1, 1.0],
+  "online_selection": "minimum validation H=1 micro Log Loss; exact ties use ascending eta then lambda",
+  "history_intervals": [[1, 4], [5, 9], [10, 19], [20, 49], [50, null]],
+  "history_primary": [[1, 19], [20, null]],
+  "elapsed_day_upper_bounds": [5, 10, 20, 30],
+  "metrics": ["log_loss", "brier"],
+  "epsilon": 0.000001,
+  "bootstrap": {"unit": "student", "replicates": 2000, "seed": 20261129, "confidence": 0.95},
+  "primary_families": {
+    "H1_H2": "four DROP-minus-FULL contrasts in each primary history stratum and extensive-minus-intermediate contrasts",
+    "H3": "FULL frozen-minus-online overall, after day 20 and paired after-minus-before among students supported in both periods",
+    "H4": "four online-minus-frozen DROP-minus-FULL contrasts in each primary history stratum"
+  },
+  "multiplicity": "Report nominal percentile intervals; Holm correction within each primary family if testing p-values",
+  "audit_sample_seed": 20261129,
+  "authorization": ["RESEARCHER_AUTHORIZED", "CONTRACTUAL_INTERPRETATION_UNCONFIRMED"]
+}

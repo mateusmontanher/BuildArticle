@@ -105,8 +105,9 @@ def fit(x: Float, y: Float, c: float, config: dict[str, Any]) -> dict[str, Any]:
     mean, variance = x.mean(axis=0), x.var(axis=0)
     scale = np.where(variance == 0, 1.0, np.sqrt(variance))
     z = np.column_stack(((x - mean) / scale, np.ones(len(x))))
-    penalty = np.array([1 / (len(x) * c)] * 4 + [0.0])
-    w = np.zeros(5)
+    dimensions = x.shape[1]
+    penalty = np.array([1 / (len(x) * c)] * dimensions + [0.0])
+    w = np.zeros(dimensions + 1)
     prevalence = y.mean()
     w[-1] = np.log(prevalence / (1 - prevalence))
 
@@ -137,8 +138,8 @@ def fit(x: Float, y: Float, c: float, config: dict[str, Any]) -> dict[str, Any]:
         "mean": mean.tolist(),
         "variance": variance.tolist(),
         "scale": scale.tolist(),
-        "weights": w[:4].tolist(),
-        "intercept": float(w[4]),
+        "weights": w[:-1].tolist(),
+        "intercept": float(w[-1]),
         "iterations": iteration,
         "gradient_inf_norm": residual,
         "converged": residual <= config["tolerance"],
