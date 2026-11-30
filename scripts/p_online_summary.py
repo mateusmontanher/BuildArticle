@@ -84,7 +84,9 @@ def main(run: Path) -> None:
     histories = {"1-19": (n_history >= 1) & (n_history <= 19), "20+": n_history >= 20}
     repeated = []
     for cut in (days <= 20, days > 20):
-        repeated.append(student_stats(deltas[cut], u[cut], c[cut]))
+        totals, averages = student_stats(deltas[cut], u[cut], c[cut])
+        padding = ((0, len(students) - len(totals)), (0, 0))
+        repeated.append((np.pad(totals, padding), np.pad(averages, padding)))
     (early, early_macro), (late, late_macro) = repeated
     common = (early[:, 0] > 0) & (late[:, 0] > 0)
     samples = np.random.default_rng(cfg["bootstrap"]["seed"]).integers(

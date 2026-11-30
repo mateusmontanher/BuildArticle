@@ -22,6 +22,13 @@ from buildarticle.data.c2 import access as c2
 from buildarticle.data.v0 import access, contract, materialize, observations
 
 
+def g66_batch_count(patterns: int) -> int:
+    batches = math.ceil(patterns / 25)
+    while batches * 25 - batches // 10 < patterns:
+        batches += 1
+    return batches
+
+
 def prepare(run: Path) -> None:
     manifest = run / "pt3_freeze.json"
     digest = sha(manifest)
@@ -98,9 +105,7 @@ def prepare(run: Path) -> None:
     )
     source_n = obs.counts["pending_source_prompts"]
     pattern_n = obs.counts["pending_semantic_patterns"]
-    g66_batches = math.ceil(pattern_n / 25)
-    while g66_batches * 25 - g66_batches // 10 < pattern_n:
-        g66_batches += 1
+    pattern_ceiling = pattern_n + obs.counts["pending_source_events"]
     cohorts = Counter(m.provider for m in population.events.values())
     dump(
         run / "pt4_inventory.json",
@@ -118,7 +123,9 @@ def prepare(run: Path) -> None:
                 "distinct_A1_prompts": source_n,
                 "A1_batches_at_25": math.ceil(source_n / 25),
                 "distinct_G66_patterns_initial": pattern_n,
-                "G66_batches_at_25_minimum": g66_batches,
+                "G66_initial_batches_at_25": g66_batch_count(pattern_n),
+                "G66_patterns_upper_bound_before_A1": pattern_ceiling,
+                "G66_batches_upper_bound_before_A1": g66_batch_count(pattern_ceiling),
                 "G66_canary_schedule": "one reserved slot every tenth batch; retries additional",
                 "A1": "frozen A1 source-only Spanish prompts and frozen taxonomy; no outcomes",
                 "G66": "frozen G6.6 minimized pattern with token labels and candidate subjects",
