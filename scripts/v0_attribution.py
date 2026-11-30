@@ -30,6 +30,7 @@ import sqlite3
 import sys
 import time
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -308,8 +309,10 @@ def _reserve(db: sqlite3.Connection, pid: str, payload: dict[str, Any]) -> int:
     )  # fmt: skip
 
 
-def g66_prepare(count: int) -> list[dict[str, Any]]:
-    register()
+def g66_prepare(
+    count: int, *, authorize: Callable[[], Any] = register
+) -> list[dict[str, Any]]:
+    authorize()
     main_db, canary_db = _ledger("main"), _ledger("canary")
     order = json.loads(SELECTION.read_text(encoding="utf-8"))["patterns"]
     queue = [p for p in order if p in set(tr._open_keys(main_db))]

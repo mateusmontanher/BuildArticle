@@ -5,6 +5,8 @@ from __future__ import annotations
 import gzip
 import hashlib
 import math
+import pickle
+import sqlite3
 import sys
 from collections import Counter
 from contextlib import closing
@@ -29,7 +31,7 @@ def g66_batch_count(patterns: int) -> int:
     return batches
 
 
-def prepare(run: Path) -> None:
+def prepare(run: Path, *, after_a1: bool = False) -> None:
     manifest = run / "pt3_freeze.json"
     digest = sha(manifest)
     freeze = read(manifest)
@@ -70,6 +72,26 @@ def prepare(run: Path) -> None:
         raise ValueError("Frozen V0 G6.6 cache disagrees with closure")
     annotations = access.load_a1_annotations(include_validation=True)
     a1_quarantined = access.load_v0_a1_quarantined()
+    external = read(run / "external_approval.json") if after_a1 else None
+    if external:
+        if (
+            external["inventory_sha256"] != sha(run / "pt4_inventory.json")
+            or external["provider_model"] != "claude-haiku-5-5"
+            or external["api_ceiling_usd"] != 0
+        ):
+            raise PermissionError("G6.6 requires its recorded approval")
+        store = run / "reserved_attribution" / "a1" / "store.sqlite"
+        with closing(sqlite3.connect(store.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            reserved = access._a1_records(db, "RESERVED_A1")
+            quarantined = {
+                key
+                for (key,) in db.execute("SELECT prompt_key FROM units WHERE status='QUARANTINED'")
+            }
+        expected = read(run / "pt4_inventory.json")["pending"]["distinct_A1_prompts"]
+        if len(reserved) + len(quarantined) != expected or reserved.keys() & annotations.keys():
+            raise ValueError("Reserved A1 is incomplete or overlaps previously frozen annotations")
+        annotations.update(reserved)
+        a1_quarantined |= quarantined
     with closing(access.open_g67()) as g67:
         cache = access.load_pattern_cache(g67)
     test_index = ROOT / contract.G1_TEST_EVENTS
@@ -97,7 +119,29 @@ def prepare(run: Path) -> None:
             attributions=v0_outputs.outputs,
             quarantined=v0_outputs.quarantined,
             a1_quarantined=a1_quarantined,
+            keep_patterns=after_a1,
         )
+    if after_a1:
+        patterns = obs.pattern_objects
+        ceiling = read(run / "pt4_inventory.json")["pending"]["G66_patterns_upper_bound_before_A1"]
+        if len(patterns) > ceiling or obs.pending_prompts:
+            raise ValueError("Inventory exceeds the approved G6.6 scope or A1 is unresolved")
+        folder = run / "reserved_attribution" / "g66"
+        folder.mkdir(parents=True, exist_ok=True)
+        with (folder / "patterns.pkl").open("xb") as handle:
+            pickle.dump(patterns, handle)
+        dump(
+            run / "g66_inventory.json",
+            {
+                "patterns": len(patterns),
+                "attempts": obs.counts["pending_semantic_events"],
+                "new_a1_validated": len(reserved),
+                "new_a1_quarantined": len(quarantined),
+                "patterns_sha256": sha(folder / "patterns.pkl"),
+                "external_approval_sha256": sha(run / "external_approval.json"),
+            },
+        )
+        return
     target = run / "project_test_preparation"
     sources = {"test_index_sha256": sha(test_index), "pt3_sha256": digest}
     result = materialize.publish(
@@ -144,4 +188,4 @@ def prepare(run: Path) -> None:
 
 
 if __name__ == "__main__":
-    prepare(restricted(Path(sys.argv[1])))
+    prepare(restricted(Path(sys.argv[1])), after_a1=sys.argv[2:] == ["--after-a1"])
