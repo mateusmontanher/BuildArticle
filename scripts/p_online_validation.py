@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -82,9 +83,17 @@ def select(
                 "FULL", tuple(full["weights"]), full["intercept"], eta, shrinkage, full["version"]
             )
             replay = Replay(run / f"val-FULL-eta{eta}-lambda{shrinkage}.sqlite3", arm)
+            durable = replay.db
+            scratch = sqlite3.connect(":memory:", isolation_level=None)
             try:
+                # Retain completed snapshots in a private transaction journal and
+                # checkpoint the journal on disk without per-batch disk traffic.
+                durable.backup(scratch)
+                scratch.execute("PRAGMA foreign_keys=ON")
+                replay.db = scratch
                 p = np.empty(len(ids))
-                for _, trajectory in itertools.groupby(groups, key=lambda row: row[0].student):
+                trajectories = itertools.groupby(groups, key=lambda row: row[0].student)
+                for number, (_, trajectory) in enumerate(trajectories, start=1):
                     replay.db.execute("BEGIN IMMEDIATE")
                     try:
                         for batch, positions in trajectory:
@@ -94,6 +103,9 @@ def select(
                     except BaseException:
                         replay.db.rollback()
                         raise
+                    if number % 128 == 0:
+                        scratch.backup(durable)
+                scratch.backup(durable)
                 keep = np.array([sid in target_index for sid in ids])
                 y = np.array(
                     [target_index[sid] for sid in ids if sid in target_index], dtype=np.float64
@@ -122,7 +134,8 @@ def select(
                 dump(record_path, record)
                 print(eta, shrinkage, record["validation"]["micro"], flush=True)
             finally:
-                replay.close()
+                scratch.close()
+                durable.close()
     if shards == 1:
         assemble(run)
 
