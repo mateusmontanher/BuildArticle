@@ -1,0 +1,337 @@
+{
+  "acceptance_criteria": {
+    "C1_integrity": "0 future-access violations; identical snapshot_id across the 3 predictors for 100% of trajectory-days; exactly 1 history update per lesson",
+    "C2_completeness": "50/50 days per trajectory; >= 95% of exercises assessable (y != None)",
+    "C3_prediction_coverage": ">= 95% of model-days with status OK per model; every failure classified",
+    "C4_simulator": "schema-valid responses within <= 2 attempts in >= 98% of lessons; error prevalence of each profile in [5%, 60%]; pre-declared A-vs-D pattern: error rate after gaps >= 4 days higher in D than in A",
+    "C5_costs": "caps respected; every external call has a usage record",
+    "C6_reproducibility": "independent recomputation of the reported metrics from artifacts within 1e-9",
+    "verdict_rule": "GO if C1-C6 hold and the independent review has no open CRITICAL/HIGH finding; REVISE if correctable failures exist; BLOCKED if execution is impossible"
+  },
+  "budget": {
+    "caps": {
+      "authorization_ref": "RESEARCHER_APPROVAL_2026-11-30_LP1",
+      "caps_usd": {
+        "JEV": 0.2,
+        "QWEN": 1.75
+      },
+      "global_cap_usd": 1.95,
+      "note": "Researcher authorization 2026-11-30: all external components, caps Jev USD 0.25 and Qwen USD 2.00 (total USD 2.25) for the whole two-profile pilot. Split: live smoke (Jev 0.05, Qwen 0.25) + pilot (Jev 0.20, Qwen 1.75). Haiku simulator via Claude Code subagents (subscription, USD 0 API)."
+    },
+    "file_sha256": "24301b9d2a31865e8b2b114f76e0287661e99bbbf878c438f25ff2b057eee1e9"
+  },
+  "contracts": "lp-contracts-v1",
+  "cost_assumptions": "Jev cost estimated from reported input tokens x USD 42e-9; Qwen cost observed (OpenRouter usage.cost); Haiku USD 0 API (subscription, not zero economic cost); P equivalent infrastructure cost from measured CPU time x documented assumption",
+  "design": {
+    "competitors": [
+      "P",
+      "JEV",
+      "QWEN"
+    ],
+    "execution": "DECOUPLED: generate + seal each trajectory, then prequential replay",
+    "exercises_per_lesson": 8,
+    "exercises_per_subject": 2,
+    "lessons_per_day": 1,
+    "n_days": 50,
+    "no_q_no_ensembles_no_adaptive_selection": true,
+    "onboarding": "NONE (empty identical history on day 1)",
+    "paired_schedule": true,
+    "prediction_target": "error (y=1) on an eligible exercise targeting subject s in the next lesson, predicted before the lesson; both exercises of s share the prediction",
+    "profiles": [
+      "A",
+      "D"
+    ],
+    "replicas_per_profile": 1,
+    "subjects_per_lesson": 4,
+    "trajectories": [
+      "lp1-A-r1",
+      "lp1-D-r1"
+    ]
+  },
+  "evaluation": {
+    "rules": {
+      "fingerprint": "4df0686231fa07c944c3b853475c309d55cb086bd9d439fa9199e526c0deb819",
+      "rules": {
+        "aggregation": {
+          "all": "every observation",
+          "cumulative": "days 1..d for each d",
+          "early_late": [
+            "<=20",
+            ">20"
+          ],
+          "per_day": "each simulated day",
+          "per_profile": "each profile and ALL profiles",
+          "per_subject": "(profile, subject), whole trajectory; probabilistic + coverage only",
+          "windows": [
+            [
+              1,
+              10
+            ],
+            [
+              11,
+              20
+            ],
+            [
+              21,
+              30
+            ],
+            [
+              31,
+              40
+            ],
+            [
+              41,
+              50
+            ]
+          ]
+        },
+        "contract_version": "lp-contracts-v1",
+        "operations": {
+          "concurrency": "IDEALIZED ratio sum(latency)/max(latency) per (trajectory, day); measured overlap unavailable in lp-contracts-v1",
+          "cost_best_available": "cost_usd_observed, else cost_usd_estimated, else UNKNOWN",
+          "history_events": "count of intended observations with day < d (from associations)",
+          "shared_costs": "ledger SHARED category reported separately, never allocated",
+          "source_per_day": "PredictionRecord.usage and latency_ms",
+          "unknown_cost": "never invented; counted"
+        },
+        "outcomes": {
+          "duplicate_exercises_of_subject": "the two exercises of a subject in a lesson share the pre-lesson prediction; each is an observation",
+          "not_assessable": "excluded from every metric denominator; counted in coverage",
+          "y": "1 error, 0 correct, None not assessable"
+        },
+        "population_views": {
+          "COMMON_INTERSECTION": "observations where every compared model has status OK",
+          "FULL_INTENDED": "intended population = union of (trajectory, event) over all associations; metric over the model's OK+assessable observations; coverage and failures (incl. MISSING associations) reported against the full intended population",
+          "both_reported": true
+        },
+        "probabilistic": {
+          "brier": "mean (p - y)^2 with unclipped p",
+          "ece": "sum_b (n_b / N) * |mean_p_b - observed_b| over non-empty bins",
+          "eligible_models": "score_semantics == PROBABILITY (from PredictionRecords)",
+          "log_loss": {
+            "clipping_scope": "inside the metric only; stored probabilities never clipped",
+            "epsilon": 1e-06,
+            "macro_by_subject": "mean over (trajectory, subject) units of the unit mean term",
+            "macro_by_subject_day": "mean over (trajectory, subject, day) units of the unit mean term",
+            "micro": "mean over scored exercise observations",
+            "term": "-y*log(q) - (1-y)*log1p(-q), q = clip(p, eps, 1-eps)"
+          },
+          "mean_predicted_probability": "mean p over scored observations",
+          "observed_prevalence": "mean y over the same scored observations",
+          "reliability": {
+            "binning": "equal width; index = min(floor(10*p), 9); last bin closed [0.9, 1]",
+            "bins": 10,
+            "reported": "count, mean predicted, observed rate, gap per bin (empty bins kept)"
+          }
+        },
+        "ranking": {
+          "auc": {
+            "defined_when": "both classes present",
+            "definition": "Mann-Whitney with average ranks (ties = 0.5)",
+            "multi_trajectory_scope": "mean of per-trajectory AUCs (labelled)",
+            "pooling": "all scored exercises of one trajectory within the scope",
+            "score": "-rank_position"
+          },
+          "eligible_models": "all models (functional output ordered_subject_ids)",
+          "imputation": "never",
+          "model_rank": "rank_position (1 = highest risk) in the model's full ranking",
+          "observable_subjects": "subjects sampled on the day with >=1 assessable exercise in the view; unsampled subjects are never assigned outcomes",
+          "pairwise_concordance": {
+            "credit": "1 if higher-rate subject ranks higher; 0.5 if equal rank; else 0",
+            "diagnostic": "pairs whose underlying model score is tied (decided by tie-break)",
+            "macro": "mean of per-day concordance over evaluable days",
+            "pairs": "pairs of observable subjects of the same day with different rates",
+            "per_day": "credit / pairs",
+            "pooled": "sum credit / sum pairs over evaluable days of the scope"
+          },
+          "precision_recall_at_k": {
+            "evaluable_when": "n_observable > k and 0 < n_positive < n_observable",
+            "k": [
+              1,
+              2
+            ],
+            "ordering": "observable subjects by (rank_position, subject_id)",
+            "pooled": "mean over evaluable days",
+            "positive_subject": "observed subject-day rate > 0",
+            "precision": "|top-k intersect positives| / k",
+            "recall": "|top-k intersect positives| / |positives|"
+          },
+          "spearman": {
+            "definition": "Pearson on average ranks of (-rank_position, observed rate)",
+            "evaluable_when": "n_observable >= 3, rates and ranks not constant",
+            "pooled": "mean over evaluable days"
+          },
+          "subject_day_rate": "mean y over that subject's assessable exercises that day",
+          "unevaluable_reasons": [
+            "MODEL_NOT_OK",
+            "NO_ASSESSABLE_OUTCOMES",
+            "NO_PAIR_WITH_DIFFERENT_RATES",
+            "ONE_CLASS_ONLY",
+            "TOO_FEW_SUBJECTS",
+            "CONSTANT_RATES",
+            "CONSTANT_RANKS"
+          ]
+        },
+        "rule_set_version": "lp-eval-rules-v1",
+        "support": {
+          "low_support_flag": "scored observations < n (probabilistic) or evaluable pairs < n (concordance)",
+          "low_support_flag_n": 20,
+          "minimum": "a value is reported whenever it is mathematically defined"
+        },
+        "uncertainty": {
+          "inferential_intervals": false,
+          "interval_kind": "DESCRIPTIVE_WITHIN_TRAJECTORY",
+          "method": "day-block bootstrap within a trajectory (days resampled with replacement)",
+          "paired_deltas": "COMMON_INTERSECTION only, days resampled jointly",
+          "per_series_seed": "int(sha256('<seed>|<series key>')[:16], 16)",
+          "quantile_method": "linear interpolation",
+          "quantiles": [
+            0.025,
+            0.975
+          ],
+          "reason": "one trajectory per profile",
+          "replicates": 2000,
+          "seed": 20261130
+        }
+      }
+    }
+  },
+  "failure_handling": "explicit statuses, never silent; replay retries only by explicit --retry-failed (FAILED/INVALID_OUTPUT), all attempts kept",
+  "fingerprint": "70e7c740adef8dd4e91434f0687b56c7d4b1dfa7a6cc2da47cf4061c36741b8d",
+  "freeze": "lp1-freeze-v1",
+  "git_commit": "65c7abc42c5b62a1dd7c5479966655776f0ca5bd",
+  "git_dirty_tracked_files": "",
+  "history": {
+    "context_policy": "complete history, never truncated; overflow => CONTEXT_EXCEEDED",
+    "public_tags": "eligible subjects only",
+    "serialization": "lp-history-compact-v2",
+    "student_label": "opaque alias"
+  },
+  "models": {
+    "JEV": {
+      "config_fingerprint": "0e763a493a6cf484006b460a5f91e712aeed1d10f76b04d166aa0304173b4d6e",
+      "max_retries": 0,
+      "primitive": "Noul, 1 question per subject, single request per day",
+      "question_version": "lp-jev-next-error-noul-v2",
+      "request_model": "jev-1.14.0",
+      "score_semantics": "ORDINAL"
+    },
+    "P": {
+      "adapter_config_fingerprint": "a0f23a5d733216cb6ca2e32cdf1853747d77d6d46dd8ebff4f749a49533453ed",
+      "manifest_sha256": "908d6c1f66e140d5b41ca9d4a859830210532fab01df903402b5f6c2e66ccef8",
+      "mode": "FULL frozen, m=10 h=1 C=0.1, X=[alpha,e_star,v,t]",
+      "model_sha256": "9ed355c359c9f63c6ef9fd23ca3b195529f78ae10de50cd083ec87a29852cd19",
+      "verification_phases": [
+        "before"
+      ],
+      "verification_sha256": "fd9991d19a78b08d246b7cd7d856975c07b2d0e0eab1ce9f87717519fc0c0b89"
+    },
+    "QWEN": {
+      "config_fingerprint": "97429d2ab012c54cc15cece848a73659c8d62b2d18c1e6e78353ee05ed975e43",
+      "context_budget_tokens": 200000,
+      "max_tokens": 2048,
+      "model_id": "qwen/qwen3.5-9b",
+      "model_version": "qwen/qwen3.5-9b-20260310@deepinfra/bf16",
+      "prompt_version": "lp-qwen-prompt-v2",
+      "reasoning_effort": "none"
+    }
+  },
+  "protocol": "Longitudinal Model Comparison - Controlled Two-Profile Pilot (Notion)",
+  "researcher_decisions": {
+    "authorization_ref": "RESEARCHER_APPROVAL_2026-11-30_LP1",
+    "contractual_state": [
+      "RESEARCHER_AUTHORIZED",
+      "CONTRACTUAL_INTERPRETATION_UNCONFIRMED"
+    ],
+    "date": "2026-11-30",
+    "defaults": "ALL APPROVED (docs/longitudinal/l0_preflight_and_decision_record_ptbr.md)",
+    "external_processing": "AUTHORIZED: Haiku simulator, Jev, Qwen (caps below)",
+    "simulator_steering": "DESCRIPTOR"
+  },
+  "sampling": {
+    "config": {
+      "avoid_exercise_reuse_within_trajectory": true,
+      "default_seed": 20261130,
+      "exercises_per_subject": 2,
+      "lessons_per_day": 1,
+      "n_days": 50,
+      "paired_schedule": true,
+      "paired_schedule_note": "true = common random numbers: trajectories with the same replica index (lp1-<profile>-r<k>) share the identical subject and exercise schedule; false = each trajectory id has its own schedule",
+      "reuse_fallback": "if the subject pool is exhausted by the trajectory-level exclusion, only the within-lesson exclusion is kept and the reuse is reported in the schedule diagnostics",
+      "slot_order": "interleaved",
+      "slot_order_options": {
+        "blocked": "the two exercises of a subject are consecutive (s1 s1 s2 s2 ...)",
+        "interleaved": "positions cycle over the sampled subjects (s1 s2 s3 s4 s1 s2 s3 s4)"
+      },
+      "status": "PROPOSED_PENDING_RESEARCHER_CONFIRMATION",
+      "subject_stream": "seeded concatenated permutation blocks of the eligible subjects; a subject already sampled in the day is deferred to the next position of the stream (distinct within a day, exposure counts differ by at most 1 at every day boundary)",
+      "subjects_per_lesson": 4,
+      "version": "lp-sampling-v1"
+    },
+    "config_sha256": "e9c8508abd71162fb02701092edb8a528d25afd24c6eefec22ece5c06feb330c",
+    "schedule_fingerprint": {
+      "schedule_sha256": "560be0b3b72c1fa4551765df0a3eb2ed6bd9598a14f9c82b9b0c2897e3eb53f9",
+      "seed": 20261130,
+      "version": "lp-schedule-v1"
+    },
+    "schedule_sha256": "560be0b3b72c1fa4551765df0a3eb2ed6bd9598a14f9c82b9b0c2897e3eb53f9"
+  },
+  "seeds": {
+    "schedule_seed": 20261130,
+    "simulator_seed": 20261130
+  },
+  "simulator": {
+    "agent_definition_sha256": "bea06dcffc7144f3e302679334aeade0f68ebde1b8839f62f6218dd3a9069096",
+    "correction_version": "lp-correction-v1",
+    "durations": "SIMULATED (code-sampled)",
+    "max_attempts_per_lesson": 2,
+    "model": "claude-haiku-5-5 via Claude Code subagent lp-student-simulator",
+    "profiles_fingerprint": "3ff17c3b71018aad7db09803965e4db6ef92d5fd239a84af94d49ba3435c12fa",
+    "profiles_sha256": "03146cd1b5cb5560949247a2bde20a22e281f1d78858ec85d0be5b7184bd5d77",
+    "prompt_doc_sha256": "fbf01807e080f838eab866c338265760eff9c6a319213f3b0e6096353d8514cc",
+    "prompt_sha256": "826d5e5621da4318f5e6de77cb9c1fa388bbc4e87700a0f3f2a0ca99137a166f",
+    "prompt_version": "lp-simulator-prompt-v1",
+    "steering_mode": "DESCRIPTOR"
+  },
+  "software": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "uv_lock_sha256": "6370312f90ff8d1a25b6e9b1aeb46d1128cf843c78f101ba9510df771f55a21d"
+  },
+  "staple": {
+    "bank_fingerprint": {
+      "bank_fingerprint": "28ab38f7739b356bc13f33b81f065ce5edc172c0f04f1a8e99b76819ab2626c4",
+      "bank_schema": "lp-staple-bank-v1",
+      "eligible_subject_ids": [
+        "clause_structure.infinitive_gerund_complements",
+        "determiners.articles",
+        "determiners.demonstratives",
+        "determiners.possessives",
+        "determiners.quantity_expressions",
+        "lexical_phraseology.formulaic_expressions",
+        "lexical_phraseology.numbers_dates_time",
+        "modality_mood.imperative",
+        "negation.negative_polarity_words",
+        "negation.sentential_negation",
+        "noun_phrase.plural_formation",
+        "prepositions.place_time_direction",
+        "prepositions.verb_governed",
+        "pronouns.object_pronouns",
+        "pronouns.subject_pronouns",
+        "questions.wh_questions",
+        "questions.yes_no_questions",
+        "tense_aspect.past_simple",
+        "tense_aspect.present_progressive",
+        "tense_aspect.present_simple",
+        "verb_forms.person_number_agreement"
+      ],
+      "fingerprint_rule": "SHA-256 of canonical_json({bank_schema, eligible_subject_ids, items_sha256}); items_sha256 = SHA-256 of the bank file bytes",
+      "items_sha256": "91e14f1ec5a421bfd9281054e3f59500afa855697dabe02c2d82c07696bf2484",
+      "n_items": 4981,
+      "retrieval_version": "lp-retrieval-v1"
+    },
+    "eligible_subjects": 21,
+    "inventory_sha256": "c9027b26aa73d98a07a79be1fbb23d2c3c69788e6f1fbd009f749732c851fb37"
+  },
+  "status": "FROZEN_BEFORE_L4"
+}
