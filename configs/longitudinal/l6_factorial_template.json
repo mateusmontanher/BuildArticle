@@ -1,0 +1,35 @@
+{
+  "format": "l6-factorial-template-v1",
+  "status": "TEMPLATE_NOT_EXECUTED",
+  "authorization": "L6 expansion requires separate explicit researcher authorization; NOT AUTHORIZED",
+  "conditions": {
+    "A1": {"retention_profile": "A", "usage_calendar": "DAILY"},
+    "A2": {"retention_profile": "A", "usage_calendar": "IRREGULAR"},
+    "D1": {"retention_profile": "D", "usage_calendar": "DAILY"},
+    "D2": {"retention_profile": "D", "usage_calendar": "IRREGULAR"}
+  },
+  "pairing_rules": [
+    "same number of lessons in every condition",
+    "same subject and exercise sequence (agenda_v2.PairedAgendaSampler, same seed and replica)",
+    "lesson timestamps modified exogenously by the calendar only (LessonSimulationRequest.elapsed_day)",
+    "separate simulated responses generated under each calendar; outcomes are never copied between conditions",
+    "fifty irregular lessons may span more than fifty calendar days"
+  ],
+  "irregular_calendar_generator": {
+    "reference_implementation": "scripts/lpr_simulator_diagnostics.py:irregular_elapsed_days",
+    "increments_days": {"1": 0.55, "2": 0.25, "3": 0.12, "5": 0.08},
+    "status": "example generator for offline diagnostics; the L6 calendar must be frozen separately"
+  },
+  "historical_windows": {
+    "calendar_days": [5, 10, 20, null],
+    "lessons": [5, 10, 20, null],
+    "note": "on irregular calendars calendar-day and lesson windows are different information conditions"
+  },
+  "temporal_coordinates": ["lesson_index", "elapsed_day", "timestamp_seconds", "usage_gap", "target_gap"],
+  "required_before_execution": [
+    "explicit researcher authorization and budget",
+    "frozen irregular calendar per replica",
+    "engine support for non-consecutive lesson start times (lesson_start_seconds from the calendar)",
+    "new experimental freeze version"
+  ]
+}

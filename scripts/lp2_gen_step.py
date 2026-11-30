@@ -60,29 +60,30 @@ def append_ledger(run_dir: Path, row: dict[str, Any]) -> None:
 
 
 def validate_response(text: str, request: dict[str, Any]) -> str | None:
-    """Mirror of ExternalFileSimulator.parse_response_text; returns a reason or None."""
-    if text.startswith("ï»¿"):
-        return "byte-order mark"
+    """Exact mirror of the engine's acceptance: BOM check + the simulator's own strict parser.
+
+    Runs ``ExternalFileSimulator.parse_response_text`` (the code generation runs) on the planned
+    slots of the request, so the attempt ledger never accepts what generation would refuse
+    (fix for independent-QA defect 1: duplicate keys, bool/float positions, length limit).
+    """
+    from types import SimpleNamespace
+
+    from buildarticle.longitudinal.simulator.external import (
+        ExternalFileSimulator,
+        SimulatorResponseError,
+    )
+
+    if text.startswith("﻿"):
+        return "response starts with a byte-order mark"
+    slots = [
+        SimpleNamespace(position=e["position"], exercise_id=e["exercise_id"])
+        for e in request["expected"]
+    ]
+    fake = SimpleNamespace(plan=SimpleNamespace(slots=slots))
     try:
-        doc = json.loads(text)
-    except json.JSONDecodeError as exc:
-        return f"not JSON: {exc.msg}"
-    if not isinstance(doc, dict) or set(doc) != {"responses"}:
-        return "top level must be exactly {'responses': [...]}"
-    rows = doc["responses"]
-    expected = request["expected"]
-    if not isinstance(rows, list) or len(rows) != len(expected):
-        return f"expected exactly {len(expected)} responses"
-    for want, row in zip(expected, rows, strict=True):
-        if not isinstance(row, dict) or set(row) != {"position", "exercise_id", "response_text"}:
-            return "entry keys"
-        if row["position"] != want["position"] or row["exercise_id"] != want["exercise_id"]:
-            return f"position/exercise mismatch at {want['position']}"
-        resp = row["response_text"]
-        if not isinstance(resp, str) or not resp.strip():
-            return f"empty response at {want['position']}"
-        if any(ord(ch) < 32 or ord(ch) == 127 for ch in resp):
-            return f"control character at {want['position']}"
+        ExternalFileSimulator.parse_response_text(text, fake)  # type: ignore[arg-type]
+    except SimulatorResponseError as exc:
+        return str(exc)
     return None
 
 

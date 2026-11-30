@@ -373,7 +373,16 @@ class MockJevTransport:
         request = json.loads(body)
         history = request["state"]["history"]
         code_to_id = history["subject_codes"]
-        events = [(code_to_id[x[1]], x[2]) for lesson in history["lessons"] for x in lesson["x"]]
+        if history.get("format") == "lp-history-calendar-v2":
+            events = [
+                (code_to_id[ev["target"]], "NA" if ev["outcome"] is None else ev["outcome"])
+                for lesson in history["lessons"]
+                for ev in lesson["events"]
+            ]
+        else:
+            events = [
+                (code_to_id[x[1]], x[2]) for lesson in history["lessons"] for x in lesson["x"]
+            ]
         answers: dict[str, Any] = {}
         for qid in request["questions"]:
             sid = qid[len(QUESTION_PREFIX) :]
@@ -687,6 +696,8 @@ class JevAdapter:
                 self.ledger.release(key)
                 totals.requests -= 1
                 raise _Stop("NOT_AUTHORIZED", str(error)) from None
+            except Exception as error:  # noqa: BLE001 - never leak a reservation or raise
+                failure = f"unexpected transport error ({error!r}); billing uncertain"
             elapsed = (self.clock() - start) * 1000.0
             totals.wall_ms += elapsed
             usage = parse_usage(reply.body) if reply is not None else None

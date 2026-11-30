@@ -370,6 +370,143 @@ def ledger_summary(path: Path) -> dict[str, Any]:
     }
 
 
+def _fmt(v: Any, nd: int = 4) -> str:
+    if v is None:
+        return "N/A"
+    return f"{v:.{nd}f}" if isinstance(v, float) else str(v)
+
+
+def write_exports(
+    out: Path,
+    run: Path,
+    doc: dict[str, Any],
+    events_by_tid: Mapping[str, Sequence[HistoricalEvent]],
+    profile_of: Mapping[str, str],
+    models: Sequence[str],
+    freeze: Mapping[str, Any],
+) -> None:
+    """Evidence files: outcomes, associations, history fingerprints, C4, operations, tables."""
+    from buildarticle.longitudinal.history import HistoryAccess
+
+    with (out / "observed_outcomes.csv").open("w", encoding="utf-8", newline="") as fh:
+        fh.write(
+            "trajectory_id,profile,lesson_index,elapsed_day,event_id,position,"
+            "target_subject,y,outcome_status\n"
+        )
+        for tid, events in events_by_tid.items():
+            for e in events:
+                y = "" if e.y is None else str(e.y)
+                fh.write(
+                    f"{tid},{profile_of[tid]},{e.day},{elapsed(e.t_seconds)},{e.event_id},"
+                    f"{e.position},{e.target_subject},{y},{e.outcome_status}\n"
+                )
+    fps: dict[str, Any] = {}
+    assoc: list[str] = []
+    for tid, events in events_by_tid.items():
+        access = HistoryAccess(TrajectoryStore.open(run / "trajectories" / tid), require_seal=True)
+        preds = {m: load_predictions(run, m, tid) for m in models}
+        for lesson in sorted({e.day for e in events}):
+            snap = access.snapshot(lesson)
+            used = {m: (preds[m].get(lesson) or {}).get("snapshot_id") for m in models}
+            fps[f"{tid}/L{lesson:02d}"] = {
+                "snapshot_id": snap.snapshot_id,
+                "prediction_t_seconds": snap.prediction_t_seconds,
+                "n_prefix_events": len(snap.events),
+                "last_prefix_event": snap.events[-1].event_id if snap.events else None,
+                "model_snapshot_ids_match": all(v == snap.snapshot_id for v in used.values()),
+            }
+            for e in (x for x in events if x.day == lesson):
+                for m in models:
+                    rec = preds[m].get(lesson)
+                    ok = rec is not None and rec["status"] == "OK"
+                    raw, prob = record_scores(rec) if ok and rec else ({}, None)
+                    assoc.append(
+                        json.dumps(
+                            {
+                                "trajectory_id": tid,
+                                "lesson_index": lesson,
+                                "event_id": e.event_id,
+                                "subject_id": e.target_subject,
+                                "y": e.y,
+                                "model_key": m,
+                                "prediction_status": None if rec is None else rec["status"],
+                                "snapshot_id": None if rec is None else rec["snapshot_id"],
+                                "score": raw.get(e.target_subject),
+                                "probability": None if prob is None else prob.get(e.target_subject),
+                            },
+                            sort_keys=True,
+                        )
+                    )
+    (out / "history_fingerprints.json").write_text(
+        json.dumps(fps, indent=1, sort_keys=True), "utf-8"
+    )
+    (out / "associations.jsonl").write_text("\n".join(assoc) + "\n", "utf-8")
+    (out / "c4_v2.json").write_text(json.dumps(doc["c4_v2"], indent=1, sort_keys=True), "utf-8")
+    sim_ledger = run / "simulator_attempts" / "ledger.jsonl"
+    sim_rows = (
+        [json.loads(x) for x in sim_ledger.read_text("utf-8").splitlines() if x.strip()]
+        if sim_ledger.exists()
+        else []
+    )
+    harness = [r for r in sim_rows if r["event"] == "harness_usage"]
+    ops = {
+        "models": {m: doc["main"][m]["operations"] for m in models},
+        "ablation": {
+            w: {m: (v.get(m) or {}).get("operations") for m in models}
+            for w, v in doc["historical_ablation"]["windows"].items()
+        },
+        "ledger": doc["ledger"],
+        "simulator_attempts": {
+            "dispatched": sum(1 for r in sim_rows if r["event"] == "dispatched"),
+            "accepted": sum(1 for r in sim_rows if r["event"] == "response_accepted"),
+            "rejected": sum(1 for r in sim_rows if r["event"] == "response_rejected"),
+            "harness_usage_records": len(harness),
+            "harness_tokens_total": sum(int(r["subagent_tokens_total"]) for r in harness),
+            "harness_duration_ms_total": sum(int(r["duration_ms"]) for r in harness),
+            "api_charge_usd": None,
+            "note": "subscription subagents: API charge unknown (null), never zero",
+        },
+        "p_cost_assumption": freeze["cost_assumptions"]["P"],
+    }
+    (out / "operations.json").write_text(json.dumps(ops, indent=1, sort_keys=True), "utf-8")
+    names = {"P": "P", "JEV": "Jev (ordinal)", "QWEN": "LLM DeepSeek V4.1 Flash"}
+    lines = ["# LP2 - tabelas principais", "", str(doc["statistical_note"]), ""]
+    for scope in ("A", "D", "macro", "micro"):
+        title = scope if scope in ("macro", "micro") else f"Perfil {scope}"
+        lines += [f"## {title}", ""]
+        lines += [
+            "| Modelo | Concordância | LL | Brier | Cobertura | Custo US$ | Latência ms |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+        ]
+        for m in [*models, *BASELINES]:
+            r = doc["main"][m]
+            c = r["concordance"]
+            pa = r.get("probabilistic_aggregation") or {}
+            if scope in ("A", "D"):
+                conc = c["profile_macro"].get(scope)
+                prob = (pa.get("profile_macro") or {}).get(scope) or {}
+            else:
+                conc = c[scope]
+                prob = pa.get(scope) or {}
+            opsm = r["operations"] if m in models else {}
+            cost = (
+                opsm.get("estimated_cost_usd_from_cpu") if m == "P" else opsm.get("cost_usd_total")
+            )
+            micro = scope == "micro"
+            lines.append(
+                f"| {names.get(m, m)} | {_fmt(conc)} | {_fmt(prob.get('log_loss'))} | "
+                f"{_fmt(prob.get('brier'))} | {_fmt(r['coverage']['share'], 3)} | "
+                f"{_fmt(cost, 6) if micro else '-'} | "
+                f"{_fmt(opsm.get('latency_ms_mean'), 1) if micro else '-'} |"
+            )
+        lines.append("")
+    lines.append(
+        "Custo de P: estimativa a partir da CPU medida (premissa no freeze). "
+        "Jev é ordinal: LL/Brier N/A. Baselines não têm custo de inferência."
+    )
+    (out / "tables_ptbr.md").write_text("\n".join(lines) + "\n", "utf-8")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-dir", type=Path, required=True)
@@ -518,6 +655,35 @@ def main() -> int:
         }
 
     c4 = c4_analysis(events_by_tid, profile_of, traces, freeze["c4_v2"])
+    cost_series: dict[str, list[dict[str, Any]]] = {}
+    for m in models:
+        by_lesson: dict[int, float] = defaultdict(float)
+        for rec in recs_by_model[m]:
+            c, _ = usage_cost(rec)
+            if c is None and m == "P":
+                cpu = (rec.get("usage") or {}).get("cpu_ms")
+                c = None if cpu is None else float(cpu) / 1000.0 * p_cpu
+            if c is not None:
+                by_lesson[int(rec["day"])] += c
+        acc, series = 0.0, []
+        for lesson in sorted(by_lesson):
+            acc += by_lesson[lesson]
+            series.append({"lesson_index": lesson, "cumulative_usd": acc})
+        cost_series[m] = series
+    prevalence_series: dict[str, list[dict[str, Any]]] = {}
+    for tid, events in events_by_tid.items():
+        rates = []
+        for lesson in range(1, max(e.day for e in events) + 1):
+            ys = [e.y for e in events if lesson - 4 <= e.day <= lesson and e.y is not None]
+            day_ys = [e.y for e in events if e.day == lesson and e.y is not None]
+            rates.append(
+                {
+                    "lesson_index": lesson,
+                    "daily": sum(day_ys) / len(day_ys) if day_ys else None,
+                    "rolling5": sum(ys) / len(ys) if ys else None,
+                }
+            )
+        prevalence_series[profile_of[tid]] = rates
     doc = {
         "format": "lp2-analysis-v1",
         "freeze_fingerprint": freeze["freeze_fingerprint"],
@@ -528,6 +694,8 @@ def main() -> int:
         "main": main_results,
         "historical_ablation": ablation,
         "c4_v2": c4,
+        "cost_series": cost_series,
+        "prevalence_series": prevalence_series,
         "ledger": ledger_summary(Path(freeze["budget"]["ledger_path"])),
         "statistical_note": (
             "One simulated trajectory per profile: all comparisons are descriptive. Exercises, "
@@ -536,6 +704,7 @@ def main() -> int:
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "metrics.json").write_text(json.dumps(doc, indent=1, sort_keys=True), "utf-8")
+    write_exports(args.out, run, doc, events_by_tid, profile_of, models, freeze)
     brief = {
         m: {
             "micro": main_results[m]["concordance"]["micro"],

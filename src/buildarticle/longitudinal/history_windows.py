@@ -114,3 +114,44 @@ def calendar_window(
         }
     )
     return HistoricalWindow(snapshot, elapsed_day, days, members, window_id)
+
+
+def lesson_window(prefix: HistorySnapshot, *, lessons: int | None) -> HistoricalWindow:
+    """Keep the events of the last ``lessons`` completed lessons before the anchor (L6 support).
+
+    On an irregular calendar this differs from ``calendar_window``: N lessons may span many
+    more than N calendar days. ``None`` keeps the complete prefix. The current lesson is never
+    in the prefix (``event.day < prefix.as_of_day`` is enforced).
+    """
+    if lessons is not None and lessons < 1:
+        raise ValueError("lesson window must be positive")
+    seen: set[str] = set()
+    previous_t = -1
+    for event in prefix.events:
+        if event.event_id in seen or event.t_seconds <= previous_t:
+            raise ValueError("events must be unique with strictly increasing timestamps")
+        if event.day >= prefix.as_of_day or event.t_seconds >= prefix.prediction_t_seconds:
+            raise ValueError("prefix contains current-lesson or future event")
+        seen.add(event.event_id)
+        previous_t = event.t_seconds
+    completed = sorted({e.day for e in prefix.events})
+    keep = set(completed if lessons is None else completed[-lessons:])
+    selected = tuple(e for e in prefix.events if e.day in keep)
+    snapshot = HistorySnapshot(
+        trajectory_id=prefix.trajectory_id,
+        as_of_day=prefix.as_of_day,
+        prediction_t_seconds=prefix.prediction_t_seconds,
+        eligible_subject_ids=prefix.eligible_subject_ids,
+        events=selected,
+    )
+    members = tuple(e.event_id for e in selected)
+    elapsed_day = prefix.prediction_t_seconds // SECONDS_PER_DAY + 1
+    window_id = fingerprint(
+        {
+            "version": WINDOW_VERSION + "+lessons",
+            "lessons": lessons,
+            "snapshot_id": snapshot.snapshot_id,
+            "member_event_ids": members,
+        }
+    )
+    return HistoricalWindow(snapshot, elapsed_day, lessons, members, window_id)
