@@ -108,6 +108,6 @@ Esta seção substitui as afirmações anteriores de que FSE-1 a FSE-4 não fora
 | FSE-2 | COMPLETE | 594/594 commits com 7 modelos antes da avaliação; 594/594 avaliações; 13 reenvios idênticos (D-37/D-38/D-39); ledger combinado US$1,838 ≤ US$4 (Jev US$1,573 retido como UNKNOWN_COST, estimativa tarifária US$0,32; DeepSeek US$0,254 reportado) |
 | FSE-3 | COMPLETE | `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\fse3\` (results.json, 23 tabelas, 12 figuras); reprodução clean-room 2.927/2.927 |
 | FSE-4 | COMPLETE | auditorias A PASS, B PASS, C PASS, D SOUND_WITH_CAVEATS; E sobre o bundle final |
-| Bundle final | ver `docs/fse/final/` e `D:\BuildArticle_FSE\fse-100d-r2-v1-final\` | `FINAL_SCIENTIFIC_EXPERIMENT_AUDIT_BUNDLE.zip` + `.sha256` + `BUNDLE_BUILD_REPORT.json` |
+| Bundle final | COMPLETE_WITH_NOTES (Auditoria E V3) | `D:\BuildArticle_FSE\fse-100d-r2-v1-final-v3\FINAL_SCIENTIFIC_EXPERIMENT_AUDIT_BUNDLE.zip`, SHA-256 `4b6475df8b6af19d2f10875867773d3d6d129121ff5da06eedc9243513b193a1`, 7.673 membros, 27.165.196 bytes; v1 (`-final`) e v2 (`-final-v2`) preservados com seus relatórios de auditoria E (INCOMPLETE, corrigidos). Notas cosméticas abertas: referência "§10" na linha 14 do relatório (deveria ser §11); contagem de asserções da checagem 5 inclui 1.180 NOT_ASSESSABLE |
 
 Resultado principal (dia 100, concordância tie-aware macro): P 0,5614; B2 0,5568; B3 0,5534; DeepSeek 0,5404; Jev 0,5165; B0/B1 0,5. Relatório completo: `docs/fse/final/FINAL_SCIENTIFIC_REPORT.md`. Technical execution: COMPLETE. Scientific integrity: PASS.
