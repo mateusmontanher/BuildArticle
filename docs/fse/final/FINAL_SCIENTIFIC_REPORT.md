@@ -82,7 +82,7 @@ P − B2 por trajetória (≤100): A1-R1 +0,016; A1-R2 +0,005; A2-R1 −0,009; A
 | P FULL | computação local (estimativa, não fatura) | 0,0123 s CPU/predição | 12,6 ms (benchmark local) |
 | B2 | computação local | 0,00012 s CPU/predição | 0,11 ms |
 
-- Origem dos valores da tabela: DeepSeek US$ 0,2542 e Jev 7.664.949 tokens contam todos os envios, inclusive os 13 reenvios idênticos (Auditoria C §2); as tabelas do FSE-3 (`economics_summary.csv`) contam chaves de request únicas e dão US$ 0,2529 e 7.650.665 tokens.
+- Origem dos valores da tabela: US$ 0,2542 (DeepSeek) e 7.664.949 tokens (Jev) somam todos os envios registrados nos ledgers (Auditoria C §2), incluindo os smokes do FSE-0 e, no DeepSeek, as 2 respostas `CONTENT_COVERAGE` cobradas (os 13 reenvios idênticos foram todos DeepSeek; os 11 HTTP 429 não reportam custo). As tabelas do FSE-3 (`economics_summary.csv`) contam apenas as chaves de request do replay: US$ 0,2529 e 7.650.665 tokens; a diferença de tokens Jev (14.284) é exatamente o smoke sintético de 10 dias.
 - Ledger combinado (principal + reenvios D-38): Jev US$ 1,573 comprometido (≤ US$ 2), DeepSeek US$ 0,265 (≤ US$ 2), global US$ 1,838 (≤ US$ 4). 13 reenvios idênticos documentados (11 HTTP 429, 2 `CONTENT_COVERAGE`).
 - Contexto: entrada máxima Jev 14.416 tokens (22,5% do limite de 64k), DeepSeek 5.866 tokens; janela de 10 dias limita o crescimento (H3 trivialmente favorável).
 - Pareto (desempenho × custo de API observado): P FULL na fronteira; B2 dominado apenas por P; DeepSeek e Jev dominados por P, B2 e B3. Desempenho × latência: P e B2 na fronteira; DeepSeek e Jev dominados. A fronteira de custo é quase degenerada (modelos locais com custo de API zero); custos locais e de API não são faturas comparáveis.
@@ -130,7 +130,7 @@ Resultados negativos/inconclusivos explícitos: P não supera B2 de forma robust
 | B — reprodução numérica | PASS | 826 comparações independentes, 0 divergências; intervalos de 2 blocos = amplitude das réplicas |
 | C — engenharia e finanças | PASS | cadeias dos 4 ledgers íntegras; 1.172 chaves cache ↔ ledger; tetos respeitados; `tests/fse` 789 passed, 1 skipped; 71/71 artefatos congelados íntegros |
 | D — consultoria crítica | SOUND_WITH_CAVEATS | rótulo dos intervalos, janela comum de 10 dias, C4 como checagem de manipulação, viés estrutural contra LLMs, Jev abaixo do acaso no irregular |
-| E — completude do bundle | ver `FSE4_AUDIT_E_BUNDLE.md` ao lado do ZIP (não pode estar dentro do ZIP que audita) | executada sobre o ZIP final |
+| E — completude do bundle | ver `FSE4_AUDIT_E_BUNDLE_V3.md` ao lado do ZIP final (não pode estar dentro do ZIP que audita); histórico: V1 INCOMPLETE (empacotamento), V2 INCOMPLETE (R6, `mtime`) — ambos corrigidos | executada sobre o ZIP final |
 
 Relatórios: `audits/FSE1_GATE_REVIEW.md`, `audits/FSE4_AUDIT_A_INTEGRITY.md`, `audits/FSE4_AUDIT_B_REPRODUCIBILITY.md`, `audits/FSE4_AUDIT_C_ENGINEERING_FINANCE.md`, `audits/FSE4_AUDIT_D_CRITICAL.md`. Auditorias internas por subagentes não substituem revisão por pares externa.
 

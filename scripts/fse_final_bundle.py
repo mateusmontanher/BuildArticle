@@ -1156,8 +1156,8 @@ def assemble(
     plan = plan_bundle(sources, placeholders=placeholders or dry_run)
     if (sources.handoff / "fse2" / ".fse_replay_driver.lock").exists():
         plan.notes.append(
-            "handoff:fse2/.fse_replay_driver.lock is present: the FSE-2 replay driver may be "
-            "running (or left a stale lock)"
+            "handoff:fse2/.fse_replay_driver.lock is present (excluded). Verify the FSE-2 driver "
+            "has finished; after the final run (594/594 commits) it is a stale lock file"
         )
     allowed = set(allow_missing)
     blocking = [m for m in plan.missing if m["required"] and m["key"] not in allowed]

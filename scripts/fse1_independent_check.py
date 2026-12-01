@@ -112,6 +112,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-root", type=Path, default=DEFAULT_RUN_ROOT)
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--skip-mtime", action="store_true",
+                    help="mark filesystem-mtime order assertions NOT_ASSESSABLE (bundle/ZIP copies"
+                         " do not preserve mtimes); ordering then rests on the hash-chained ledger")
     ap.add_argument("--bank-dir", type=Path, default=None,
                     help="override spec bank_dir (e.g. unpacked bundle code/runs/longitudinal-pilot-v1/bank)")
     args = ap.parse_args()
@@ -474,6 +477,9 @@ def main() -> int:
 
         # ================= 5. causal chain
         chain_prev = hjson({"lesson_index": 0, "prev": None, "state_sha256": hbytes(state0_raw)})
+        if args.skip_mtime and "mtime" not in " ".join(c5.notes):
+            c5.notes.append("--skip-mtime: filesystem mtime order assertions NOT_ASSESSABLE "
+                            "(ZIP copies do not preserve mtimes); ordering verified by ledger sequence")
         mt = lambda path: os.stat(path).st_mtime_ns  # noqa: E731
         for k, rec in enumerate(records, 1):
             where = f"{tid} L{k}"
@@ -490,12 +496,18 @@ def main() -> int:
                       f"{where}: request_written seq {first_req_seq.get(k)} not after commit of L{k-1} "
                       f"seq {commit_seq.get(k-1)}")
                 req_mt = mt(g / "requests" / f"d{k:03d}_request.json")
-                c5.ok(req_mt >= mt(g / "lessons" / f"d{k-1:03d}.json")
+                if args.skip_mtime:
+                    c5.verified["mtime_order_NOT_ASSESSABLE"] += 1
+                else:
+                  c5.ok(req_mt >= mt(g / "lessons" / f"d{k-1:03d}.json")
                       and req_mt >= mt(p / f"state_d{k-1:03d}.json"), "mtime_order",
                       f"{where}: request file mtime precedes lesson/state {k-1} commit")
             resp_name = (f"d{k:03d}_response.json" if rec["attempt_count"] == 1
                          else f"d{k:03d}_response_a{rec['attempt_count']}.json")
-            c5.ok(mt(g / "responses" / resp_name) >= mt(g / "requests" / f"d{k:03d}_request.json")
+            if args.skip_mtime:
+                c5.verified["mtime_request_response_commit_NOT_ASSESSABLE"] += 1
+            else:
+              c5.ok(mt(g / "responses" / resp_name) >= mt(g / "requests" / f"d{k:03d}_request.json")
                   and mt(g / "lessons" / f"d{k:03d}.json") >= mt(g / "responses" / resp_name),
                   "mtime_request_response_commit", f"{where}: request<=response<=record mtime order violated")
 

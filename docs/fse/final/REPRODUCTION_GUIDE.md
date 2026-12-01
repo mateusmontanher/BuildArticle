@@ -351,8 +351,15 @@ Copy-Item $B\raw\fse1\HANDOFF_FSE1.json $S\HANDOFF_FSE1.json
 & $PY $B\code\scripts\fse1_independent_check.py `
     --run-root $S `
     --bank-dir $B\code\runs\longitudinal-pilot-v1\bank `
+    --skip-mtime `
     --out      $W\FSE1_INDEPENDENT_CHECK.rerun.json
 ```
+
+`--skip-mtime` é obrigatório a partir do bundle: o ZIP grava todas as datas como 1980 e a extração
+atribui a hora da extração, então as asserções de ordem por data de modificação de arquivo não são
+avaliáveis em nenhuma cópia extraída (Auditoria E V2, R6). Com a flag, elas são contadas como
+`*_NOT_ASSESSABLE` e a ordem temporal fica verificada apenas pela sequência encadeada por hash do
+ledger de tentativas (`ledger_order`). Sem a flag, espere ~1.180 anomalias falsas de `mtime`.
 
 O script só lê `$S` e o banco; grava apenas `--out`. Ele adiciona `$B\code\src` ao `sys.path`,
 resolve o desenho em `$B\code\configs\fse` e confere os hashes dos oráculos
