@@ -92,3 +92,18 @@ O pesquisador confirmou em 2026-12-01 o uso da assinatura Claude e encerrou a pe
 ## FSE-0 encerrado para geração — 2026-12-01
 
 Por decisão D-30, FSE-0 está COMPLETE para preparação e geração FSE-1. Freeze `fse-100d-r2-v1-freeze-20261201`, commit `5a10f97b2886ca817d9452ce26e6e26c28aeb35b`, SHA-256 `051ac023d0a8f4bd796ec281567cf1ff682571433d01eb331bec337ba766ff02`. Manifesto em `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\FSE0_FREEZE.json`. O checkpoint verificou oito specs e estados com 0 de 594 lições comprometidas; FSE-1 ainda não começou. A primeira montagem inválida, com bindings vazios, foi preservada separadamente; foi rejeitada pelo guard e não foi usada para geração. A verificação final é local; as revisões independentes anteriores permanecem limitadas aos escopos reportados, sem alegar nova auditoria independente integral. Os limites máximos de cobrança Jev/DeepSeek foram adiados e o replay pago permanece sujeito a seus controles e tetos existentes.
+
+## Execução autônoma FSE-1 → FSE-4 — 2026-12-01 (D-31)
+
+Esta seção substitui as afirmações anteriores de que FSE-1 a FSE-4 não foram iniciados.
+
+| Etapa | Estado | Evidência |
+|---|---|---|
+| FSE-0 | COMPLETE | freeze `051ac023…`; adendos de replay V1 `b7385372…` (D-32) e V2 `247fba69…` (D-34) |
+| FSE-1 | COMPLETE | 594/594 lições, 4.752 outcomes, 8 trajetórias seladas; 594 subagentes Haiku, todos aceitos na 1ª tentativa; gate independente PASS_WITH_NOTES (`reviews/FSE1_GATE_REVIEW.md`); `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\fse1\reports\FSE1_REPORT.md` |
+| FSE-2 | COMPLETE | 594/594 commits com 7 modelos antes da avaliação; 594/594 avaliações; 13 reenvios idênticos (D-37/D-38/D-39); ledger combinado US$1,838 ≤ US$4 (Jev US$1,573 retido como UNKNOWN_COST, estimativa tarifária US$0,32; DeepSeek US$0,254 reportado) |
+| FSE-3 | COMPLETE | `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\fse3\` (results.json, 23 tabelas, 12 figuras); reprodução clean-room 2.927/2.927 |
+| FSE-4 | COMPLETE | auditorias A PASS, B PASS, C PASS, D SOUND_WITH_CAVEATS; E sobre o bundle final |
+| Bundle final | ver `docs/fse/final/` e `D:\BuildArticle_FSE\fse-100d-r2-v1-final\` | `FINAL_SCIENTIFIC_EXPERIMENT_AUDIT_BUNDLE.zip` + `.sha256` + `BUNDLE_BUILD_REPORT.json` |
+
+Resultado principal (dia 100, concordância tie-aware macro): P 0,5614; B2 0,5568; B3 0,5534; DeepSeek 0,5404; Jev 0,5165; B0/B1 0,5. Relatório completo: `docs/fse/final/FINAL_SCIENTIFIC_REPORT.md`. Technical execution: COMPLETE. Scientific integrity: PASS.

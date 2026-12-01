@@ -8,9 +8,9 @@ de modelo é apresentado aqui.** Os resultados ficam em `FINAL_SCIENTIFIC_REPORT
 
 | Item | Valor |
 |---|---|
-| Estado técnico | `{{TECHNICAL_STATUS}}` |
-| Estado de integridade | `{{INTEGRITY_STATUS}}` |
-| SHA-256 do ZIP | `{{BUNDLE_SHA256}}` |
+| Estado técnico | **COMPLETE** — FSE-0..FSE-4 concluídos; 594/594 lições, 594/594 âncoras de replay com 7 modelos |
+| Estado de integridade | **PASS** (auditorias A/B/C PASS; D SOUND_WITH_CAVEATS; limitações de processo em D-40) |
+| SHA-256 do ZIP | ver arquivo irmão `FINAL_SCIENTIFIC_EXPERIMENT_AUDIT_BUNDLE.zip.sha256` e `BUNDLE_BUILD_REPORT.json` (um ZIP não pode conter o próprio hash) |
 | Run | `fse-100d-r2-v1` |
 | Freeze prospectivo | `fse-100d-r2-v1-freeze-20261201`, SHA-256 `051ac023d0a8f4bd796ec281567cf1ff682571433d01eb331bec337ba766ff02`, commit `5a10f97b2886ca817d9452ce26e6e26c28aeb35b` |
 | Adendo de replay vigente | `FSE2_REPLAY_ADDENDUM_V2.json`, SHA-256 `247fba69cfc3a62b3a56a8f6a3e56b50488153cb56fb465890e1ce1fa2ff0a90` (D-34; substitui o V1 `b7385372…`, D-32) |
@@ -95,7 +95,7 @@ elegível. **Em todos os modelos, escore maior = maior risco de erro.**
   atômica antes do envio, teto global de US$ 4 e US$ 2 por rota (D-26). Reservas por chamada do
   adendo V1/V2: Jev US$ 0,002688; DeepSeek US$ 0,22 (D-32). Incidentes de replay e suas
   correções procedimentais: D-35 (reuso do smoke na lição 1), D-36 (custos com mais de 9 casas),
-  D-37 (HTTP 429 do provedor) e D-38 (protocolo de reenvio com ledgers isolados).
+  D-37 (HTTP 429 do provedor), D-38 (protocolo de reenvio com ledgers isolados), D-39 (respostas com cobertura incompleta, reenvio na passagem 3) e D-40 (registro pós-auditoria).
 - **Ablação de quantidade de histórico retirada** prospectivamente (D-33): não há braço de
   ablação no FSE; RQ3 fica sem evidência FSE prospectiva.
 
@@ -128,7 +128,7 @@ ficam em `audits/`.
 | `raw/fse2/cache/` | `calls/<request_key>.json`, `requests/<sha256>.bin`, `replies/<sha256>.bin` (cache pago endereçado por conteúdo) | Handoff `fse2/cache/` |
 | `raw/fse2/cache_rejected/pass<N>/` | Registros de chamadas rejeitadas pelo provedor, arquivados para reenvio (D-38) | Handoff `fse2/cache_rejected/` |
 | `raw/fse2/logs/` | stdout/stderr e relatórios JSON dos lotes de commit, reenvio, avaliação e exportação | Handoff `fse2/logs/` |
-| `raw/fse2/ledgers/` | Cópias byte a byte dos ledgers SQLite (`budget.sqlite3`, `pass1.sqlite3`, `pass2.sqlite3`) e, por ledger, `<nome>/schema.sql` e `<nome>/<tabela>.csv` | `manifest/route_smoke/budget.sqlite3` (realocado) e `fse2/retry_ledgers/` |
+| `raw/fse2/ledgers/` | Cópias byte a byte dos ledgers SQLite (`budget.sqlite3`, `pass1.sqlite3`, `pass2.sqlite3`, `pass3.sqlite3`) e, por ledger, `<nome>/schema.sql` e `<nome>/<tabela>.csv` | `manifest/route_smoke/budget.sqlite3` (realocado) e `fse2/retry_ledgers/` |
 | `manifest/` | `FSE0_FREEZE.json` e `.sha256`, `FSE2_REPLAY_ADDENDUM*.json` e `.sha256`, manifestos inválidos/candidatos preservados, `route_smoke/` (relatórios e cache dos smokes pagos sintéticos) | Handoff `manifest/` (sem o ledger, realocado) |
 | `processed/fse3/` | `results.json`, `tables/*.csv`, `figures/*` (figura + CSV dos pontos plotados ou `.note.txt`) | Handoff `fse3/` |
 | `audits/` | Revisões e auditorias independentes | `docs/fse/reviews/` |
@@ -292,5 +292,5 @@ credenciais de provedores.
 2. Leia `DATA_DICTIONARY.md` §0 (convenções: `y = 1` é INCORRECT; `elapsed_day` ≠
    `lesson_index`; escore maior = maior risco).
 3. Siga `REPRODUCTION_GUIDE.md` para recomputar FSE-3, a reprodução *clean-room* e a avaliação.
-4. Leia `docs/DECISION_LOG.md` (D-25 a D-38) para as decisões que moldaram o desenho e o replay.
+4. Leia `docs/DECISION_LOG.md` (D-25 a D-40) para as decisões que moldaram o desenho e o replay.
 5. Leia `FINAL_SCIENTIFIC_REPORT.md` e `audits/` para resultados e revisões.

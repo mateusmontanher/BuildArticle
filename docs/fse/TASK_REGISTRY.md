@@ -55,3 +55,7 @@ FSE3 (consolidação) ──► FSE4 (auditorias independentes) ──► BUNDLE
 ## Revisão vigente — 100 dias
 
 A tabela anterior é histórica. Desenho ativo: A1/A2/D1/D2, réplicas 1–2, horizonte 100 dias, marcos 50/100; E e D-22 excluídos do gate. `configs/fse/design_100day_v1.json` é PROPOSED_NOT_FROZEN. Atividades: configuração e contagens REVIEW; contexto/orçamento REVIEW (10 dias, US$4 global autorizado); driver/ledger/replay REVIEW com testes locais; verificação efetiva das rotas e limites BLOCKED/PENDING; revisão independente em andamento; manifesto, commit de freeze e handoff executável PENDING. FSE-1–FSE-4 NOT STARTED por instrução explícita do pesquisador.
+
+## Estado final — 2026-12-01 (D-31)
+
+FSE0-* PASSED (freeze 051ac023…). FSE1 PASSED (594/594, gate PASS_WITH_NOTES). FSE2 PASSED (594/594 commits e avaliações; reenvios D-38/D-39). FSE3 PASSED (results.json; clean-room 2.927/2.927). FSE4 auditorias A/B/C PASSED, D SOUND_WITH_CAVEATS. BUNDLE: construído em `D:\BuildArticle_FSE\fse-100d-r2-v1-final\`; BUNDLE-AUD: auditoria E sobre o ZIP final. Ablação: retirada (D-33). Nenhuma tarefa BLOCKED.
