@@ -422,3 +422,28 @@ def test_six_processes_with_the_same_key_allow_exactly_one_reservation(tmp_path:
     ledger = _ledger(db, load_authorization(auth), run_id="race")
     assert ledger.committed_usd("JEV") == "0.300000000"
     assert ledger.verify_chain().ok
+
+
+def test_unknown_tariff_estimate_preserves_null_observed_and_chain(tmp_path):
+    auth = _authorization(tmp_path, jev="2", deepseek="2")
+    ledger = _ledger(tmp_path / "ledger.db", auth)
+    key = _key("smoke")
+    ledger.reserve("typesafe_jev", request_key=key, usd="2")
+    ledger.settle(key, observed_usd=None, usage={"input_tokens": 8232})
+    ledger.reconcile_unknown_estimate(
+        key, estimated_usd="0.000345744", evidence="researcher authorized tariff-based estimate"
+    )
+    row = ledger.lookup(key)
+    assert row["status"] == "UNKNOWN_COST" and row["settled_usd"] is None
+    assert row["reserved_usd"] == "0.000345744"
+    assert ledger.verify_chain().ok
+    with sqlite3.connect(ledger.path) as db:
+        db.execute("UPDATE reservations SET reserved_nano=1 WHERE request_key=?", (key,))
+    assert not ledger.verify_chain().ok
+    with sqlite3.connect(ledger.path) as db:
+        db.execute("UPDATE reservations SET reserved_nano=345744 WHERE request_key=?", (key,))
+    with pytest.raises(ValueError, match="already reconciled"):
+        ledger.reconcile_unknown_estimate(key, estimated_usd="0.0001", evidence="duplicate")
+    ledger.reconcile_unknown_observed(key, observed_usd="0.000345744", evidence="provider invoice")
+    assert ledger.lookup(key)["settled_usd"] == "0.000345744"
+    assert ledger.verify_chain().ok

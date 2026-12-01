@@ -41,6 +41,8 @@ def ledger_backed_runner(
 
     def authorize(route: str, key: str) -> None:
         require_route(route, authorization)
+        if not ledger.verify_chain().ok:
+            raise ValueError("budget ledger integrity verification failed")
         if route not in reservation_usd:
             raise ValueError("route has no explicit per-call reservation")
 

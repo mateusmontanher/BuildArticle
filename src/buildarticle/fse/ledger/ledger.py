@@ -559,6 +559,72 @@ class FseBudgetLedger:
             )
         return target
 
+    def reconcile_unknown_estimate(
+        self, request_key: str, *, estimated_usd: str, evidence: str
+    ) -> None:
+        """Record an authorized tariff estimate while retaining UNKNOWN_COST and a null bill.
+
+        This replaces the at-risk reservation with the estimated amount; it does not assert that
+        the provider has invoiced that amount. The evidence must explain the estimate and approval.
+        """
+        if not evidence.strip():
+            raise ValueError("estimate reconciliation requires evidence")
+        amount = to_nano(estimated_usd)
+        if amount <= 0:
+            raise ValueError("estimate must be positive")
+        with self._transaction() as db:
+            row = self._row(db, request_key)
+            if row["status"] != UNKNOWN_COST:
+                raise ValueError("only UNKNOWN_COST may be reconciled as an estimate")
+            if db.execute(
+                "SELECT 1 FROM events WHERE request_key=? AND kind='estimate_reconcile'",
+                (request_key,),
+            ).fetchone():
+                raise ValueError("estimate already reconciled; preserve the original evidence")
+            if amount > int(row["reserved_nano"]):
+                raise ValueError("estimate exceeds original reservation")
+            event_id = self._append(
+                db,
+                kind="estimate_reconcile",
+                route=row["route"],
+                component=row["component"],
+                request_key=request_key,
+                status=UNKNOWN_COST,
+                reserved_usd=from_nano(amount),
+                settled_usd=None,
+                detail={
+                    "evidence": evidence,
+                    "previous_reservation_usd": row["reserved_usd"],
+                    "classification": "TARIFF_ESTIMATE_NOT_INVOICE",
+                },
+            )
+            db.execute(
+                "UPDATE reservations SET reserved_nano=?, reserved_usd=?, "
+                "closed_event_id=? WHERE request_key=?",
+                (amount, from_nano(amount), event_id, request_key),
+            )
+
+    def reconcile_unknown_observed(
+        self, request_key: str, *, observed_usd: str, evidence: str
+    ) -> None:
+        """Record a subsequently evidenced provider charge, preserving the estimate event."""
+        if not evidence.strip():
+            raise ValueError("provider charge reconciliation requires evidence")
+        amount = to_nano(observed_usd)
+        with self._transaction() as db:
+            row = self._row(db, request_key)
+            if row["status"] != UNKNOWN_COST:
+                raise ValueError("only UNKNOWN_COST may be reconciled with a provider charge")
+            self._close(
+                db,
+                row,
+                SETTLED,
+                amount,
+                kind="reconcile",
+                usage=None,
+                detail={"evidence": evidence, "overrun": amount > int(row["reserved_nano"])},
+            )
+
     def open_reservations(self) -> list[dict[str, Any]]:
         with self._transaction() as db:
             cursor = db.execute(
@@ -693,17 +759,20 @@ class FseBudgetLedger:
                     "reserved_usd": reserved_usd,
                     "settled_usd": None,
                 }
-            elif kind in ("settle", "release", "reconcile"):
+            elif kind in ("settle", "release", "reconcile", "estimate_reconcile"):
                 if request_key not in state:
                     return int(event_id), "state change without a reservation event"
                 state[request_key]["status"] = status
                 state[request_key]["settled_usd"] = settled_usd
+                if kind == "estimate_reconcile":
+                    state[request_key]["reserved_usd"] = reserved_usd
             else:
                 continue
             last_event[request_key] = int(event_id)
         for request_key, expected in state.items():
             found = db.execute(
-                "SELECT route, component, run_id, status, reserved_usd, settled_usd "
+                "SELECT route, component, run_id, status, reserved_usd, settled_usd, "
+                "reserved_nano, settled_nano "
                 "FROM reservations WHERE request_key = ?",
                 (request_key,),
             ).fetchone()
@@ -715,8 +784,17 @@ class FseBudgetLedger:
                 expected["reserved_usd"],
                 expected["settled_usd"],
             )
-            if found is None or tuple(found) != wanted:
+            if found is None or tuple(found[:6]) != wanted:
                 return last_event[request_key], "reservation projection differs from events"
+            try:
+                if found[6] != to_nano(found[4]) or (
+                    found[7] != (None if found[5] is None else to_nano(found[5]))
+                ):
+                    return last_event[
+                        request_key
+                    ], "reservation numeric values differ from recorded amounts"
+            except (ValueError, TypeError):
+                return last_event[request_key], "reservation amounts are malformed"
         count = int(db.execute("SELECT COUNT(*) FROM reservations").fetchone()[0])
         if count != len(state):
             return None, "reservations table has rows without events"
