@@ -621,7 +621,7 @@ class FseBudgetLedger:
                 SETTLED,
                 amount,
                 kind="reconcile",
-                usage=None,
+                usage=json.loads(row["usage_json"]) if row["usage_json"] else None,
                 detail={"evidence": evidence, "overrun": amount > int(row["reserved_nano"])},
             )
 
@@ -758,6 +758,7 @@ class FseBudgetLedger:
                     "status": status,
                     "reserved_usd": reserved_usd,
                     "settled_usd": None,
+                    "usage": None,
                 }
             elif kind in ("settle", "release", "reconcile", "estimate_reconcile"):
                 if request_key not in state:
@@ -766,13 +767,16 @@ class FseBudgetLedger:
                 state[request_key]["settled_usd"] = settled_usd
                 if kind == "estimate_reconcile":
                     state[request_key]["reserved_usd"] = reserved_usd
+                else:
+                    usage = json.loads(row[12]).get("usage")
+                    state[request_key]["usage"] = usage or None
             else:
                 continue
             last_event[request_key] = int(event_id)
         for request_key, expected in state.items():
             found = db.execute(
                 "SELECT route, component, run_id, status, reserved_usd, settled_usd, "
-                "reserved_nano, settled_nano "
+                "reserved_nano, settled_nano, usage_json "
                 "FROM reservations WHERE request_key = ?",
                 (request_key,),
             ).fetchone()
@@ -795,6 +799,12 @@ class FseBudgetLedger:
                     ], "reservation numeric values differ from recorded amounts"
             except (ValueError, TypeError):
                 return last_event[request_key], "reservation amounts are malformed"
+            try:
+                usage = json.loads(found[8]) if found[8] else None
+                if (usage or None) != expected["usage"]:
+                    return last_event[request_key], "reservation usage differs from events"
+            except (ValueError, TypeError):
+                return last_event[request_key], "reservation usage is malformed"
         count = int(db.execute("SELECT COUNT(*) FROM reservations").fetchone()[0])
         if count != len(state):
             return None, "reservations table has rows without events"

@@ -442,8 +442,16 @@ def test_unknown_tariff_estimate_preserves_null_observed_and_chain(tmp_path):
     assert not ledger.verify_chain().ok
     with sqlite3.connect(ledger.path) as db:
         db.execute("UPDATE reservations SET reserved_nano=345744 WHERE request_key=?", (key,))
+        db.execute("UPDATE reservations SET usage_json='{}' WHERE request_key=?", (key,))
+    assert not ledger.verify_chain().ok
+    with sqlite3.connect(ledger.path) as db:
+        db.execute(
+            "UPDATE reservations SET usage_json=? WHERE request_key=?",
+            ('{"input_tokens":8232}', key),
+        )
     with pytest.raises(ValueError, match="already reconciled"):
         ledger.reconcile_unknown_estimate(key, estimated_usd="0.0001", evidence="duplicate")
     ledger.reconcile_unknown_observed(key, observed_usd="0.000345744", evidence="provider invoice")
     assert ledger.lookup(key)["settled_usd"] == "0.000345744"
+    assert json.loads(ledger.lookup(key)["usage_json"])["input_tokens"] == 8232
     assert ledger.verify_chain().ok
