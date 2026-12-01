@@ -1,5 +1,9 @@
 # FSE — Status global
 
+> **Nota (2026-12-01):** as tabelas iniciais deste arquivo (gates FSE-0..FSE-4) são históricas e
+> não refletem o estado final. O estado final está na seção
+> "Execução autônoma FSE-1 → FSE-4 — 2026-12-01 (D-31)", no fim do arquivo.
+
 Atualizado: 2026-11-30 (sessão de execução). Branch de trabalho planejada: `fse-v1` (D-12).
 Este arquivo é o registro persistente de retomada. Um item só passa a `PASSED` com evidência
 verificada (teste, hash, relatório de revisão independente), nunca por afirmação de subagente.

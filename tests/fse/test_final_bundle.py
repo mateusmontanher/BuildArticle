@@ -141,8 +141,13 @@ def test_build_then_verify_and_layout(tmp_path: Path) -> None:
         "historical/sidecars/LONGITUDINAL_COMPARISON_PILOT_AUDIT_BUNDLE.zip.sha256",
     }
     assert expected <= members
-    assert not any("budget.sqlite3-journal" in m or "fse3_smoke_partial" in m for m in members)
-    assert not any(m.endswith((".lock", ".env", ".pyc")) or m.endswith(".zip") for m in members)
+    assert not any("budget.sqlite3-journal" in m for m in members)
+    # D-40 / Audit E O1: the superseded smoke run is kept only under its labelled prefix
+    smoke = [m for m in members if "fse3_smoke_partial" in m]
+    assert all(m.startswith("processed/fse3_smoke_partial_superseded/") for m in smoke)
+    assert not any(m.endswith((".lock", ".env", ".pyc")) for m in members)
+    # only small SLAM/P evidence zips are embedded (Audit E R4); large bundles are referenced
+    assert all(m.startswith("historical/slam_p/") for m in members if m.endswith(".zip"))
     assert "manifest/route_smoke/budget.sqlite3" not in members  # relocated, not duplicated
     with zipfile.ZipFile(archive) as zf:
         index = json.loads(zf.read(fb.INDEX_NAME))
@@ -151,7 +156,7 @@ def test_build_then_verify_and_layout(tmp_path: Path) -> None:
         assert all(info.date_time == fb.FIXED_TIME for info in zf.infolist())
     assert events.splitlines() == ["id,kind,detail", "1,open,", "2,settle,{}"]
     reasons = {e["source"]: e["reason"] for e in index["exclusions"]}
-    assert "superseded smoke" in reasons["handoff:fse3_smoke_partial/"]
+    assert "processed/fse3_smoke_partial_superseded/x.json" in members
     assert "lock" in reasons["handoff:fse2/.fse_replay_driver.lock"]
     assert "environment" in reasons["repo:configs/fse/.env"]
     lesson = index["relation_groups"]["lesson/A1-R1/L001"]

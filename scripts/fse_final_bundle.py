@@ -65,6 +65,7 @@ CODE_PATHSPECS = (
     "src/buildarticle/longitudinal",
     "src/buildarticle/data/v0/contract.py",
     "scripts/fse_*.py",
+    "scripts/fse1_*.py",
     "scripts/fse_*.ps1",
     "tests/fse",
     "tests/longitudinal",
@@ -86,6 +87,30 @@ HISTORICAL_MANIFESTS = (
 REPO_HISTORICAL_ZIPS = (
     "data/reports/LONGITUDINAL_COMPARISON_PILOT_AUDIT_BUNDLE.zip",
     "data/reports/LONGITUDINAL_COMPARISON_PILOT_V2_AUDIT_BUNDLE.zip",
+)
+SLAM_EMBED = (
+    "report_ptbr.md",
+    "consulting_report.md",
+    "primary.json",
+    "scientific.json",
+    "longitudinal.json",
+    "model_manifest.json",
+    "fits.json",
+    "configuration.json",
+    "selected_candidate.json",
+    "independent_qa.json",
+    "local_evidence_sha256.json",
+    "P_TRAINING_VALIDATION_AUDIT_BUNDLE.zip",
+    "P_TRAINING_VALIDATION_AUDIT_BUNDLE.zip.sha256",
+)
+SLAM_CLOSURE_ZIPS = (
+    "data/reports/m1_1_c2_FEATURE_ENGINEERING_CLOSURE_BUNDLE.zip",
+    "data/reports/m2_v0_VALIDATION_PREPARATION_CLOSURE_BUNDLE.zip",
+)
+SLAM_REFERENCE_ONLY = (
+    "predictions.npz",
+    "horizon_evidence.npz",
+    "horizon_evidence_before_review.npz",
 )
 FSE_ROOT_HISTORICAL_ZIPS = (
     (
@@ -309,17 +334,28 @@ This bundle contains text derived from third-party learner-language corpora insi
 lesson records, simulator requests/responses and paid-provider request bodies (prompts):
 
 - Duolingo STAPLE (Simultaneous Translation and Paraphrase for Language Education) —
-  licence CC BY-NC 4.0. Attribution: [CITATION PLACEHOLDER — STAPLE shared task, 2020].
+  licence CC BY-NC 4.0. Attribution: Mayhew, S., Bicknell, K., Brust, C., McDowell, B.,
+  Monroe, W., & Settles, B. (2020). Simultaneous Translation And Paraphrase for Language
+  Education. Proceedings of the Fourth Workshop on Neural Generation and Translation (WNGT),
+  ACL. The frozen eligible bank (`code/runs/longitudinal-pilot-v1/bank/`) is derived from it.
 - Duolingo SLAM (Second Language Acquisition Modeling) — licence CC BY-NC 4.0.
-  Attribution: [CITATION PLACEHOLDER — SLAM shared task, 2018].
+  Attribution: Settles, B., Brust, C., Gustafson, E., Hagiwara, M., & Madnani, N. (2018).
+  Second Language Acquisition Modeling. Proceedings of the Thirteenth Workshop on Innovative
+  Use of NLP for Building Educational Applications (BEA), NAACL. The frozen P checkpoint and
+  `historical/slam_p/` are derived from it.
 
 Under CC BY-NC, redistribution and adaptation are allowed only with attribution and only for
 non-commercial purposes. Any reuse of this bundle must keep this notice and the attributions.
+Redistribution of this bundle beyond the research team additionally requires the researcher's
+authorization (project data-governance record BLK-1 and provider terms).
 
 Provider outputs (DeepSeek via OpenRouter, Jev/TypeSafe, the Claude-based student simulator)
 are included as experimental observations; their use remains subject to the respective
-provider terms. The project code licence: [LICENCE PLACEHOLDER]. Project citation:
-[CITATION PLACEHOLDER — BuildArticle FSE].
+provider terms. Project code licence: the repository contains no open-source licence file; the
+code is included solely for audit and reproduction of this experiment, all other rights
+reserved by the project author. Project citation: BuildArticle — "Do We Really Need LLMs for
+Personalized Learning?", Final Scientific Experiment (FSE) audit bundle, run fse-100d-r2-v1
+(2026), unpublished data/software accompanying the article in preparation.
 
 No credentials are included. Rebuilding paid outputs requires your own provider accounts;
 all reported metrics can be recomputed offline from the cached requests and replies.
@@ -799,9 +835,18 @@ def plan_bundle(sources: Sources, *, placeholders: bool) -> Plan:
     # processed/fse3
     if not walk(plan, sources.fse3, "processed/fse3/"):
         plan.need("fse3", "handoff:fse3/", True)
-    smoke = h / "fse3_smoke_partial"
-    if smoke.is_dir():
-        exclude_tree(plan, smoke, "superseded smoke output (partial FSE-3 smoke run)")
+    # Audit evidence (Audit E O1): clean-room outputs, combined ledger totals, FSE-1 hash list,
+    # and the superseded partial smoke run kept as process evidence for D-40.
+    walk(plan, h / "fse3_independent", "processed/fse3_independent/")
+    walk(plan, h / "fse3_smoke_partial", "processed/fse3_smoke_partial_superseded/")
+    for src, member in (
+        (h / "fse2" / "ledger_totals_combined.json", "raw/fse2/ledger_totals_combined.json"),
+        (h / "FSE1_SHA256SUMS.txt", "raw/fse1/FSE1_SHA256SUMS.txt"),
+    ):
+        if src.is_file():
+            plan.add_file(member, src)
+        else:
+            plan.need(member, sources.label(src), False)
 
     # Sweep: every other handoff file is recorded, never silently dropped.
     if h.is_dir():
@@ -843,11 +888,38 @@ def plan_bundle(sources: Sources, *, placeholders: bool) -> Plan:
             entry["present"] = False
         sidecar = path.with_name(path.name + ".sha256")
         if sidecar.is_file():
-            plan.add_file(f"historical/sidecars/{sidecar.name}", sidecar)
+            # Audit E O2: never reuse the final bundle's sidecar name for the historical one.
+            prefix = "PARTIAL_HISTORICAL__" if path.name == ARCHIVE_NAME else ""
+            member = f"historical/sidecars/{prefix}{sidecar.name}"
+            plan.add_file(member, sidecar)
             recorded = sidecar.read_text(encoding="utf-8", errors="replace").split()
-            entry["sidecar_member"] = f"historical/sidecars/{sidecar.name}"
+            entry["sidecar_member"] = member
             entry["sidecar_matches"] = bool(recorded) and recorded[0].lower() == entry.get("sha256")
         references.append(entry)
+    # Audit E R4: SLAM evidence for P (training/validation on real learner data).
+    slam = sources.repo / "runs" / "p-m2m3-final-v1"
+    for name in SLAM_EMBED:
+        if (slam / name).is_file():
+            plan.add_file(f"historical/slam_p/{name}", slam / name)
+        else:
+            plan.need(f"slam/{name}", f"repo:runs/p-m2m3-final-v1/{name}", False)
+    for rel in SLAM_CLOSURE_ZIPS:
+        if (sources.repo / rel).is_file():
+            plan.add_file(f"historical/slam_p/{Path(rel).name}", sources.repo / rel)
+    for name in SLAM_REFERENCE_ONLY:
+        path = slam / name
+        ref: dict[str, Any] = {
+            "name": name,
+            "location": sources.label(path),
+            "role": "SLAM evidence for P (large array; referenced, not embedded)",
+            "embedded": False,
+        }
+        if path.is_file():
+            ref["size"] = path.stat().st_size
+            ref["sha256"] = sha256_file(path)
+        else:
+            ref["present"] = False
+        references.append(ref)
     plan.add_data(
         "historical/EXTERNAL_REFERENCES.json",
         dump_json(
@@ -876,6 +948,15 @@ def plan_bundle(sources: Sources, *, placeholders: bool) -> Plan:
         plan.add_file(LICENSE_NAME, license_path)
     else:
         plan.add_data(LICENSE_NAME, LICENSE_TEXT.encode("utf-8"), "generated:license-notice")
+    # Audit E R1: a real build must not ship unfinished root documents.
+    if not placeholders:
+        for name in (*FINAL_DOCS, LICENSE_NAME):
+            member = plan.members.get(name)
+            if member is None:
+                continue
+            text = member.read().decode("utf-8", errors="replace")
+            if "PLACEHOLDER" in text or "{{" in text:
+                raise BundleError(f"root document {name} still contains placeholder text")
     if sources.final_docs.is_dir():
         for path in sorted(sources.final_docs.rglob("*")):
             if path.is_file() and path.resolve() not in plan.consumed:

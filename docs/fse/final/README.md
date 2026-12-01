@@ -52,7 +52,8 @@ Trajetórias diárias têm 100 lições (uma por dia). As irregulares têm 45 (`
 no mesmo horizonte de 100 dias, porque os intervalos entre lições seguem a lei de lacunas
 congelada (D-03). Total: **594 lições**. Cada lição tem 4 subjects-alvo × 2 exercícios =
 **8 outcomes**, totalizando **4.752 outcomes**. O conjunto elegível tem 21 subjects. Os exercícios
-vêm de um banco STAPLE (inglês → português) congelado por fingerprint.
+vêm de um banco STAPLE (inglês → português) congelado por fingerprint, incluído no bundle em
+`code/runs/longitudinal-pilot-v1/bank/`.
 
 ### 1.2 Geração das trajetórias (FSE-1)
 
@@ -122,6 +123,7 @@ ficam em `audits/`.
 | `raw/fse1/trajectories/private/<TID>/` | `state_dNNN.json`: estado latente privado do simulador (verdade de base; nunca exposto a preditores) | Handoff `fse1/trajectories/private/` |
 | `raw/fse1/HANDOFF_FSE1.json` | Checkpoint de transferência FSE-1 → FSE-2 (selos retidos) | Handoff (raiz) |
 | `raw/fse1/reports/` | `FSE1_REPORT.md`, `FSE1_INDEPENDENT_CHECK.json`, `orchestrator_rounds.log` | Handoff `fse1/reports/` |
+| `raw/fse1/FSE1_SHA256SUMS.txt` | SHA-256 do handoff FSE-1 calculados na transferência (âncora independente da época) | Handoff (raiz) |
 | `raw/fse2/predictions/` | `<TID>/LNNN.json` (commits de predição) e `commit_index.jsonl` | Handoff `fse2/predictions/` |
 | `raw/fse2/evaluations/` | `<TID>/LNNN.json` (avaliações) e `evaluation_index.jsonl` | Handoff `fse2/evaluations/` |
 | `raw/fse2/tables/` | `predictions_long.{csv,jsonl}`, `paid_calls.{csv,jsonl}` | Handoff `fse2/tables/` |
@@ -129,12 +131,19 @@ ficam em `audits/`.
 | `raw/fse2/cache_rejected/pass<N>/` | Registros de chamadas rejeitadas pelo provedor, arquivados para reenvio (D-38) | Handoff `fse2/cache_rejected/` |
 | `raw/fse2/logs/` | stdout/stderr e relatórios JSON dos lotes de commit, reenvio, avaliação e exportação | Handoff `fse2/logs/` |
 | `raw/fse2/ledgers/` | Cópias byte a byte dos ledgers SQLite (`budget.sqlite3`, `pass1.sqlite3`, `pass2.sqlite3`, `pass3.sqlite3`) e, por ledger, `<nome>/schema.sql` e `<nome>/<tabela>.csv` | `manifest/route_smoke/budget.sqlite3` (realocado) e `fse2/retry_ledgers/` |
+| `raw/fse2/ledger_totals_combined.json` | Totais combinados dos ledgers (principal + reenvios D-38), citados pela Auditoria C §2 | Handoff `fse2/` |
 | `manifest/` | `FSE0_FREEZE.json` e `.sha256`, `FSE2_REPLAY_ADDENDUM*.json` e `.sha256`, manifestos inválidos/candidatos preservados, `route_smoke/` (relatórios e cache dos smokes pagos sintéticos) | Handoff `manifest/` (sem o ledger, realocado) |
 | `processed/fse3/` | `results.json`, `tables/*.csv`, `figures/*` (figura + CSV dos pontos plotados ou `.note.txt`) | Handoff `fse3/` |
+| `processed/fse3_independent/` | Saídas da reprodução *clean-room* original (`independent_metrics.json`, `compare.txt`, `compare.err`), citadas pela Auditoria A | Handoff `fse3_independent/` |
+| `processed/fse3_smoke_partial_superseded/` | Execução smoke parcial do FSE-3, **superada**; incluída só como evidência de processo (D-40). Não é resultado | Handoff `fse3_smoke_partial/` |
 | `audits/` | Revisões e auditorias independentes | `docs/fse/reviews/` |
 | `docs/` | Documentação do projeto FSE (status, decisões, tarefas, errata, handoffs, relatórios de execução, snapshots do Notion) | `docs/fse/` (exceto `reviews/` e `final/`) |
-| `code/` | Código-fonte (`src/buildarticle/fse`, `src/buildarticle/longitudinal`, dependências transitivas), `scripts/fse_*`, `tests/fse`, `tests/longitudinal`, `configs/fse`, `configs/longitudinal`, definição do agente simulador, `pyproject.toml`, `uv.lock`, checkpoint P (`code/runs/p-m2m3-final-v1/model.json`), benchmark local (`code/runs/fse-v1/benchmark/`) e `GIT_PROVENANCE.json` | Repositório (arquivos rastreados pelo git, conteúdo da árvore de trabalho no build) |
-| `historical/` | Documentos LP1/LP2 (`docs/longitudinal`), manifestos de freeze LP1/LP2, sidecars e `EXTERNAL_REFERENCES.json` (caminho, tamanho e SHA-256 de bundles históricos referenciados, não embutidos) | Repositório e `D:\BuildArticle_FSE` |
+| `code/` | Código-fonte (`src/buildarticle/fse`, `src/buildarticle/longitudinal`, dependências transitivas), `scripts/fse_*` e `scripts/fse1_independent_check.py`, `tests/fse`, `tests/longitudinal`, `configs/fse`, `configs/longitudinal`, definição do agente simulador, `pyproject.toml`, `uv.lock`, checkpoint P (`code/runs/p-m2m3-final-v1/model.json`), benchmark local (`code/runs/fse-v1/benchmark/`) e `GIT_PROVENANCE.json` | Repositório (arquivos rastreados pelo git, conteúdo da árvore de trabalho no build) |
+| `code/runs/longitudinal-pilot-v1/bank/` | Banco STAPLE elegível congelado: `eligible_bank.jsonl`, `bank_fingerprint.json`, `inventory.json` (conteúdo derivado do STAPLE, CC BY-NC 4.0) | Repositório |
+| `code/data/taxonomy/c064-shared-es-en-v2.1/` | Taxonomia compartilhada de subjects (`shared_taxonomy.json`, SHA-256 `0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081`, e arquivos irmãos) | Repositório |
+| `historical/` | Documentos LP1/LP2 (`docs/longitudinal`), manifestos de freeze LP1/LP2, sidecars e `EXTERNAL_REFERENCES.json` (caminho, tamanho e SHA-256 de bundles e arrays históricos referenciados, não embutidos, inclusive os arrays SLAM grandes `predictions.npz` e `horizon_evidence*.npz`) | Repositório e `D:\BuildArticle_FSE` |
+| `historical/slam_p/` | Evidência histórica do treino e validação do P no SLAM: `report_ptbr.md`, `consulting_report.md`, `primary.json`, `scientific.json`, `longitudinal.json`, `model_manifest.json`, `fits.json`, `configuration.json`, `selected_candidate.json`, `independent_qa.json`, `local_evidence_sha256.json`, `P_TRAINING_VALIDATION_AUDIT_BUNDLE.zip` + `.sha256`, e os bundles de fechamento `m1_1_c2_FEATURE_ENGINEERING_CLOSURE_BUNDLE.zip` (C2) e `m2_v0_VALIDATION_PREPARATION_CLOSURE_BUNDLE.zip` (V0) | Repositório |
+| `historical/sidecars/` | Sidecars de bundles anteriores. `PARTIAL_HISTORICAL__FINAL_SCIENTIFIC_EXPERIMENT_AUDIT_BUNDLE.zip.sha256` é o sidecar do bundle antigo PARTIAL/BLOCKED, renomeado para não se confundir com o sidecar deste bundle | Repositório e `D:\BuildArticle_FSE` |
 
 Arquivos distribuídos **fora** do ZIP, no mesmo diretório:
 
@@ -239,42 +248,58 @@ silêncio: o builder varre o diretório de handoff inteiro. Regras:
 - **Transientes**: `.fse_replay_driver.lock` e outros `*.lock` (exceto `uv.lock`), journals
   SQLite (`-journal`, `-wal`, `-shm`), `__pycache__`, `.pytest_cache`, `.ruff_cache`,
   `*.pyc`/`*.pyo`, links simbólicos.
-- **Superados**: `fse3_smoke_partial/` (execução smoke parcial do FSE-3), registrado como uma
-  exclusão agregada com contagem de arquivos e bytes.
-- **Fora do escopo declarado**: qualquer outro arquivo do handoff fora dos prefixos acima (por
-  exemplo `FSE1_SHA256SUMS.txt` da raiz do handoff).
+- **Superados, mas mantidos como evidência de processo**: `fse3_smoke_partial/` (execução smoke
+  parcial do FSE-3) **não** é excluído; entra como `processed/fse3_smoke_partial_superseded/`
+  (D-40) e não deve ser lido como resultado.
+- **Fora do escopo declarado**: qualquer outro arquivo do handoff fora dos prefixos acima.
+  `FSE1_SHA256SUMS.txt`, `fse2/ledger_totals_combined.json` e `fse3_independent/` não caem mais
+  nessa regra: estão incluídos (ver §2).
 - **Código não rastreado**: arquivos não versionados no git no momento do build são listados como
   excluídos, exceto o próprio builder e seu teste.
-- **Grandes bundles históricos**: referenciados por caminho, tamanho e SHA-256 em
-  `historical/EXTERNAL_REFERENCES.json`, não embutidos.
+- **Grandes bundles e arrays históricos**: referenciados por caminho, tamanho e SHA-256 em
+  `historical/EXTERNAL_REFERENCES.json`, não embutidos (por exemplo os arrays SLAM
+  `predictions.npz` e `horizon_evidence*.npz`; os relatórios e bundles de fechamento SLAM menores
+  estão em `historical/slam_p/`).
 - **Realocação**: o ledger principal `manifest/route_smoke/budget.sqlite3` aparece em
   `raw/fse2/ledgers/budget.sqlite3` (registrado em `relocations`).
 
-Recursos **não incluídos** que afetam a reprodução (ver `REPRODUCTION_GUIDE.md` §11–§13): o banco
-de exercícios STAPLE completo (`runs/longitudinal-pilot-v1/bank/`), a taxonomia compartilhada
-`data/taxonomy/c064-shared-es-en-v2.1/shared_taxonomy.json`, as execuções LP1/LP2 brutas e
-credenciais de provedores.
+O banco STAPLE elegível congelado (`code/runs/longitudinal-pilot-v1/bank/`) e a taxonomia
+compartilhada (`code/data/taxonomy/c064-shared-es-en-v2.1/`) **estão incluídos**; com eles, a
+recorreção completa do FSE-1 (`REPRODUCTION_GUIDE.md` §7) e o replay a partir do cache (§9)
+rodam só com o bundle. Recursos **não incluídos** que afetam a reprodução (ver
+`REPRODUCTION_GUIDE.md` §10–§12): as execuções LP1/LP2 brutas (trajetórias LP1 usadas por
+`tests/fse/test_s3_benchmark.py`), `scripts/lp2_analysis.py` (usado por
+`tests/fse/test_s1_stats.py`) e credenciais de provedores.
 
 ---
 
 ## 5. Licença, redistribuição e dados de terceiros
 
-- **Uso: pesquisa, não comercial.** Ver `LICENSE_NOTICE.md`.
+- **Uso: pesquisa, não comercial.** Ver `LICENSE_NOTICE.md`, que traz as citações completas:
+  STAPLE (Mayhew et al., 2020, WNGT) e SLAM (Settles et al., 2018, BEA).
 - O bundle contém texto derivado do corpus **Duolingo STAPLE** (licença **CC BY-NC 4.0**) nos
   registros de lição (`all_tags`, identificadores de exercício), nos requests e respostas do
-  simulador (enunciados em inglês, traduções de referência, respostas renderizadas em português) e
-  nos corpos de requests pagos (`raw/fse2/cache/requests/`, `manifest/route_smoke/cache/`).
-  `LICENSE_NOTICE.md` cita também o **Duolingo SLAM** (CC BY-NC 4.0): a taxonomia compartilhada
-  de subjects `c064-shared-es-en-v2.1`, cujas definições aparecem no glossário dos requests pagos
-  (`subject_glossary`), foi construída sobre SLAM e STAPLE. Qualquer reutilização exige atribuição
-  e finalidade não comercial.
+  simulador (enunciados em inglês, traduções de referência, respostas renderizadas em português),
+  nos corpos de requests pagos (`raw/fse2/cache/requests/`, `manifest/route_smoke/cache/`) e,
+  integralmente, no banco elegível redistribuído
+  `code/runs/longitudinal-pilot-v1/bank/eligible_bank.jsonl` (conteúdo derivado do STAPLE,
+  CC BY-NC 4.0).
+- O bundle contém conteúdo derivado do **Duolingo SLAM** (CC BY-NC 4.0): a taxonomia
+  compartilhada de subjects `code/data/taxonomy/c064-shared-es-en-v2.1/`, cujas definições
+  aparecem também no glossário dos requests pagos (`subject_glossary`), foi construída sobre SLAM
+  e STAPLE; a evidência histórica de treino e validação do P em `historical/slam_p/` também deriva
+  do SLAM. Qualquer reutilização exige atribuição e finalidade não comercial.
+- **Código:** o repositório não tem arquivo de licença de código aberto. O código em `code/` é
+  distribuído para auditoria e reprodução deste experimento; outros usos exigem autorização do
+  pesquisador.
 - **BLK-1** (interpretação contratual da TypeSafe MCA 2.3(b) sobre o uso de saídas do Jev)
   permanece **não confirmada**. A autorização do pesquisador cobre uso de pesquisa; não é
   liberação jurídica e não autoriza treinamento, destilação ou redistribuição das saídas do Jev
   (`configs/fse/budget_authorization_100day_v1.json`, campo `blk_1_decision`). Saídas de DeepSeek
   (OpenRouter/DeepInfra) e do simulador Claude estão incluídas como observações experimentais,
   sujeitas aos termos de cada provedor.
-- **A redistribuição deste bundle, no todo ou em parte, exige autorização do pesquisador.** A
+- **A redistribuição deste bundle além da equipe de pesquisa, no todo ou em parte, exige
+  autorização do pesquisador**, inclusive por conter o banco STAPLE derivado e a taxonomia. A
   retenção zero declarada para Jev e DeepSeek é uma confirmação do pesquisador, não verificação
   independente (D-26).
 - **Nenhuma credencial está incluída.** Refazer chamadas pagas exige contas próprias; todas as
@@ -292,5 +317,7 @@ credenciais de provedores.
 2. Leia `DATA_DICTIONARY.md` §0 (convenções: `y = 1` é INCORRECT; `elapsed_day` ≠
    `lesson_index`; escore maior = maior risco).
 3. Siga `REPRODUCTION_GUIDE.md` para recomputar FSE-3, a reprodução *clean-room* e a avaliação.
-4. Leia `docs/DECISION_LOG.md` (D-25 a D-40) para as decisões que moldaram o desenho e o replay.
+4. Leia `docs/DECISION_LOG.md` (D-25 a D-40) para as decisões que moldaram o desenho e o replay;
+   D-39 (respostas com cobertura incompleta, reenvio na passagem 3) e D-40 (registro pós-auditoria
+   das limitações de processo) fecham a execução.
 5. Leia `FINAL_SCIENTIFIC_REPORT.md` e `audits/` para resultados e revisões.

@@ -19,12 +19,19 @@ $B  = 'C:\fse'                  # raiz do bundle descompactado (use um caminho c
 $W  = 'C:\fse-work'             # diretório de trabalho FORA de $B; todas as saídas vão para cá
 $PY = 'python'                  # Python >= 3.11 com numpy (ver §1)
 $env:PYTHONPATH = "$B\code\src" # importa o pacote buildarticle direto do bundle
+$env:PYTHONDONTWRITEBYTECODE = '1'  # impede o Python de gravar __pycache__ dentro de $B\code
 New-Item -ItemType Directory -Force $W | Out-Null
 ```
 
 Regra geral: **nunca escreva dentro de `$B`**. Vários comandos do projeto gravam no diretório de
 saída (lock do driver, índices append-only, relatórios). Aponte sempre `--out` para `$W` e
 trabalhe sobre cópias quando um comando abre um ledger ou um cache.
+
+`PYTHONDONTWRITEBYTECODE = '1'` (equivalente a `python -B`) é necessário porque, sem ele, o
+interpretador grava diretórios `__pycache__` ao importar `buildarticle` de `$B\code\src` (§4, §6,
+§7, §10). Esses diretórios não constam em `SHA256SUMS.txt` e apareceriam como `UNLISTED` numa
+reverificação da árvore descompactada (`README.md` §3.2). Defina a variável em toda sessão nova
+do PowerShell.
 
 ---
 
@@ -85,6 +92,12 @@ resolve a raiz do repositório para `$B\code`.
 | `<handoff>\fse3` | `$B\processed\fse3` |
 | Repositório: `src`, `scripts`, `tests\fse`, `configs`, `pyproject.toml` | `$B\code\...` |
 | Repositório: `runs\p-m2m3-final-v1\model.json`, `runs\fse-v1\benchmark\` | `$B\code\runs\...` |
+| Repositório: `runs\longitudinal-pilot-v1\bank\` (banco STAPLE elegível congelado) | `$B\code\runs\longitudinal-pilot-v1\bank` |
+| Repositório: `data\taxonomy\c064-shared-es-en-v2.1\` (taxonomia compartilhada) | `$B\code\data\taxonomy\c064-shared-es-en-v2.1` |
+| `<handoff>\fse2\ledger_totals_combined.json` | `$B\raw\fse2\ledger_totals_combined.json` |
+| `<handoff>\FSE1_SHA256SUMS.txt` | `$B\raw\fse1\FSE1_SHA256SUMS.txt` |
+| `<handoff>\fse3_independent` (saídas *clean-room* `compute`/`compare`) | `$B\processed\fse3_independent` |
+| `<handoff>\fse3_smoke_partial` (smoke parcial superado; evidência de processo, D-40) | `$B\processed\fse3_smoke_partial_superseded` |
 | Repositório: `docs\fse\reviews` | `$B\audits` |
 
 Flags por script:
@@ -94,7 +107,7 @@ Flags por script:
 | `scripts/fse_analysis.py` | `--trajectories-dir`, `--replay-dir`, `--out` (obrigatórios); `--benchmark-json`, `--design-json` (padrão `<code>\configs\fse\design_100day_v1.json`), `--providers-json` (padrão `<code>\configs\fse\providers_v1.json`) |
 | `scripts/fse_independent_reproduce.py` | `compute`: `--trajectories-dir`, `--predictions-dir`, `--design-json`, `--out`; `compare`: `--mine`, `--results` |
 | `scripts/fse_replay_run.py` | `--freeze-manifest`, `--freeze-sha256` (obrigatórios), `--handoff`, `--run-dir`, `--out`, `--ledger`, `--authorization`. Os padrões de `--handoff` e `--out` apontam para `D:\` (`runner.py:1313-1314`) e, sem `--run-dir`, o diretório é lido de `HANDOFF_FSE1.json` → `run_directory` (caminho absoluto de execução): **passe sempre os três** |
-| `scripts/fse1_independent_check.py` | `--run-root`, `--out` (ver §7: exige layout de handoff e o banco STAPLE) |
+| `scripts/fse1_independent_check.py` | `--run-root`, `--out`, `--bank-dir` (ver §7: exige layout de handoff; o banco STAPLE está em `$B\code\runs\longitudinal-pilot-v1\bank`) |
 | `scripts/fse_final_bundle.py` | `verify <zip>` |
 
 Âncoras fixas usadas abaixo:
@@ -155,10 +168,12 @@ Nesse caso a fonte autoritativa é `--predictions-source commits`.
 byte idênticas, e a reprodução *clean-room* do §5 coincidiu em todas as chaves comparadas com a
 execução por commits.)**
 
-**Comparação com o bundle.**
+**Comparação com o bundle.** A execução registrada no bundle usou `--predictions-source commits`
+(`results.json` → `analysis_A.prediction_source = "commit_json"`); compare, portanto, a saída
+`$W\fse3_commits`.
 
 ```powershell
-$ref = "$B\processed\fse3"; $new = "$W\fse3_csv"
+$ref = "$B\processed\fse3"; $new = "$W\fse3_commits"
 Get-ChildItem -LiteralPath $ref -Recurse -File | Where-Object { $_.Name -ne 'results.json' } | ForEach-Object {
   $rel = $_.FullName.Substring($ref.Length + 1)
   $other = Join-Path $new $rel
@@ -167,19 +182,46 @@ Get-ChildItem -LiteralPath $ref -Recurse -File | Where-Object { $_.Name -ne 'res
 }
 ```
 
-`results.json` não é byte a byte idêntico entre máquinas: `analysis_manifest.input_roots` contém
-caminhos absolutos, `git_head` é `null` fora de um repositório git e `python` registra a versão do
-interpretador. Compare-o assim:
+`results.json` não é byte a byte idêntico entre máquinas, e isso é legítimo:
+`analysis_manifest.input_roots` contém caminhos absolutos, `git_head` registra o commit do
+repositório de execução (`null` fora de um repositório git) e `python` registra a versão do
+interpretador. O snippet abaixo ignora só essas três chaves, compara todas as demais folhas
+(tabelas de desempenho e contrastes resumidas em `analysis_A`/`analysis_B`, números de destaque,
+`inputs`, `inputs_digest`, `code_sha256`, `outputs` e QA) e lista cada folha divergente:
 
 ```python
-# python compare_results.py <bundle>\processed\fse3\results.json <work>\fse3_csv\results.json
+# python compare_results.py <bundle>\processed\fse3\results.json <work>\fse3_commits\results.json
 import json, sys
-a, b = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
-for d in (a, b):
-    for k in ("input_roots", "git_head", "python"):
-        d["analysis_manifest"].pop(k, None)
-print("identical (except input_roots, git_head, python):", a == b)
+
+IGNORE = {"analysis_manifest/input_roots", "analysis_manifest/git_head", "analysis_manifest/python"}
+
+def flat(o, p=""):
+    if p in IGNORE:
+        return
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from flat(v, f"{p}/{k}" if p else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from flat(v, f"{p}[{i}]")
+    else:
+        yield p, o
+
+a, b = (dict(flat(json.load(open(p, encoding="utf-8")))) for p in sys.argv[1:3])
+diff = sorted(k for k in a.keys() | b.keys() if a.get(k, "<absent>") != b.get(k, "<absent>"))
+for k in diff:
+    print("DIFFERS", k, a.get(k, "<absent>"), "->", b.get(k, "<absent>"))
+print("identical (except input_roots, git_head, python):", not diff)
+sys.exit(1 if diff else 0)
 ```
+
+Resultado esperado: `identical (except input_roots, git_head, python): True` e código de saída 0.
+**(verificado sobre a reexecução da Auditoria E com o bundle anterior: as únicas folhas
+divergentes foram `qa/predictions/replay_json/json_files_scanned` (2390 → 2389) e
+`qa/predictions/replay_json/ignored_json` (1184 → 1183), porque aquele bundle não continha
+`raw/fse2/ledger_totals_combined.json`, um JSON a mais varrido sob `--replay-dir`. Esse arquivo
+agora está incluído, e os dois contadores coincidem.)** Se essas duas folhas divergirem em
+exatamente 1, confira se `raw/fse2/ledger_totals_combined.json` está presente.
 
 `analysis_manifest.inputs` (caminho relativo e SHA-256 de cada entrada lida),
 `analysis_manifest.code_sha256` e `outputs` (SHA-256 de cada saída) devem coincidir; uma
@@ -212,7 +254,11 @@ Brier, e as diferenças pareadas (sem bootstrap e sem p-valores). Pode rodar com
 `results.json`, imprime `OK`/`MISMATCH` por chave e retorna código ≠ 0 se houver divergência
 acima de `--tol`. `--hide-values` imprime apenas o estado de cada comparação, sem números (útil
 para auditar sem expor resultados). Para comparar com a sua própria reexecução do §4, passe
-`--results $W\fse3_csv\results.json`.
+`--results $W\fse3_commits\results.json`.
+
+As saídas originais desta reprodução (`independent_metrics.json`, `compare.txt`, `compare.err`,
+citadas pela Auditoria A) estão em `$B\processed\fse3_independent\`, para conferência direta com
+as suas.
 
 ---
 
@@ -275,34 +321,48 @@ todas as respostas pelo corretor congelado, a cadeia causal, as transições tar
 de tentativas, o selo e a cobertura. O resultado da execução original está em
 `raw/fse1/reports/FSE1_INDEPENDENT_CHECK.json`.
 
-Obstáculos no bundle:
+Pontos de atenção no bundle:
 
 1. O script espera o layout de handoff (`<run-root>\fse1\trajectories`,
-   `<run-root>\manifest\FSE0_FREEZE.json` e `.sha256`, `<run-root>\HANDOFF_FSE1.json`;
-   `scripts/fse1_independent_check.py:117`, `:134`, `:138`, `:143`), diferente do layout do
-   bundle. Monte uma raiz de trabalho com cópias.
+   `<run-root>\fse1\reports`, `<run-root>\manifest\FSE0_FREEZE.json` e `.sha256`,
+   `<run-root>\HANDOFF_FSE1.json`; `scripts/fse1_independent_check.py:119`, `:136`, `:140`,
+   `:145`), diferente do layout do bundle. Monte uma raiz de trabalho `$S` com cópias:
+
+   | `--run-root` (`$S`) | Origem no bundle |
+   |---|---|
+   | `$S\fse1\trajectories\`, `$S\fse1\reports\` | `$B\raw\fse1\trajectories\`, `$B\raw\fse1\reports\` (cópia de `$B\raw\fse1`) |
+   | `$S\manifest\FSE0_FREEZE.json`, `$S\manifest\FSE0_FREEZE.sha256` | `$B\manifest\` (só esses dois arquivos são lidos) |
+   | `$S\HANDOFF_FSE1.json` | `$B\raw\fse1\HANDOFF_FSE1.json` |
+
 2. Sem `--out`, o relatório é gravado em `<run-root>\fse1\reports\FSE1_INDEPENDENT_CHECK.json`
-   (`:119`), sobrescrevendo o relatório original da cópia. Passe sempre `--out`.
-3. **O banco de exercícios STAPLE não está no bundle.** O script carrega o banco a partir de
-   `spec.json` → `bank_dir`, um caminho absoluto da máquina de execução
-   (`scripts/fse1_independent_check.py:215-217`), e confere seu fingerprint contra o desenho. Sem o
-   banco (`eligible_bank.jsonl`, derivado do STAPLE, CC BY-NC; obtido com autorização do
-   pesquisador e colocado nesse caminho, ou com a linha 215 ajustada para outro diretório), a
-   checagem para com `FileNotFoundError`.
+   (`:121`), sobrescrevendo o relatório original da cópia. Passe sempre `--out`.
+3. O script carrega o banco STAPLE a partir de `spec.json` → `bank_dir`, um caminho absoluto da
+   máquina de execução (`scripts/fse1_independent_check.py:217-219`), salvo quando `--bank-dir` é
+   passado (`:115`). O banco elegível congelado (`eligible_bank.jsonl`, `bank_fingerprint.json`,
+   `inventory.json`; conteúdo derivado do STAPLE, CC BY-NC 4.0) está no bundle em
+   `$B\code\runs\longitudinal-pilot-v1\bank`; o fingerprint é conferido contra o desenho.
 
 ```powershell
 $S = "$W\fse1_check_root"
-New-Item -ItemType Directory -Force $S | Out-Null
-Copy-Item -Recurse $B\raw\fse1   $S\fse1
-Copy-Item -Recurse $B\manifest   $S\manifest
+New-Item -ItemType Directory -Force $S\manifest | Out-Null
+Copy-Item -Recurse $B\raw\fse1 $S\fse1
+Copy-Item $B\manifest\FSE0_FREEZE.json, $B\manifest\FSE0_FREEZE.sha256 $S\manifest\
 Copy-Item $B\raw\fse1\HANDOFF_FSE1.json $S\HANDOFF_FSE1.json
-& $PY $B\code\scripts\fse1_independent_check.py --run-root $S --out $W\FSE1_INDEPENDENT_CHECK.rerun.json
+& $PY $B\code\scripts\fse1_independent_check.py `
+    --run-root $S `
+    --bank-dir $B\code\runs\longitudinal-pilot-v1\bank `
+    --out      $W\FSE1_INDEPENDENT_CHECK.rerun.json
 ```
 
-O script adiciona `$B\code\src` ao `sys.path`, resolve o desenho em `$B\code\configs\fse` e
-confere os hashes dos oráculos (`longitudinal/correction.py`, `longitudinal/staple.py`,
-`longitudinal/contracts.py`) contra o freeze. Sem o banco, as verificações de hash e de cadeia
-podem ser feitas pelos snippets de `DATA_DICTIONARY.md` §0.3; a recorreção das respostas não.
+O script só lê `$S` e o banco; grava apenas `--out`. Ele adiciona `$B\code\src` ao `sys.path`,
+resolve o desenho em `$B\code\configs\fse` e confere os hashes dos oráculos
+(`longitudinal/correction.py`, `longitudinal/staple.py`, `longitudinal/contracts.py`) contra o
+freeze. Resultado esperado: `overall = PASS_WITH_NOTES`, com as mesmas contagens de asserções e
+anomalias de `raw/fse1/reports/FSE1_INDEPENDENT_CHECK.json`. A única diferença esperada é a
+checagem 8 (selo), que passa de `PASS_WITH_NOTES` para `PASS`: a nota original registrava que
+`FSE1_REPORT.md` ainda não existia, e agora ele está em `fse1/reports/` (Auditoria E §4c).
+`raw/fse1/FSE1_SHA256SUMS.txt` traz os SHA-256 do handoff FSE-1 calculados na época da
+transferência, como âncora independente.
 
 Não rode `scripts/fse_handoff_status.py` sobre `$B`: ele grava `HANDOFF_FSE1.json` em
 `<run-dir>\..\..` (`scripts/fse_handoff_status.py:220`), isto é, em `$B\raw\`.
@@ -426,7 +486,8 @@ requests e as respostas de todas as chamadas pagas. `workflow.commit_primary` co
 do cache e o transporte nunca é chamado. Por isso os commits podem ser recomputados offline.
 
 **(verificado em `A2-R1` L010 a partir do repositório e em `D1-R1` L037 com o snippet abaixo,
-num layout idêntico ao do bundle com a taxonomia copiada.)** O commit recomputado coincide com o
+num layout idêntico ao do bundle; a Auditoria E repetiu `D1-R1` L037 a partir do bundle, com
+escores idênticos nos sete modelos.)** O commit recomputado coincide com o
 original em todos os campos, inclusive todos os escores dos sete modelos, `request_key` e `usage`,
 **exceto** campos de medida da execução: `predictions.P_FULL.latency_ms`,
 `predictions.P_FULL.usage.wall_ms`, `predictions.P_FULL.usage.phases_ms` (tempos locais) e
@@ -434,15 +495,15 @@ original em todos os campos, inclusive todos os escores dos sete modelos, `reque
 replay não substitui os commits originais; ele confirma que os escores derivam dos requests e
 respostas registrados.
 
-Obstáculos:
+Pontos de atenção:
 
-- **A taxonomia compartilhada não está no bundle.** A montagem dos requests usa o glossário de
-  `data/taxonomy/c064-shared-es-en-v2.1/shared_taxonomy.json`
+- **A taxonomia compartilhada está no bundle**, em
+  `$B\code\data\taxonomy\c064-shared-es-en-v2.1\` (inclui `shared_taxonomy.json`). A montagem dos
+  requests usa o glossário de `data/taxonomy/c064-shared-es-en-v2.1/shared_taxonomy.json`
   (`src/buildarticle/longitudinal/adapters/jev_adapter.py:97-98`, chamado por
-  `src/buildarticle/fse/replay/workflow.py:239`), conferido pelo SHA-256 `0f33b8ec…1081`
-  (após normalizar CRLF → LF). Copie `$B\code` para `$W\code` e coloque o arquivo do repositório
-  em `$W\code\data\taxonomy\c064-shared-es-en-v2.1\shared_taxonomy.json`; o snippet importa o
-  pacote dessa cópia, cujos arquivos congelados continuam idênticos aos de `$B\code`.
+  `src/buildarticle/fse/replay/workflow.py:239`), conferido pelo SHA-256
+  `0f33b8ecf8e385d322f4f469fcb976bbadc72d6e71467b211e93b5b61b195081` (após normalizar CRLF → LF;
+  `TAXONOMY_SHA256` em `jev_adapter.py:100`). Nenhuma cópia a partir do repositório é necessária.
 - **A CLI `fse_replay_run.py commit` exige credenciais** nas variáveis de ambiente mesmo quando
   todas as respostas estão no cache (`src/buildarticle/fse/replay/runner.py:1400-1405`). Não use
   credenciais falsas: um cache miss viraria um envio real. Use o snippet abaixo, cujo transporte
@@ -454,19 +515,15 @@ Obstáculos:
   reproduzem a mesma rejeição.
 
 ```powershell
-Copy-Item -Recurse $B\code $W\code
-New-Item -ItemType Directory -Force $W\code\data\taxonomy\c064-shared-es-en-v2.1 | Out-Null
-Copy-Item <repositório>\data\taxonomy\c064-shared-es-en-v2.1\shared_taxonomy.json `
-          $W\code\data\taxonomy\c064-shared-es-en-v2.1\
-& $PY replay_from_cache.py $B $W $W\code A2-R1 10
+& $PY replay_from_cache.py $B $W $B\code A2-R1 10
 ```
 
 ```python
-# python replay_from_cache.py <B> <W> <W>\code A2-R1 10
+# python replay_from_cache.py <B> <W> <B>\code A2-R1 10
 import json, shutil, sys
 from pathlib import Path
 B, W, CODE, tid, k = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], int(sys.argv[5])
-sys.path.insert(0, str(CODE / "src"))  # copy of <B>\code plus data\taxonomy\...
+sys.path.insert(0, str(CODE / "src"))  # <B>\code (inclui data\taxonomy\...)
 from buildarticle.fse.engine.layout import TrajectoryLayout
 from buildarticle.fse.ledger.authorization import load_authorization
 from buildarticle.fse.ledger.ledger import FseBudgetLedger, load_budget_policy
@@ -513,19 +570,23 @@ Push-Location $B\code
 Pop-Location
 ```
 
-`-p no:cacheprovider` evita escrever `.pytest_cache` dentro do bundle. Os testes do FSE usam dados
-sintéticos em diretórios temporários, mas **alguns dependem de recursos que não estão no
-bundle**. Executado sobre uma árvore idêntica a `code/` (montada pelo próprio builder):
-637 passaram, 3 foram pulados, 46 falharam e 28 tiveram erro, todos por arquivos ausentes:
+`-p no:cacheprovider` evita escrever `.pytest_cache` e `PYTHONDONTWRITEBYTECODE` (§0) evita
+`__pycache__` dentro do bundle; para não tocar em `$B` de forma alguma, rode sobre uma cópia
+(`Copy-Item -Recurse $B\code $W\code_pytest`, com `$env:PYTHONPATH = "$W\code_pytest\src"`). Os
+testes do FSE usam dados sintéticos em diretórios temporários; a taxonomia compartilhada e o
+banco STAPLE estão no bundle, mas **três recursos usados por testes ficaram fora**.
 
-| Recurso ausente | Testes afetados |
-|---|---|
-| `data/taxonomy/c064-shared-es-en-v2.1/shared_taxonomy.json` (`tests/fse/test_b1_fixtures.py:14`, `jev_adapter.py:98`) | Erro de coleta: `test_b1_cache.py`, `test_b1_requests.py`, `test_b1_window.py`, `test_local_replay.py`, `test_replay_paid_ledger.py`, `test_replay_transport.py`, `test_replay_workflow.py`, `replay/test_replay_runner.py` |
-| Banco STAPLE `runs/longitudinal-pilot-v1/bank/` (`src/buildarticle/fse/agenda.py:48`) | `test_t1_agenda.py`, `test_real_agenda_payload.py` |
-| Trajetórias LP1 `runs/longitudinal-pilot-v1/trajectories/` (`tests/fse/test_s3_benchmark.py:20`) | 2 testes de `test_s3_benchmark.py` |
-| `scripts/lp2_analysis.py` (`tests/fse/test_s1_stats.py:33`) | 40 casos de `test_s1_stats.py` (verificação cruzada com o C4 congelado do LP2) |
+Resultado esperado (Auditoria E §4e, sobre cópia de `code/`, 790 testes coletados):
+**744 passed, 3 skipped, 43 failed, 0 errors**. As 43 falhas vêm todas de recursos ausentes:
 
-Para a suíte completa, use um checkout do repositório no commit registrado em
+| Recurso ausente | Testes afetados | Falhas |
+|---|---|---:|
+| `scripts/lp2_analysis.py` (`tests/fse/test_s1_stats.py:33`) | casos de `test_s1_stats.py` (verificação cruzada com o C4 congelado do LP2) | 40 |
+| Trajetórias LP1 `runs/longitudinal-pilot-v1/trajectories/lp1-A-r1/` (`tests/fse/test_s3_benchmark.py:20`) | 2 testes de `test_s3_benchmark.py` | 2 |
+| `docs/fse/execution_reports/FSE0_3_public_preflight.md` resolvido relativo a `code/` | 1 teste de `test_b2_context.py`; no bundle o arquivo está em `docs/execution_reports/` (realocação de `docs/fse/` para `docs/`) | 1 |
+
+Qualquer falha fora dessa lista indica divergência. Para a suíte completa (no repositório, 789
+passed + 1 skipped segundo a Auditoria C), use um checkout no commit registrado em
 `code/GIT_PROVENANCE.json` (`head`), com esses recursos presentes.
 
 ---
@@ -535,8 +596,7 @@ Para a suíte completa, use um checkout do repositório no commit registrado em
 | Etapa | Motivo | O que o bundle oferece |
 |---|---|---|
 | Renderização das respostas pelo Haiku (FSE-1) | Subagente Claude Code por assinatura, não determinístico; identidade do modelo autodeclarada (`resolved_model_identity = UNKNOWN_UNTIL_REPORTED_BY_HARNESS`); reexecutar produziria outros textos e, portanto, outros outcomes observados | Requests cegos e respostas exatas (`requests/`, `responses/`), hashes de resposta, registros de lição, estados privados e selos: toda a cadeia a jusante é verificável |
-| Recorreção das respostas e checagem FSE-1 completa | Exige o banco STAPLE (não incluído; licença CC BY-NC e redistribuição dependente de autorização) | Relatório original `FSE1_INDEPENDENT_CHECK.json`; procedimento no §7 |
-| Geração de specs e agendas do zero | Exige o banco STAPLE e o carregador de perfis | `spec.json` congelados e vinculados ao freeze |
+| Geração de specs e agendas do zero | O banco STAPLE elegível (`code/runs/longitudinal-pilot-v1/bank/`) e o código estão no bundle, mas este procedimento não é documentado nem foi verificado neste guia. A recorreção das respostas e a checagem FSE-1 completa **são** reproduzíveis (§7) | `spec.json` congelados e vinculados ao freeze |
 | Chamadas pagas a Jev e DeepSeek | Exigem credenciais e geram custo; os provedores não são determinísticos e podem mudar de versão; nenhuma credencial está incluída | Corpos exatos dos requests e das respostas no cache; replay de `commit_primary` a partir do cache (§9) |
 | Latências, `transport_observation`, tempos do P, horários `*_utc` | Medidas de relógio de parede da execução | Valores registrados nos commits, índices e logs |
 | Faturamento real dos provedores | Os provedores não emitem custo por request (Jev) ou só reportam o custo na resposta (DeepSeek) | Custos reportados, estimativas tarifárias e reservas, rotulados por natureza (`DATA_DICTIONARY.md` §6) |
@@ -551,20 +611,20 @@ Para a suíte completa, use um checkout do repositório no commit registrado em
 | `src/buildarticle/fse/replay/runner.py:1313-1314` | Padrões de `--handoff`/`--out` em `D:\BuildArticle_FSE\…` | Passe `--handoff`, `--run-dir` e `--out` |
 | `src/buildarticle/fse/replay/runner.py:1342-1349` | Sem `--run-dir`, usa `run_directory` absoluto do `HANDOFF_FSE1.json` | Passe `--run-dir` |
 | `src/buildarticle/fse/replay/runner.py:1400-1405` | `commit` exige credenciais mesmo com cache completo | Replay programático (§9) |
-| `src/buildarticle/longitudinal/adapters/jev_adapter.py:97-98` | Taxonomia em `<code>/data/taxonomy/...` não incluída | Copiar do repositório (§9) |
-| `src/buildarticle/fse/agenda.py:48` | Banco STAPLE em `<code>/runs/longitudinal-pilot-v1/bank` não incluído | Só para geração e testes de agenda |
+| `src/buildarticle/longitudinal/adapters/jev_adapter.py:97-98` | Taxonomia em `<code>/data/taxonomy/...` | Incluída no bundle (`code/data/taxonomy/c064-shared-es-en-v2.1/`); nenhum contorno necessário |
+| `src/buildarticle/fse/agenda.py:48` | Banco STAPLE em `<code>/runs/longitudinal-pilot-v1/bank` | Incluído no bundle (`code/runs/longitudinal-pilot-v1/bank/`); nenhum contorno necessário |
 | `scripts/fse1_independent_check.py:39` | Padrão de `--run-root` em `D:\…` | Passe `--run-root` |
-| `scripts/fse1_independent_check.py:117-143` | Espera layout de handoff, não o do bundle | Raiz de trabalho com cópias (§7) |
-| `scripts/fse1_independent_check.py:119` | Sem `--out`, sobrescreve o relatório dentro da raiz | Passe `--out` |
-| `scripts/fse1_independent_check.py:215-217` | Banco STAPLE lido de `spec.json` → `bank_dir` (caminho absoluto da máquina de execução) | Banco no mesmo caminho ou ajuste local da linha 215 |
+| `scripts/fse1_independent_check.py:119-145` | Espera layout de handoff, não o do bundle | Raiz de trabalho com cópias (§7) |
+| `scripts/fse1_independent_check.py:121` | Sem `--out`, sobrescreve o relatório dentro da raiz | Passe `--out` |
+| `scripts/fse1_independent_check.py:217-219` | Sem `--bank-dir`, banco STAPLE lido de `spec.json` → `bank_dir` (caminho absoluto da máquina de execução) | Passe `--bank-dir $B\code\runs\longitudinal-pilot-v1\bank` (§7) |
 | `scripts/fse_handoff_status.py:217-221` | Grava `HANDOFF_FSE1.json` dois níveis acima de `--run-dir` | Não rodar sobre `$B` |
 | `scripts/fse_replay_loop.ps1:4-5`, `scripts/fse_replay_retry_rejected.ps1:8-9` | `Set-Location` no repositório e `$root` em `D:\…`; disparam replay pago | Procedimentos operacionais documentados (D-37/D-38); não usar na reprodução |
 | `scripts/fse_route_smoke.py:25`, `scripts/fse_window10_smoke.py:25` | Saída fixa em `D:\…\manifest\route_smoke`; fazem chamadas pagas | Não usar na reprodução |
 | `scripts/fse_final_bundle.py:42-44` | Fontes do `build` em `D:\BuildArticle_FSE` e no repositório | Só afeta `build`; `verify` não depende de caminhos |
-| `tests/fse/test_b1_fixtures.py:14`, `tests/fse/test_s3_benchmark.py:20`, `tests/fse/test_s1_stats.py:33` | Recursos fora do bundle | Ver §10 |
+| `tests/fse/test_s3_benchmark.py:20`, `tests/fse/test_s1_stats.py:33`, `tests/fse/test_b2_context.py` | Recursos fora do bundle (trajetórias LP1, `scripts/lp2_analysis.py`, `docs/fse/execution_reports/` relocado) | Ver §10 |
 
 Caminhos absolutos também aparecem **dentro dos dados** como proveniência (`spec.json` →
 `bank_dir`; requests do simulador → `response_path`; `HANDOFF_FSE1.json`; `FSE0_FREEZE.json` →
 `run_dir`; `commit_index.jsonl` → `destination`; `evaluation_index.jsonl` → `path`;
 `cache_rejected/pass<N>/manifest.json` → `retry_ledger`). Nenhuma ferramenta deste guia os usa
-quando os caminhos são passados por CLI, exceto o `bank_dir` do §7.
+quando os caminhos são passados por CLI; o `bank_dir` do §7 é substituído por `--bank-dir`.

@@ -82,6 +82,7 @@ P − B2 por trajetória (≤100): A1-R1 +0,016; A1-R2 +0,005; A2-R1 −0,009; A
 | P FULL | computação local (estimativa, não fatura) | 0,0123 s CPU/predição | 12,6 ms (benchmark local) |
 | B2 | computação local | 0,00012 s CPU/predição | 0,11 ms |
 
+- Origem dos valores da tabela: DeepSeek US$ 0,2542 e Jev 7.664.949 tokens contam todos os envios, inclusive os 13 reenvios idênticos (Auditoria C §2); as tabelas do FSE-3 (`economics_summary.csv`) contam chaves de request únicas e dão US$ 0,2529 e 7.650.665 tokens.
 - Ledger combinado (principal + reenvios D-38): Jev US$ 1,573 comprometido (≤ US$ 2), DeepSeek US$ 0,265 (≤ US$ 2), global US$ 1,838 (≤ US$ 4). 13 reenvios idênticos documentados (11 HTTP 429, 2 `CONTENT_COVERAGE`).
 - Contexto: entrada máxima Jev 14.416 tokens (22,5% do limite de 64k), DeepSeek 5.866 tokens; janela de 10 dias limita o crescimento (H3 trivialmente favorável).
 - Pareto (desempenho × custo de API observado): P FULL na fronteira; B2 dominado apenas por P; DeepSeek e Jev dominados por P, B2 e B3. Desempenho × latência: P e B2 na fronteira; DeepSeek e Jev dominados. A fronteira de custo é quase degenerada (modelos locais com custo de API zero); custos locais e de API não são faturas comparáveis.
