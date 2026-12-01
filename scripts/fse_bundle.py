@@ -27,12 +27,14 @@ FILES = {
     "scripts/fse_exact_context.py",
     "scripts/fse_benchmark.py",
     "scripts/fse_gen_step.py",
+    "scripts/fse_route_smoke.py",
     "scripts/fse_prepare_specs.py",
     "scripts/fse_reduced_design.py",
     "scripts/fse_reduced_budget_projection.py",
     "docs/fse/ORIGINAL_REQUEST.md",
     "docs/fse/HANDOFF_FSE1_BLOCKED.md",
     "docs/fse/HANDOFF_FSE1_BLOCKED.json",
+    "docs/fse/FSE0_FREEZE_CANDIDATE_NOT_FROZEN.json",
     "docs/fse/NOTION_FSE_SNAPSHOT.md",
     "docs/fse/NOTION_FSE_REVISED_SNAPSHOT.md",
     "docs/fse/STATUS.md",
@@ -67,7 +69,7 @@ TREES = {
     "tests/fse": {".py"},
     "tests/longitudinal": {".py"},
     "docs/longitudinal": {".md", ".json"},
-    "docs/fse/execution_reports": {".md"},
+    "docs/fse/execution_reports": {".md", ".json"},
     "docs/fse/reviews": {".md"},
 }
 DENY_NAMES = re.compile(r"(^\.|credential|secret|password|token|\.env)", re.I)
