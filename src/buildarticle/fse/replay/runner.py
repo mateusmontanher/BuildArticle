@@ -44,7 +44,7 @@ import time
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_CEILING, Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Final
 
@@ -721,6 +721,72 @@ def _is_retryable(exc: BaseException) -> bool:
     return not isinstance(exc, _NON_RETRYABLE)
 
 
+_RECONCILE_EVIDENCE = (
+    "D-36: provider-reported usage.cost_usd={exact} returned by OpenRouter for this request "
+    "(stored in the ledger usage of the settle event); frozen paid_ledger.settle rejects costs "
+    "with more than 9 decimal places and booked UNKNOWN_COST at the full reservation. Settled at "
+    "the reported charge rounded UP to 1e-9 USD ({rounded}). Provider-reported, not an invoice."
+)
+
+
+def reconcile_reported_cost(ledger: FseBudgetLedger, request_key: str) -> str | None:
+    """Settle an UNKNOWN_COST row whose stored usage carries a provider-reported cost (D-36).
+
+    Returns the settled amount, or None when the row is absent, not UNKNOWN_COST, or carries no
+    reported cost (e.g. Jev, which reports none). Idempotent and safe under concurrent callers.
+    """
+    row = ledger.lookup(request_key)
+    if row is None or row.get("status") != "UNKNOWN_COST":
+        return None
+    usage_raw = row.get("usage_json")
+    usage = json.loads(usage_raw) if isinstance(usage_raw, str) and usage_raw else None
+    cost = usage.get("cost_usd") if isinstance(usage, dict) else None
+    if cost is None:
+        return None
+    exact = Decimal(str(cost))
+    if not exact.is_finite() or exact < 0:
+        return None
+    rounded = format(exact.quantize(Decimal("0.000000001"), rounding=ROUND_CEILING), "f")
+    try:
+        ledger.reconcile_unknown_observed(
+            request_key,
+            observed_usd=rounded,
+            evidence=_RECONCILE_EVIDENCE.format(exact=format(exact, "f"), rounded=rounded),
+        )
+    except ValueError:
+        again = ledger.lookup(request_key)
+        if again is not None and again.get("status") != "UNKNOWN_COST":
+            return None  # another worker reconciled it first
+        raise
+    return rounded
+
+
+def _reconcile_commit_body(ctx_ledger: FseBudgetLedger, body: Mapping[str, Any]) -> None:
+    paid = body.get("paid_requests")
+    if not isinstance(paid, Mapping):
+        return
+    for entry in paid.values():
+        key = entry.get("request_key") if isinstance(entry, Mapping) else None
+        if isinstance(key, str):
+            reconcile_reported_cost(ctx_ledger, key)
+
+
+def reconcile_existing_commits(plan: ReplayPlan, ledger: FseBudgetLedger) -> int:
+    """Startup/finish pass over every committed prediction file of the plan (D-36)."""
+    count = 0
+    root = plan.out_dir / "predictions"
+    for path in sorted(root.glob("*/L*.json")) if root.exists() else []:
+        try:
+            body = read_commit(path)
+        except Exception:  # integrity problems surface elsewhere; never hide them here
+            continue
+        before = ledger.committed_usd()
+        _reconcile_commit_body(ledger, body)
+        if ledger.committed_usd() != before:
+            count += 1
+    return count
+
+
 def _commit_unit(ctx: _CommitContext, unit: ReplayUnit) -> dict[str, Any]:
     plan = ctx.plan
     if ctx.stop.is_set():
@@ -773,6 +839,7 @@ def _commit_unit(ctx: _CommitContext, unit: ReplayUnit) -> dict[str, Any]:
                 routes=_route_details(body, transport, reused),
                 error=None,
             )
+            _reconcile_commit_body(ctx.ledger, body)
             break
         except _FATAL as exc:
             ctx.stop.set()
@@ -833,6 +900,9 @@ def commit_units(
     )
     units = plan.units()
     summary = CommitSummary(units=len(units))
+    reconciled = reconcile_existing_commits(plan, ledger)
+    if reconciled:
+        log(f"D-36: reconciled {reconciled} existing commit(s) with provider-reported cost")
     with ThreadPoolExecutor(max_workers=workers) as pool:
         rows = list(pool.map(lambda u: _commit_unit(ctx, u), units))
     for unit, row in zip(units, rows, strict=True):
