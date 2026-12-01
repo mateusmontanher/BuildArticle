@@ -1,0 +1,215 @@
+{
+  "fse_profiles_version": "fse-profiles-v1",
+  "status": "T1_IMPLEMENTED_PENDING_FSE0_FREEZE",
+  "status_note": "Written by T1 (agent). Not frozen. Freeze happens at FSE0-FREEZE. E parameters are the first-run design values (see changes_after_first_run).",
+  "master_seed": 20261130,
+  "source": {
+    "path": "configs/longitudinal/profiles_v2.json",
+    "sha256": "c833febe37156d768632f2539ef38ec7cb62be2f9f65f447250732d3756be20f",
+    "version": "lp-profiles-v2",
+    "status": "PROPOSED_NOT_FROZEN",
+    "copied_by_value": [
+      "shared (documentation omitted)",
+      "profiles.A (documentation omitted)",
+      "profiles.D (documentation omitted)"
+    ],
+    "verification": "load_fse_profiles() recomputes the SHA-256 of the source file and compares the copied blocks with parse_profiles() of the source file"
+  },
+  "subjects": [
+    "clause_structure.infinitive_gerund_complements",
+    "determiners.articles",
+    "determiners.demonstratives",
+    "determiners.possessives",
+    "determiners.quantity_expressions",
+    "lexical_phraseology.formulaic_expressions",
+    "lexical_phraseology.numbers_dates_time",
+    "modality_mood.imperative",
+    "negation.negative_polarity_words",
+    "negation.sentential_negation",
+    "noun_phrase.plural_formation",
+    "prepositions.place_time_direction",
+    "prepositions.verb_governed",
+    "pronouns.object_pronouns",
+    "pronouns.subject_pronouns",
+    "questions.wh_questions",
+    "questions.yes_no_questions",
+    "tense_aspect.past_simple",
+    "tense_aspect.present_progressive",
+    "tense_aspect.present_simple",
+    "verb_forms.person_number_agreement"
+  ],
+  "shared": {
+    "steering_mode": "INTENDED_OUTCOME",
+    "longitudinal_memory": "NONE",
+    "feedback_on_error": true,
+    "co_tag_update_weight": 0.0,
+    "co_tag_risk_weight": 0.0,
+    "length_logit_slope": -0.3,
+    "item_difficulty_sd_logit": 0.6,
+    "reference_prompt_words": 7,
+    "p_correct_min": 0.03,
+    "p_correct_max": 0.97,
+    "descriptor_bands": {
+      "solid": 0.85,
+      "partial": 0.65,
+      "fragile": 0.4
+    }
+  },
+  "profiles": {
+    "A": {
+      "label": "regular learner",
+      "persona_text": "You are an adult whose first language is English. You have been learning Portuguese with a language-learning app for a few months, on your own, and you type every answer yourself without looking anything up.",
+      "initial_mastery": {
+        "mean": 0.7,
+        "subject_sd_logit": 0.7,
+        "min": 0.2,
+        "max": 0.95
+      },
+      "learning": {
+        "gain_correct": 0.06,
+        "gain_error_with_feedback": 0.04,
+        "gain_error_without_feedback": 0.01,
+        "gain_not_assessable": 0.01,
+        "consolidation_rate": 0.3
+      },
+      "retention": {
+        "initial_half_life_days": 8.0,
+        "subject_sd_log_half_life": 0.3,
+        "stability_growth_on_success": 2.0,
+        "massed_growth_share": 0.3,
+        "lapse_factor_on_error": 0.85,
+        "min_half_life_days": 2.0,
+        "max_half_life_days": 90.0
+      },
+      "volatility": {
+        "day_sd_logit": 0.25,
+        "item_sd_logit": 0.35
+      },
+      "duration": {
+        "median_s_at_reference": 16.0,
+        "reference_prompt_chars": 30.0,
+        "prompt_length_elasticity": 0.5,
+        "weak_mastery_log_slope": 0.8,
+        "log_sd": 0.45,
+        "day_log_sd": 0.1,
+        "min_s": 2.0,
+        "max_s": 300.0
+      }
+    },
+    "D": {
+      "label": "lower-retention learner",
+      "persona_text": "You are an adult whose first language is English. You have been learning Portuguese with a language-learning app for a few months, on your own, and you type every answer yourself without looking anything up.",
+      "initial_mastery": {
+        "mean": 0.6,
+        "subject_sd_logit": 0.8,
+        "min": 0.15,
+        "max": 0.95
+      },
+      "learning": {
+        "gain_correct": 0.7,
+        "gain_error_with_feedback": 0.45,
+        "gain_error_without_feedback": 0.05,
+        "gain_not_assessable": 0.05,
+        "consolidation_rate": 0.02
+      },
+      "retention": {
+        "initial_half_life_days": 2.0,
+        "subject_sd_log_half_life": 0.3,
+        "stability_growth_on_success": 1.2,
+        "massed_growth_share": 0.3,
+        "lapse_factor_on_error": 0.6,
+        "min_half_life_days": 1.0,
+        "max_half_life_days": 4.0
+      },
+      "volatility": {
+        "day_sd_logit": 0.45,
+        "item_sd_logit": 0.4
+      },
+      "duration": {
+        "median_s_at_reference": 15.0,
+        "reference_prompt_chars": 30.0,
+        "prompt_length_elasticity": 0.5,
+        "weak_mastery_log_slope": 0.8,
+        "log_sd": 0.55,
+        "day_log_sd": 0.15,
+        "min_s": 2.0,
+        "max_s": 300.0
+      }
+    },
+    "E": {
+      "label": "heterogeneous mastery learner (new)",
+      "persona_text": "You are an adult whose first language is English. You have been learning Portuguese with a language-learning app for a few months, on your own, and you type every answer yourself without looking anything up.",
+      "copied_from": "A",
+      "identical_to_A": [
+        "learning",
+        "retention",
+        "volatility",
+        "duration",
+        "persona_text"
+      ],
+      "initial_mastery_rule": {
+        "group_logit_offsets": {
+          "strong": 1.2,
+          "intermediate": 0.0,
+          "weak": -1.2
+        },
+        "subject_noise_sd_logit": 0.35,
+        "clip": {
+          "min": 0.2,
+          "max": 0.95
+        },
+        "target_mean": 0.7,
+        "groups": {
+          "strong": 7,
+          "intermediate": 7,
+          "weak": 7
+        },
+        "assignment": "seeded shuffle of the sorted subjects (random.Random(derive_seed('profile_subject_draw', replica=r, profile='E'))); first 7 strong, next 7 intermediate, last 7 weak",
+        "noise": "one standard normal per subject, drawn from the same stream after the shuffle, in sorted subject order, scaled by subject_noise_sd_logit",
+        "base_logit": "solved per population (replica, master seed) by bisection so that the arithmetic mean over the 21 subjects of the clipped initial probability equals target_mean",
+        "clip_rule": "initial probability = min(max(sigmoid(base + offset(group) + noise), clip.min), clip.max)"
+      }
+    }
+  },
+  "calibration": {
+    "target_mean": 0.7,
+    "solver": "bisection on the base logit, bracket [-8, 8], 200 halvings, mean of clipped probabilities over the 21 subjects, residual reported",
+    "population_solution": {
+      "description": "base logit solved per population (replica, master seed); values below for master_seed = MASTER_SEED",
+      "base_logit_by_replica": {
+        "1": 1.068568642959114,
+        "2": 1.0177224534535245,
+        "3": 1.082862306237888
+      },
+      "residual_by_replica": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      }
+    },
+    "reference_not_used_for_generation": {
+      "A_expected_arithmetic_mean_initial_mastery": 0.6825522586854217,
+      "A_parameter_mean_is_median_not_arithmetic_mean": true,
+      "E_expected_constant_base_logit_balanced_groups": 1.051488530406207,
+      "E_expected_constant_base_logit_residual": -2.220446049250313e-16,
+      "method": "trapezoid integration over N(0,1) with 8000 steps on [-10, 10]; bisection on the constant base logit (60 halvings)"
+    }
+  },
+  "plausibility_criteria_offline": {
+    "mean_initial_mastery_abs_diff_from_A_max": 0.02,
+    "total_logit_sd_range": [
+      0.9,
+      1.2
+    ],
+    "offline_mean_error_abs_diff_from_A_max": 0.03,
+    "informative_heterogeneity": "Spearman(initial mastery, per-subject error rate over lessons 101-200) >= 0.5, computed with the mock renderer (intended outcome = observed outcome), no predictor and no competitor output"
+  },
+  "criteria_definitions": {
+    "mean_initial_mastery": "difference, E minus A, of the mean over the 60 diagnostic populations of each population's 21-subject mean initial mastery; absolute value must be <= 0.02",
+    "total_logit_sd": "mean over the 60 populations of the sample sd (ddof = 1) of logit(initial mastery) over the 21 subjects; must lie in [0.9, 1.2]",
+    "offline_mean_error": "difference, E minus A, of the mean over the 60 populations of the overall error rate (all 1600 outcomes); absolute value must be <= 0.03, evaluated separately for daily and irregular calendars (both must pass)",
+    "informative_heterogeneity": "mean over the 60 populations of Spearman(initial mastery, subject error over lessons 101-200), average ranks for ties; must be >= 0.5 for daily and irregular calendars (both must pass)",
+    "populations": "replicas 1, 2, 3 x diagnostic master seeds 1..20 (derive_seed(..., master_seed=m)); the MASTER_SEED populations are reported separately as information only"
+  },
+  "changes_after_first_run": "NONE YET (first run pending)"
+}

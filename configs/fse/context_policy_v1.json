@@ -1,0 +1,79 @@
+{
+  "policy_version": "fse-context-policy-v1",
+  "status": "PROPOSED_BY_B2_PENDING_INTEGRATOR_DECISION_D-17",
+  "owner": "implementation agent B2 (FSE0-B2 measurement; FSE0-B3 window policy)",
+  "decision_log": ["D-14 (context policy)", "D-17 (Jev window; to be registered by the integrator)"],
+  "verified_limit_source": {
+    "report": "docs/fse/execution_reports/FSE0_3_public_preflight.md",
+    "read_date": "2026-11-30",
+    "method": "public pages only; no API call, no key, no data sent"
+  },
+  "verified_limits": {
+    "typesafe_jev": {
+      "per_request_tokens": 64000,
+      "per_question_tokens": 32000,
+      "request_composition": "state plus all questions (per-request); state plus one question (per-question)",
+      "unit": "tokens, inferred: the public page does not say 'tokens' explicitly (FSE0-3 report, unresolved item 2)",
+      "public_page": "docs.typesafe.ai/models",
+      "status": "VERIFIED"
+    },
+    "typesafe_jev_request_bytes": {
+      "status": "NOT_VERIFIED",
+      "note": "not published (FSE0-3 report: api.typesafe.ai/openapi.json); not used as a constraint"
+    },
+    "typesafe_jev_long_context_header": {
+      "status": "NOT_VERIFIED",
+      "note": "262k tokens exist, but price and terms are not verified; must not be used"
+    },
+    "openrouter_deepseek": {
+      "context_tokens": 1048576,
+      "counts": "input and output combined",
+      "public_page": "openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints",
+      "status": "VERIFIED"
+    },
+    "haiku_subagent_subscription": {
+      "context_tokens": 1000000,
+      "status": "VERIFIED_INFORMATIONAL",
+      "used_as_constraint": false,
+      "note": "informational only: subscription route, no API charge"
+    },
+    "any_other_limit": {
+      "status": "NOT_VERIFIED"
+    }
+  },
+  "deepseek_completion_reserve_tokens": 4096,
+  "deepseek_completion_reserve_source": "max_tokens 4096 in configs/fse/providers_v1.json and the LP2 request body",
+  "margin_fraction": 0.8,
+  "margin_rule": "A route fits with margin when its high-bound estimate is at most margin_fraction of the verified limit. Jev is checked twice: per request (state plus all questions) and per question (state plus one question's share of the fixed request overhead).",
+  "reference_policy": "FULL",
+  "reference_rule": "FULL is the reference only if every route fits with margin at every milestone on both axes and both calendars. Otherwise the first fallback candidate that fits every route with margin in every calendar scope becomes the common causal window (D-14) for all competitors in the primary comparison; P and baselines with FULL history are labelled as sensitivity.",
+  "fallback_candidates": [
+    {"kind": "days", "value": 20},
+    {"kind": "lessons", "value": 20},
+    {"kind": "days", "value": 10},
+    {"kind": "lessons", "value": 10},
+    {"kind": "days", "value": 5},
+    {"kind": "lessons", "value": 5}
+  ],
+  "selected": null,
+  "selected_by": "integrator, recorded in the FSE freeze",
+  "measurement_inputs": {
+    "calibration": "runs/fse-v1/context/calibration_lp2.json",
+    "projection": "runs/fse-v1/context/projection_v1.json",
+    "report": "docs/fse/execution_reports/B2_context.md"
+  },
+  "repo_configured_guards_not_public_limits": {
+    "typesafe_jev_adapter": {
+      "per_request_tokens": 65536,
+      "per_question_tokens": 32768,
+      "tokens_per_byte_heuristic": 0.4,
+      "location": "src/buildarticle/longitudinal/adapters/jev_adapter.py lines 83, 85 and 172",
+      "finding": "The guard is looser than the verified 64000 and 32000 and its 0.4 tokens per byte is below the LP2 billing ratio. The FSE check must use the verified limits and the calibrated ratio, not this guard."
+    },
+    "openrouter_deepseek_providers": {
+      "context_budget_tokens_configured": 200000,
+      "location": "configs/fse/providers_v1.json",
+      "finding": "Internal budget, not a public limit; the verified value is 1048576."
+    }
+  }
+}

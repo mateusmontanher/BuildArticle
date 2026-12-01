@@ -1,0 +1,13 @@
+﻿{
+  "run_id": "fse-100d-r2-v1",
+  "status": "PREFLIGHT_IN_PROGRESS_NOT_AUTHORIZED_TO_GENERATE",
+  "freeze_id": null,
+  "freeze_sha256": null,
+  "repository": "C:\\Users\\leand\\projects\\BuildArticle",
+  "run_directory": "D:\\BuildArticle_FSE\\handoff\\fse-100d-r2-v1\\fse1\\trajectories",
+  "expected_trajectories": 8,
+  "expected_lessons": 594,
+  "expected_outcomes": 4752,
+  "completed_lessons": 0,
+  "note": "Eight initial specs and private initial states only; no requests or FSE-1 outputs. This file is not a freeze or authorization to generate."
+}

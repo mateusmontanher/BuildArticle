@@ -1,0 +1,155 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4285ccb50fb881be85d0dea2dd6250ce as of 2026-11-30T22:41:18.824Z:
+<page url="https://app.notion.com/p/4285ccb50fb881be85d0dea2dd6250ce" icon="🔬">
+<ancestor-path>
+<parent-page url="https://app.notion.com/p/4285ccb50fb8815f84bdea58ff559ac0" title="Longitudinal Model Comparison — Controlled Two-Profile Pilot"/>
+<ancestor-2-page url="https://app.notion.com/p/41e5ccb50fb8817e9eb1e3ce631d4a0b" title="Implementation Milestones V1 — Build Article"/>
+<ancestor-3-page url="https://app.notion.com/p/4135ccb50fb881bcbef7c3686567059e" title="Build Article — Do We Really Need LLMs for Personalized Learning?"/>
+<ancestor-4-data-source url="collection://2c15ccb5-0fb8-8234-a063-87b00d1b7832" name="Caderno"/>
+<ancestor-5-database url="https://app.notion.com/p/1f65ccb50fb8824b96fa0164d66607f3" title="Import Apr 19, 2020"/>
+<ancestor-6-page url="https://app.notion.com/p/60d5ccb50fb88253bb5d0169b7126837" title=""/>
+<ancestor-7-page url="https://app.notion.com/p/a805ccb50fb882db9b2d8109575891e9" title=""/>
+<ancestor-8-page url="https://app.notion.com/p/50a5ccb50fb88313abf081988d18c921" title="Wiki pessoal"/>
+</ancestor-path>
+<properties>
+{"title":"FSE — Final Scientific Experiment: 200-Lesson Longitudinal Benchmark"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🔬"}</iconMetadata>
+<content>
+## Status e decisão final do pesquisador — <date start="2026-11-30" />
+
+<b>FSE — FINAL SCIENTIFIC EXPERIMENT / SPECIFICATION APPROVED / NOT STARTED.</b> Esta é a última etapa experimental do BuildArticle, aprovada conceitualmente pelo pesquisador. Substitui a expansão aberta L6 e a proposta intermediária LP2-R por uma única consolidação final, com escopo fechado: três perfis comportamentais, dois calendários, até 200 lições por trajetória, marcos de 50/100/150/200, comparação de desempenho e custo e análise de Pareto. Não iniciar novas investigações arquiteturais após o FSE para obter resultados favoráveis. Encerrar a fase experimental com resultados positivos, negativos ou inconclusivos, desde que a integridade científica seja preservada; se bloqueada, documentar o escopo efetivamente realizado. Redação, revisão bibliográfica e avaliação externa são posteriores e não dependem de confirmar todas as hipóteses.
+
+Fontes internas: <mention url="https://app.notion.com/p/4135ccb50fb881bcbef7c3686567059e">Build Article — Do We Really Need LLMs for Personalized Learning?</mention>; <mention url="https://app.notion.com/p/41e5ccb50fb8817e9eb1e3ce631d4a0b">Implementation Milestones V1 — Build Article</mention>; <mention url="https://app.notion.com/p/4285ccb50fb8815f84bdea58ff559ac0">Longitudinal Model Comparison — Controlled Two-Profile Pilot</mention>; <mention url="https://app.notion.com/p/4285ccb50fb8816db1dcc9f698ccc8fe">LP-R — Pilot Remediation & Historical Information Ablation</mention>; <mention url="https://app.notion.com/p/4285ccb50fb881f8bf7dcfa7b1781a70">P — Scientific Findings & Article Evidence (SLAM)</mention>. Esta especificação incorpora as decisões da conversa de 30/11 e os resultados reportados/auditados na rodada anterior. Não representa nova auditoria dos arquivos locais nem nova execução.
+
+## 1. Evidências de partida e encerramento dos pilotos
+
+LP1: L0–L5 executados, REVISE; 100 lições, 800 outcomes, 300 model-days. Concordância tie-aware P 0,6302, Jev 0,6005, Qwen 0,5142, B2 retrospectiva 0,6147. Falhas de empates artificiais, falta de baseline pré-declarada, operacionalização de C4, atualização secundária de co-tags e degeneração do Qwen.
+
+LP2: LP-R0–LP-R5 executados; LP2 100/100 lições, 300/300 predições e 108/108 predições adicionais de ablação, 304 pares comparáveis, REVISE. Freeze V2 b59e6ff7… (commit 83749c0). Relatório e consultoria em docs/longitudinal/lpr/; bundle data/reports/LONGITUDINAL\_COMPARISON\_PILOT\_V2\_AUDIT\_[BUNDLE.zip](http://BUNDLE.zip), SHA-256 ce1b7aec7629867d36c75595610d28cf598c3f08b9f19993ca16206631b9b595 conforme relatório; 2.579 membros e 2.578 hashes de inventário verificados na auditoria anterior. Preservar LP1, LP2, V2 e V2.1 sem reescrita.
+
+| Modelo | Concordância micro LP2 | LL micro | Brier micro |
+| --- | --- | --- | --- |
+| P frozen | 0,6480 | 0,5755 | 0,1873 |
+| B2 frequência | 0,6349 | 0,5419 | 0,1803 |
+| B3 α puro | 0,6316 | 0,5735 | 0,1851 |
+| B1 prevalência | 0,5000 | 0,5460 | 0,1806 |
+| DeepSeek probabilidade | 0,5658 | 0,5500 | 0,1838 |
+| Jev V2 | 0,4194 INVALID | N/A | N/A |
+| Jev V2.1 | 0,5543 POST-HOC / EXPLORATORY | N/A | N/A |
+| B0 nulo | 0,5000 | conforme contrato | conforme contrato |
+
+P−B2 +0,013 de concordância; intervalo descritivo reportado de 90% −0,011 a 0,036, não inferência populacional. P/B2 primeiros 20 dias: 0,6136/0,5720; últimos 30 dias: 0,6744/0,6831. P−B2 cai de +4,17 pp para −0,87 pp, compatível (não replicação formal) com contribuição incremental decrescente de features no SLAM. Ablação LP2 em 12 âncoras (lições 25,30,35,40,45,50 em cada trajetória), 30 pares por janela: P 0,45/0,70/0,8333/0,8667; B2 0,60/0,80/0,8333/0,85; DeepSeek 0,5833/0,7667/0,7667/0,7667; Jev V2.1 0,50/0,6667/0,5833/0,6167, último pós-hoc. Não extrapolar trajetórias escassas.
+
+Jev V2 inválido: calendar-v2 omitiu legenda y=1 erro, y=0 acerto; V2.1 repôs legenda e foi executado após observar LP2. Invalidar V2 e preservar V2.1 como suplemento exploratório; nova evidência prospectiva somente em FSE. Qwen permanece experimento negativo de desenvolvimento; DeepSeek probabilidade foi escolhida por desvio documentado anterior ao LP2 (ranking direto sensível a permutação). C4-V2 inconclusivo: F\_A≈0,056, F\_D≈0,075, I≈0,019; 176 outcomes curtos e 182 longos por perfil, contraste latente esperado ≈0,134, outcomes pretendidos ≈0,041. Divergências intenção/observação 11/400 em A e 17/400 em D. Não recalibrar A/D para forçar C4. Perfil D é composto (não somente retenção). Custo LP2 reportado US\$0,387, orçamento histórico US\$3; não transferir autorização. P ≈3,6 ms, Jev ≈0,97 s, DeepSeek ≈3,5 s no LP2; medidas locais/remotas, não benchmark de hardware idêntico. Custo P estimado com resolução insuficiente do relógio CPU; revisar por lote. Calendário irregular testado em componentes, mas integração TrajectoryStore/HistoryAccess ainda requer correção. Documentação profiles\_v2.json menciona h=7 erroneamente; P frozen usa h=1 dia; corrigir texto, nunca checkpoint.
+
+## 2. Questão científica e escopo
+
+Título motivador: Do We Really Need LLMs for Personalized Learning?<br />Subtítulo candidato: A Controlled Comparison of Statistical, Machine Learning, and Large Language Models for Student Error Prediction.
+
+RQ1: modelos leves competem em previsão de erro direcionada a conteúdos com Jev e uma LLM de grande escala?<br />RQ2: atributos comportamentais de P acrescentam valor à frequência histórica e α? O valor muda com a maturidade do histórico?<br />RQ3: como quantidade de informação longitudinal, espaçamento das exposições e irregularidade de utilização afetam o desempenho?<br />RQ4: qual o trade-off entre qualidade preditiva, custo, latência e extensão do histórico?
+
+H1: a vantagem incremental P−B2 pode diminuir com histórico extenso. H2: irregularidade e baixa retenção podem modificar vantagens relativas; não assumir superioridade de E\*. H3: custos marginais e contextos crescem diferentemente por arquitetura. Hipóteses prospectivas motivadas por dados de desenvolvimento; não prometer significância nem superioridade. A conclusão é sobre predição em ambiente simulado e, separadamente, validação SLAM real de P, não aprendizagem causal, recomendação pedagógica, desempenho de todas as LLMs ou transferência linguística comprovada. Originalidade depende de revisão de literatura; contribuições próprias incluem identidade canônica, G6 token-to-subject, atributos, avaliação longitudinal/ablação de informação e eficiência.
+
+## 3. Perfis e desenho fatorial final
+
+Decisão aprovada: menos de oito perfis/condições; três tipos de comportamento e dois regimes, seis células. Não introduzir novos perfis além destes.
+
+| Perfil | Mecanismo | Justificativa |
+| --- | --- | --- |
+| A — Regular Learner | Configuração LP2 preservada | Referência estável |
+| D — High Forgetting Learner | Configuração LP2 preservada, retenção reduzida e demais parâmetros originais | Sensibilidade a gaps e trajetória adversa composta |
+| E — Heterogeneous Mastery Learner | Diferenças persistentes de proficiência por subject | Capacidade de discriminar fortes/fracos |
+
+E é nova configuração, não resultado medido. Definir heterogeneidade antes da execução: proposta de manter parâmetros de aprendizagem/retenção e média global compatíveis com A, variar proficiência inicial ou componente persistente por subject, com grupos forte/intermediário/fraco balanceados e identidade dos subjects sorteada por seed independente de rankings e outcomes. Verificar offline que a heterogeneidade permanece informativa durante a trajetória, sem forçar uma taxa de erro ou configurar o simulador a favor de P/B2. Congelar fórmula, intensidade, distribuição, parâmetros, seeds e critérios de plausibilidade. Não introduzir simultaneamente extremos de motivação, velocidade, volatilidade e outras diferenças não necessárias.
+
+| Célula | Perfil | Calendário |
+| --- | --- | --- |
+| A1 | A | Diário |
+| A2 | A | Irregular |
+| D1 | D | Diário |
+| D2 | D | Irregular |
+| E1 | E | Diário |
+| E2 | E | Irregular |
+
+Recomendação aprovada em princípio: 3 réplicas independentes por célula, condicionada a preflight de custo, contexto e capacidade; 18 trajetórias, 200 lições por trajetória, 3.600 lições, 28.800 outcomes planejados, 10.800 operações lógicas principais P/Jev/DeepSeek, 3.600 gerações lógicas de lição se uma por chamada. Baselines, ablações, retries e QA adicionais. Se r=2: 12 trajetórias, 2.400 lições, 19.200 outcomes, 7.200 operações principais. Fixar r e plano de contingência antes de observar novos resultados; reduzir de modo simétrico entre células por capacidade/orçamento, nunca selecionar as melhores seeds ou interromper ao obter C4. Três réplicas não constituem garantia de poder; relatar incerteza por bloco de replicação e condição, limitar inferência. Definir seeds independentes entre blocos; dentro de bloco parear agenda, calendários e condições, mantendo sorteios de outcomes e estados separados. Não tratar 18 trajetórias como 18 perfis distintos.
+
+## 4. Tempo, agendas e marcos
+
+Cada trajetória tem 200 lições (não necessariamente 200 dias decorridos). Calendário diário: dia 1…200. Irregular: d\_1=1, d\_l=d\_(l−1)+g\_l, gaps positivos inteiros com parte >1; fixar distribuição, pausas, duração máxima e seed antes do freeze. Parear a mesma sequência de 200 lições, 4 subjects distintos × 2 exercícios por subject, e exercise IDs entre regular/irregular de cada perfil/bloco; preferir agenda comum aos três perfis dentro de bloco. Seleção de sujeitos e exercícios exógena, sem previsão, Q, outcomes ou estado privado. Preservar a política existente de não duplicar exercício dentro da lição e inspecionar restrições de reutilização entre lições; validar estoque e diversidade para 200 lições, reportar repetições e não alterar regras silenciosamente se o banco for insuficiente.
+
+Distinguir lesson\_index, elapsed\_day, timestamp, usage\_gap e target\_gap. Pausas sem prática não geram eventos, outcomes, duração, nem pontos fictícios de avaliação. Tempo latente pode decair. Corrigir integração engine/TrajectoryStore/HistoryAccess e adapters para tempo real. C4 target\_gap calculado a partir do último dia anterior de prática efetiva do target; duas questões compartilham gap pré-lição. Co-tags nunca reiniciam relógio.
+
+Dois eixos obrigatórios, extraídos da mesma trajetória contínua:
+
+- Primário: marcos de dias calendários transcorridos 50,100,150,200. No irregular, menos lições podem ter ocorrido; reportar quantidade e suporte efetivos. Sem forçar lição na data do marco.
+- Secundário: marcos de índice de lição 50,100,150,200. Pareia volume de prática; dias transcorridos podem ultrapassar 200 no irregular. Reportar tempo efetivo e resultados após dia 200 apenas no eixo por lição ou análise explicitamente rotulada.
+
+Para cada eixo: acumulado até marco e blocos disjuntos (1–50,51–100,101–150,151–200), mesma convenção de inclusão de limites congelada, contagens e cobertura, sem imputar dias sem pares. Não reiniciar modelos/estados em cada marco. Usar somente histórico pré-lição, sem inserir lição corrente. Para custos, mesmas fronteiras e denominadores: por chamada, lição efetiva, trajetória e acumulado até marco; não atribuir custo preditivo inexistente a dias ociosos. Comparação por calendário responde a tempo fixo e mistura quantidade/espaçamento de prática; por lição controla quantidade e ordem, mas não tempo. Não confundir estimandos.
+
+## 5. Arquiteturas fechadas e informação compartilhada
+
+P FULL frozen (checkpoint original, h=1, m=10, C=0,1; confirmar manifestos), features α,E\*,V,T, scaler/priors congelados, sem SGD e sem retreinamento. Jev jev-1.14.0 Noul ordinal, V2.1 corrigido prospectivamente; confirmar modelo/rota efetivos. DeepSeek V4.1 Flash 1017, modo probabilístico, mesma configuração selecionada no LP2; verificar identificador, rota, quantização, reasoning, schema, limites, preço e disponibilidade no preflight; não trocar modelo ou prompt buscando desempenho. B0 nulo, B1 prevalência suavizada, B2 frequência histórica suavizada (referência central), B3 α puro; fórmulas e cold start conforme freeze LP2. Qwen preservado como desenvolvimento negativo, não concorrente FSE. Haiku exclusivamente simulador, não concorrente. Q exclusivamente plataforma.
+
+Regra target-only: em X tags A/B/C e target A, apenas A recebe y e prática efetiva, atualiza α,V,T,E\* e estado privado. B/C inconclusivas, metadados, sem exposição efetiva e sem atualização privada. Risco incidental de co-tags desligado conforme LP2; manter. G6 offline SLAM intacta. Correção STAPLE é autoridade de outcome, não diagnóstico causal do subject. Sem adjudicador LLM token-level. Todos os competidores leem os mesmos prefixos públicos e outcomes dentro da trajetória; P deriva features internamente, Jev/LLM recebem histórico canônico sem features P nem estado privado/futuros. Predições não influenciam seleção. Gerar trajetórias seladas antes de replay permitido se isolamento de prefixos for verificável, freeze anterior, sem tuning pós-observação.
+
+## 6. Simulador via API e retenção
+
+Manter modo INTENDED\_OUTCOME do LP2: estado matemático privado determina probabilidade/intenção de outcome, Haiku materializa tradução, STAPLE corrige objetivamente. Não reamostrar até coincidência com intenção; registrar divergência, tentativas, rejeições, retry de schema/transporte e custo. Preservar parâmetros A/D, não escolher seeds por sucesso de C4. E conforme seção 3. O pesquisador pretende usar créditos da Anthropic e Haiku (candidato Haiku 5.5) diretamente por API, evitando overhead de um subagente completo por lição. Confirmar modelo exato disponível, versão, preço, quotas/rate limits, política de dados e autorização; não assumir créditos, assinatura ou preço como custo zero. Smoke pequeno com exemplos conhecidos para equivalência de rota e fidelidade de renderização; se bloqueado, continuar tarefas locais e reportar, não trocar silenciosamente. Não incluir credenciais no bundle.
+
+C4-V2 preservar: curto 1–3 dias, longo ≥4, mínimo 60 outcomes por célula de gap, MET requer I≥0,05, F\_D≥0,03 e interação estratificada >0 (reutilizar definição exata do freeze, inclusive estratos). F\_u=erro longo−curto, I=F\_D−F\_A. Reportar suporte por condição, calendário, réplica e período, primeiras exposições à parte, contraste latente, pretendido e observado. No FSE, aplicar regra original de modo comparável no prefixo diário A1/D1 de 50 lições, e acompanhar extensões a 100/150/200 e irregular separadamente; definir antes da execução como agregar réplicas e estratos, não escolher recorte vencedor. E não é parte do contraste C4 primário. Não extrapolar os perfis compostos para efeito causal puro de retenção. Não recalibrar D, C4 ou mecanismo de renderização se o contraste não se realizar; reportar inconclusivo e restringir conclusões. A confirmação de C4 é achado científico, não condição para encerrar FSE.
+
+## 7. Atenção especial: Jev e crescimento do contexto
+
+Regressão semântica obrigatória: garantir legenda y=0 CORRECT, y=1 INCORRECT no payload final efetivamente enviado ao Noul e nos demais adapters. Verificar fixtures de acertos/erros, inversão controlada, mudança de histórico e permutação de IDs; não exigir resultado acima de 0,5 em smoke pequeno como regra de direção. Separar validade do schema da interpretabilidade. QA deve inspecionar request serializado real antes de freeze, verificar que maior deficiência corresponde à proposição de erro, não inverter scores retrospectivamente. Jev ordinal não é probabilidade calibrada.
+
+200 lições × 8 tentativas podem gerar até 1.592 eventos históricos pré-lição 200; tamanho em tokens depende da serialização e da rota, não inferir automaticamente do número de eventos. Preflight projeta tokens/contexto nos quatro marcos, mede em fixtures representativas e testa capacidade efetiva da rota TypeSafe/Jev (limites anunciados variam por endpoint; não assumir 32k nem contexto estendido sem confirmar). Verificar DeepSeek também, incluindo saída e overhead de Noul por proposição/lote. Compactar deterministicamente, sem perder target, outcome legend, timestamp/gaps, duração e informações públicas necessárias; sem LLM sumarizadora, sem features adicionais ou estatísticas fora da janela. Validar equivalência semântica entre serializações e versionar. Se full-history exceder qualquer rota, congelar política comum de janela/truncamento causal antes de FSE, aplicável a P/baselines e todos comparadores na comparação principal; preservar informação equivalente e registrar quantidade de eventos descartados, contexto e cobertura. Se desejar apresentar P/B2 full-history adicional, rotular sensibilidade separada, nunca misturar na comparação de informação equivalente. Não truncar silenciosamente, mudar formato durante execução, confundir tokens por proposição com tokens por chamada, ou contar custo cacheado como não cacheado. Se informação integral só couber até marco anterior, explicitar limite operacional e condições da conclusão.
+
+## 8. Desempenho, agregação e ablação
+
+Métrica primária comum: Pairwise Ranking Concordance tie-aware, taxa empírica por subject-lição (2 outcomes), somente pares de taxas observadas diferentes; ordenação correta=1, empate de previsão=0,5, incorreta=0. Empate observado excluído; ID/alfabeto nunca crédito. Preservar scores e ranks originais, pares comparáveis, cobertura, ties, dias sem pares e falhas. AUC, Spearman/tau, Precision@K/Recall@K conforme protocolo LP-R congelado, não inferir ranking verdadeiro dos 21 subjects a partir de quatro. LL (clip 1e−6), Brier, calibração, prevalência/p média somente quando probabilidade válida; Jev ordinal N/A. Comparações pareadas nos mesmos targets, suporte e interseção comum mais cobertura total; não premiar modelos com falhas. Reportar por trajetória, célula, macro com peso igual das seis células (média de réplicas dentro da célula) e micro pooled por pares/outcomes. Métricas por perfil e calendário, por marcos em ambos eixos, por profundidade histórica e gap; diferença P−B2, P−B3, P−Jev, P−DeepSeek e demais comparações relevantes com incerteza baseada em trajetórias/blocos pareados (não pseudoreplicar questões, dias ou pares). Poucas réplicas limitam intervalos; não declarar equivalência ou ausência de efeito por falta de significância. Não ajustar para múltiplas comparações retrospectivamente; congelar desfecho primário e contrastes prioritários; demais exploratórios. Propor P−B2 e P−DeepSeek como contrastes primários de custo/desempenho, Jev comparação prospectiva obrigatória; fixar tratamento de multiplicidade/intervalos antes de execução.
+
+Ablação de informação histórica: últimas 5/10/20 dias calendários e prefixo integral admissível, nos mesmos anchors/targets; preservar outcomes e gerar uma só trajetória por seed. P reconstrói features exclusivamente da janela, priors/scaler/checkpoint congelados; baselines idem, Jev/DeepSeek recebem mesma fronteira. Full-history control pode ser limitada por política comum de contexto, rotular corretamente. Nos irregulares, análise secundária de últimas 5/10/20 lições vs dias, com mesmo alvo, distingue quantidade/recência. Fixar amostra de âncoras distribuída nos quatro períodos antes do freeze, maior suporte que LP2, seleção independente de scores/outcomes. P/B0–B3 local podem usar âncoras mais amplas, externos subconjunto predefinido conforme orçamento (preferir 4 janelas, eventual redução simétrica para 10 dias vs integral); comparações entre modelos na interseção dos mesmos alvos/janelas. Reutilizar inferência principal da janela integral quando idêntica, sem dupla cobrança. Registrar custo de ablação separado do principal. Não inferir que prática causa aprendizado pela ablação.
+
+## 9. Custo operacional, escalabilidade e Pareto
+
+Comparar P, Jev, DeepSeek e todos os baselines aplicáveis, com B2 explicitamente cronometrada. Custos de treino e engenharia histórica separados de operação; geração Haiku, desenvolvimento, auditoria e ablações separados da inferência principal. Incluir CPU/wall, feature reconstruction, scoring/ranking, memória quando mensurável; para P/B2 e demais baselines executar benchmarks repetidos em lote, controlar warmup, cache, hardware, threads e tamanho de histórico, dividir recursos totais pelo número de operações, declarar resolução do relógio e custos estimados. Não usar tempos de processo obtidos de operações isoladas abaixo da resolução nem assumir custo constante de P/B2 quando reconstrói histórico. Não introduzir otimização incremental que mude a informação ou protocolo; se medir versão otimizada adicional, rotular separadamente.
+
+Jev/DeepSeek: latência end-to-end média/mediana/p95, latência por lição, tokens de entrada/saída/reasoning/cache, requests reais, proposições Noul, falhas/retries, créditos, custo observado pelo provedor vs tokens×preço estimado, rota e timestamp do preço. Haiku idem, tentativa ledger integral. Não comparar gasto em API com custo CPU como se ambos fossem faturas observadas; apresentar tabela de natureza e premissas, sensibilidade de preço e custo de rede/infra onde disponível. Reportar latência em condições de concorrência e, se viável, benchmark controlado adicional sem concorrência para separar fila/rede; não confundir latência com throughput.
+
+Métricas por marco: custo marginal de uma nova inferência (distribuição por bloco de histórico), custo acumulado, custo médio por lição, tokens/contexto e tempo de reconstrução. Crescimento de contexto pode tornar custo acumulado superlinear; não extrapolar 50→200 linearmente sem cálculo de tokens por prefixo. Antes de FSE, estimar por rota: soma de tokens entrada/saída/cache/reasoning × tarifas verificadas, chamadas de geração, retries/reserva, ablação e QA. Usar medições de smoke e LP2 como referência, não preço hipotético de Haiku como autorização. Orçamento aprovado para FSE separado do LP2. Ledger compartilhado com reservas atômicas para concorrência, teto de gastos, pausa antes de exceder, registrar falhas e custo desconhecido como desconhecido. Não inferir que créditos na conta autorizam valor ilimitado.
+
+Fronteira de Pareto: custo por inferência principal e concordância tie-aware (maior melhor); análise complementar latência vs concordância e, apenas entre modelos probabilísticos, custo vs LL/Brier (menor melhor). Arquitetura dominada se outra tem custo ≤ e desempenho ≥, pelo menos uma desigualdade estrita. Usar mesmas células, marcos, janelas e alvos; incluir B2/B0–B3 e P/Jev/DeepSeek, denominador comum e cobertura. Separar custos medidos/estimados, mostrar incerteza e sensibilidade a preços/recursos; fronteira pontual não significa dominância estatística estabelecida. Não converter ordinal a LL nem misturar escalas. Produzir figuras por marco e condição, tabela global/macro e dados numéricos; evitar figuras vazias em caso de suporte insuficiente. Esta análise integra RQ4, não nova arquitetura.
+
+## 10. Execução final, paralelismo e freeze
+
+FSE-0 — Preflight e freeze: inspeção de LP1/LP2, checkpoint P, banco, contratos, restrições de dados, correção semântica Jev, integração de tempo, E, agenda, réplicas, estimativa de contexto e orçamento, testes de rota, definição de anchors, critérios e análise. Quatro frentes paralelas após contratos mínimos: (A) simulador Haiku API, perfis/agendas e calendário engine/store; (B) adapters, validação semântica, compactação/contexto; (C) avaliação, ablação, Pareto e instrumentação; (D) QA independente, reprodução e bundle. Donos de arquivos, integrador único, worktrees se espaço permitir; não editar contratos concorrentes sem coordenação. Não reimplementar G6, STAPLE ou P. Barreira de integração e smoke antes do freeze; congelar manifesto, código, modelo/rota, parâmetros, seeds, agendas, thresholds, métricas, custos e orçamento. Não iniciar execução completa sem freeze e autorização de gasto/dados. Pendências contratuais BLK-1 permanecem não confirmadas; autorização de pesquisa não equivale a autorização de provedor/redistribuição.
+
+FSE-1 — Geração: executar trajetórias independentes em paralelo sob rate limits e budget ledger; cada trajetória causalmente sequencial. Persistir tentativas e estados, selar prefixos e hashes. Não expor estados privados aos concorrentes. Gerar uma única vez por trajetória.
+
+FSE-2 — Replay: P, Jev, DeepSeek e baselines sobre os mesmos históricos; paralelizar modelos, réplicas e anchors de prefixos selados, inclusive ablação. Cache por conteúdo/configuração/janela, idempotência e distinção requests vs operações lógicas. Nenhuma consulta a outcomes futuros; avaliação só após commit das previsões. Não corrigir prompt após observar desempenho sem invalidar braço e rotular versão exploratória; não iniciar nova rodada científica para consertar hipótese. Se materialmente bloqueado, preservar parte válida e documentar.
+
+FSE-3 — Consolidação científica: marcos 50/100/150/200 nos dois eixos, métricas principais/ablação/retention/C4/custo/Pareto, comparações pareadas e limitações, integração narrativa com SLAM e LP1/LP2 sem pooling indevido entre experimentos. Não declarar resultado prospectivo do Jev V2.1 antigo. FSE-4 — QA e consultoria independentes: verificar código, hashes, causalidade, target-only, direção semântica, integração irregular, janela/contexto, métricas/baselines, custo/ledger, estado e dados originais. Relatório final pt-BR, figuras e dados, reprodução. Entregar uma única consolidação; não iniciar L6 adicional. Paralelizar verificações independentes sem remover dependências causais.
+
+## 11. Critérios de encerramento e decisões pendentes
+
+Integridade obrigatória: LP1/LP2/P preservados, freeze prospectivo, paridade semântica e causal de informação, target-only, agenda exógena, tempos reais, modelo/rota versionados, baseline e métricas corretas, cobertura/falhas transparentes, custo observado vs estimado, ledger e orçamento, reprodução independente. GO científico significa execução válida dentro do escopo; não exige P vencer, B2 vencer, C4 MET, significância, todas as hipóteses confirmadas ou publicação. Se C4 inconclusivo, limitar conclusões de retenção, sem novas seeds escolhidas por resultado. Se defeito irreparável ou recurso insuficiente, fechar como PARTIAL/BLOCKED com evidências válidas e lacunas, não maquiar resultado nem prometer execução posterior. Relatório distinguir status técnico, validade por braço e evidência científica, não confundir conclusão do projeto com revisão por pares ou eficácia humana. Somente correções de integridade no escopo congelado, com registro de invalidade e autorização quando necessário; nenhuma expansão ad hoc. FSE é última etapa experimental aprovada; plataforma/Q, novos modelos, comparação em estudantes reais e outros perfis estão fora do artigo atual.
+
+Preflight deve fechar (sem reabrir desenho conceitual): parâmetros de E, calendário/gaps/duração, seeds, r definitivo e análise de viabilidade, estoque/repetição STAPLE, rota Haiku e equivalência, Jev/DeepSeek modelo/contexto, formato comum e fallback, anchors e janelas de ablação, contrastes/intervalos, estimativas de custo e teto explícito de autorização. Se não for possível r=3, reduzir simetricamente antes do freeze e registrar motivo. Não assumir que esta aprovação documental autoriza chamadas pagas. A intenção de usar Haiku e créditos é registrada, não valida disponibilidade ou gasto. Nenhum código alterado, modelo chamado ou novo resultado produzido por esta documentação.
+
+## 12. Entregável final auditável
+
+Nome: FINAL\_SCIENTIFIC\_EXPERIMENT\_AUDIT\_[BUNDLE.zip](http://BUNDLE.zip). Separado dos bundles LP1 e LP2. Relatório final pt-BR e tabela de status FSE-0…FSE-4, escopo realizado e limitações. Incluir:
+
+- inventário, hashes de LP1/LP2/P e preservação, remediação residual do LP2 (Jev, calendário, custo P, h=1);
+- preflight, decisões aprovadas, smoke, contexto/rotas, orçamento, freeze, commit, dependências, código/diffs e comandos;
+- perfis A/D/E, parâmetros e diagnóstico E, agendas pareadas, calendários, seeds/réplicas, suporte por gap, tentativas Haiku, correções/intenção e outcomes observados, hashes de trajetória;
+- snapshots e membership causal por modelo/janela, preds brutas/ranks, associações, pares, baselines, cobertura/falhas;
+- métricas por trajetória/célula/macro/micro, ambos eixos e períodos, histórico/ablação, C4 latente/pretendido/observado, diferenças pareadas e incerteza;
+- custo observado/estimado, pricing assumptions, tokens/contextos/retries, recursos/latência, custo marginal e acumulado, benchmark local P/B2, Pareto por marco/célula e dados das figuras;
+- QA/consultoria independente, reprodução numérica, limites de exportação, verificação de ausência de credenciais, SHA-256 de cada membro e do ZIP, status final e fontes para Methods/Results/Discussion/Limitations.
+
+Figuras mínimas: desempenho/custo por marco (acumulado e blocos), P−B2 longitudinal, perfil×calendário, lacunas temporais e C4, ablação por janela, contexto/tokens/custo marginal, latência, calibração quando aplicável, Pareto desempenho–custo e desempenho–latência. Incluir dados subjacentes, denominadores e disponibilidade. Não inventar valores em células bloqueadas. Se banco não exportável, preservar localmente e incluir hashes, índices/aggregates permitidos, fixtures e comandos independentes. Reportar execução paralela real, não planejada, e limitações de reprodução.
+
+<b>Fim da especificação experimental. Após a entrega e auditoria do FSE, consolidar o artigo com o que os resultados sustentam, independentemente de qual arquitetura vence.</b>
+</content>
+</page>

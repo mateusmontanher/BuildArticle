@@ -1,0 +1,46 @@
+{
+  "policy_version": "fse-budget-policy-v1",
+  "status": "ZERO_UNTIL_AUTHORIZATION",
+  "owner": "implementation agent B2 (FSE0-B4); coordinator decision D-09 and D-16",
+  "currency": "USD",
+  "amount_format": "decimal string with at most 9 decimal places; floats are never accepted",
+  "default_state": "No configs/fse/budget_authorization.json: every paid reservation is refused.",
+  "ceiling_source": "Ceilings come only from configs/fse/budget_authorization.json (routes.<route>.ceiling_usd). The ceiling_usd values in this file are the policy default and must stay \"0\"; the ledger refuses any other value here so that there is a single source of truth.",
+  "routes": {
+    "typesafe_jev": {
+      "component": "JEV",
+      "paid": true,
+      "charge": "paid_api"
+    },
+    "openrouter_deepseek": {
+      "component": "DEEPSEEK",
+      "paid": true,
+      "charge": "paid_api"
+    },
+    "haiku_subagent_subscription": {
+      "component": "SUBSCRIPTION_HAIKU",
+      "paid": false,
+      "charge": "subscription_no_api_charge"
+    }
+  },
+  "components": {
+    "JEV": {
+      "ceiling_usd": "0",
+      "api_charge": true
+    },
+    "DEEPSEEK": {
+      "ceiling_usd": "0",
+      "api_charge": true
+    },
+    "SUBSCRIPTION_HAIKU": {
+      "ceiling_usd": "0",
+      "api_charge": false,
+      "note": "Subscription usage is recorded as UNKNOWN or harness-reported, never as zero API spend."
+    }
+  },
+  "global_ceiling_usd": "0",
+  "global_ceiling_rule": "Global cap = sum of the authorized route ceilings.",
+  "reservation_states": ["RESERVED", "SETTLED", "RELEASED", "UNKNOWN_COST"],
+  "unknown_cost_rule": "UNKNOWN_COST keeps the reserved amount counted as at risk; settled_usd is NULL, never zero.",
+  "orphan_rule": "A RESERVED row from a different run_id blocks new reservations on its route until reconciled."
+}

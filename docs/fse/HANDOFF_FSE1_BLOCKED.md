@@ -1,0 +1,5 @@
+﻿# Handoff FSE-1 — BLOQUEADO, não executar
+
+Run ID `fse-100d-r2-v1`; repositório `C:\Users\leand\projects\BuildArticle`; diretório persistente `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1`; run-dir `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\fse1\trajectories`. Oito specs/estados iniciais foram preparados; nenhum request ou lição foi produzido. Design proposto `configs/fse/design_100day_v1.json` com 594 lições e 4.752 outcomes. Calendários irregulares terminam após 45 lições em R1 e 52 em R2; trajetórias diárias têm 100 cada.
+
+**Não iniciar FSE-1:** não existe manifesto prospectivo aprovado, SHA externo vinculado ou commit de freeze. O driver exige `--freeze-manifest`, `--freeze-sha256`, `--design-path`, `--run-dir`, `--trajectories` e `--round`. O comando `python scripts/fse_prepare_specs.py --run-dir <diretório>` já preparou os specs e não deve ser repetido para substituir dados. Não improvisar manifesto ou hash. Após aprovação efetiva do FSE-0, o prompt final deverá conter os caminhos, hashes e comandos exatos, critérios de resposta, despacho Haiku, controle de rodadas, retomada e HANDOFF_FSE1.json. Esta nota não autoriza execução.

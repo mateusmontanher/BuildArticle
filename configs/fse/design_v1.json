@@ -1,0 +1,270 @@
+{
+  "fse_version": "fse-design-v1",
+  "status": "PROPOSED_COORDINATOR_PENDING_RATIFICATION",
+  "status_note": "Not frozen. Freeze happens at FSE0-FREEZE after the implementation fronts and QA pass. Every value below is a coordinator decision logged in docs/fse/DECISION_LOG.md (D-02..D-07, D-14). Changing a value after any FSE output exists is a protocol violation.",
+  "master_seed": 20261130,
+  "seed_rules": {
+    "function": "buildarticle.fse.contracts.derive_seed",
+    "shared_within_replica": [
+      "agenda",
+      "calendar_irregular"
+    ],
+    "per_trajectory": [
+      "profile_subject_draw",
+      "outcome_draw"
+    ]
+  },
+  "profiles": {
+    "A": {
+      "label": "regular learner",
+      "parameters_source": "configs/longitudinal/profiles_v2.json profiles.A (unchanged; referenced by hash in lp2_freeze_v2)",
+      "parameters_source_status": "PROPOSED_NOT_FROZEN in file; frozen by hash in data/manifests/lp2_freeze_v2.json"
+    },
+    "D": {
+      "label": "lower-retention learner",
+      "parameters_source": "configs/longitudinal/profiles_v2.json profiles.D (unchanged; referenced by hash in lp2_freeze_v2)",
+      "parameters_source_status": "PROPOSED_NOT_FROZEN in file; frozen by hash in data/manifests/lp2_freeze_v2.json"
+    },
+    "E": {
+      "label": "heterogeneous mastery learner (new)",
+      "parameters_source": "A's full parameter set, except initial mastery (rule below)",
+      "parameters_file": "configs/fse/profiles_fse_v1.json (to be created by the T front)",
+      "initial_mastery_rule": {
+        "groups": {
+          "strong": 7,
+          "intermediate": 7,
+          "weak": 7
+        },
+        "group_logit_offsets": {
+          "strong": 1.2,
+          "intermediate": 0.0,
+          "weak": -1.2
+        },
+        "subject_noise_sd_logit": 0.35,
+        "subject_to_group_assignment": "uniform random permutation of the 21 subjects, seeded by derive_seed('profile_subject_draw', replica=r, profile='E'), independent of rankings and outcomes",
+        "base_logit": "solved offline so that the mean over the 21 subjects of the initial probability equals A's mean initial mastery (0.70)",
+        "clip": {
+          "min": 0.2,
+          "max": 0.95
+        }
+      },
+      "plausibility_criteria_offline": {
+        "mean_initial_mastery_abs_diff_from_A_max": 0.02,
+        "total_logit_sd_range": [
+          0.9,
+          1.2
+        ],
+        "offline_mean_error_abs_diff_from_A_max": 0.03,
+        "informative_heterogeneity": "Spearman(initial mastery, per-subject error rate over lessons 101-200) <= -0.5, equivalently -Spearman >= 0.5, computed with the mock renderer (intended outcome = observed outcome), no predictor and no competitor output; sign corrected by researcher D-21"
+      },
+      "must_not": [
+        "add motivation, speed or volatility differences",
+        "tune the error rate toward P or B2",
+        "use any predictor output"
+      ]
+    }
+  },
+  "calendars": {
+    "daily": {
+      "elapsed_day": "d_k = k",
+      "lessons": 200
+    },
+    "irregular": {
+      "rule": "d_1 = 1; d_k = d_{k-1} + g_k, g_k integer >= 1 drawn from gap_weights",
+      "gap_weights_out_of_1000": {
+        "1": 500,
+        "2": 250,
+        "3": 150,
+        "4": 20,
+        "5": 20,
+        "6": 20,
+        "7": 20,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4
+      },
+      "mean_gap_days": 2.09,
+      "max_span_days": 730,
+      "max_span_note": "safety cap, expected to be non-binding; verified offline by the T front (probability of exceeding the cap reported)",
+      "one_calendar_per_replica": true,
+      "shared_by_profiles_within_replica": true,
+      "pauses": "gaps >= 2 are pauses: no lesson, outcome, event, duration or predictive evaluation point is created on pause days",
+      "timestamp": "timestamp_s = (elapsed_day - 1) * 86400 + 32400 (contracts.timestamp_s)"
+    }
+  },
+  "cells": {
+    "A1": {
+      "profile": "A",
+      "calendar": "daily"
+    },
+    "A2": {
+      "profile": "A",
+      "calendar": "irregular"
+    },
+    "D1": {
+      "profile": "D",
+      "calendar": "daily"
+    },
+    "D2": {
+      "profile": "D",
+      "calendar": "irregular"
+    },
+    "E1": {
+      "profile": "E",
+      "calendar": "daily"
+    },
+    "E2": {
+      "profile": "E",
+      "calendar": "irregular"
+    }
+  },
+  "replicas": {
+    "preferred": 3,
+    "contingency_symmetric": 2,
+    "selected": 3,
+    "selection_status": "SELECTED_BY_RESEARCHER_PENDING_PREFLIGHT_GATE_D-20"
+  },
+  "lessons_per_trajectory": 200,
+  "agenda": {
+    "subjects_per_lesson": 4,
+    "exercises_per_subject": 2,
+    "subject_pool_size": 21,
+    "no_duplicate_exercise_within_lesson": true,
+    "reuse_across_lessons": "reported, never silently changed; the stock check is executed before the freeze",
+    "exogenous": true,
+    "pairing": "same agenda for A, D and E within a replica; the same 200-lesson sequence for daily and irregular calendars of each profile within a replica"
+  },
+  "outcomes": {
+    "per_lesson": 8,
+    "legend": {
+      "0": "CORRECT",
+      "1": "INCORRECT"
+    },
+    "steering_mode": "INTENDED_OUTCOME",
+    "observed_outcome": "STAPLE correction of the rendered answer; never regenerated to match the intended outcome; divergences recorded"
+  },
+  "competitors": {
+    "P_FULL": {
+      "status": "frozen checkpoint, local, no spend",
+      "checkpoint_sha256_reference": "9ed355c359c9f63c6ef9fd23ca3b195529f78ae10de50cd083ec87a29852cd19 (lp2_freeze_v2.json model_sha256; verify on disk)"
+    },
+    "B0": {
+      "label": "null baseline"
+    },
+    "B1": {
+      "label": "Laplace prevalence (E+1)/(N+2)"
+    },
+    "B2": {
+      "label": "smoothed frequency, force 5 toward B1 (reference)"
+    },
+    "B3": {
+      "label": "pure alpha, m=10, prior 110244/1291189"
+    },
+    "JEV_V2_1": {
+      "label": "jev-1.14.0 Noul ordinal, calendar-v2 with corrected legend; paid; BLOCKED until authorization (D-09)"
+    },
+    "DEEPSEEK_PROB": {
+      "label": "DeepSeek V4.1 Flash 1017, probability mode, calendar-v2; paid; BLOCKED until authorization (D-09)"
+    },
+    "QWEN": {
+      "label": "negative development evidence only; not a competitor"
+    },
+    "HAIKU": {
+      "label": "simulator renderer only; subagent route (D-01); not a competitor"
+    }
+  },
+  "primary_endpoint": {
+    "metric": "macro tie-aware Pairwise Ranking Concordance over the six cells (mean of replicas inside each cell)",
+    "axis": "calendar_days",
+    "milestone": 200,
+    "contrasts": [
+      "P_minus_B2",
+      "P_minus_DEEPSEEK_PROB",
+      "P_minus_JEV_V2_1"
+    ],
+    "multiplicity": "Holm over the three primary contrasts",
+    "other_milestones_axes_contrasts": "exploratory, reported with intervals and no adjustment"
+  },
+  "uncertainty": {
+    "method": "stratified percentile bootstrap over paired replica blocks shared across all six cells",
+    "replicates": 10000,
+    "seed": "derive_seed('bootstrap', replica=1); purpose has no replica dependence",
+    "note": "with r=3 the intervals are wide and are reported as such; no equivalence or absence of effect is declared from non-significance",
+    "inference": "Holm p-values not evaluated by default; exact block sign-flip inference only when null symmetry/exchangeability is explicitly justified and declared before freeze"
+  },
+  "c4": {
+    "scope": "secondary, not a primary contrast",
+    "rule": "original C4-V2 rule (short gap 1-3 days, long gap >= 4 days, >= 60 outcomes per gap cell, MET if I >= 0.05 and F_D >= 0.03 and stratified interaction > 0)",
+    "primary_fse_application": "daily prefix of A1 and D1 with 50 lessons",
+    "extensions": "100, 150, 200 lessons and irregular cells reported separately",
+    "no_recalibration": true
+  },
+  "milestones": {
+    "axes": [
+      "calendar_days",
+      "lesson_index"
+    ],
+    "values": [
+      50,
+      100,
+      150,
+      200
+    ],
+    "inclusion": "cumulative and right-closed: value <= milestone; no lesson forced onto a milestone date",
+    "disjoint_blocks": [
+      [
+        1,
+        50
+      ],
+      [
+        51,
+        100
+      ],
+      [
+        101,
+        150
+      ],
+      [
+        151,
+        200
+      ]
+    ]
+  },
+  "context_policy": {
+    "reference": "full admissible history, if it fits every route with margin",
+    "fallback": "common causal window applied to every competitor in the primary comparison; P and baselines with full history are labelled sensitivity",
+    "decision": "taken after context measurement (FSE0-B2) and recorded in the freeze"
+  },
+  "budget": {
+    "status": "NOT_AUTHORIZED_FOR_PAID_ROUTES",
+    "paid_routes": [
+      "typesafe_jev",
+      "openrouter_deepseek"
+    ],
+    "subscription_route": "haiku_subagent_subscription (no API charge; tokens recorded as UNKNOWN or harness-reported)",
+    "ceilings_usd": "PENDING_RESEARCHER (D-09); the FSE ledger holds 0 until an authorization record exists"
+  },
+  "data_governance": {
+    "retention": "researcher declared retention disabled (data_collection deny, ZDR) for OpenRouter routes; not independently verified (LP-R0 #15)",
+    "blk_1": "TypeSafe MCA 2.3(b) interpretation unresolved; Jev stays an experimental comparator; Jev outputs not promoted to training data",
+    "export": "raw Jev and DeepSeek transcripts are exported only if the researcher authorizes; otherwise hashes, aggregates and reproduction instructions are provided"
+  },
+  "freeze_rules": {
+    "manifest": "data/manifests/fse_freeze_v1.json",
+    "includes": [
+      "code hashes",
+      "config hashes",
+      "agendas and calendars per replica",
+      "seeds",
+      "prompts",
+      "routes and model identities",
+      "thresholds",
+      "metrics",
+      "cost policy",
+      "budget ceilings (zero until authorized)"
+    ],
+    "after_observation": "no changes; any change creates a new version and invalidates the affected arm, which is then labelled"
+  }
+}

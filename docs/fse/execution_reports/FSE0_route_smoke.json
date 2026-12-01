@@ -1,0 +1,37 @@
+{
+  "scope": "synthetic FSE-0; one request per route, no FSE-1",
+  "results": {
+    "typesafe_jev": {
+      "status": "OK",
+      "cached": false,
+      "request_key": "6776f40a4f13ac437ac4fac29c8d5b56ae4ae11d80fcd9ed49a05d0ad668b71b",
+      "usage": {
+        "input_tokens": 8232,
+        "output_tokens": 535,
+        "cost_usd": null
+      },
+      "ledger_status": "UNKNOWN_COST",
+      "http": {
+        "wall_seconds": 0.6178789,
+        "http_status": 200,
+        "measurement": "live_https_wall"
+      }
+    },
+    "openrouter_deepseek": {
+      "status": "OK",
+      "cached": false,
+      "request_key": "582bab0da533182a179ec1dad77c5905b6181d2046b4d0cf423f55bd870b2444",
+      "usage": {
+        "input_tokens": 2211,
+        "output_tokens": 499,
+        "cost_usd": 0.000363384
+      },
+      "ledger_status": "SETTLED",
+      "http": {
+        "wall_seconds": 3.088145,
+        "http_status": 200,
+        "measurement": "live_https_wall"
+      }
+    }
+  }
+}

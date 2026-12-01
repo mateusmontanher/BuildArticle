@@ -1,0 +1,88 @@
+{
+  "fse_version": "fse-providers-v1",
+  "status": "PUBLIC_FACTS_VERIFIED_2026-11-30; AUTHORIZATION_PENDING (D-09)",
+  "public_preflight_report": "docs/fse/execution_reports/FSE0_3_public_preflight.md",
+  "routes": {
+    "haiku_subagent_subscription": {
+      "role": "simulator_renderer",
+      "mechanism": "Claude Code subagent type lp-student-simulator (one request file in, one response file out), same recipe as LP2",
+      "model_identity": "self-declared claude-haiku-5-5 via the 'haiku' alias; the harness does not verify the exact snapshot (LP-R L4)",
+      "api_charge": "none (subscription); usage recorded as UNKNOWN or harness-reported, never zero",
+      "anthropic_api": "NOT USED (researcher instruction, DECISION_LOG D-01)",
+      "public_facts_if_api_were_used": {
+        "context_window_tokens": 1000000,
+        "max_output_tokens_synchronous": 128000,
+        "price_input_usd_per_mtok": {"up_to_100k_prompt_tokens": 0.10, "over_100k_prompt_tokens": 0.50},
+        "price_output_usd_per_mtok": {"up_to_100k_prompt_tokens": 0.50, "over_100k_prompt_tokens": 2.50},
+        "source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview ; https://platform.claude.com/docs/en/about-claude/pricing (VERIFIED 2026-11-30)"
+      },
+      "agent_definition": ".claude/agents/lp-student-simulator.md"
+    },
+    "typesafe_jev": {
+      "role": "competitor",
+      "model_id": "jev-1.14.0",
+      "endpoint": "POST https://api.typesafe.ai/v1/systemone (VERIFIED: https://docs.typesafe.ai/models)",
+      "output_mode": "ORDINAL (Noul); no calibrated probability is assumed",
+      "serialization": "fse-history-calendar-v2-legend (outcome legend explicit; DECISION_LOG D-15)",
+      "api_key_env": "JEV_API_KEY (name only; value never written to any artefact)",
+      "charge": "paid_api",
+      "public_facts": {
+        "context_per_request_tokens": 64000,
+        "context_per_question_tokens": 32000,
+        "per_request_definition": "state plus all questions (VERIFIED, https://docs.typesafe.ai/models)",
+        "long_context_option": "header TypeSafe-Danger-Zone-Long-Context: true gives 262k tokens; price and terms for that mode NOT VERIFIED",
+        "request_byte_limit": "NOT_PUBLISHED",
+        "rate_limits": "NOT_PUBLISHED (console requires sign-in)",
+        "price_input_usd_per_mtok": 0.042,
+        "price_input_note": "$42 per billion tokens, equal to the 42 nano-USD per token used by the LP2 ledger (VERIFIED)",
+        "price_output": "free of charge (VERIFIED)",
+        "training": "not trained on customer requests or responses (VERIFIED, https://docs.typesafe.ai/models)",
+        "retention_non_enterprise": "NOT_PUBLISHED",
+        "zero_retention": "offered to enterprise customers only, by support form (VERIFIED, https://docs.typesafe.ai/legal.md)"
+      },
+      "authorization": "BLOCKED: D-09 (ceiling, BLK-1, retention decision: non-enterprise retention unknown)"
+    },
+    "openrouter_deepseek": {
+      "role": "competitor",
+      "model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "variant_id": "deepseek_prob_cal2 (LP2 variant; FSE uses the legend-complete payload, D-15)",
+      "output_mode": "PROBABILITY",
+      "provider_order": ["deepinfra/fp8"],
+      "allow_fallbacks": false,
+      "require_parameters": true,
+      "data_collection": "deny",
+      "zdr": true,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 1,
+      "reasoning_effort": "none",
+      "max_tokens": 4096,
+      "serialization": "fse-history-calendar-v2-legend",
+      "api_key_env": "OPENROUTER_API_KEY (name only; value never written to any artefact)",
+      "public_facts": {
+        "endpoint_model_tag": "deepinfra/fp8, quantization fp8 (VERIFIED, https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints)",
+        "context_length_tokens": 1048576,
+        "context_note": "covers prompt and completion combined (VERIFIED, DeepInfra blog)",
+        "price_input_usd_per_mtok": 0.098,
+        "price_output_usd_per_mtok": 0.294,
+        "price_note": "DeepInfra fp8 endpoint, 51% promotion with no published end date; list price 0.20 input and 0.60 output as of 2026-11-17 (VERIFIED, https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017)",
+        "zdr_list": "listed in OpenRouter ZDR list with safety_retention false (VERIFIED, https://openrouter.ai/api/v1/endpoints/zdr)",
+        "zdr_definition": "no routine storage of prompts or responses after processing, with a CSAM exception (VERIFIED, https://openrouter.ai/docs/features/zdr)",
+        "data_collection_deny": "documented as use only providers which do not collect user data (VERIFIED, https://openrouter.ai/docs/features/provider-routing)",
+        "reasoning_effort_none": "accepted by the model per OpenRouter page; value list stated by DeepInfra blog (VERIFIED with caveat)",
+        "conflict_retention": "DeepInfra blog claims a zero-retention policy; DeepInfra privacy page has no such statement and says information is stored on its servers (CONFLICT, VERIFIED on both pages)"
+      },
+      "charge": "paid_api",
+      "authorization": "BLOCKED: D-09 (ceiling; data governance must resolve the DeepInfra retention conflict or accept the OpenRouter ZDR list as the basis)"
+    },
+    "qwen": {
+      "role": "negative development evidence only",
+      "competitor": false
+    }
+  },
+  "spend_policy": {
+    "paid_calls_default": "REFUSED",
+    "enable_condition": "a researcher-signed authorization record with per-route ceilings, data-governance confirmation and BLK-1 decision exists and matches its fingerprint (src/buildarticle/fse/ledger/authorization.py, B2)",
+    "ledger": "FSE ledger with BEGIN IMMEDIATE reservations; unknown cost stored as null; ceiling enforced before each call"
+  }
+}
