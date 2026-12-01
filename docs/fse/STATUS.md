@@ -88,3 +88,7 @@ O gate FSE-0 continua BLOCKED: falta demonstrar limites de cobrança por request
 ### Confirmação de assinatura Claude
 
 O pesquisador confirmou em 2026-12-01 o uso da assinatura Claude e encerrou a pendência de custo externo da geração (D-29); não é necessária nova confirmação de saldo para essa pendência. Isso não altera os tetos separados de Jev/DeepSeek nem constitui evidência de limites máximos de cobrança dessas rotas. Testes focados de handoff, guard de geração e ledger de replay: 11 passaram. O freeze permanece ausente; o candidato continua `DRAFT_NOT_FROZEN`.
+
+## FSE-0 encerrado para geração — 2026-12-01
+
+Por decisão D-30, FSE-0 está COMPLETE para preparação e geração FSE-1. Freeze `fse-100d-r2-v1-freeze-20261201`, commit `5a10f97b2886ca817d9452ce26e6e26c28aeb35b`, SHA-256 `051ac023d0a8f4bd796ec281567cf1ff682571433d01eb331bec337ba766ff02`. Manifesto em `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\FSE0_FREEZE.json`. O checkpoint verificou oito specs e estados com 0 de 594 lições comprometidas; FSE-1 ainda não começou. A primeira montagem inválida, com bindings vazios, foi preservada separadamente; foi rejeitada pelo guard e não foi usada para geração. A verificação final é local; as revisões independentes anteriores permanecem limitadas aos escopos reportados, sem alegar nova auditoria independente integral. Os limites máximos de cobrança Jev/DeepSeek foram adiados e o replay pago permanece sujeito a seus controles e tetos existentes.

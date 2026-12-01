@@ -1,8 +1,8 @@
-# FSE-1 — RASCUNHO DE PROMPT, BLOQUEADO ATÉ O FREEZE
+# FSE-1 - HANDOFF
 
-**Não copiar como autorização de execução:** este documento é um rascunho para a sessão dedicada do Claude Code. O FSE-0 permanece sem manifesto prospectivo `FROZEN`, SHA-256 independente e commit de freeze validados. O candidato `FSE0_FREEZE_CANDIDATE_NOT_FROZEN.json` **não** satisfaz o gate e nunca pode ser renomeado ou promovido apenas para contornar o guard. O agente principal deverá concluir os gates e revalidar esta instrução antes de entregá-la como prompt definitivo. Nenhuma geração FSE-1 é autorizada por este arquivo.
+**Freeze validado para FSE-1.** A ancora SHA-256 fornecida ao pesquisador deve ser conferida antes da geracao; replay pago permanece sujeito aos seus controles.
 
-## Texto proposto para a sessão dedicada (somente depois de aprovado o FSE-0)
+## Prompt para a sessao dedicada
 
 Você é o coordenador de **FSE-1 somente**. Gere as oito trajetórias congeladas de `fse-100d-r2-v1`, usando exclusivamente subagentes Claude Code `lp-student-simulator` com `model: haiku`, um request cego por subagente e sem memória longitudinal. Não chame a API Anthropic. Não execute Jev, DeepSeek, replay, avaliação comparativa, FSE-2/3/4, nem escolha respostas, seeds ou tentativas por desempenho. Não modifique código, configuração ou manifesto congelados. Pare antes de gerar se qualquer validação abaixo falhar.
 
@@ -12,7 +12,7 @@ Você é o coordenador de **FSE-1 somente**. Gere as oito trajetórias congelada
 - Raiz compartilhada: `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1`.
 - Run-dir do driver: `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\fse1\trajectories`.
 - Design: `C:\Users\leand\projects\BuildArticle\configs\fse\design_100day_v1.json`.
-- Caminhos **previstos para criação pelo FSE-0 antes de liberar este prompt**: manifesto `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\FSE0_FREEZE.json` e SHA independente `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\FSE0_FREEZE.sha256`. Não existem como freeze aprovado neste momento. O FSE-0 deve gravar no SHA um hash hexadecimal de 64 caracteres como primeiro campo e fornecer a mesma âncora ao pesquisador por canal independente. Um SHA calculado pela própria sessão após o início não estabelece freeze prospectivo.
+- Manifesto: `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\FSE0_FREEZE.json`; SHA: `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\FSE0_FREEZE.sha256`. Ancora independente fornecida ao pesquisador: `051ac023d0a8f4bd796ec281567cf1ff682571433d01eb331bec337ba766ff02`.
 - Checkpoint de retorno: `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\HANDOFF_FSE1.json`. Relatório final: `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\fse1\reports\FSE1_REPORT.md`. Hashes finais: `D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\SHA256SUMS.txt`.
 - Prompts/contratos vinculados pelo freeze: `.claude\agents\lp-student-simulator.md`, `configs\longitudinal\simulator_prompt_v1.md` e `src\buildarticle\fse\engine\request.py`. Não assuma que um hash de arquivo, por si, comprova a identidade efetiva do modelo ou o momento da aprovação.
 
