@@ -1,0 +1,36 @@
+{
+  "scope": "synthetic 10-day FSE-0 smoke; no FSE-1",
+  "lesson_count": 10,
+  "results": {
+    "typesafe_jev": {
+      "status": "OK",
+      "request_key": "6125aafcc4ea87f7c108b1c175b77774524c6a0cde09b3956737bcabde2a2beb",
+      "usage": {
+        "input_tokens": 14284,
+        "output_tokens": 535,
+        "cost_usd": null
+      },
+      "ledger_status": "UNKNOWN_COST",
+      "http": {
+        "wall_seconds": 0.3678704,
+        "http_status": 200,
+        "measurement": "live_https_wall"
+      }
+    },
+    "openrouter_deepseek": {
+      "status": "OK",
+      "request_key": "5c6abf127c2f4282470bba739bb632ecd3a2247b19ff681468a337d505854b55",
+      "usage": {
+        "input_tokens": 5802,
+        "output_tokens": 435,
+        "cost_usd": 0.0005139708
+      },
+      "ledger_status": "UNKNOWN_COST",
+      "http": {
+        "wall_seconds": 3.0237818,
+        "http_status": 200,
+        "measurement": "live_https_wall"
+      }
+    }
+  }
+}

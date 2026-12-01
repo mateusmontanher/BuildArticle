@@ -1,0 +1,17 @@
+{
+  "status": "AUTHORIZED",
+  "researcher": "researcher (conversation approval)",
+  "approved_at_utc": "2026-12-01T02:13:29.854217+00:00",
+  "routes": {
+    "typesafe_jev": {
+      "ceiling_usd": "2.00",
+      "data_governance": "Researcher confirms retention disabled; independent verification absent. No export of restricted content without authorization."
+    },
+    "openrouter_deepseek": {
+      "ceiling_usd": "2.00",
+      "data_governance": "Researcher confirms retention disabled; enforce data_collection deny and ZDR; no export without authorization."
+    }
+  },
+  "blk_1_decision": "Researcher previously authorized research use; contractual interpretation unconfirmed, not legal clearance. No training/distillation or unauthorized redistribution.",
+  "fingerprint": "b4d7890374278893f19c3a1f1e13a194dd29ba50b5db43681d969a7b0820ecc9"
+}

@@ -1,0 +1,3 @@
+﻿# Revisão independente da reconciliação — FSE-0
+
+Uma revisão independente, realizada em cópias do SQLite, confirmou que o valor Jev de US$0,000345744 permanece estimativa tarifária: status UNKNOWN_COST, custo observado nulo, tokens preservados. A verificação foi reforçada para detectar divergências entre valores em nano e texto e alteração da projeção de uso. Uma posterior fatura observada pode ser registrada sem apagar tokens; a cadeia permaneceu válida no teste. A rechecagem independente reportou 32 testes ledger/replay/transporte aprovados; a execução local integrada adicional passou 44 testes focados. Nenhuma outra chamada externa foi feita nessa revisão. O custo verdadeiro permanece dependente de fatura e das premissas tarifárias confirmadas pelo pesquisador.
