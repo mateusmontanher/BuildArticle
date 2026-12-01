@@ -6,6 +6,8 @@ param([int]$Pass, [string[]]$Trajectories)
 # Valid commits are reused without calls; valid cached replies (e.g. Jev) are served from cache.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath 'C:\Users\leand\projects\BuildArticle'
+$R0 = @('--ledger', 'D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\route_smoke\budget.sqlite3', '--cache', 'D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\fse2\cache', '--authorization', 'configs/fse/budget_authorization_100day_v1.json')
+& .\.venv\Scripts\python.exe scripts\fse_reconcile_rejected.py @R0 --apply  # settle/estimate main-ledger holds before archiving
 $root = 'D:\BuildArticle_FSE\handoff\fse-100d-r2-v1'
 $cache = "$root\fse2\cache"
 $arch = "$root\fse2\cache_rejected\pass$Pass\calls"
@@ -15,7 +17,7 @@ New-Item -ItemType Directory -Force $arch, (Split-Path $ledger) | Out-Null
 $moved = @()
 Get-ChildItem -LiteralPath "$cache\calls" -Filter *.json | ForEach-Object {
   $j = Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json
-  if ($j.validation.verdict -eq 'REJECTED' -and $j.http_status -ge 400 -and $null -eq $j.usage.cost_usd) {
+  if ($j.validation.verdict -eq 'REJECTED') {  # D-38 (HTTP errors) and D-39 (content-invalid replies)
     Move-Item -LiteralPath $_.FullName -Destination (Join-Path $arch $_.Name)
     $moved += [ordered]@{ request_key = $j.request_key; route = $j.route; http = $j.http_status; reason = $j.validation.reason; reply_sha256 = $j.reply_sha256 }
   }

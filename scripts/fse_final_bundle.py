@@ -70,6 +70,7 @@ CODE_PATHSPECS = (
     "tests/longitudinal",
     "configs/fse",
     "configs/longitudinal",
+    "data/taxonomy/c064-shared-es-en-v2.1",
     ".claude/agents/lp-student-simulator.md",
     "pyproject.toml",
     "uv.lock",
@@ -709,6 +710,13 @@ def plan_code(plan: Plan) -> None:
         plan.add_file("code/runs/p-m2m3-final-v1/model.json", model)
     else:
         plan.need("p_checkpoint", "repo:runs/p-m2m3-final-v1/model.json", True)
+    # Frozen STAPLE eligible bank (CC BY-NC derived; needed offline by agenda/corrector checks).
+    bank = repo / "runs" / "longitudinal-pilot-v1" / "bank"
+    for name in ("eligible_bank.jsonl", "bank_fingerprint.json", "inventory.json"):
+        if (bank / name).is_file():
+            plan.add_file(f"code/runs/longitudinal-pilot-v1/bank/{name}", bank / name)
+        else:
+            plan.need("staple_bank", f"repo:runs/longitudinal-pilot-v1/bank/{name}", False)
     bench = repo / "runs" / "fse-v1" / "benchmark"
     if bench.is_dir():
         walk(plan, bench, "code/runs/fse-v1/benchmark/")

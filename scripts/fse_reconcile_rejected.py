@@ -1,6 +1,7 @@
-"""D-37: replace the at-risk hold of provider-rejected paid calls with a conservative tariff estimate.
+"""D-37/D-39: settle or estimate the at-risk hold of provider-rejected paid calls.
 
-    python scripts/fse_reconcile_rejected.py --ledger PATH --cache DIR --authorization PATH [--apply]
+    python scripts/fse_reconcile_rejected.py --ledger PATH --cache DIR \
+        --authorization PATH [--apply]
 
 A DeepSeek call that OpenRouter answers with an error (e.g. HTTP 429 ``engine_overloaded`` from
 the upstream shared pool) returns no usage, so the frozen settle path books UNKNOWN_COST at the
@@ -18,7 +19,7 @@ import sys
 from pathlib import Path
 
 from buildarticle.fse.ledger.authorization import load_authorization
-from buildarticle.fse.replay.runner import open_ledger
+from buildarticle.fse.replay.runner import open_ledger, reconcile_reported_cost
 
 ESTIMATE_USD = "0.001"
 EVIDENCE = (
@@ -46,9 +47,25 @@ def main(argv: list[str] | None = None) -> int:
         doc = json.loads(call.read_text(encoding="utf-8"))
         validation = doc.get("validation") or {}
         status = doc.get("http_status")
-        if validation.get("verdict") != "REJECTED" or not isinstance(status, int) or status < 400:
+        if validation.get("verdict") != "REJECTED" or not isinstance(status, int):
             continue
         if (doc.get("usage") or {}).get("cost_usd") is not None:
+            # D-39: billed but content-invalid reply (e.g. CONTENT_COVERAGE): settle at the
+            # provider-reported cost (rounded up to 1e-9) instead of an estimate.
+            if args.apply:
+                settled = reconcile_reported_cost(ledger, doc["request_key"])
+            else:
+                row = ledger.lookup(doc["request_key"])
+                settled = "pending" if row and row.get("status") == "UNKNOWN_COST" else None
+            if settled is not None:
+                done.append(
+                    {
+                        "request_key": doc["request_key"],
+                        "route": doc["route"],
+                        "http": status,
+                        "settled_reported_usd": settled,
+                    }
+                )
             continue
         row = ledger.lookup(doc["request_key"])
         if row is None or row.get("status") != "UNKNOWN_COST":

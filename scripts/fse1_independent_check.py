@@ -112,6 +112,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-root", type=Path, default=DEFAULT_RUN_ROOT)
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--bank-dir", type=Path, default=None,
+                    help="override spec bank_dir (e.g. unpacked bundle code/runs/longitudinal-pilot-v1/bank)")
     args = ap.parse_args()
     root: Path = args.run_root
     traj = root / "fse1" / "trajectories"
@@ -214,7 +216,7 @@ def main() -> int:
 
         bdir = spec["bank_dir"]
         if bdir not in banks:
-            banks[bdir] = load_bank(Path(bdir), expected_fingerprint=design["bank_fingerprint"])
+            banks[bdir] = load_bank(args.bank_dir or Path(bdir), expected_fingerprint=design["bank_fingerprint"])
         bank = banks[bdir]
         c1.ok(tuple(bank.eligible_subjects()) == tuple(spec["eligible_subjects"]),
               "eligible_subjects", f"{tid}: eligible subjects differ from bank")
