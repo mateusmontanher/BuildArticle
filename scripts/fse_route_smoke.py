@@ -24,6 +24,8 @@ from buildarticle.longitudinal.wiring import load_env_file
 root = Path(__file__).resolve().parents[1]
 out = Path(r"D:\BuildArticle_FSE\handoff\fse-100d-r2-v1\manifest\route_smoke")
 out.mkdir(parents=True, exist_ok=True)
+if (out / "report.json").exists():
+    raise SystemExit("smoke report already exists; refusing to overwrite evidence or repeat calls")
 load_env_file(root / ".env")
 auth = load_authorization(root / "configs/fse/budget_authorization_100day_v1.json")
 ledger = FseBudgetLedger(
