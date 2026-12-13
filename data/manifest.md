@@ -35,7 +35,7 @@ live in `data/manifests/source-inventory.json` / `.csv` (not duplicated here).
 | SHA-256 of each file | `data/manifests/source-inventory.json` | same |
 | Whole source tree digest | `e5eb42cca4189733c9120c5dd0f46d929e2eab19a024bf5ef288be33ea091225` (112 files, 24 directories, 1,251,787,185 bytes) | same tree |
 | Local path | `datasets/` (read-only) | `datasets/` (read-only) |
-| Licence | CC BY-NC 4.0 (`LICENSE.md` in the folder): attribution required, NonCommercial only | **unknown**: no licence text in the folder |
+| Licence | CC BY-NC 4.0 (`LICENSE.md` in the folder): attribution required, NonCommercial only | CC BY-NC 4.0 per public mirrors of the Dataverse record `doi:10.7910/DVN/38OJR6` (no licence text in the downloaded folder; confirm on Dataverse) |
 | Redistribution | derived excerpts only with attribution (`data/taxonomy/NOTICE.md`); no raw files in git | not verified; nothing from STAPLE is tracked |
 | Duplicates | 20 groups of exact duplicate files (20 redundant copies, 160,993,514 bytes), 0 content duplicates, 28 macOS `._*` junk files; all excluded by the canonical map, none deleted | same inventory |
 | Known limitations | official train/dev/test are temporal slices of the SAME users; `days` is relative, not a calendar date; `time` unit undocumented; no concept tags; `es_en` has no train file (history incomplete) | no individual histories; no student identifiers; translation weights are not error probabilities |

@@ -1,5 +1,11 @@
 # Architecture decision records
 
+> **Note (repository cleanup, December 2026).** The code, reports and implementation notes of the
+> abandoned approaches (C0.5–C0.6.3 labeling, taxonomy v1 annotator and Gate B, micro-pilot) were
+> removed from the main branch. Links to them from older entries resolve on the
+> [`fse-v1`](https://github.com/mateusmontanher/BuildArticle/tree/fse-v1) branch, which keeps the
+> full history.
+
 Short MADR-style records (Context, Decision, Consequences, Spec refs). They record engineering
 decisions for the repository. They do not replace or amend the research spec, which stays
 canonical (Notion page `4135ccb5-0fb8-81bc-bef7-c3686567059e`). Where an ADR and the spec
