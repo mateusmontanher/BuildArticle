@@ -1,121 +1,182 @@
-# BuildArticle
+# Do We Really Need LLMs for Personalized Learning?
 
-Research codebase for the article *Do We Really Need LLMs for Personalized Learning? A
-Longitudinal Evaluation of Classical ML, Transformers, and LLMs.* It compares three
-independent architectures that predict, per subject, a student's probability of error on
-future questions, and evaluates them with the same longitudinal (prequential) protocol.
+Code and reproduction protocol for a longitudinal comparison of a light classical model, simple
+frequency baselines and two LLM-based predictors on the task of **ranking which grammar subjects a
+language learner is most likely to get wrong in the next lesson**.
 
-**Status: M1 data engineering is PARTIAL - no models yet.** M0 delivered the reproducible
-environment, the central configuration and the event/data contracts. M1 added the source
-inventory (Gate A), the SLAM 2018 parser and chronological student histories, taxonomy v1 with a
-rule-based annotator, the tag audit (Gate B), a frozen student-disjoint 70/20/10 split, and a
-separate STAPLE en_pt question bank. Two limits matter:
+The final experiment (FSE, run `fse-100d-r2-v1`) followed 8 simulated learner trajectories over
+100 days (594 lessons, 4,752 graded exercises) and, before every lesson, asked seven models for a
+per-subject error-risk score. Every prediction was committed and hashed before its outcome was
+read.
 
-- **Gate B was NOT MET** (micro-F1 0.870 against a target of 0.90). The reviews were done by AI
-  agents, not humans, so every tag is **provisional**.
-- **The `es_en` train file is missing** from the downloaded SLAM folder, so `es_en` histories are
-  incomplete.
+> **Status.** The experiment is complete and its results reproduce byte for byte from the audit
+> bundle (tier 1 below). This is research code accompanying an article in preparation; it has not
+> been peer reviewed. The full development history, including every abandoned approach, is on the
+> [`fse-v1`](../../tree/fse-v1) branch.
 
-No model is trained, no evaluation is implemented, and there is no GPU or UI code yet. The raw
-datasets are never committed. See [data/manifest.md](data/manifest.md) and
-[docs/data-sources.md](docs/data-sources.md).
+## Main result
 
-## Data tooling (M1)
+Tie-aware pairwise ranking concordance at day 100 (higher is better; 0.5 is chance), macro-averaged
+over the four profile × calendar cells, on the 594 anchors common to all models.
 
-```powershell
-uv run python -m buildarticle.data --help      # inventory, slam-*, taxonomy-*, splits-*, staple-prepare
+| Model | What it is | Macro | Micro | Log loss | Brier |
+|---|---|---:|---:|---:|---:|
+| **P (FULL)** | Logistic regression on 4 per-subject features `[α, E*, V, T]`, trained on Duolingo SLAM, frozen | **0.5614** | **0.5696** | 0.5032 | 0.1555 |
+| B2 | Per-subject error frequency, shrunk to prevalence | 0.5568 | 0.5613 | 0.4821 | 0.1537 |
+| B3 | Frequency shrunk to P's frozen prior (α only) | 0.5534 | 0.5574 | 0.5113 | 0.1571 |
+| DeepSeek V4.1 Flash | LLM asked for error probabilities (OpenRouter) | 0.5404 | 0.5431 | 0.4996 | 0.1551 |
+| Jev 1.14 | TypeSafe "System One" model, ordinal score | 0.5165 | 0.5275 | n/a | n/a |
+| B1 / B0 | Prevalence / null constant | 0.5000 | 0.5000 | 0.4789 / n/a | 0.1524 / n/a |
+
+How to read this honestly:
+
+- P beats both LLM predictors in every cell average, with the same sign in both replicates
+  (P − DeepSeek +0.021, P − Jev +0.045).
+- **P does not robustly beat the frequency baseline B2** (+0.0046, replicates of opposite sign), and
+  it is worse calibrated than B1/B2.
+- Only two replicates per cell: all intervals are replicate ranges, not confidence intervals. No
+  significance is claimed.
+- Learners are simulated (parametric profiles, answers rendered by Claude Haiku), all models see the
+  same 10-day history window, and only one language pair (English → Portuguese) is used.
+
+Full results, per-cell tables, costs, latency and limitations:
+[`docs/fse/final/FINAL_SCIENTIFIC_REPORT.md`](docs/fse/final/FINAL_SCIENTIFIC_REPORT.md).
+
+## Reproducing the results
+
+There are three tiers. Each one starts from a frozen artifact produced by the previous one, so you
+can stop at whichever level of trust you need.
+
+| Tier | Starts from | Recomputes | Needs | Time |
+|---|---|---|---|---|
+| 1 | FSE audit bundle | All FSE tables, figures and `results.json`; bundle integrity | Python ≥ 3.11 + numpy | ~1 min |
+| 2 | Duolingo SLAM + STAPLE raw files and the cached LLM annotations | Taxonomy, token attribution, features, P training and validation, STAPLE question bank | Full environment, several hours | hours |
+| 3 | Nothing cached | Re-issues the paid model calls | Your own TypeSafe and OpenRouter keys | not byte-identical |
+
+### Tier 1: recompute the final experiment (offline)
+
+1. Download `FINAL_SCIENTIFIC_EXPERIMENT_AUDIT_BUNDLE.zip` and its `.sha256` sidecar.
+   *Archive DOI: to be added when the bundle is published on Zenodo.*
+2. Run:
+
+   ```bash
+   python -m pip install numpy
+   python scripts/reproduce_fse3.py FINAL_SCIENTIFIC_EXPERIMENT_AUDIT_BUNDLE.zip
+   ```
+
+The script verifies every member hash and the credential scan, runs the bundle's own
+`fse_analysis.py` on the committed predictions, and compares the outputs with the ones shipped in
+the bundle. Expected last line:
+
+```
+REPRODUCED: 47 files byte-identical; results.json identical except input paths, git head and Python version
 ```
 
-Source files are read from `datasets/` (read-only, git-ignored); outputs go to `data/interim/`
-and `data/processed/` (git-ignored), with small evidence under `data/manifests/` and
-`data/reports/`. Pipeline notes: [docs/slam-processing.md](docs/slam-processing.md),
-[docs/taxonomy.md](docs/taxonomy.md), [docs/splits.md](docs/splits.md).
+This was checked on Windows (original run) and on Linux. The bundle also supports deeper checks:
+re-evaluating every prediction commit, re-grading every simulated answer, replaying all paid calls
+from the content-addressed cache and recomputing the cost ledgers. See
+[`docs/fse/final/REPRODUCTION_GUIDE.md`](docs/fse/final/REPRODUCTION_GUIDE.md) and
+[`docs/fse/final/DATA_DICTIONARY.md`](docs/fse/final/DATA_DICTIONARY.md).
 
-## The three architectures (planned, not implemented yet)
+### Tier 2: rebuild from the raw datasets
 
-**Classical ML (`classical_p_q`).** A global logistic regression over four per-subject features
-`[alpha, E*, V, T]` gives the error risk P; one SGD step per lesson personalises it. The vector is
-frozen by the C1 closure (ADR-0023, `buildarticle.data.c1.contract`). The historical fifth
-feature R (lesson variation of alpha) is removed from the active architecture: no training
-position can compute it without certified lesson boundaries. The C2 closure materialized the
-training dataset of P (restricted, local; `buildarticle.data.c2`, `docs/c2_closure_ptbr.md`).
-Training itself has not started and needs separate authorization.
-Questions are chosen by `Q(c,k) = P_c / (1 + beta*k)`.
+Install the full environment ([uv](https://docs.astral.sh/uv/) recommended, it uses the tracked
+`uv.lock`):
 
-**Transformer knowledge tracing (`transformer_kt`).** A small causal Transformer reads the
-student's recent event history (no text, no LLM) and outputs a per-subject error probability.
-It reuses the same external selection policy but never calls P.
-
-**LLM (`llm_qwen3_4b`).** A local, quantised Qwen3-4B receives a compact serialised history
-and returns JSON scores in [0, 1] per subject. Weights are frozen; runtime, quantisation
-and context size are proposals that still need empirical validation.
-
-Each architecture keeps its own model state. The factual event history is shared and
-never mixed with model state.
-
-## Install
-
-Requires Python 3.11+ (`.python-version` pins 3.12 for `uv`).
-
-With [uv](https://docs.astral.sh/uv/) (recommended; uses the tracked `uv.lock`):
-
-```powershell
+```bash
 uv sync
+uv run pytest      # see "Tests" below for the tests that need local artifacts
 ```
 
-Alternative without uv (needs pip 25.1+ for dependency groups):
+Download the two datasets (see [Data and licences](#data-and-licences)) into `datasets/`
+(git-ignored, never modified). The pipeline then runs in this order; each stage writes a manifest
+with hashes that the next stage checks.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e . --group dev
+| # | Stage | Entry points | Main output |
+|---|---|---|---|
+| 1 | Source inventory, SLAM parsing, student-disjoint 70/20/10 split | `python -m buildarticle.data inventory`, `slam-*`, `splits-*` | Event histories, `split-v1` |
+| 2 | C0.6.4 G0–G5.2R: direction audit, `en_es` selection, shared subject taxonomy v2.1, source-only annotation, eligibility | `python -m buildarticle.data` subcommands in `src/buildarticle/data/c064/` | `data/taxonomy/c064-shared-es-en-v2.1/` |
+| 3 | G6: token-level error attribution (G6.1–G6.8) | `scripts/g6_*` | Attributed event-subject outcomes |
+| 4 | G7: subject eligibility and concentration (22 subjects) | `scripts/g7_*` | Eligibility masks |
+| 5 | C1 / C2 / V0: feature contract, features, validation snapshots | `scripts/c1_*`, `c2_*`, `v0_*` | Model-ready matrices |
+| 6 | P training, validation, online adaptation, reserved test | `scripts/p_train.py`, `p_science.py`, `p_experimental*.py`, `p_reserved_*.py` | `runs/p-m2m3-final-v1/model.json` |
+| 7 | STAPLE question bank and longitudinal pilots LP1, LP-R, LP2 | `scripts/lp_staple_inventory.py`, `lp_*`, `lpr_*`, `lp2_*` | Frozen bank, pilot evidence |
+| 8 | FSE-0..4: freeze, simulation, replay, analysis, audits | `scripts/fse_*` | The audit bundle used in tier 1 |
+
+Stage closure reports, with their exact commands and acceptance checks, are in `docs/`
+(`c1_final_closure_ptbr.md`, `c2_closure_ptbr.md`, `v0_closure_ptbr.md`,
+`p_training_validation_v1_ptbr.md`, `p_experimental_pt1_ptbr.md`, `p_reserved_test_ptbr.md`,
+`g6_g68_closure_ptbr.md`, `g7_final_closure_ptbr.md`, `docs/longitudinal/`, `docs/fse/`). Most
+closure reports are written in Portuguese.
+
+**Known gap.** Stages 2 and 3 used Claude Haiku as an annotator. Re-running them produces new LLM
+outputs, so an exact rebuild needs the annotation caches from the original run, which are not
+public yet. Tier 2 has not yet been re-run end to end from a clean clone; this section will be
+updated when it has.
+
+### Tier 3: re-issue the paid calls
+
+Copy `.env.example` to `.env` and fill in `JEV_API_KEY` and `OPENROUTER_API_KEY`. The replay
+driver refuses any call without a budget authorization record and a ledger reservation
+(`configs/fse/`). Provider models change over time, so new calls will not reproduce the original
+replies; the committed predictions in the bundle remain the reference. In the original run
+DeepSeek reported US$ 0.25 in total; Jev does not report costs (estimated at about US$ 0.32 from
+token counts), and the ledgers reserved US$ 1.84 of a US$ 4 ceiling.
+
+### Tests
+
+`uv run pytest` runs about 2,900 tests. Seven of them read artifacts that are not in git:
+`runs/p-m2m3-final-v1/synthetic_example.json`, the LP1 trajectories under
+`runs/longitudinal-pilot-v1/trajectories/` and the G5.2R partition under `data/processed/`. To run
+the FSE tests, copy `code/runs/` from the bundle into `runs/`.
+
+## Repository layout
+
+```
+src/buildarticle/
+  data/          stages 1-5 (SLAM parsing, splits, C0.6.4 taxonomy and attribution, C1, C2, V0)
+  longitudinal/  simulator, STAPLE correction, history windows, model adapters (LP pilots and FSE)
+  fse/           FSE engine, generation, replay, ledger, analysis and statistics
+  config/        configs/default.toml loader
+scripts/         one entry point per stage (see the tier 2 table)
+configs/         frozen protocol, model and budget configurations
+data/            small tracked evidence: taxonomy, manifests, sanitized reports (raw data is never committed)
+docs/            closure reports, ADRs, FSE decision log and final documents
+tests/           unit and integration tests
+.claude/agents/  the two Claude Code subagents used as instruments (student simulator, G6 classifier)
 ```
 
-If your pip does not support `--group`, use `python -m pip install -e .` followed by
-`python -m pip install pytest ruff mypy`. The pip route does not use `uv.lock`, so versions
-may differ from the locked ones.
+`docs/adr/` keeps the decision records of approaches that were tried and abandoned (for example
+the C0.5–C0.6.3 labeling attempts and taxonomy v1). Their code was removed from this branch and
+remains on `fse-v1`.
 
-## Test, lint, type-check
+## Data and licences
 
-```powershell
-uv run pytest                  # tests
-uv run ruff check .            # lint
-uv run ruff format --check .   # formatting (use `uv run ruff format .` to apply)
-uv run mypy                    # strict type check (src and tests)
-```
+| Dataset | Use here | Licence | Source |
+|---|---|---|---|
+| Duolingo SLAM 2018 (release 20190204) | Real learner histories to train and validate P (`en_es` track) | CC BY-NC 4.0 (`LICENSE.md` shipped with the data) | [sharedtask.duolingo.com/2018](https://sharedtask.duolingo.com/2018.html), Harvard Dataverse `doi:10.7910/DVN/8SWHNO` |
+| Duolingo STAPLE 2020 (`en_pt`) | Exercise bank and accepted translations for the simulated lessons | CC BY-NC 4.0 (as listed on public mirrors; confirm on the Dataverse record) | [sharedtask.duolingo.com](https://sharedtask.duolingo.com), Harvard Dataverse `doi:10.7910/DVN/38OJR6` |
 
-Without uv, run the same commands as `python -m pytest`, `python -m ruff ...`,
-`python -m mypy` inside the activated environment.
+Both datasets are non-commercial. The raw files are never committed. The tracked taxonomy and the
+audit bundle contain derived material and carry the attribution notice in
+[`data/taxonomy/NOTICE.md`](data/taxonomy/NOTICE.md) and the bundle's `LICENSE_NOTICE.md`.
 
-## Configuration
+Please cite the datasets:
 
-All constants live in [`configs/default.toml`](configs/default.toml) and are loaded with
-`buildarticle.config.load_config()`. They are grouped by status: `locked` (only decisions the
-spec closes), `engineering_defaults`, `tunable_hyperparameters`, `needs_empirical_validation`.
-`ProjectConfig.config_hash()` identifies a configuration reproducibly. The default path works
-from a source checkout or editable install only (`configs/` is not packaged); otherwise pass a
-path: `load_config("configs/default.toml")`.
+- Settles, B., Brust, C., Gustafson, E., Hagiwara, M., & Madnani, N. (2018). Second Language
+  Acquisition Modeling. *BEA Workshop, NAACL*.
+- Mayhew, S., Bicknell, K., Brust, C., McDowell, B., Monroe, W., & Settles, B. (2020). Simultaneous
+  Translation And Paraphrase for Language Education. *WNGT Workshop, ACL*.
 
-```python
-from buildarticle.config import load_config
+**Model outputs.** The published bundle contains DeepSeek replies and the Claude-simulated learner
+answers as experimental observations. It contains Jev scores but not the raw Jev reply bodies,
+because the provider's terms on redistributing Jev outputs have not been confirmed. Removing those
+bodies does not change any reproduced number.
 
-cfg = load_config()
-cfg.locked.reproducibility.seed  # 20261119
-cfg.config_hash()  # stable sha256 of the validated content
-```
+**Code licence.** No open-source licence has been chosen yet; until one is added, all rights are
+reserved by the author.
 
-## Documentation
+## Citation
 
-- [docs/development.md](docs/development.md) - workflow, commands, conventions, what M0 must not implement
-- [docs/structure.md](docs/structure.md) - module boundaries and the milestone that fills each
-- [docs/environment.md](docs/environment.md) and [docs/environment-snapshot.md](docs/environment-snapshot.md) - environment record
-- [docs/schemas.md](docs/schemas.md) - event and data contracts
-- [docs/traceability.md](docs/traceability.md) - specification to code, config and tests
-- [docs/assumptions.md](docs/assumptions.md) and [docs/spec-conflicts.md](docs/spec-conflicts.md)
-- [docs/adr/](docs/adr/README.md) - architecture decision records
-- [data/README.md](data/README.md) and [data/manifest.md](data/manifest.md) - data policy and the M1 source manifest
-- [docs/data-sources.md](docs/data-sources.md), [docs/slam-processing.md](docs/slam-processing.md),
-  [docs/taxonomy.md](docs/taxonomy.md), [docs/splits.md](docs/splits.md) - M1 data documentation
-- [docs/qa-report-m1.md](docs/qa-report-m1.md) - independent M1 QA
-- [CHANGELOG.md](CHANGELOG.md)
+Montanher, M. (2026). *Do We Really Need LLMs for Personalized Learning?* Article in preparation
+(working title). Code: this repository.

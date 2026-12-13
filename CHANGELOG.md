@@ -1,5 +1,11 @@
 # Changelog
 
+> **Note (repository cleanup, December 2026).** The code, reports and implementation notes of the
+> abandoned approaches (C0.5–C0.6.3 labeling, taxonomy v1 annotator and Gate B, micro-pilot) were
+> removed from the main branch. Links to them from older entries resolve on the
+> [`fse-v1`](https://github.com/mateusmontanher/BuildArticle/tree/fse-v1) branch, which keeps the
+> full history.
+
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions are not released yet.
 
